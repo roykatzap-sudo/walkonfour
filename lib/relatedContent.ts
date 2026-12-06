@@ -208,6 +208,19 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'מה חייב להיות בתוקף לפני נסיעה' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'זיהוי הכרחי בכל נסיעה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך חופשה אחת מזיזה את התקציב' },
+    { href: '/guides/dog-beaches-israel', label: 'חופי כלבים בישראל', reason: 'איפה מותר להיכנס עם כלב לחוף, לפי העירייה' },
+  ],
+  'dog-beaches-israel': [
+    { href: '/guides/dog-public-transport-israel', label: 'כלב באוטובוס וברכבת', reason: 'איך מגיעים לחוף בתחבורה ציבורית עם כלב' },
+    { href: '/guides/summer-heat', label: 'כלב בחום הקיץ', reason: 'מה לבדוק לפני יום חם בחוף' },
+    { href: '/guides/perfect-hike', label: 'טיול עם כלב', reason: 'מה לארוז ליציאה ארוכה מהבית' },
+    { href: '/guides/dog-national-parks-israel', label: 'כלב בגן לאומי', reason: 'איפה מותר עם כלב לפי רשות הטבע והגנים' },
+  ],
+  'dog-national-parks-israel': [
+    { href: '/guides/dog-beaches-israel', label: 'חופי כלבים בישראל', reason: 'איפה מותר להיכנס עם כלב לחוף, לפי העירייה' },
+    { href: '/guides/perfect-hike', label: 'טיול עם כלב', reason: 'מה לארוז ליציאה ארוכה מהבית' },
+    { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות בכלבים', reason: 'מה בודקים אחרי טיול בשטח' },
+    { href: '/guides/dog-snake-bite-viper', label: 'הכשת נחש בכלב', reason: 'מה עושים אם זה קורה בטיול' },
   ],
   'flying-abroad': [
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'חיסון כלבת בתוקף הוא תנאי סף לטיסה' },
