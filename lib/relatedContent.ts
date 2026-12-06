@@ -191,17 +191,25 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מה שהכלב אוכל משפיע על השיניים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני מעבר למזון רפואי' },
   ],
+  'dog-barking-neighbors-law': [
+    { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'הסיבה הנפוצה לנביחות כשאין אף אחד בבית' },
+    { href: '/guides/dog-alone-time', label: 'כמה זמן כלב יכול להישאר לבד', reason: 'איך מקצרים את היום הארוך שלו' },
+    { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפסקה באמצע היום, פחות שעמום' },
+    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'כשצריך ליווי מקצועי' },
+  ],
   'separation-anxiety': [
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'שובר את היום הארוך לבד, 30-75 ש"ח' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'ליווי מקצועי לחרדת נטישה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה כשנוסעים, 80-250 ש"ח ללילה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מתי חרדה מצריכה בדיקה מקצועית' },
+    { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
   'dog-alone-time': [
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפתרון הכי נפוץ לשעות העבודה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מעון יומי ופנסיון, מחירון מלא' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה מוסיפים שירותי טיפול לתקציב' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'עבודה על הישארות לבד עם מאלף' },
+    { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
   'travel-prep': [
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה לנסיעה, 80-250 ש"ח ללילה' },
