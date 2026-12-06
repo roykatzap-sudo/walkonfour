@@ -14,6 +14,9 @@ const THREADS: Record<string, string> = {
   herzliya: `${GROUP}/posts/2559652227862974/`,
   'ramat-gan': `${GROUP}/posts/2559652654529598/`,
   netanya: `${GROUP}/posts/2559653064529557/`,
+  jerusalem: `${GROUP}/posts/2580092622485601/`,
+  haifa: `${GROUP}/posts/2580093202485543/`,
+  'petah-tikva': `${GROUP}/posts/2580093935818803/`,
 }
 
 /** קישור לשרשור של העיר, או null אם עוד אין. */
