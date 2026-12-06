@@ -131,6 +131,17 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             .guide-table thead th { background: #fdf6e9; font-weight: 800; color: #2a2018; }
             .guide-table tbody th { font-weight: 800; color: #2a2018; white-space: nowrap; }
             .guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td { border-bottom: none; }
+            @media (max-width: 600px) {
+              .guide-table { min-width: 0; }
+              .guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+              .guide-table tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(201,154,91,.25); }
+              .guide-table tbody tr:last-child { border-bottom: none; }
+              .guide-table th, .guide-table td { display: block; border-bottom: none; padding: 3px 16px; }
+              .guide-table tbody th { white-space: normal; font-size: 16.5px; padding-bottom: 6px; }
+              .guide-table td::before { content: attr(data-label); display: block; font-size: 13.5px; font-weight: 800; color: #8a6431; }
+              .guide-table td:empty { display: none; }
+              .guide-table td + td { margin-top: 6px; }
+            }
             @media (prefers-reduced-motion: reduce) { .guide-faq { transition: none; } }
           `,
         }}
@@ -185,14 +196,21 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           <figure style={{ margin: '0 0 34px' }}>
             <figcaption style={{ fontSize: 20, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>{guide.table.caption}</figcaption>
             <div className="guide-table-wrap">
-              <table className="guide-table">
-                <thead>
-                  <tr>{guide.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+              {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
+              <table className="guide-table" role="table">
+                <thead role="rowgroup">
+                  <tr role="row">{guide.table.head.map((h) => <th key={h} scope="col" role="columnheader">{h}</th>)}</tr>
                 </thead>
-                <tbody>
+                <tbody role="rowgroup">
                   {guide.table.rows.map((row, r) => (
-                    <tr key={r}>
-                      {row.map((c, k) => (k === 0 ? <th key={k} scope="row">{c}</th> : <td key={k}>{c}</td>))}
+                    <tr key={r} role="row">
+                      {row.map((c, k) =>
+                        k === 0 ? (
+                          <th key={k} scope="row" role="rowheader">{c}</th>
+                        ) : (
+                          <td key={k} role="cell" data-label={guide.table!.head[k]}>{c}</td>
+                        ),
+                      )}
                     </tr>
                   ))}
                 </tbody>
