@@ -18,7 +18,7 @@ const CATEGORY_LABEL: Record<Event['category'], string> = {
 }
 
 const u = (id: string) => `https://images.unsplash.com/${id}?w=700&auto=format&fit=crop&q=55`
-const FALLBACK_IMG = u('photo-1601758228041-f3b2795255f1')
+const FALLBACK_IMG = u('photo-1503256207526-0d5d80fa2f47')
 
 /** טקסט לקוראי מסך בלבד - נסתר ויזואלית. */
 const SR_ONLY: CSSProperties = {

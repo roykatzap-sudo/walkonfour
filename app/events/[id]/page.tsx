@@ -17,7 +17,7 @@ const CATEGORY_LABEL: Record<Event['category'], string> = {
   meetup: 'מפגש קהילתי', lecture: 'הרצאה', market: 'יריד', training: 'אילוף', other: 'אירוע',
 }
 const u = (id: string) => `https://images.unsplash.com/${id}?w=1000&auto=format&fit=crop&q=55`
-const FALLBACK_IMG = u('photo-1601758228041-f3b2795255f1')
+const FALLBACK_IMG = u('photo-1503256207526-0d5d80fa2f47')
 
 /**
  * מנרמל את ספירת הנרשמים מתשובת Supabase. השאילתה משתמשת ב-

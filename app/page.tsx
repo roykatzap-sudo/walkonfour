@@ -24,16 +24,17 @@ const MARQUEE = [
   'מחירון מזון ומחשבון עלויות',
 ]
 
+// תמונות אילוסטרציה (Unsplash), לא כלבים של חברי הקהילה. לכן בלי שמות, רק הגזע שרואים בתמונה.
 const PHOTOS = [
-  { name: 'מקס', breed: 'לברדור', img: 'photo-1543466835-00a7907e9de1', cls: 'tall', d: 1 as const },
-  { name: 'באדי', breed: 'גולדן', img: 'photo-1587300003388-59208cc962cb', cls: '', d: 2 as const },
-  { name: 'נאלה', breed: 'שפיץ', img: 'photo-1548199973-03cce0bbc87b', cls: '', d: 3 as const },
-  { name: 'רקס', breed: 'בורדר קולי', img: 'photo-1601758228041-f3b2795255f1', cls: 'wide', d: 2 as const },
-  { name: "צ'רלי", breed: 'בולדוג', img: 'photo-1518020382113-a7e8fc38eac9', cls: '', d: 4 as const },
+  { name: 'ביגל', img: 'photo-1543466835-00a7907e9de1', cls: 'tall', d: 1 as const },
+  { name: 'רועה אוסטרלי', img: 'photo-1587300003388-59208cc962cb', cls: '', d: 2 as const },
+  { name: 'קורגי וחבר', img: 'photo-1548199973-03cce0bbc87b', cls: '', d: 3 as const },
+  { name: 'בורדר קולי', img: 'photo-1503256207526-0d5d80fa2f47', cls: 'wide', d: 2 as const },
+  { name: 'פאג', img: 'photo-1518020382113-a7e8fc38eac9', cls: '', d: 4 as const },
 ]
 
-const REEL = ['photo-1552053831-71594a27632d', 'photo-1587300003388-59208cc962cb', 'photo-1548199973-03cce0bbc87b', 'photo-1518020382113-a7e8fc38eac9', 'photo-1601758228041-f3b2795255f1', 'photo-1543466835-00a7907e9de1']
-const REEL_LABELS = ['לברדור', 'גולדן', 'שפיץ', 'בולדוג', 'חברים', 'גור']
+const REEL = ['photo-1552053831-71594a27632d', 'photo-1587300003388-59208cc962cb', 'photo-1548199973-03cce0bbc87b', 'photo-1518020382113-a7e8fc38eac9', 'photo-1503256207526-0d5d80fa2f47', 'photo-1543466835-00a7907e9de1']
+const REEL_LABELS = ['רטריבר', 'רועה אוסטרלי', 'קורגי', 'פאג', 'בורדר קולי', 'ביגל']
 
 const FEATURES = [
   { icon: '01', title: 'קונים יחד', sub: 'שק מזון או ציוד בכמות. המחיר יורד, אף אחד לא נשאר עם 30 קילו לבד', d: 1 as const },
@@ -295,16 +296,15 @@ export default function Home() {
             <h2 className="section-title display">הכלבים<br /><em>שאנחנו אוהבים</em></h2>
             <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
           </div>
-          <p className="pg-sub">ככה זה נראה כשקהילה של בעלי כלבים באמת עובדת.</p>
+          <p className="pg-sub">גזעיים ומעורבים, קטנים וגדולים. כולם מוזמנים.</p>
         </Reveal3D>
         <div className="pg-grid">
           {PHOTOS.map((p) => (
             <Reveal3D as="div" delay={p.d} key={p.name} className={`pg-item ${p.cls}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" className="pg-img" src={u(p.img, p.cls === 'wide' ? 900 : 600)} srcSet={srcSetFor(p.img, p.cls === 'wide' ? [480, 720, 900] : [320, 480, 600])} sizes={p.cls === 'wide' ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} alt={`${p.name} - ${p.breed}`} />
+              <img loading="lazy" decoding="async" className="pg-img" src={u(p.img, p.cls === 'wide' ? 900 : 600)} srcSet={srcSetFor(p.img, p.cls === 'wide' ? [480, 720, 900] : [320, 480, 600])} sizes={p.cls === 'wide' ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} alt={p.name} />
               <div className="pg-info">
                 <div className="pg-name">{p.name}</div>
-                <div className="pg-breed">{p.breed}</div>
               </div>
             </Reveal3D>
           ))}
