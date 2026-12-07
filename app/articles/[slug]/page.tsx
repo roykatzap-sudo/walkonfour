@@ -10,7 +10,7 @@ import { Reveal3D } from '@/components/fx/Reveal3D'
 import { Tilt3D } from '@/components/fx/Tilt3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
-import { absoluteUrl, clampDescription, ogImageUrl } from '@/lib/seo'
+import { absoluteUrl, clampDescription, ogImageUrl, withSiteName } from '@/lib/seo'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 import { ArticleTOC } from '@/components/articles/ArticleTOC'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
@@ -58,7 +58,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const url = absoluteUrl(`/articles/${a.slug}`)
   const ogImage = absoluteUrl(ogImageUrl({ title: a.title, subtitle: breed ? `מדריך הגזע ${breed.name}` : a.excerpt, tag: 'מדריך' }))
   return {
-    title: `${a.title} · קהילה על ארבע`,
+    title: withSiteName(a.title),
     description,
     keywords: breed ? [breed.name, `${breed.name} מדריך`, `${breed.name} אופי`, 'גזעי כלבים', 'אילוף'] : undefined,
     alternates: { canonical: url },

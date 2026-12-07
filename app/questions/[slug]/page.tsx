@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
-import { SITE_URL } from '@/lib/seo'
+import { SITE_URL, withSiteName } from '@/lib/seo'
 import { groupQuestions, getGroupQuestion } from '@/lib/groupQuestions'
 import { GroupLink } from '@/components/shared/GroupLink'
 
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const q = getGroupQuestion(params.slug)
   if (!q) return { title: 'השאלה לא נמצאה', robots: { index: false } }
-  return { title: `${q.question} · קהילה על ארבע`, description: q.answer.slice(0, 155), alternates: { canonical: `/questions/${q.slug}` } }
+  return { title: withSiteName(q.question), description: q.answer.slice(0, 155), alternates: { canonical: `/questions/${q.slug}` } }
 }
 
 export default function QuestionPage({ params }: { params: { slug: string } }) {

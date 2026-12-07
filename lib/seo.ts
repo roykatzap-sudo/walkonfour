@@ -103,6 +103,14 @@ export type PageMetaInput = {
  *     path: '/forum',
  *   })
  */
+/** מוסיף את שם האתר לכותרת רק כשזה נכנס. גוגל חותך כותרות ארוכות (~65 תווים בעברית),
+ *  ועדיף שיראו את הנושא המלא מאשר "· קהילה על ארבע" חתוך. */
+export const TITLE_MAX = 65
+export function withSiteName(title: string): string {
+  const full = `${title} · ${SITE_NAME}`
+  return full.length <= TITLE_MAX ? full : title
+}
+
 export function buildMetadata(input: PageMetaInput): Metadata {
   const {
     title,
@@ -115,8 +123,7 @@ export function buildMetadata(input: PageMetaInput): Metadata {
     article,
   } = input
 
-  const fullTitle =
-    rawTitle || title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`
+  const fullTitle = rawTitle || title.includes(SITE_NAME) ? title : withSiteName(title)
   const desc = clampDescription(description ?? SITE_TAGLINE)
   const url = absoluteUrl(path)
   // אם לא סופקה תמונה ספציפית - משתמשים בקובר המותג הקבוע.
