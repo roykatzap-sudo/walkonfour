@@ -90,6 +90,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'תנאי מוקדם לרישוי, 86-160 ש"ח' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'חיסון כלבת בתוקף נדרש לרישיון' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'האגרה בתוך התמונה התקציבית המלאה' },
+    { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
   ],
   'vaccinations-2026': [
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הביקור עצמו מתומחר בנפרד, 160-430 ש"ח' },
@@ -172,6 +173,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'חובה בחוק, 86-160 ש"ח' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'האגרה השנתית וההנחה לכלב מעוקר' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ההוצאה הגדולה של השנה הראשונה' },
+    { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
   ],
   'house-training': [
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה עוד מחכה לכם בתקציב השנה הראשונה' },
@@ -196,6 +198,12 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-alone-time', label: 'כמה זמן כלב יכול להישאר לבד', reason: 'איך מקצרים את היום הארוך שלו' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפסקה באמצע היום, פחות שעמום' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'כשצריך ליווי מקצועי' },
+  ],
+  'dog-adoption-israel': [
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'מה עושים כשהכלב מגיע הביתה' },
+    { href: '/guides/dog-license-fee', label: 'אגרת רישיון לכלב', reason: 'הרישיון שצריך להוציא אחרי האימוץ' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאות שמגיעות אחרי האימוץ' },
+    { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב החדש נלחץ כשאתם יוצאים' },
   ],
   'separation-anxiety': [
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'שובר את היום הארוך לבד, 30-75 ש"ח' },
