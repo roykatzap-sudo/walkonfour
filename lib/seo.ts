@@ -127,10 +127,21 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   const desc = clampDescription(description ?? SITE_TAGLINE)
   const url = absoluteUrl(path)
   // אם לא סופקה תמונה ספציפית - משתמשים בקובר המותג הקבוע.
-  const ogImage = absoluteUrl(image ?? DEFAULT_OG_IMAGE)
+  // תמונת Unsplash: חותכים ל-1200x630 ומצהירים על המידות, אחרת פייסבוק מציג את השיתוף
+  // הראשון של קישור חדש בלי תמונה (ראינו את זה במדריך האימוץ, 7.12.2026).
+  let imageUrl = image
+  const isUnsplash = !!imageUrl && imageUrl.includes('images.unsplash.com')
+  if (isUnsplash && imageUrl) {
+    const u = new URL(imageUrl)
+    u.searchParams.set('w', '1200')
+    u.searchParams.set('h', '630')
+    u.searchParams.set('fit', 'crop')
+    imageUrl = u.toString()
+  }
+  const ogImage = absoluteUrl(imageUrl ?? DEFAULT_OG_IMAGE)
   // מידות התמונה: בלעדיהן פייסבוק לא מציג תמונה בשיתוף הראשון של קישור חדש
   // (הוא מוריד אותה ברקע, והתצוגה המקדימה יוצאת בלי תמונה).
-  const ogDims = /\/og(\?|$)/.test(ogImage)
+  const ogDims = /\/og(\?|$)/.test(ogImage) || isUnsplash
     ? { width: 1200, height: 630 }
     : image
       ? {}
