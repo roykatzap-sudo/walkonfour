@@ -18,7 +18,7 @@ export default function PostKitPage() {
   const answers = answerPosts()
 
   return (
-    <div className="page" style={{ maxWidth: 1040 }}>
+    <main className="page" style={{ maxWidth: 1040 }}>
       <span className="section-tag">ערכת פוסטים</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>פוסט מוכן: תמונה וטקסט</h1>
       <p className="page-sub" style={{ maxWidth: 760 }}>
@@ -33,6 +33,6 @@ export default function PostKitPage() {
       </ol>
 
       <PostKit cities={cities} quiz={quiz} answers={answers} />
-    </div>
+    </main>
   )
 }

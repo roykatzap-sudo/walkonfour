@@ -68,7 +68,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'אחד הסעיפים שכמעט תמיד לא מכוסים' },
   ],
   'dog-training-cost': [
-    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'אילוף בפנסיון מתומחר אחרת, 80-250 ש"ח ללילה' },
+    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'אילוף בפנסיון מתומחר אחרת, 80-300 ש"ח ללילה' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'חלופה יומיומית זולה יותר, 30-75 ש"ח לחצי שעה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך סדרת אילוף נראית בתקציב השנתי' },
     { href: '/guides/german-shepherd-price', label: 'כמה עולה רועה גרמני', reason: 'גזע שהאילוף בו הוא חלק מהעלות האמיתית' },
@@ -80,7 +80,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'אילוף בפנסיון, 4,000-9,000 ש"ח לשבועיים' },
   ],
   'dog-walker-cost': [
-    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 80-250 ש"ח ללילה' },
+    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 80-300 ש"ח ללילה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'משיכה ברצועה מייקרת כל הליכה מלווה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מנוי הליכות בתוך 600-1,200 ש"ח לחודש' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה קורה אם הכלב נפגע בהליכה מלווה' },
@@ -329,7 +329,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   'separation-anxiety': [
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'שובר את היום הארוך לבד, 30-75 ש"ח' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'ליווי מקצועי לחרדת נטישה' },
-    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה כשנוסעים, 80-250 ש"ח ללילה' },
+    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה כשנוסעים, 80-300 ש"ח ללילה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מתי חרדה מצריכה בדיקה מקצועית' },
     { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
@@ -341,7 +341,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
   'travel-prep': [
-    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה לנסיעה, 80-250 ש"ח ללילה' },
+    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה לנסיעה, 80-300 ש"ח ללילה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'מה חייב להיות בתוקף לפני נסיעה' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'זיהוי הכרחי בכל נסיעה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך חופשה אחת מזיזה את התקציב' },

@@ -105,7 +105,8 @@ export default function RootLayout({
           <SkipLink />
           <CursorFX />
           <Navbar />
-          <main id="main">{children}</main>
+          {/* יעד הקישור "דלג לתוכן". ה-main עצמו נמצא בכל עמוד, כדי שלא יהיו שניים מקוננים. */}
+          <div id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</div>
           <Footer />
           <AccessibilityMenu />
           <ClickBurst />

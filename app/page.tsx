@@ -120,7 +120,7 @@ export default function Home() {
   }, [])
 
   return (
-    <>
+    <main>
       {/* HERO v2 - טקסט ענק ממורכז → באנר קולנועי → כרטיסי זכוכית */}
       <section className="hero">
         <div ref={heroDepthRef} className="hero-depth">
@@ -479,6 +479,6 @@ export default function Home() {
         </div>
       </section>
 
-    </>
+    </main>
   )
 }

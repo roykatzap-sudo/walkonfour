@@ -18,6 +18,9 @@ function typeForPath(path: string): string {
 // בעמוד עיר (/city/...) יש טופס "מה חסר" ייעודי, ובכלים האינטראקטיביים הכפתור מכסה את הטופס בנייד.
 const HIDE_ON = ['/admin', '/unsubscribe', '/privacy', '/terms', '/map', '/community', '/city/', '/tools/', '/near-me', '/search', '/quiz', '/post-kit']
 
+// בעמודי קריאה ארוכים הכפתור הצף מכסה את סופי השורות בטלפון, אז שם מציגים אותו רק במסך רחב.
+const READING = ['/guides/', '/articles/', '/questions/', '/laws', '/emergency', '/breeds/']
+
 export function GlobalSuggest() {
   const pathname = usePathname() || '/'
   const [open, setOpen] = useState(false)
@@ -66,7 +69,7 @@ export function GlobalSuggest() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="יש לכם הצעה? הצעה לתוספת לאתר"
-        className="gsug-fab"
+        className={READING.some((p) => pathname.startsWith(p)) ? 'gsug-fab gsug-reading' : 'gsug-fab'}
       >
         <Icon name="bulb" size={22} /> <span className="gsug-label">יש לכם הצעה?</span>
       </button>
@@ -80,6 +83,7 @@ export function GlobalSuggest() {
             .gsug-fab:focus-visible { outline: 3px solid #241a12; outline-offset: 3px; }
             @media (max-width: 640px) {
               .gsug-fab { width: 48px; height: 48px; padding: 0; justify-content: center; }
+              .gsug-reading { display: none; }
               .gsug-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
             }
             @media print { .gsug-fab { display: none; } }
