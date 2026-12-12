@@ -95,7 +95,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             image: guideImg(guide.photo, 1200),
             steps: guide.sections.map((s) => ({
               name: s.heading,
-              text: s.paragraphs.join(' ').replace(/\*\*/g, ''),
+              text: [...s.paragraphs, ...(s.bullets ?? [])].join(' ').replace(/\*\*/g, ''),
             })),
           }),
         ]
@@ -229,6 +229,13 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                 {s.paragraphs.map((p, j) => (
                   <p key={j} style={{ fontSize: 16.5, lineHeight: 1.9, color: '#3a3128', marginBottom: 14, maxWidth: '66ch' }}>{renderBold(p)}</p>
                 ))}
+                {s.bullets && (
+                  <ul style={{ margin: '0 0 14px', paddingInlineStart: 24, maxWidth: '66ch' }}>
+                    {s.bullets.map((b, j) => (
+                      <li key={j} style={{ fontSize: 16.5, lineHeight: 1.8, color: '#3a3128', marginBottom: 8 }}>{renderBold(b)}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
               {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך */}
               {i === 0 && guide.communityAsk && (
