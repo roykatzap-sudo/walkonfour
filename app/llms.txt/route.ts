@@ -3,6 +3,8 @@ import { breeds } from '@/lib/breeds'
 import { hasArticle } from '@/lib/articles'
 import { guides } from '@/lib/guides'
 import { communities } from '@/lib/communities'
+import { lawSpokes } from '@/lib/lawSpokes'
+import { lawsUpdated } from '@/lib/lawsContent'
 
 /**
  * /llms.txt - תקן מתפתח (llmstxt.org) שמתאר את האתר למנועי AI
@@ -27,6 +29,11 @@ ${breeds.map((b) => hasArticle(b.slug)
 
 ## מדריכי טיפול ואילוף
 ${guides.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.excerpt}`).join('\n')}
+
+## חוקים על כלבים בישראל
+נכתב לפי נוסח החוק והתקנות, עם מספרי סעיפים ורשימת "מה לא בדקנו" בכל דף. עודכן ב-${lawsUpdated}. מידע כללי, לא ייעוץ משפטי.
+- [חוקים על כלבים בישראל: המדריך המלא](${u('/laws')}): רישיון, רצועה, קנסות, גזעים מסוכנים, נשיכות, שכנים ושכירות
+${lawSpokes.map((l) => `- [${l.label}](${u(`/laws/${l.slug}`)}): ${l.quickAnswer}`).join('\n')}
 
 ## כלים חינמיים
 - [מתאם הגזע](${u('/match')}): חידון שממליץ על גזע מתאים לפי אורח חיים

@@ -15,7 +15,7 @@ export function SkipLink() {
           position: fixed;
           top: 0;
           right: 0;
-          transform: translateY(-120%);
+          transform: translateY(calc(-100% - 60px));
           z-index: 9999;
           margin: 12px;
           padding: 12px 22px;

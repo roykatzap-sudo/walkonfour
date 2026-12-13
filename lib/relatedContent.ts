@@ -86,6 +86,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה קורה אם הכלב נפגע בהליכה מלווה' },
   ],
   'dog-license-fee': [
+    { href: '/laws/dog-license', label: 'רישיון לכלב: מי חייב ומה צריך', reason: 'התנאים, הפטורים ומה עושים במעבר דירה' },
+    { href: '/laws/dog-fines', label: 'קנסות על כלבים: כל הסכומים', reason: 'מה משלמים בלי רישיון, רצועה או חיסון' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הצעד שמוריד את האגרה השנתית משמעותית' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'תנאי מוקדם לרישוי, 86-160 ש"ח' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'חיסון כלבת בתוקף נדרש לרישיון' },
@@ -194,12 +196,15 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני מעבר למזון רפואי' },
   ],
   'dog-barking-neighbors-law': [
+    { href: '/laws/dog-in-building', label: 'כלב בבית משותף', reason: 'מה ועד הבית יכול לאסור ומה לא' },
+    { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה החוזה קובע' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'הסיבה הנפוצה לנביחות כשאין אף אחד בבית' },
     { href: '/guides/dog-alone-time', label: 'כמה זמן כלב יכול להישאר לבד', reason: 'איך מקצרים את היום הארוך שלו' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפסקה באמצע היום, פחות שעמום' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'כשצריך ליווי מקצועי' },
   ],
   'dog-winter-israel': [
+    { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'מחסה, צל ו-16 מ"ר: מה התקנות דורשות' },
     { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'איך מבדילים בין קור לבעיה רפואית' },
     { href: '/guides/thunder-fear', label: 'פחד מרעמים', reason: 'מה עושים כשהסערה מתחילה' },
     { href: '/guides/dog-first-aid', label: 'עזרה ראשונה לכלב', reason: 'מה עושים עד שמגיעים לווטרינר' },
@@ -207,6 +212,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
   ],
   'summer-heat': [
+    { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'צל ומחסה: מה התקנות דורשות' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/perfect-hike', label: 'טיול טוב עם הכלב', reason: 'מה לוקחים ואיך מתכננים' },
     { href: '/guides/dog-beaches-israel', label: 'חופים לכלבים', reason: 'איפה מותר ומה הכללים' },
@@ -291,6 +297,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
   ],
   'rabies-israel-2026': [
+    { href: '/laws/dog-bite', label: 'כלב נשך: מה עושים', reason: 'לנפגע ולבעל הכלב, שלב אחר שלב' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/guides/dog-license-fee', label: 'אגרת רישיון לכלב', reason: 'מה צריך כדי לחדש' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
@@ -321,6 +328,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומה חייב להיות לכלב בחצר' },
   ],
   'dog-adoption-israel': [
+    { href: '/laws/dangerous-breeds', label: 'גזעים מסוכנים: הרשימה בחוק', reason: 'לבדוק לפני שמאמצים כלב מהגזעים האלה' },
+    { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה לסגור עם בעל הדירה לפני האימוץ' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'מה עושים כשהכלב מגיע הביתה' },
     { href: '/guides/dog-license-fee', label: 'אגרת רישיון לכלב', reason: 'הרישיון שצריך להוציא אחרי האימוץ' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאות שמגיעות אחרי האימוץ' },
@@ -334,6 +343,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
   'dog-alone-time': [
+    { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'מתי זה מותר ומה חייב להיות לכלב' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפתרון הכי נפוץ לשעות העבודה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מעון יומי ופנסיון, מחירון מלא' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה מוסיפים שירותי טיפול לתקציב' },
@@ -435,8 +445,8 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/golden', label: 'גולדן רטריבר: מחירים והוצאות בישראל', reason: 'רגיש למצב רוח, ולכן בחירת פנסיון חשובה' },
   ],
   'dog-license-fee': [
-    { href: '/breeds/amstaff', label: 'אמסטאף: מחירים והוצאות בישראל', reason: 'גזע ברשימת הכלבים המסוכנים, רישוי מחמיר' },
-    { href: '/breeds/rottweiler', label: 'רוטוויילר: מחירים והוצאות בישראל', reason: 'ברשימה הסגורה בתקנות, חובות נוספות' },
+    { href: '/breeds/amstaff', label: 'אמסטאף: מחירים והוצאות בישראל', reason: 'ברשימת הגזעים המסוכנים, זמם ורצועה קצרה' },
+    { href: '/breeds/rottweiler', label: 'רוטוויילר: מחירים והוצאות בישראל', reason: 'ברשימת הגזעים המסוכנים, חובות נוספות' },
     { href: '/breeds/doberman', label: 'דוברמן: מחירים והוצאות בישראל', reason: 'לא ברשימה, אבל חלות כל חובות הרישוי' },
     { href: '/breeds/canaan', label: 'כלב כנעני: מחירים והוצאות בישראל', reason: 'רישוי רגיל, כמו כל גזע שאינו ברשימה' },
   ],

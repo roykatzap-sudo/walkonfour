@@ -19,6 +19,9 @@ import {
 } from '@/components/seo/JsonLd'
 import { absoluteUrl, clampDescription, ogImageUrl } from '@/lib/seo'
 
+/** הגזעים באתר שמופיעים בתוספת לחוק להסדרת הפיקוח על כלבים (שמונה גזעים בסך הכול). */
+const DANGEROUS_SLUGS = new Set(['amstaff', 'rottweiler', 'staffy', 'bull-terrier', 'pitbull'])
+
 export function generateStaticParams() {
   return breeds.map((b) => ({ slug: b.slug }))
 }
@@ -95,6 +98,35 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
       )}
       <BreedProfile breed={b} />
       <div className="page" style={{ paddingTop: 0, paddingBottom: 60, maxWidth: 860 }}>
+        {/* קישור לדף החוק: לגזעים שברשימה לתנאי ההחזקה, ולכל השאר לחובות הכלליות */}
+        <section style={{ marginTop: 28, padding: '18px 22px', background: '#fdf6e9', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16 }}>
+          <h2 style={{ margin: '0 0 6px', fontSize: 19, fontWeight: 900, color: 'var(--ink)' }}>מה החוק אומר?</h2>
+          <p style={{ margin: 0, fontSize: 16, lineHeight: 1.75, color: '#3a2e22' }}>
+            {DANGEROUS_SLUGS.has(b.slug) ? (
+              <>
+                {b.name} נמצא ברשימת שמונת הגזעים המסוכנים שבחוק. לפני שמביאים אותו הביתה, קראו את{' '}
+                <Link href="/laws/dangerous-breeds" className="link" style={{ fontWeight: 800 }}>תנאי ההחזקה של כלב מסוכן</Link>.
+              </>
+            ) : b.slug === 'mixed' ? (
+              <>
+                כלב מעורב נחשב מסוכן לפי החוק רק אם הוא הכלאה של{' '}
+                <Link href="/laws/dangerous-breeds" className="link" style={{ fontWeight: 800 }}>אחד משמונת הגזעים המסוכנים</Link>
+                {' '}ודומה לו גם בהתנהגות וגם במראה. כמו כל כלב, הוא צריך{' '}
+                <Link href="/laws/dog-license" className="link" style={{ fontWeight: 800 }}>רישיון שנתי</Link>, שבב, חיסון כלבת ורצועה מחוץ לבית.
+              </>
+            ) : (
+              <>
+                {b.name} לא נמצא ברשימת הגזעים המסוכנים. כמו כל כלב, הוא צריך{' '}
+                <Link href="/laws/dog-license" className="link" style={{ fontWeight: 800 }}>רישיון שנתי</Link>, שבב, חיסון כלבת ורצועה מחוץ לבית.
+              </>
+            )}
+            {b.slug === 'canaan' && (
+              <>
+                {' '}ויש לנו גם עמוד על <Link href="/canaan-dog" className="link" style={{ fontWeight: 800 }}>הסיפור של הכלב הכנעני</Link>.
+              </>
+            )}
+          </p>
+        </section>
         {/* קישורים להשוואות הרלוונטיות שמערבות את הגזע */}
         {(() => {
           const related = comparisons.filter((c) => c.breedA === b.slug || c.breedB === b.slug)

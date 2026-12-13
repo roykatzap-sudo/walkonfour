@@ -8,6 +8,7 @@ import { allDogParks } from '@/lib/dogParksAll'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { comparisons } from '@/lib/comparisons'
 import { lawSpokes } from '@/lib/lawSpokes'
+import { lawsUpdated } from '@/lib/lawsContent'
 
 /**
  * מפת אתר דינמית (Next.js 14 native).
@@ -28,7 +29,9 @@ type StaticEntry = {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date()
+  // lastModified נשלח רק כשיש תאריך עדכון אמיתי. תאריך build על כל העמודים
+  // מלמד את גוגל ובינג להתעלם מהשדה, ולכן עדיף להשמיט אותו מאשר לנחש.
+  const day = (iso?: string) => (iso ? { lastModified: new Date(iso) } : {})
 
   // רשת ביטחון: המספרים שמוצגים בדף הבית מוקלדים ידנית (כדי לא לנפח את הבאנדל),
   // ולכן כאן, בזמן build, מוודאים שהם תואמים לנתונים האמיתיים.
@@ -88,7 +91,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((e) => ({
     url: join(e.path),
-    lastModified: now,
+    ...(e.path === '/laws' ? day(lawsUpdated) : {}),
     changeFrequency: e.changeFrequency,
     priority: e.priority,
   }))
@@ -96,7 +99,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // עמודי גזע - /breeds/[slug] (~30 דפים)
   const breedEntries: MetadataRoute.Sitemap = breeds.map((b) => ({
     url: join(`/breeds/${b.slug}`),
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.75,
   }))
@@ -104,7 +106,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // מדריכי גזע (מאמרים) - /articles/[slug]
   const articleEntries: MetadataRoute.Sitemap = breedArticles.map((a) => ({
     url: join(`/articles/${a.slug}`),
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.75,
   }))
@@ -113,7 +114,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // העדיפות הועלתה ל-0.9: אשכול המחירונים הוא המשטח שבאמת מדורג באתר.
   const guideEntries: MetadataRoute.Sitemap = guides.map((g) => ({
     url: join(`/guides/${g.slug}`),
-    lastModified: now,
+    ...day(g.dateModified ?? g.datePublished),
     changeFrequency: 'monthly',
     priority: 0.9,
   }))
@@ -121,7 +122,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // מדריכי ערים - /city/[slug] (41 דפים עם תכולה אמיתית)
   const cityEntries: MetadataRoute.Sitemap = cityHubSlugs().map((slug) => ({
     url: join(`/city/${slug}`),
-    lastModified: now,
     changeFrequency: 'weekly',
     priority: 0.8,
   }))
@@ -129,14 +129,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // השוואות גזעים - /compare/[slug] - long-tail commercial-intent
   const compareEntries: MetadataRoute.Sitemap = comparisons.map((c) => ({
     url: join(`/compare/${c.slug}`),
-    lastModified: now,
     changeFrequency: 'monthly',
     priority: 0.8,
   }))
 
   const lawSpokeEntries: MetadataRoute.Sitemap = lawSpokes.map((s) => ({
     url: join(`/laws/${s.slug}`),
-    lastModified: now,
+    ...day(s.updated),
     changeFrequency: 'monthly' as ChangeFrequency,
     priority: 0.85,
   }))

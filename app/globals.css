@@ -103,7 +103,8 @@ html { zoom: var(--kv-z); }
 .route-fade { animation: routeFade .45s ease-in-out both; }
 @keyframes routeFade {
   from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  /* none ולא translateY(0): טרנספורם שנשאר הופך את העטיפה לעוגן של אלמנטים position:fixed */
+  to   { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -419,7 +420,6 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   position: fixed; top: 0; bottom: 0; inset-inline-start: 0; z-index: 601;
   width: min(86vw, 330px); max-width: 330px;
   background: var(--cream);
-  box-shadow: -16px 0 48px rgba(42,32,24,.28);
   display: flex; flex-direction: column;
   padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
   /* RTL: המגירה עוגנת לימין (inset-inline-start) ומוסתרת מחוץ למסך לימין */
@@ -428,7 +428,8 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   transition: transform .3s cubic-bezier(.22,1,.36,1);
   overflow-y: auto;
 }
-.kv-drawer.open { transform: translateX(0); pointer-events: auto; }
+/* הצל רק כשהמגירה פתוחה: מגירה סגורה צמודה לשפת המסך, והצל שלה גלש לתוך כל עמוד בטלפון */
+.kv-drawer.open { transform: translateX(0); pointer-events: auto; box-shadow: -16px 0 48px rgba(42,32,24,.28); }
 .kv-drawer-head {
   display: flex; align-items: center; justify-content: space-between;
   margin-bottom: 8px; padding: 0 6px;
@@ -799,6 +800,11 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   .page { padding-top: max(80px, calc(68px + 12px)); }
 }
 .page-narrow { max-width: 720px; }
+/* ה-reset של Tailwind מוחק את סימני הרשימה. רשימת תוכן (עם הזחה מוגדרת) צריכה אותם, אחרת
+   הפריטים נראים כמו פסקאות שהוסטו בלי סיבה. */
+main ul[style*='padding-inline-start'] { list-style: disc; }
+main ol[style*='padding-inline-start'] { list-style: decimal; }
+main ul[style*='padding-inline-start'] > li::marker { color: var(--brand); }
 .page-title { font-size: var(--h3); font-weight: 900; letter-spacing: -1.5px; margin-bottom: 6px; }
 .page-sub { color: var(--text-muted); font-size: 16px; margin-bottom: 36px; }
 .card { background: #fff; border: 1px solid rgba(42,32,24,.07); border-radius: 20px; padding: 28px; box-shadow: var(--shadow-sm); transition: box-shadow 300ms ease-in-out, border-color 300ms ease-in-out, transform 300ms ease-in-out; }
