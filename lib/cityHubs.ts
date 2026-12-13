@@ -6,7 +6,6 @@
 
 import { communities, type Community } from './communities'
 import { allDogParks } from './dogParksAll'
-import { manualParks } from './dogParksManual'
 import { demoWalks as walks, type Walk } from './walks'
 import type { DogPark } from '@/types'
 import { cityPlaces, type CityPlace } from './cityPlaces'
@@ -18,7 +17,10 @@ function distKm(aLat: number, aLng: number, bLat: number, bLng: number): number 
 
 export type CityHub = {
   community: Community
+  /** גינות העיר, ואחריהן גינות סמוכות ביישובים שאין להם דף. */
   parks: DogPark[]
+  /** כמה מהגינות רשומות בעיר עצמה. הן הראשונות ב-parks. */
+  inCityCount: number
   walks: Walk[]
   /** מרפאות וטרינריות ליד העיר (OpenStreetMap), לפי קרבה למרכז. */
   vets: CityPlace[]
@@ -65,24 +67,28 @@ function nearestSorted<T extends { lat: number; lng: number }>(items: T[], slug:
     .map((o) => o.it)
 }
 
+const communityNames = new Set(communities.map((c) => c.name))
+/** גינות ביישובים שאין להם דף עיר (או בלי שיוך ליישוב). */
+const parksWithoutCityPage = allDogParks.filter((p) => !communityNames.has((p.city || '').trim()))
+
 export function getCityHub(slug: string): CityHub | null {
   const community = communities.find((c) => c.slug === slug)
   if (!community) return null
-  // עיר מתועדת: כל הגינות הרשמיות לפי שדה העיר המפורש (כל הרשימה, לא לפי מרחק).
-  const manualHere = manualParks
-    .filter((p) => (p.city || '') === community.name)
+  // קודם כל הגינות שרשומות בעיר עצמה, לפי שדה העיר. אחריהן גינות סמוכות ביישובים
+  // שאין להם דף משלהם. קודם השיוך היה לפי המרחק למרכז העיר, ולכן בדף של תל אביב
+  // חסרו גינות בצפון ובדרום העיר, והן הופיעו בדפים של רמת השרון ובת ים.
+  const inCity = allDogParks
+    .filter((p) => (p.city || '').trim() === community.name)
     .map((p) => ({ p, d: distKm(community.lat, community.lng, p.lat, p.lng) }))
     .sort((a, b) => a.d - b.d)
     .map((o) => o.p)
-  // הרשימה הרשמית קודם, ואחריה גינות OSM שהעיר הזאת היא הקרובה אליהן ביותר
-  // (allDogParks כבר משמיט כפילויות OSM של גינות רשמיות).
-  const nearby = nearestSorted(allDogParks, slug, community.lat, community.lng, PARK_MAX_KM)
-  const manualIds = new Set(manualHere.map((p) => p.id))
-  const parks = [...manualHere, ...nearby.filter((p) => !manualIds.has(p.id))]
+  const nearby = nearestSorted(parksWithoutCityPage, slug, community.lat, community.lng, PARK_MAX_KM)
+  const parks = [...inCity, ...nearby]
   const places = nearestSorted(cityPlaces, slug, community.lat, community.lng, PARK_MAX_KM)
   return {
     community,
     parks,
+    inCityCount: inCity.length,
     walks: near(walks, community.lat, community.lng, R_WALKS),
     vets: places.filter((p) => p.kind === 'vet'),
     petShops: places.filter((p) => p.kind === 'pet_shop'),

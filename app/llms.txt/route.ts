@@ -2,7 +2,8 @@ import { SITE_URL } from '@/lib/seo'
 import { breeds } from '@/lib/breeds'
 import { hasArticle } from '@/lib/articles'
 import { guides } from '@/lib/guides'
-import { communities } from '@/lib/communities'
+import { allCityHubs } from '@/lib/cityHubs'
+import { allDogParks } from '@/lib/dogParksAll'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
 
@@ -15,6 +16,7 @@ export const dynamic = 'force-static'
 
 export function GET() {
   const u = (p: string) => `${SITE_URL}${p}`
+  const hubs = allCityHubs()
 
   const body = `# קהילה על ארבע
 
@@ -44,8 +46,9 @@ ${lawSpokes.map((l) => `- [${l.label}](${u(`/laws/${l.slug}`)}): ${l.quickAnswer
 - [מרכז בריאות ועזרה ראשונה](${u('/health')})
 - [מסלולי טיול לכלבים](${u('/walks')}): מסלולים אמיתיים ידידותיים לכלבים בישראל
 
-## קהילות לפי עיר (${communities.length} ערים)
-${communities.map((c) => `- [קהילת בעלי הכלבים ב${c.name}](${u(`/community/${c.slug}`)})`).join('\n')}
+## גינות כלבים לפי עיר (${hubs.length} ערים)
+- [גינות כלבים בישראל לפי עיר](${u('/dog-parks')}): טבלה של ${allDogParks.length} גינות ממופות לפי יישוב, וקובץ פתוח להורדה
+${hubs.map((h) => `- [גינות כלבים ב${h.community.name}](${u(`/city/${h.community.slug}`)}): ${h.parks.length === 1 ? 'גינה אחת' : `${h.parks.length} גינות`} עם ניווט`).join('\n')}
 
 ## הקהילה
 - [קבוצת הפייסבוק של קהילה על ארבע](${u('/facebook')}): קהילת בעלי כלבים בישראל בפייסבוק - שאלות ותשובות, המלצות על וטרינרים ומאלפים לפי עיר, אזהרות בזמן אמת וחברים לטיול

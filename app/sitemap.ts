@@ -5,6 +5,7 @@ import { breedArticles } from '@/lib/articles'
 import { guides } from '@/lib/guides'
 import { cityHubSlugs } from '@/lib/cityHubs'
 import { allDogParks } from '@/lib/dogParksAll'
+import { dogParksUpdated } from '@/lib/dogParkTable'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { comparisons } from '@/lib/comparisons'
 import { lawSpokes } from '@/lib/lawSpokes'
@@ -50,6 +51,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/guides', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/cities', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/walks', priority: 0.85, changeFrequency: 'weekly' },
+    { path: '/dog-parks', priority: 0.9, changeFrequency: 'monthly' },
     { path: '/map', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/vet', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/facebook', priority: 0.9, changeFrequency: 'monthly' },
@@ -91,7 +93,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((e) => ({
     url: join(e.path),
-    ...(e.path === '/laws' ? day(lawsUpdated) : {}),
+    ...(e.path === '/laws' ? day(lawsUpdated) : e.path === '/dog-parks' ? day(dogParksUpdated) : {}),
     changeFrequency: e.changeFrequency,
     priority: e.priority,
   }))

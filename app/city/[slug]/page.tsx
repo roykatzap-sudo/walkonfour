@@ -32,15 +32,15 @@ function distKm(aLat: number, aLng: number, bLat: number, bLng: number): number 
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const hub = getCityHub(params.slug)
   if (!hub) return buildMetadata({ title: 'עיר לא נמצאה', path: `/city/${params.slug}`, noindex: true })
-  const { community, parks, walks, vets } = hub
+  const { community, parks, inCityCount, walks, vets } = hub
   // ★ SEO title שמתחיל ב"גינות כלבים [עיר]" - המילה הראשונה הכי חזקה לגוגל.
   // הכותרת לא מבטיחה מסלולי טיול כשאין כאלה, והתיאור לא מבטיח חוקים ווטרינרים
   // שלא קיימים על העמוד (מלכודת CTR שמייצרת נטישה).
   const one = parks.length === 1
   const title = one
     ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה 2026`
-    : `גינות כלבים ב${community.name}: ${parks.length} מיקומים בעיר ובסביבה 2026`
-  const walksClause = walks.length > 0 ? `${walks.length} מסלולי טיול באזור, ` : ''
+    : `גינות כלבים ב${community.name}: ${parks.length} מיקומים${parks.length > inCityCount ? ' בעיר ובסביבה' : ' עם ניווט'} 2026`
+  const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מסלול טיול' : `${walks.length} מסלולי טיול`} באזור, ` : ''
   const vetsClause = vets.length > 0 ? `${vets.length === 1 ? 'מרפאה וטרינרית' : `${vets.length} מרפאות וטרינריות`} באזור, ` : ''
   const description = `${one ? 'גינת הכלבים' : `רשימת ${parks.length} גינות הכלבים`} ב${community.name} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
   return buildMetadata({
@@ -102,7 +102,8 @@ const DIFFICULTY_STYLE: Record<string, { bg: string; fg: string; bd: string; ico
 export default function CityPage({ params }: { params: { slug: string } }) {
   const hub = getCityHub(params.slug)
   if (!hub) notFound()
-  const { community, parks, walks, vets, petShops } = hub
+  const { community, parks, inCityCount, walks, vets, petShops } = hub
+  const nearbyCount = parks.length - inCityCount
   // ערים שכנות אמיתיות: קודם אותו מחוז, ואז לפי מרחק. המיון הקודם (לפי מספר
   // גינות) גרם לכל 41 העמודים להצביע על אותן שמונה ערים גדולות.
   const others = allCityHubs()
@@ -115,6 +116,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
     .slice(0, 8)
   const seo = buildCitySeo(community, {
     parks: parks.length,
+    hasNearby: nearbyCount > 0,
     fenced: parks.filter((p) => p.fenced).length,
     walks: walks.length,
     vets: vets.length,
@@ -211,13 +213,13 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             גינות כלבים ב{community.name}
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            {parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? ` ו-${walks.length} ${walks.length === 1 ? 'מסלול טיול' : 'מסלולי טיול'} באזור` : ''}, עם ניווט ישיר לכל אחת.
+            {parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומסלול טיול אחד באזור' : ` ו-${walks.length} מסלולי טיול באזור`) : ''}, עם ניווט ישיר לכל אחת.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
             {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
             {vets.length > 0 && <Stat n={vets.length} label="וטרינרים" />}
             {petShops.length > 0 && <Stat n={petShops.length} label="חנויות" />}
-            {walks.length > 0 && <Stat n={walks.length} label="מסלולי טיול" />}
+            {walks.length > 0 && <Stat n={walks.length} label={walks.length === 1 ? 'מסלול טיול' : 'מסלולי טיול'} />}
           </div>
           <nav aria-label="קפיצה לחלק בעמוד" className="city-jumps">
             {jumps.map((j) => (
@@ -248,17 +250,18 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       {parks.length > 0 && (
         <section id="parks" style={{ marginTop: 36, scrollMarginTop: 96 }}>
           <h2 style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>
-            {parks.length === 1 ? `גינת כלבים אחת ממופה ב${community.name}` : `${parks.length} גינות כלבים ממופות ב${community.name} ובסביבה`}
+            {parks.length === 1 ? `גינת כלבים אחת ממופה ב${community.name}` : `${parks.length} גינות כלבים ממופות ב${community.name}${nearbyCount > 0 ? ' ובסביבה' : ''}`}
           </h2>
           <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 16px' }}>
-            הרשימה כוללת גם גינות ביישובים הצמודים, ולכן ליד כל גינה מופיעים העיר והשכונה שלה. לוחצים על כפתור הניווט ומגיעים למקום. הרחוב שמופיע הוא הרחוב הקרוב לגינה, לצורך התמצאות.
+            {nearbyCount > 0 && `${inCityCount} בעיר עצמה, ו${nearbyCount === 1 ? 'עוד אחת קרובה' : `עוד ${nearbyCount} קרובות`} מחוץ לה. `}לוחצים על כפתור הניווט ומגיעים למקום. הרחוב שמופיע הוא הרחוב הקרוב לגינה, לצורך התמצאות.
           </p>
           <CityMiniMap city={community.name} points={parks.map((p) => ({ id: p.id, t: parkTitle(p), lat: p.lat, lng: p.lng }))} />
           <CityParksList parks={parks} city={community.name} />
           <CityParkFeatures citySlug={community.slug} />
-          <Link href="/map" className="btn btn-ghost" style={{ marginTop: 16, display: 'inline-block' }}>
-            לכל הגינות על המפה
-          </Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
+            <Link href="/map" className="btn btn-ghost">לכל הגינות על המפה</Link>
+            <Link href="/dog-parks" className="btn btn-ghost">גינות כלבים בערים אחרות</Link>
+          </div>
         </section>
       )}
 
@@ -365,7 +368,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 8 }}>
         מיקומי הגינות, המרפאות והחנויות: ©{' '}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>
-        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות עירוניות. מצאתם טעות? הטופס שלמעלה מגיע אלינו.
+        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות גינות שפורסמו ברשת. מצאתם טעות? הטופס שלמעלה מגיע אלינו.
       </p>
 
       {/* CTA */}

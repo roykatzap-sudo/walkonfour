@@ -3,11 +3,12 @@ import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { allCityHubs } from '@/lib/cityHubs'
+import { CITY_GUIDE_COUNT } from '@/lib/siteStats'
 
 export const metadata = buildMetadata({
   title: 'מדריכי ערים לבעלי כלבים',
   description:
-    'מדריך לבעלי כלבים בכל עיר בישראל: גינות כלבים ומסלולי טיול. בחרו את העיר שלכם.',
+    `מדריכים לבעלי כלבים ב-${CITY_GUIDE_COUNT} ערים בישראל: גינות כלבים עם ניווט, וטרינרים ומסלולי טיול. בחרו את העיר שלכם.`,
   path: '/cities',
 })
 
@@ -35,7 +36,7 @@ export default function CitiesPage() {
             כלבים בעיר שלכם
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            גינות, בתי קפה שמקבלים כלבים ומסלולי טיול - לכל עיר מדריך משלה. בחרו עיר.
+            גינות כלבים עם ניווט, וטרינרים ומסלולי טיול באזור. בחרו עיר, או ראו <Link href="/dog-parks" className="link">טבלה של כל הגינות לפי עיר</Link>.
           </p>
         </div>
       </div>
@@ -115,17 +116,17 @@ export default function CitiesPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: 15, color: '#5b4d3c' }}>
               {h.parks.length > 0 && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(201,154,91,.1)', borderRadius: 999, padding: '4px 11px', fontWeight: 700 }}>
-                  🐕 {h.parks.length} גינות
+                  {h.parks.length === 1 ? 'גינה אחת' : `${h.parks.length} גינות`}
                 </span>
               )}
               {h.vets.length > 0 && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(70,130,190,.1)', borderRadius: 999, padding: '4px 11px', fontWeight: 700 }}>
-                  {h.vets.length} וטרינרים
+                  {h.vets.length === 1 ? 'וטרינר אחד' : `${h.vets.length} וטרינרים`}
                 </span>
               )}
               {h.walks.length > 0 && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(90,140,80,.1)', borderRadius: 999, padding: '4px 11px', fontWeight: 700 }}>
-                  🥾 {h.walks.length} מסלולים
+                  {h.walks.length === 1 ? 'מסלול אחד' : `${h.walks.length} מסלולים`}
                 </span>
               )}
             </div>

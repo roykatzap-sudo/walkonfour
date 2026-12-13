@@ -203,7 +203,7 @@ export const bakedParks: DogPark[] = [
   { id: 1360181171, name: "גינת כלבים קטנים סחלבים", city: "שוהם", lat: 32.004177, lng: 34.950764, opening_hours: null, surface: null, website: null, near: "רחוב הדקל" },
   { id: 1360830538, name: "גינת כלבים", city: "ירושלים", lat: 31.772245, lng: 35.190627, opening_hours: null, surface: null, website: null, near: "רחוב יוחאי בן נון", hood: "רמת בית הכרם" },
   { id: 1363827213, name: "גינת כלבים טיילת העמק", city: "שהם", lat: 31.996597, lng: 34.9413, opening_hours: null, surface: null, website: null, near: "טיילת העמק", fenced: true, lit: true, wheelchair: true },
-  { id: 1368325895, name: "גינת כלבים", city: "", lat: 32.12976, lng: 34.998301, opening_hours: null, surface: null, website: null },
+  { id: 1368325895, name: "גינת כלבים", city: "אורנית", lat: 32.12976, lng: 34.998301, opening_hours: null, surface: null, website: null },
   { id: 1369522412, name: "גינת כלבים", city: "חיפה", lat: 32.783477, lng: 34.997216, opening_hours: null, surface: null, website: null, hood: "רוממה החדשה" },
   { id: 1369726370, name: "גינת כלבים", city: "חיפה", lat: 32.782144, lng: 34.998231, opening_hours: null, surface: null, website: null, near: "רחוב גולדמן", hood: "רמת אלמוגי" },
   { id: 1372361914, name: "גינת כלבים", city: "צור הדסה", lat: 31.719145, lng: 35.093594, opening_hours: null, surface: null, website: null, near: "שדרות הרי יהודה", hood: "השכונה הוותיקה" },

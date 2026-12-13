@@ -4,6 +4,6 @@
    נבדק ב-build (app/sitemap.ts זורק שגיאה אם המספר לא תואם לנתונים); עדכן כאן אם עורכים את רשימות הגינות. קובץ קליל בכוונה
    (בלי import של הדאטה) כדי לא לנפח את באנדל דף הבית.
    ════════════════════════════════════════════════════════════ */
-export const DOG_PARK_COUNT = 903
+export const DOG_PARK_COUNT = 862
 /** מספר מדריכי הערים (cityHubSlugs().length). גם הוא נבדק ב-build. */
-export const CITY_GUIDE_COUNT = 44
+export const CITY_GUIDE_COUNT = 57

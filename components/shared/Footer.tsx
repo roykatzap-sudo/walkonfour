@@ -82,6 +82,7 @@ export function Footer() {
           <Link href="/calculator" className="kv-underline">מחשבון עלויות</Link>
           <Link href="/food-calculator" className="kv-underline">מחשבון מזון</Link>
           <Link href="/dog-food-prices" className="kv-underline">מחירון מזון</Link>
+          <Link href="/dog-parks" className="kv-underline">גינות כלבים לפי עיר</Link>
           <Link href="/map" className="kv-underline">מפת גינות</Link>
           <Link href="/walks" className="kv-underline">מסלולי טיול</Link>
           <Link href="/cities" className="kv-underline">מדריכי ערים</Link>
