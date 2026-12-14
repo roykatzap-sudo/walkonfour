@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { guides, getGuide, guideImg } from '@/lib/guides'
@@ -14,10 +15,14 @@ import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { CostCalculator } from '@/components/tools/CostCalculator'
 
+/** טבלת המאכלים נטענת רק במדריך המזון, כדי לא להכביד על שאר המדריכים. */
+const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then((m) => m.FoodChecker))
+
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
 const EMERGENCY_SLUGS = new Set([
   'lost-dog-first-24-hours', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
   'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
+  'dog-ate-grapes', 'dog-diarrhea',
 ])
 
 export function generateStaticParams() {
@@ -194,6 +199,8 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             <p style={{ margin: 0, fontSize: 17.5, lineHeight: 1.75, color: '#2a2018', fontWeight: 600 }}>{renderBold(guide.quickAnswer)}</p>
           </div>
         )}
+
+        {guide.slug === 'what-dogs-can-eat' && <FoodChecker />}
 
         {/* טבלת סיכום - עובדות בשליש הראשון של העמוד, בפורמט שקל לסרוק */}
         {guide.table && (
