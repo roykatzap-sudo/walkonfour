@@ -57,16 +57,16 @@ function GuideTableView({ table }: { table: GuideTable }) {
         {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
         <table className={table.compact ? 'guide-table guide-table-c' : 'guide-table'} role="table">
           <thead role="rowgroup">
-            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{h}</th>)}</tr>
+            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{keepRanges(h)}</th>)}</tr>
           </thead>
           <tbody role="rowgroup">
             {table.rows.map((row, r) => (
               <tr key={r} role="row">
                 {row.map((c, k) =>
                   k === 0 ? (
-                    <th key={k} scope="row" role="rowheader">{c}</th>
+                    <th key={k} scope="row" role="rowheader">{keepRanges(c)}</th>
                   ) : (
-                    <td key={k} role="cell" data-label={table.head[k]}>{c}</td>
+                    <td key={k} role="cell" data-label={table.head[k]}>{keepRanges(c)}</td>
                   ),
                 )}
               </tr>
@@ -74,7 +74,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
           </tbody>
         </table>
       </div>
-      {table.note && <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: '8px 0 0' }}>{table.note}</p>}
+      {table.note && <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: '8px 0 0' }}>{keepRanges(table.note)}</p>}
     </figure>
   )
 }
@@ -351,7 +351,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                   <summary className="kv-press" style={{ cursor: 'pointer', fontWeight: 800, fontSize: 16.5, color: '#2a2018', lineHeight: 1.5 }}>
                     {f.q}
                   </summary>
-                  <p style={{ margin: '10px 0 0', fontSize: 16.5, lineHeight: 1.9, color: '#3a3128' }}>{f.a}</p>
+                  <p style={{ margin: '10px 0 0', fontSize: 16.5, lineHeight: 1.9, color: '#3a3128' }}>{keepRanges(f.a)}</p>
                 </details>
               ))}
             </div>

@@ -239,7 +239,7 @@ export const MATCH_OUTBOUND: RelatedItem[] = [
   {
     href: '/guides/monthly-dog-cost',
     label: 'כמה עולה כלב בחודש',
-    reason: 'ההוצאה החודשית האמיתית, 600-1,200 ש"ח',
+    reason: 'ההוצאה החודשית, 330-670 ש"ח לרוב הכלבים',
   },
   {
     href: '/calculator',

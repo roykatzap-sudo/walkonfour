@@ -47,10 +47,10 @@ export const SIZES: CostGroup<SizeId> = {
 
 /** מקדם גודל למזון ולשירותים מסוימים. */
 const SIZE_FACTOR: Record<SizeId, number> = {
-  small: 0.7,
+  small: 0.5,
   medium: 1,
   large: 1.4,
-  giant: 1.9,
+  giant: 2.2,
 }
 
 /** מזון - עלות בסיס חודשית לכלב בינוני, מוכפלת במקדם הגודל. */
@@ -67,9 +67,9 @@ export const FOODS: CostGroup<FoodId> = {
 
 /** עלות מזון חודשית בסיס (₪) לכלב בינוני, לפני מקדם גודל. */
 const FOOD_BASE: Record<FoodId, number> = {
-  economy: 170,
-  standard: 300,
-  premium: 520,
+  economy: 110,
+  standard: 205,
+  premium: 350,
 }
 
 /** וטרינר / ביטוח - הוצאה חודשית ממוצעת (פריסה שנתית). */
@@ -78,7 +78,7 @@ export const VET: CostGroup<VetId> = {
   title: 'וטרינר וביטוח',
   sub: 'חיסונים, בדיקות שגרה והיערכות להוצאות בריאות בלתי צפויות.',
   options: [
-    { id: 'basic', label: 'חיסונים בלבד', hint: 'חיסון שנתי וטיפול מונע בסיסי' },
+    { id: 'basic', label: 'חיסונים בלבד', hint: 'חיסונים, רישיון וטיפול נגד קרציות' },
     { id: 'checkups', label: 'בדיקות שגרה', hint: 'ביקורת תקופתית ובדיקות דם' },
     { id: 'insurance', label: 'ביטוח בריאות', hint: 'פוליסה חודשית לכיסוי טיפולים' },
   ],
@@ -86,9 +86,9 @@ export const VET: CostGroup<VetId> = {
 
 /** עלות וטרינר/ביטוח חודשית בסיס (₪), מושפעת חלקית מהגודל. */
 const VET_BASE: Record<VetId, number> = {
-  basic: 70,
-  checkups: 140,
-  insurance: 230,
+  basic: 140,
+  checkups: 170,
+  insurance: 270,
 }
 
 /** טיפוח - תספורת, רחצה, גזיזת ציפורניים. */

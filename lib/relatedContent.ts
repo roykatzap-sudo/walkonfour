@@ -42,30 +42,30 @@ export type RelatedItem = { href: string; label: string; reason: string }
 const guideToGuides: Record<string, RelatedItem[]> = {
   /* ── ליבת אשכול העלויות ── */
   'monthly-dog-cost': [
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'ההוצאה החודשית הגדולה, 80-450 ש"ח לשק' },
-    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'הסעיף שהכי קל לשכוח, 70-280 ש"ח לחודש' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'ההוצאה החודשית הגדולה, 135-475 ש"ח לשק' },
+    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'הסעיף שהכי קל לשכוח, 60-150 ש"ח לחודש' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ההוצאה השוטפת הכי בלתי צפויה, 160-430 ש"ח' },
-    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הוצאה חד-פעמית בשנה הראשונה, 500-2,500 ש"ח' },
+    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הוצאה חד-פעמית בשנה הראשונה, 430-2,500 ש"ח' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'אגרה שנתית חובה, כ-44 ש"ח לכלב מעוקר' },
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-food-prices': [
-    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התמונה המלאה, 600-1,200 ש"ח לחודש' },
-    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מזון לא מתאים מגיע בסוף לקליניקה, 160-430 ש"ח' },
-    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'קשור ישירות למה שהכלב אוכל, 500-1,100 ש"ח' },
-    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'הסעיף השני בגודלו בתקציב, 70-280 ש"ח לחודש' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התמונה המלאה, 330-670 ש"ח לחודש' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מה משלמים על בדיקה, 160-430 ש"ח' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'למה צחצוח חשוב יותר מסוג האוכל, 430-1,200 ש"ח' },
+    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 60-150 ש"ח לחודש' },
   ],
   'spay-neuter-cost': [
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: '44 ש"ח לכלב מעוקר, 404 לכלב שלא' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'נדרש לפני הניתוח, 86-162 ש"ח בקליניקה פרטית' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני ניתוח וביקורת אחריו, 160-430 ש"ח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה הניתוח נכנס בתקציב השנה הראשונה' },
-    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב תנאי לסבסוד העירוני, 86-160 ש"ח' },
+    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'חובה בחוק, 88-160 ש"ח' },
     { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
     { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'dog-insurance': [
-    { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש שבגללו קונים פוליסה, 4,000-15,000 ש"ח' },
+    { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש שבגללו קונים פוליסה, 1,200-15,000 ש"ח' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מה משלמים גם עם ביטוח, 160-430 ש"ח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'הפרמיה בתוך התקציב החודשי הכולל' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'אחד הסעיפים שכמעט תמיד לא מכוסים' },
@@ -83,19 +83,19 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 60-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה חופשה אחת מזיזה את התקציב השנתי' },
-    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'אילוף בפנסיון, 4,000-9,000 ש"ח לשבועיים' },
+    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'אילוף בפנסיון, 3,500-8,500 ש"ח ל-3-6 שבועות' },
   ],
   'dog-walker-cost': [
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 95-150 ש"ח ללילה בכלבייה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'משיכה ברצועה מייקרת כל הליכה מלווה' },
-    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מנוי הליכות בתוך 600-1,200 ש"ח לחודש' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה ההליכות נכנסות בתקציב החודשי' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה קורה אם הכלב נפגע בהליכה מלווה' },
   ],
   'dog-license-fee': [
     { href: '/laws/dog-license', label: 'רישיון לכלב: מי חייב ומה צריך', reason: 'התנאים, הפטורים ומה עושים במעבר דירה' },
     { href: '/laws/dog-fines', label: 'קנסות על כלבים: כל הסכומים', reason: 'מה משלמים בלי רישיון, רצועה או חיסון' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הצעד שמוריד את האגרה השנתית משמעותית' },
-    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'תנאי מוקדם לרישוי, 86-160 ש"ח' },
+    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'תנאי מוקדם לרישוי, 88-160 ש"ח' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'חיסון כלבת בתוקף נדרש לרישיון' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'האגרה בתוך התמונה התקציבית המלאה' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
@@ -106,24 +106,24 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הביקור עצמו מתומחר בנפרד, 160-430 ש"ח' },
-    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב נעשה באותו ביקור, 86-160 ש"ח' },
+    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב נעשה באותו ביקור, 88-160 ש"ח' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'חיסון כלבת הוא תנאי לרישיון תקף' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'שתי ההוצאות הגדולות של השנה הראשונה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך פורסים את עלות השנה הראשונה' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'labrador-price': [
-    { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'ההשוואה הכי נפוצה, 3,500-9,000 ש"ח לגור' },
-    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה קורה אחרי הקנייה, 600-1,200 ש"ח לחודש' },
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-300-700 ש"ח לחודש' },
+    { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'ההשוואה הכי נפוצה, 5,000-12,000 ש"ח לגור' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה קורה אחרי הקנייה, 330-670 ש"ח לחודש' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-130-340 ש"ח לחודש' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'סדרה פרטית בגיל גור, 1,200-2,500 ש"ח' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'רלוונטי לגזע עם נטייה לבעיות מפרקים' },
   ],
   'golden-price': [
-    { href: '/guides/labrador-price', label: 'כמה עולה גור לברדור', reason: 'הגזע המתחרה, 3,500-8,000 ש"ח לגור' },
+    { href: '/guides/labrador-price', label: 'כמה עולה גור לברדור', reason: 'הגזע המתחרה, 4,000-12,000 ש"ח לגור' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאה השוטפת אחרי הקנייה' },
-    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'פרווה ארוכה מייקרת את הטיפוח, 120-450 ש"ח' },
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון שקים מלא, 80-450 ש"ח לשק' },
+    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'פרווה ארוכה מייקרת את הטיפוח, 150-450 ש"ח' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון שקים מלא, 135-475 ש"ח לשק' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'שווה בדיקה בגזע עם נטייה לגידולים' },
   ],
 
@@ -132,10 +132,10 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'החיסונים שנעשים בביקור השגרתי' },
-    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הניתוח הנפוץ ביותר, 500-2,500 ש"ח' },
-    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'נעשה בהרדמה, 500-1,100 ש"ח' },
-    { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש היקר, 4,000-15,000 ש"ח' },
-    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 70-280 ש"ח לחודש' },
+    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ניתוח חד-פעמי, 430-2,500 ש"ח' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'נעשה בהרדמה, 430-1,200 ש"ח' },
+    { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש היקר, 1,200-15,000 ש"ח' },
+    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 60-150 ש"ח לחודש' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
     { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
@@ -149,7 +149,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   'dog-grooming-cost': [
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'טיפוח קבוע בתוך התקציב החודשי' },
-    { href: '/guides/pomeranian-price', label: 'כמה עולה פומרניאן', reason: 'פרווה כפולה שמחייבת מספרה קבועה' },
+    { href: '/guides/pomeranian-price', label: 'כמה עולה פומרניאן', reason: 'פרווה כפולה שמסרקים ולא מגלחים' },
     { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'גזע ארוך פרווה עם עלות טיפוח גבוהה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בעיות עור וכפות מגיעות לקליניקה' },
     { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
@@ -158,27 +158,27 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הבדיקה שמזהה אבנית, 160-430 ש"ח' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'סעיף שנחשב טיפול מונע ולרוב לא מכוסה' },
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'סוג המזון משפיע ישירות על קצב האבנית' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירי שקים, וכמה אוכל צריך לפי משקל' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך פורסים הוצאה שחוזרת כל שנה-שנתיים' },
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-surgery-cost': [
-    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'ההבדל בין 70-280 ש"ח לחודש לחשבון של אלפים' },
+    { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'ההבדל בין 60-150 ש"ח לחודש לחשבון של אלפים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור החירום שלפני הניתוח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'למה כדאי קרן חירום בתוך התקציב' },
-    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'הרדמה מלאה גם כאן, 500-1,100 ש"ח' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'הרדמה מלאה גם כאן, 430-1,200 ש"ח' },
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'german-shepherd-price': [
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'בגזע עבודה זו לא הוצאה אופציונלית' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההחזקה השוטפת של כלב גדול' },
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-300-700 ש"ח לחודש' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-130-340 ש"ח לחודש' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'רלוונטי לגזע עם נטייה לדיספלזיה' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'האגרה השנתית וחובות הרישוי' },
   ],
   'pomeranian-price': [
-    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'הוצאה קבועה בגזע פרווה כפולה, 120-450 ש"ח' },
-    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כלב קטן יוצא 600-900 ש"ח לחודש' },
+    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'הוצאה קבועה בגזע פרווה כפולה, 150-450 ש"ח' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאות הבסיסיות לכלב קטן, 150-335 ש"ח לחודש' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'גזעים קטנים סובלים יותר מאבנית' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'שק אחד מחזיק הרבה זמן בגזע קטן' },
   ],
@@ -195,7 +195,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב שכדאי לבנות עוד לפני שהגור מגיע' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'לוח החיסונים של השבועות הראשונים' },
-    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'חובה בחוק, 86-160 ש"ח' },
+    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'חובה בחוק, 88-160 ש"ח' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'האגרה השנתית וההנחה לכלב מעוקר' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ההוצאה הגדולה של השנה הראשונה' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
@@ -218,9 +218,9 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   ],
   'choosing-food': [
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
-    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון מלא, 80-450 ש"ח לשק' },
+    { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון מלא, 135-475 ש"ח לשק' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה האוכל יושב בתקציב הכולל' },
-    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מה שהכלב אוכל משפיע על השיניים' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מה עולה ניקוי, ואיך דוחים אותו' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני מעבר למזון רפואי' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
@@ -716,31 +716,31 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
    ברירת מחדל לכל גזע שאין לו מיפוי ייעודי.
    ───────────────────────────────────────────── */
 const breedDefaultGuides: RelatedItem[] = [
-  { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאה החודשית האמיתית, 600-1,200 ש"ח' },
-  { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון מעודכן, 80-450 ש"ח לשק' },
-  { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'עיקור כלבה 800-2,500, סירוס זכר 500-1,500 ש"ח' },
+  { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאה החודשית האמיתית, 330-670 ש"ח' },
+  { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'מחירון מעודכן, 135-475 ש"ח לשק' },
+  { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'עיקור כלבה 490-2,500, סירוס זכר 430-1,500 ש"ח' },
   { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'אגרה שנתית, כ-44 ש"ח לכלב מעוקר' },
 ]
 
 const trainingGuide: RelatedItem = {
   href: '/guides/dog-training-cost',
   label: 'כמה עולה אילוף כלבים',
-  reason: 'שיעור פרטי 250-500 ש"ח, קורס קבוצתי 800-1,800 ש"ח',
+  reason: 'שיעור פרטי 250-500 ש"ח, קורס קבוצתי 800-3,900 ש"ח',
 }
 const groomingGuide: RelatedItem = {
   href: '/guides/dog-grooming-cost',
   label: 'כמה עולה מספרה לכלב',
-  reason: 'תספורת ותחזוקת פרווה, 120-450 ש"ח',
+  reason: 'תספורת ותחזוקת פרווה, 150-450 ש"ח',
 }
 const insuranceGuide: RelatedItem = {
   href: '/guides/dog-insurance',
   label: 'כמה עולה ביטוח לכלב',
-  reason: 'פוליסה לגזע רגיש, 70-280 ש"ח לחודש',
+  reason: 'פוליסה לגזע רגיש, 60-150 ש"ח לחודש',
 }
 const surgeryGuide: RelatedItem = {
   href: '/guides/dog-surgery-cost',
   label: 'כמה עולה ניתוח לכלב',
-  reason: 'התרחיש היקר שכדאי להכיר מראש, 4,000-15,000 ש"ח',
+  reason: 'התרחיש היקר שכדאי להכיר מראש, 1,200-15,000 ש"ח',
 }
 const vetVisitGuide: RelatedItem = {
   href: '/guides/vet-visit-cost',
@@ -750,7 +750,7 @@ const vetVisitGuide: RelatedItem = {
 const dentalGuide: RelatedItem = {
   href: '/guides/dog-dental-cost',
   label: 'כמה עולה ניקוי אבנית לכלב',
-  reason: 'נעשה בהרדמה מלאה, 500-1,100 ש"ח',
+  reason: 'נעשה בהרדמה מלאה, 430-1,200 ש"ח',
 }
 const walkerGuide: RelatedItem = {
   href: '/guides/dog-walker-cost',
@@ -893,7 +893,7 @@ const breedToGuides: Record<string, RelatedItem[]> = {
    מיפוי שונה לכל עיר היה יוצר בידול שאין לו כיסוי בנתונים.
    ───────────────────────────────────────────── */
 const cityDefaultGuides: RelatedItem[] = [
-  { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב החודשי המלא, 600-1,200 ש"ח' },
+  { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב החודשי המלא, 330-670 ש"ח' },
   { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'אגרה שנתית, כ-44 ש"ח לכלב מעוקר' },
   { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ובאילו רשויות יש סבסוד עירוני' },
   { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי 160-430 ש"ח, ומה מייקר אותו' },
