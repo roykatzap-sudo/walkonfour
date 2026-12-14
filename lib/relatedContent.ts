@@ -592,9 +592,9 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
   'monthly-dog-cost': [
     { href: '/breeds/saint-bernard', label: 'סנט ברנרד: מחירים והוצאות בישראל', reason: 'ענק שאוכל, נוסע ומתאשפז ביוקר' },
     { href: '/breeds/cane-corso', label: 'קאנה קורסו: מחירים והוצאות בישראל', reason: 'גזע ענק שמזיז את התקציב החודשי כלפי מעלה' },
-    { href: '/breeds/chihuahua', label: "צ'יוואווה: מחירים והוצאות בישראל", reason: 'הקצה הזול של הטווח, 600-900 ש"ח לחודש' },
+    { href: '/breeds/chihuahua', label: "צ'יוואווה: מחירים והוצאות בישראל", reason: 'כלב קטן, הוצאות בסיס של כ-150-335 ש"ח לחודש' },
     { href: '/breeds/corgi', label: 'קורגי: מחירים והוצאות בישראל', reason: 'גזע קטן עם צרכי פעילות של רועה' },
-    { href: '/breeds/mixed', label: 'כלב מעורב: מחירים והוצאות בישראל', reason: 'לרוב הבחירה הזולה והבריאה ביותר' },
+    { href: '/breeds/mixed', label: 'כלב מעורב: מחירים והוצאות בישראל', reason: 'אימוץ מעמותה, כ-700-1,200 ש"ח' },
     { href: '/breeds/canaan', label: 'כלב כנעני: מחירים והוצאות בישראל', reason: 'הגזע המקומי, מותאם לאקלים ולכן חסכוני' },
   ],
   'dog-food-prices': [
@@ -602,17 +602,17 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/rottweiler', label: 'רוטוויילר: מחירים והוצאות בישראל', reason: 'כלב גדול וכבד עם צריכה יומית משמעותית' },
     { href: '/breeds/boxer', label: 'בוקסר: מחירים והוצאות בישראל', reason: 'אתלטי ואנרגטי, אוכל בהתאם' },
     { href: '/breeds/labrador', label: 'לברדור רטריבר: מחירים והוצאות בישראל', reason: 'נוטה להשמנה, ולכן כמות המזון קריטית' },
-    { href: '/breeds/cane-corso', label: 'קאנה קורסו: מחירים והוצאות בישראל', reason: 'גזע ענק, 300-700 ש"ח אוכל לחודש' },
+    { href: '/breeds/cane-corso', label: 'קאנה קורסו: מחירים והוצאות בישראל', reason: 'גזע ענק, שאוכל יותר מכלב גדול' },
   ],
   'spay-neuter-cost': [
-    { href: '/breeds/mixed', label: 'כלב מעורב: מחירים והוצאות בישראל', reason: 'הגזע הנפוץ ביותר בסבסוד העירוני' },
+    { href: '/breeds/mixed', label: 'כלב מעורב: מחירים והוצאות בישראל', reason: 'אימוץ מעמותה כולל לרוב גם עיקור' },
     { href: '/breeds/canaan', label: 'כלב כנעני: מחירים והוצאות בישראל', reason: 'גזע בינוני, בטווח האמצע של המחירון' },
     { href: '/breeds/beagle', label: 'ביגל: מחירים והוצאות בישראל', reason: 'גזע בינוני עם נטייה להשמנה אחרי הניתוח' },
-    { href: '/breeds/cocker', label: 'קוקר ספניאל: מחירים והוצאות בישראל', reason: 'גזע בינוני, 1,200-1,900 ש"ח לעיקור' },
+    { href: '/breeds/cocker', label: 'קוקר ספניאל: מחירים והוצאות בישראל', reason: 'גזע בינוני, והמספרה כל 6-8 שבועות' },
   ],
   'dog-insurance': [
     { href: '/breeds/french-bulldog', label: 'בולדוג צרפתי: מחירים והוצאות בישראל', reason: 'גזע שטוח פנים עם סיכון נשימתי גבוה' },
-    { href: '/breeds/bulldog', label: 'בולדוג אנגלי: מחירים והוצאות בישראל', reason: 'גזע שטוח פנים, אחד היקרים לביטוח' },
+    { href: '/breeds/bulldog', label: 'בולדוג אנגלי: מחירים והוצאות בישראל', reason: 'גזע שטוח פנים, עם סיכון לבעיות נשימה' },
     { href: '/breeds/dachshund', label: 'תחש (דקל): מחירים והוצאות בישראל', reason: 'גב ארוך עם נטייה לפריצת דיסק' },
     { href: '/breeds/shih-tzu', label: 'שיצו: מחירים והוצאות בישראל', reason: 'פרצוף שטוח ורגישות לחום הישראלי' },
     { href: '/breeds/boxer', label: 'בוקסר: מחירים והוצאות בישראל', reason: 'גזע עם נטייה מוכרת לגידולים' },
@@ -761,27 +761,27 @@ const walkerGuide: RelatedItem = {
 const labradorPriceGuide: RelatedItem = {
   href: '/guides/labrador-price',
   label: 'כמה עולה גור לברדור',
-  reason: 'גור ממגדל 3,500-8,000 ש"ח, ופירוט השנה הראשונה',
+  reason: 'גור עם תעודות 9,000-12,000 ש"ח, ובלי תעודות כ-4,000-6,500',
 }
 const goldenPriceGuide: RelatedItem = {
   href: '/guides/golden-price',
   label: 'כמה עולה גולדן רטריבר',
-  reason: 'גור 3,500-9,000 ש"ח, ומה מעלה את המחיר',
+  reason: 'גור עם תעודות 11,000-12,000 ש"ח, ומה לבדוק לפני',
 }
 const germanShepherdPriceGuide: RelatedItem = {
   href: '/guides/german-shepherd-price',
   label: 'כמה עולה רועה גרמני',
-  reason: 'גור 2,500-9,500 ש"ח לפי קו גידול ותעודות',
+  reason: 'גור עם תעודות 4,500-7,500 ש"ח, ומה לבדוק לפני',
 }
 const pomeranianPriceGuide: RelatedItem = {
   href: '/guides/pomeranian-price',
   label: 'כמה עולה פומרניאן',
-  reason: 'גור 6,000-15,000 ש"ח, ועלות הטיפוח השנתית',
+  reason: 'רוב המודעות 4,500-5,500 ש"ח, ועלות הטיפוח השנתית',
 }
 const huskyPriceGuide: RelatedItem = {
   href: '/guides/husky-price',
   label: 'כמה עולה גור האסקי',
-  reason: 'גור 4,000-10,000 ש"ח, והחזקה שנתית של כ-5,500 ש"ח',
+  reason: 'בלי תעודות 1,000-5,000 ש"ח, עם תעודות 7,000-12,000',
 }
 
 /* ─────────────────────────────────────────────
