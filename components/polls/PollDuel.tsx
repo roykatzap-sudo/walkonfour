@@ -2,14 +2,13 @@
 
 import { useState } from 'react'
 import { communities } from '@/lib/communities'
-import { CITY_MIN_VOTES, votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { CITY_MIN_VOTES, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { Paw } from './PollScene'
 
 /* העיר שלי מול כל הארץ. מתחת ל-CITY_MIN_VOTES לא מציגים פילוח (גם השרת לא
    שולח אותו), אלא כמה הצבעות חסרות. */
 
 const CITIES = [...communities].sort((a, b) => a.name.localeCompare(b.name, 'he'))
-const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0)
 
 export function PollDuel({ poll, results, city, onCity }: { poll: Poll; results: PollResults | null; city: string | null; onCity: (slug: string | null) => Promise<boolean> }) {
   const [picking, setPicking] = useState(false)

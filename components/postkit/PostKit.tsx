@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import type { KitPost } from '@/lib/postKit'
+import { KitCard } from './KitCard'
+import { PollCards } from './PollCards'
 
 const CSS = `
   .pk-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
@@ -21,6 +23,13 @@ const CSS = `
   .pk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 18px; border-radius: 12px; border: 1.5px solid rgba(201,154,91,.6); background: #fff; color: #3d3226; font: inherit; font-weight: 800; font-size: 16px; cursor: pointer; text-decoration: none; transition: transform .16s cubic-bezier(0.23, 1, 0.32, 1); }
   .pk-btn.primary { background: #2a2018; border-color: #2a2018; color: #fff; }
   .pk-alt { font-size: 15px; color: #5b4d3c; line-height: 1.6; margin: 12px 0 0; }
+  .pk-wait { max-width: 760px; background: #fff; border: 1px solid rgba(201,154,91,.28); border-radius: 20px; padding: 18px 20px; }
+  .pk-wait h2 { font-size: 21px; font-weight: 900; margin: 0 0 6px; color: var(--ink); }
+  .pk-wait p { font-size: 16.5px; line-height: 1.7; color: #4a3d2e; margin: 0 0 10px; }
+  .pk-wait ul { list-style: none; margin: 0; padding: 0; }
+  .pk-wait li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(201,154,91,.25); font-size: 17px; line-height: 1.45; }
+  .pk-wait li a { color: var(--ink); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+  .pk-wait li span { flex-shrink: 0; color: #5b4d3c; font-size: 16px; }
   @media (max-width: 720px) {
     .pk-card { grid-template-columns: 1fr; }
     .pk-img { max-width: 300px; margin: 0 auto; }
@@ -28,51 +37,16 @@ const CSS = `
   }
 `
 
-type Tab = 'city' | 'quiz' | 'answer'
+type Tab = KitPost['kind']
 
 const HINT: Record<Tab, string> = {
   city: 'לקבוצות מקומיות: קבוצת השכונה, קבוצת העיר, קבוצת בעלי הכלבים של העיר. פוסט על העיר של מי שקורא אותו מקבל הרבה יותר תשומת לב מפוסט כללי. לפני שמפרסמים בקבוצה שאינה שלכם, בדקו בכללים שלה שמותר לשים קישור.',
   quiz: 'לקבוצה שלנו ולעמוד. שאלה עם אפשרויות מזמינה תגובות, ותגובות הן מה שגורם לפייסבוק להראות את הפוסט לעוד אנשים. אחרי יום אפשר לכתוב בתגובה את התשובה הנכונה.',
   answer: 'פוסטים ששומרים ומשתפים. התשובה כולה כתובה בפוסט עצמו, כך שהוא שווה משהו גם למי שלא לוחץ על הקישור. מתאים גם כתגובה כשמישהו שואל בדיוק את השאלה הזאת בקבוצה אחרת.',
+  poll: 'פוסט המשך לסקר: מראים מה ענו עד עכשיו, ומזמינים את מי שעוד לא הצביע. המספרים בתמונה נלקחים מההצבעות ברגע שהעמוד נפתח. אם עבר זמן, רעננו את העמוד והורידו שוב.',
 }
 
-function Card({ p }: { p: KitPost }) {
-  const [copied, setCopied] = useState('')
-
-  async function copy(what: string, text: string) {
-    try {
-      await navigator.clipboard.writeText(text)
-      setCopied(what)
-      window.setTimeout(() => setCopied(''), 1800)
-    } catch {
-      setCopied('fail')
-    }
-  }
-
-  const full = `${p.body}\n\n${p.linkLine}`
-  return (
-    <article className="pk-card">
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img className="pk-img" src={p.image} alt={p.alt} width={1080} height={1350} loading="lazy" decoding="async" />
-      <div>
-        <h3 className="pk-title">{p.label}</h3>
-        <pre className="pk-text">{full}</pre>
-        <div className="pk-actions">
-          <a className="pk-btn primary" href={p.image} download={`${p.id}.png`}>הורדת התמונה</a>
-          <button type="button" className="pk-btn" onClick={() => copy('full', full)}>העתקת הפוסט עם הקישור</button>
-          <button type="button" className="pk-btn" onClick={() => copy('body', p.body)}>העתקת הפוסט בלי הקישור</button>
-          <button type="button" className="pk-btn" onClick={() => copy('link', p.linkLine)}>העתקת הקישור לתגובה</button>
-          <button type="button" className="pk-btn" onClick={() => copy('alt', p.alt)}>העתקת תיאור התמונה</button>
-        </div>
-        <p className="pk-alt" role="status" aria-live="polite">
-          {copied === 'fail' ? 'ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית.' : copied ? 'הועתק.' : ''}
-        </p>
-      </div>
-    </article>
-  )
-}
-
-export function PostKit({ cities, quiz, answers }: { cities: KitPost[]; quiz: KitPost[]; answers: KitPost[] }) {
+export function PostKit({ cities, quiz, answers, polls }: { cities: KitPost[]; quiz: KitPost[]; answers: KitPost[]; polls: KitPost[] }) {
   const [tab, setTab] = useState<Tab>('city')
   const [city, setCity] = useState(cities[0]?.id ?? '')
 
@@ -80,8 +54,9 @@ export function PostKit({ cities, quiz, answers }: { cities: KitPost[]; quiz: Ki
     { key: 'city', label: `גינות לפי עיר (${cities.length})` },
     { key: 'quiz', label: `שאלות מהחידון (${quiz.length})` },
     { key: 'answer', label: `תשובות למצבי חירום (${answers.length})` },
+    { key: 'poll', label: 'תוצאות סקרים' },
   ]
-  const shown = tab === 'city' ? cities.filter((c) => c.id === city) : tab === 'quiz' ? quiz : answers
+  const shown = tab === 'city' ? cities.filter((c) => c.id === city) : tab === 'quiz' ? quiz : tab === 'answer' ? answers : []
 
   return (
     <div>
@@ -107,8 +82,10 @@ export function PostKit({ cities, quiz, answers }: { cities: KitPost[]; quiz: Ki
         </div>
       )}
 
+      {tab === 'poll' && <PollCards posts={polls} />}
+
       {shown.map((p) => (
-        <Card key={p.id} p={p} />
+        <KitCard key={p.id} p={p} />
       ))}
     </div>
   )

@@ -130,6 +130,15 @@ export async function markComment(m: { poll: string; id: number; voter: string; 
 
 /* ── ניהול ── */
 
+/** התגובות שמחכות לאישור, בלי הנוסח שלהן. משמש להתראה במייל. */
+export async function pendingComments(): Promise<{ poll: string; reasons: string | null }[] | null> {
+  if (pollMemory) return mem.list.filter((c) => c.status === 'pending').map(({ poll, reasons }) => ({ poll, reasons }))
+  return withPollDb('pending', async (client) => {
+    const r = await client.query(`select poll, reasons from public.poll_comments where status = 'pending' order by id desc`)
+    return r.rows as { poll: string; reasons: string | null }[]
+  })
+}
+
 /** סקרים שכבר לא מוצגים באתר ועדיין יש להם נתונים. מדיניות הפרטיות מבטיחה שהמידע נשמר רק כל עוד הסקר מוצג. */
 export async function removedPollsData(): Promise<{ poll: string; votes: number; comments: number }[] | null> {
   const current = polls.map((p) => p.slug)

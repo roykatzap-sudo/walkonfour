@@ -196,6 +196,12 @@ export function pollOfTheDay(now: Date = new Date()): Poll {
     כדי שאי אפשר יהיה להסיק מה הצביע אדם מסוים ביישוב קטן. */
 export const CITY_MIN_VOTES = 5
 
+/** מתחת למספר הזה אין כרטיס תוצאות לשיתוף: אחוזים מקומץ מצביעים נראים כמו ממצא ומטעים. */
+export const CARD_MIN_VOTES = 30
+
+/** אחוז מעוגל. כל המקומות שמציגים תוצאות משתמשים בו, כדי שהמספרים יהיו זהים. */
+export const pct = (n: number, total: number): number => (total ? Math.round((n / total) * 100) : 0)
+
 export type PollResults = {
   slug: string
   total: number

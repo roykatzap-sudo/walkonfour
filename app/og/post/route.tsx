@@ -3,12 +3,15 @@ import { readFileSync } from 'fs'
 import { join } from 'path'
 import bidiFactory from 'bidi-js'
 import { answerCard, cityCard, quizCard } from '@/lib/postKit'
+import { CARD_MIN_VOTES, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { pollResults } from '@/lib/pollVotes'
 
 /**
  * תמונות לפוסטים בפייסבוק, בפורמט לאורך (1080x1350) שתופס הכי הרבה מסך בנייד.
  *   GET /og/post?k=city&s=haifa      -> גינות הכלבים בעיר
  *   GET /og/post?k=quiz&n=3          -> שאלה מחידון החוקים
  *   GET /og/post?k=answer&s=<slug>   -> תשובה קצרה למצב חירום
+ *   GET /og/post?k=poll&s=beach      -> תוצאות של סקר, ישר ממסד הנתונים (רק מ-CARD_MIN_VOTES הצבעות)
  * התמונה מעלים לפייסבוק כתמונה רגילה (לא כקישור). כתובת האתר כתובה עליה.
  * הטקסט גדול בכוונה: רוב הקוראים בנייד, וחלקם מעל גיל 40.
  *
@@ -61,6 +64,14 @@ function wrap(text: string, maxChars: number): string[] {
   }
   if (cur) lines.push(cur)
   return lines.map(vis)
+}
+
+/** כמו wrap, אבל השורות באורך דומה, כדי שלא תישאר מילה בודדת בשורה האחרונה. */
+function wrapBalanced(text: string, maxChars: number): string[] {
+  const rows = wrap(text, maxChars).length
+  let chars = Math.ceil(text.length / rows)
+  while (chars < maxChars && wrap(text, chars).length > rows) chars++
+  return wrap(text, chars)
 }
 
 function clamp(s: string, max: number): string {
@@ -210,7 +221,46 @@ function Answer({ slug }: { slug: string }) {
   )
 }
 
-export function GET(req: Request) {
+function PollCard({ poll, results, date }: { poll: Poll; results: PollResults; date: string }) {
+  const { counts, total } = results
+  const top = Math.max(...counts)
+  const qLines = wrapBalanced(poll.q, 29)
+  // שורה רחבה מהכרטיס נשברת שוב לבד, ואז סדר המילים בעברית מתבלבל. לכן הגודל נקבע לפי השורה הארוכה.
+  const qSize = Math.min(76, Math.floor(940 / (Math.max(...qLines.map((l) => l.length)) * 0.55)))
+  const oSize = poll.options.length > 4 ? 38 : 42
+  return (
+    <Frame tag="תוצאות הסקר" footLabel="עוד לא הצבעתם? לחיצה אחת, בלי הרשמה:" footUrl={`walkonfour.org/p/${poll.slug}`}>
+      <Lines lines={qLines} size={qSize} weight={900} color="#fff" lh={1.16} ls="-1px" />
+      <T size={42} weight={900} color={GOLD} mt={16}>{vis(`${votesLabel(total)}, נכון ל-${date}`)}</T>
+      <div style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', alignSelf: 'stretch', marginTop: '34px' }}>
+        {poll.options.map((o, i) => {
+          const n = counts[i] ?? 0
+          const first = n === top
+          return (
+            <div key={i} style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', marginBottom: '24px' }}>
+              <div style={{ display: 'flex', flexDirection: 'row-reverse', alignItems: 'flex-end', justifyContent: 'space-between' }}>
+                <Lines lines={wrapBalanced(o, 38)} size={oSize} weight={700} color="#fff" lh={1.22} />
+                <T size={56} weight={900} color={first ? GOLD : '#fff'} lh={1}>{`${pct(n, total)}%`}</T>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'row-reverse', height: '26px', marginTop: '10px', borderRadius: '26px', background: 'rgba(255,255,255,.13)' }}>
+                {n > 0 ? <div style={{ display: 'flex', width: `${(n / total) * 100}%`, minWidth: '26px', height: '26px', borderRadius: '26px', background: first ? GOLD : BRAND }} /> : null}
+              </div>
+            </div>
+          )
+        })}
+      </div>
+      <T size={32} weight={400} color="rgba(255,255,255,.85)">{vis('דעת המשתתפים, לא מדגם מייצג.')}</T>
+    </Frame>
+  )
+}
+
+/** תיאור התמונה במילים, מאותה קריאה של מסד הנתונים שממנה צוירה התמונה. */
+function pollAlt(poll: Poll, { counts, total }: PollResults, date: string): string {
+  const rows = poll.options.map((o, i) => `${o}: ${pct(counts[i] ?? 0, total)}%`).join('; ')
+  return `תוצאות הסקר "${poll.q}" ${rows}. ${votesLabel(total)}, נכון ל-${date}. דעת המשתתפים, לא מדגם מייצג.`
+}
+
+export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams
   const k = sp.get('k')
   const s = (sp.get('s') || '').replace(/[^a-z0-9-]/g, '').slice(0, 60)
@@ -220,6 +270,18 @@ export function GET(req: Request) {
   if (k === 'city' && cityCard(s)) el = <City slug={s} />
   else if (k === 'quiz' && quizCard(n)) el = <Quiz n={n} />
   else if (k === 'answer' && answerCard(s)) el = <Answer slug={s} />
+
+  const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }
+  const poll = k === 'poll' ? getPoll(s) : undefined
+  if (poll) {
+    const results = await pollResults(poll.slug)
+    if (!results) return new Response('unavailable', { status: 503, headers: { 'Cache-Control': 'no-store' } })
+    if (results.total < CARD_MIN_VOTES) return new Response('not enough votes yet', { status: 404, headers: { 'Cache-Control': 'no-store' } })
+    const date = new Date(results.asOf).toLocaleDateString('he-IL', { timeZone: 'Asia/Jerusalem' })
+    el = <PollCard poll={poll} results={results} date={date} />
+    headers['Cache-Control'] = 'public, max-age=0, s-maxage=60'
+    headers['X-Card-Alt'] = encodeURIComponent(pollAlt(poll, results, date))
+  }
   if (!el) return new Response('not found', { status: 404 })
 
   return new ImageResponse(el, {
@@ -230,6 +292,6 @@ export function GET(req: Request) {
       { name: 'Heebo', data: heeboBold, weight: 700, style: 'normal' },
       { name: 'Heebo', data: heeboBlack, weight: 900, style: 'normal' },
     ],
-    headers: { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' },
+    headers,
   })
 }

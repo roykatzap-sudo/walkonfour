@@ -22,6 +22,7 @@ export function AdminPollComments({ onPendingCount }: { onPendingCount?: (n: num
   const [busy, setBusy] = useState<number | null>(null)
   const [removed, setRemoved] = useState<{ poll: string; votes: number; comments: number }[]>([])
   const [purging, setPurging] = useState<string | null>(null)
+  const [mail, setMail] = useState<boolean | null>(null)
 
   const load = useCallback(async (status: CommentStatus) => {
     setLoading(true); setErr(''); setAsking(null)
@@ -33,6 +34,7 @@ export function AdminPollComments({ onPendingCount }: { onPendingCount?: (n: num
       setRows(data.rows || [])
       onPendingCount?.(data.pending ?? 0)
       setRemoved(data.removed || [])
+      setMail(Boolean(data.mail))
     } catch {
       setErr('שגיאת רשת')
     } finally {
@@ -70,6 +72,7 @@ export function AdminPollComments({ onPendingCount }: { onPendingCount?: (n: num
     <div>
       <p style={{ fontSize: 14.5, color: 'var(--text-muted)', lineHeight: 1.7, marginTop: 0 }}>
         תגובה נקייה עולה לאתר מיד. תגובה עם קישור, מספר או מילים קשות, ותגובה שקיבלה שני דיווחים, מחכה כאן. אישור מאפס את הדיווחים ומחזיר אותה לאתר.
+        {mail !== null && <> {mail ? 'כשתגובה נכנסת לתור ריק נשלח מייל, ואם היא עדיין מחכה נשלחת תזכורת פעם ביום.' : 'התראות במייל לא פעילות: לא הוגדר באתר ספק לשליחת מיילים.'}</>}
       </p>
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginBottom: 16 }}>
         {TABS.map((t) => (

@@ -1,3 +1,4 @@
+import { alertPendingComment } from '@/lib/pollAlerts'
 import { markComment } from '@/lib/pollComments'
 import { QA_POLL, isVoterKey } from '@/lib/pollVotes'
 import { guardWrite, pollFail, pollOk } from '@/lib/pollGuard'
@@ -22,5 +23,6 @@ export async function POST(req: Request, { params }: { params: { slug: string; i
   const done = await markComment({ poll: params.slug, id, voter: b.voter, kind: action === 'report' ? 'report' : 'like', on: action !== 'unlike' })
   if (!done) return pollFail('unavailable', 503)
   if (done === 'gone') return pollFail('gone', 404)
+  if (done.hidden) await alertPendingComment()
   return pollOk(done)
 }

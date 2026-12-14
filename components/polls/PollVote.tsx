@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { communities } from '@/lib/communities'
-import { votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { PollComments } from './PollComments'
@@ -17,7 +17,6 @@ import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
 
 const REFRESH_MS = 5000
 const cityName = (slug: string | null | undefined) => communities.find((c) => c.slug === slug)?.name ?? null
-const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0)
 
 type Phase = 'vote' | 'results'
 type Problem = null | 'vote' | 'rate'

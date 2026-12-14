@@ -1,9 +1,10 @@
 /* ════════════════════════════════════════════════════════════
    ערכת פוסטים לפייסבוק: תמונה מוכנה + טקסט מוכן, מתוך הנתונים האמיתיים של האתר.
-   שלושה סוגים:
+   ארבעה סוגים:
      city   - גינות הכלבים בעיר (לקבוצות מקומיות)
      quiz   - שאלה מחידון החוקים (מזמינה תגובות)
      answer - תשובה קצרה למצב חירום (פוסט ששומרים)
+     poll   - תוצאות של סקר. התמונה ותיאורה נבנים מההצבעות ברגע הפתיחה, ולכן אין מספרים בטקסט הפוסט.
    הטקסט והתמונה נבנים מאותו מקור, כדי שלא יהיה פער בין הפוסט לאתר.
    אין כאן שום נתון מומצא: ספירות מ-cityHubs, שאלות מ-lawQuiz, תשובות מ-quickAnswer.
    ════════════════════════════════════════════════════════════ */
@@ -13,13 +14,14 @@ import { isNamedPark, parkTitle } from '@/components/city/CityParksList'
 import { lawQuiz } from '@/lib/lawQuiz'
 import { getGuide } from '@/lib/guides'
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
+import { polls } from '@/lib/polls'
 
 const SITE = 'https://walkonfour.org'
 const LETTERS = ['א', 'ב', 'ג', 'ד']
 
 export type KitPost = {
   id: string
-  kind: 'city' | 'quiz' | 'answer'
+  kind: 'city' | 'quiz' | 'answer' | 'poll'
   /** כותרת קצרה לרשימה בעמוד הערכה. */
   label: string
   /** נתיב התמונה (1080x1350). */
@@ -127,6 +129,22 @@ export function answerPosts(): KitPost[] {
     })
   }
   return out
+}
+
+export function pollPosts(): KitPost[] {
+  return polls.map((p) => {
+    const link = `${SITE}/p/${p.slug}`
+    return {
+      id: `poll-${p.slug}`,
+      kind: 'poll' as const,
+      label: p.q,
+      image: `/og/post?k=poll&s=${p.slug}`,
+      alt: '',
+      link,
+      body: [p.q, '', 'התוצאות עד עכשיו בתמונה.', '', p.prompt].join('\n'),
+      linkLine: `עוד לא הצבעתם? לחיצה אחת, בלי הרשמה:\n${link}`,
+    }
+  })
 }
 
 export function answerCard(slug: string): { q: string; a: string } | null {

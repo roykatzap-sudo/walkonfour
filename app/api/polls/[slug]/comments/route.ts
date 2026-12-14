@@ -1,3 +1,4 @@
+import { alertPendingComment } from '@/lib/pollAlerts'
 import { addComment, deleteOwnComment, listComments } from '@/lib/pollComments'
 import { cleanText } from '@/lib/pollModeration'
 import { isVoterKey, optionCount } from '@/lib/pollVotes'
@@ -30,6 +31,8 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
   if (!done) return pollFail('unavailable', 503)
   if (done === 'novote') return pollFail('novote', 403)
   if (done === 'limit') return pollFail('limit', 429)
+  // מחכים לשליחה: בשרת של Vercel פעולה שנשארת ברקע אחרי התשובה עלולה להיקטע.
+  if (done.status === 'pending') await alertPendingComment()
   return pollOk(done)
 }
 

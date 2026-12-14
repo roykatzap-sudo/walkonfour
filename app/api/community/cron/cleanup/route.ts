@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server'
 import { withCommunityDb } from '@/lib/community/db'
+import { remindPendingComments } from '@/lib/pollAlerts'
 import { CHAT_TTL_HOURS, AUDIT_TTL_MONTHS } from '@/lib/community/schema'
 
 export const dynamic = 'force-dynamic'
@@ -11,6 +12,7 @@ export const dynamic = 'force-dynamic'
  * - park_messages מעל CHAT_TTL_HOURS → DELETE קשיח
  * - community_otp שעברו expires_at → DELETE קשיח
  * - community_audit_log מעל AUDIT_TTL_MONTHS → DELETE קשיח
+ * ובסוף: תזכורת במייל אם תגובות בסקרים עדיין מחכות לאישור.
  *
  * אבטחה: מוגן ע"י CRON_SECRET (Vercel automatic injection ב-cron jobs).
  * אם CRON_SECRET לא מוגדר - דוחה הכל. אם header חסר/שגוי - דוחה.
@@ -34,5 +36,6 @@ export async function GET(req: Request) {
       audit_deleted: audit.rowCount ?? 0,
     }
   })
-  return NextResponse.json({ ok: true, ...stats, ran_at: new Date().toISOString() })
+  const pollCommentsWaiting = await remindPendingComments()
+  return NextResponse.json({ ok: true, ...stats, poll_comments_waiting: pollCommentsWaiting, ran_at: new Date().toISOString() })
 }

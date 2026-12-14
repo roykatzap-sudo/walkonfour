@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AdminGate } from './AdminGate'
 import { AdminWaitlist } from './AdminWaitlist'
 import { AdminSuggestions } from './AdminSuggestions'
@@ -26,6 +26,11 @@ const TABS = [
 
 export function AdminDashboard() {
   const [tab, setTab] = useState('waitlist')
+  // קישור ישיר ללשונית, למשל מהמייל: /admin?tab=poll-comments
+  useEffect(() => {
+    const want = new URLSearchParams(window.location.search).get('tab')
+    if (TABS.some((t) => t.key === want)) setTab(want!)
+  }, [])
   const [dirPending, setDirPending] = useState(0)
   const [pollPending, setPollPending] = useState(0)
   const pending: Record<string, number> = { directory: dirPending, 'poll-comments': pollPending }

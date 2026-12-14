@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { adminActOnComment, adminListComments, purgeRemovedPoll, removedPollsData, type CommentStatus } from '@/lib/pollComments'
 import { pollsConfigured } from '@/lib/pollDb'
+import { adminMailConfigured } from '@/lib/adminMail'
 import { adminTokenSet, isAdminRequest } from '@/lib/adminAuth'
 
 export const dynamic = 'force-dynamic'
@@ -19,7 +20,7 @@ export async function GET(req: Request) {
   const want = new URL(req.url).searchParams.get('status') as CommentStatus | null
   const data = await adminListComments(want && STATUSES.includes(want) ? want : 'pending')
   if (!data) return NextResponse.json({ ok: false, configured: pollsConfigured(), error: 'unavailable' }, { status: 503 })
-  return NextResponse.json({ ok: true, ...data, removed: (await removedPollsData()) ?? [] })
+  return NextResponse.json({ ok: true, ...data, mail: adminMailConfigured(), removed: (await removedPollsData()) ?? [] })
 }
 
 export async function POST(req: Request) {
