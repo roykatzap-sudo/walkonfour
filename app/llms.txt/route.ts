@@ -6,6 +6,7 @@ import { allCityHubs } from '@/lib/cityHubs'
 import { allDogParks } from '@/lib/dogParksAll'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
+import { getRabiesEvents, rabiesStats } from '@/lib/rabies'
 
 /**
  * /llms.txt - תקן מתפתח (llmstxt.org) שמתאר את האתר למנועי AI
@@ -13,10 +14,12 @@ import { lawsUpdated } from '@/lib/lawsContent'
  * שפה מקבלים מפה תמציתית ומהימנה של התוכן והקישורים החשובים.
  */
 export const dynamic = 'force-static'
+export const revalidate = 43200
 
-export function GET() {
+export async function GET() {
   const u = (p: string) => `${SITE_URL}${p}`
   const hubs = allCityHubs()
+  const rabies = rabiesStats(await getRabiesEvents())
 
   const body = `# קהילה על ארבע
 
@@ -31,6 +34,11 @@ ${breeds.map((b) => hasArticle(b.slug)
 
 ## מדריכי טיפול ואילוף
 ${guides.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.excerpt}`).join('\n')}
+
+## כלבת בישראל: נתונים לפי יישוב
+מקור: מאגר "אירועי מחלת הכלבת בישראל" של משרד החקלאות וביטחון המזון. האירוע האחרון במאגר: ${rabies.lastDate}.
+- [מפת הכלבת בישראל ${rabies.year}](${u('/rabies-map')}): ${rabies.thisYear.length} אירועי כלבת בבעלי חיים ב-${rabies.year} עד ${rabies.lastDate}, לעומת ${rabies.prevYear.length} ב-${rabies.year - 1} כולה. בדיקה של כל יישוב עד 20 ק"מ, טבלה של כל האירועים עם קישור לדוח הרשמי, ומספרים לפי שנה ואזור
+- [כלבת בישראל 2026: המדריך](${u('/guides/rabies-israel-2026')}): חיסון, נשיכה ומגע עם בעל חיים חשוד
 
 ## חוקים על כלבים בישראל
 נכתב לפי נוסח החוק והתקנות, עם מספרי סעיפים ורשימת "מה לא בדקנו" בכל דף. עודכן ב-${lawsUpdated}. מידע כללי, לא ייעוץ משפטי.

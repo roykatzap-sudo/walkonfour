@@ -20,6 +20,7 @@ const PRIMARY_LINKS: NavLink[] = [
 const MORE_LINKS: NavLink[] = [
   { href: '/facebook', label: 'הקהילה בפייסבוק' },
   { href: '/emergency', label: 'מצבי חירום' },
+  { href: '/rabies-map', label: 'מפת הכלבת' },
   { href: '/near-me', label: 'הגינה הקרובה אליי' },
   { href: '/match', label: 'איזה כלב מתאים לי' },
   { href: '/cities', label: 'מדריכי ערים' },

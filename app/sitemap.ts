@@ -10,6 +10,7 @@ import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { comparisons } from '@/lib/comparisons'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
+import { getRabiesEvents, rabiesStats, RABIES_PUBLISHED } from '@/lib/rabies'
 
 /**
  * מפת אתר דינמית (Next.js 14 native).
@@ -29,7 +30,12 @@ type StaticEntry = {
   changeFrequency: ChangeFrequency
 }
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 43200
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const rabiesLast = rabiesStats(await getRabiesEvents()).lastDate
+  const rabiesUpdated = rabiesLast > RABIES_PUBLISHED ? rabiesLast : RABIES_PUBLISHED
+
   // lastModified נשלח רק כשיש תאריך עדכון אמיתי. תאריך build על כל העמודים
   // מלמד את גוגל ובינג להתעלם מהשדה, ולכן עדיף להשמיט אותו מאשר לנחש.
   const day = (iso?: string) => (iso ? { lastModified: new Date(iso) } : {})
@@ -52,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/cities', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/walks', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/dog-parks', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/rabies-map', priority: 0.95, changeFrequency: 'daily' },
     { path: '/map', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/vet', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/facebook', priority: 0.9, changeFrequency: 'monthly' },
@@ -93,7 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ]
   const staticEntries: MetadataRoute.Sitemap = staticPages.map((e) => ({
     url: join(e.path),
-    ...(e.path === '/laws' ? day(lawsUpdated) : e.path === '/dog-parks' ? day(dogParksUpdated) : {}),
+    ...(e.path === '/laws' ? day(lawsUpdated) : e.path === '/dog-parks' ? day(dogParksUpdated) : e.path === '/rabies-map' ? day(rabiesUpdated) : {}),
     changeFrequency: e.changeFrequency,
     priority: e.priority,
   }))

@@ -12,6 +12,7 @@ import { CityWeather } from '@/components/city/CityWeather'
 import { CityParkFeatures } from '@/components/city/CityParkFeatures'
 import { CityQuickAnswer, CityFaqBlock } from '@/components/city/CitySeoBlock'
 import { CityPlacesList } from '@/components/city/CityPlacesList'
+import { CityRabies } from '@/components/city/CityRabies'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon } from '@/components/shared/Icon'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
@@ -128,6 +129,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
     vets.length > 0 ? { href: '#vets', label: 'וטרינרים' } : null,
     petShops.length > 0 ? { href: '#shops', label: 'חנויות' } : null,
     walks.length > 0 ? { href: '#walks', label: 'אטרקציות וטיולים' } : null,
+    { href: '#rabies', label: 'כלבת באזור' },
     { href: '#faq', label: 'שאלות נפוצות' },
   ].filter(Boolean) as { href: string; label: string }[]
 
@@ -334,6 +336,9 @@ export default function CityPage({ params }: { params: { slug: string } }) {
           </Link>
         </section>
       )}
+
+      {/* אירועי כלבת באזור, מהמאגר הרשמי */}
+      <CityRabies city={community.name} lat={community.lat} lng={community.lng} />
 
       {/* שאלות נפוצות - אחרי הרשימות, לא לפניהן */}
       <CityFaqBlock city={community.name} seo={seo} />

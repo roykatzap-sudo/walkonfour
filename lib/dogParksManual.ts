@@ -2,7 +2,8 @@
    גינות כלבים מרשימות עירוניות רשמיות - להשלמת הפערים של OSM
    (OpenStreetMap חסר מאוד בערי הפריפריה). קואורדינטות מ-Nominatim
    (גאוקודינג לפי כתובת); חלקן מקורבות לפי מרכז השכונה.
-   מקור באר שבע: אתר עיריית באר שבע (רשימת גינות הכלבים).
+   מקור באר שבע: קובץ גינות הכלבים של עיריית באר שבע ב-data.gov.il (27 גינות,
+   עודכן 13.12.2026): שמות ומיקומים רשמיים. הכתובות מהרשימות הקודמות.
    מזהים 950001 ומעלה: רשימת גינות הכלבים של ארצה (artza.org.il), לא רשימה
    עירונית רשמית. לכן לא מציעים את הקובץ הזה להורדה.
    2026-12-14: הוסרו 41 רשומות כפולות (אותו שם או אותה כתובת בשני המקורות).
@@ -12,28 +13,33 @@
 import type { DogPark } from '@/types'
 
 export const manualParks: DogPark[] = [
-  { id: 900001, name: "גן הראשונים", city: "באר שבע", address: "שדרות יצחק רגר / מונטיפיורי", lat: 31.247634, lng: 34.794441, opening_hours: null, surface: null, website: null },
-  { id: 900002, name: "גינת כלבים קפלן", city: "באר שבע", lat: 31.249313, lng: 34.790612, opening_hours: null, surface: null, website: null },
-  { id: 900005, name: "פארק סורוקה", city: "באר שבע", lat: 31.255844, lng: 34.803656, opening_hours: null, surface: null, website: null },
-  { id: 900006, name: "גן פז", city: "באר שבע", lat: 31.2555, lng: 34.7905, opening_hours: null, surface: null, website: null },
-  { id: 900007, name: "גן הפיל (פארק ד')", city: "באר שבע", address: "יהודה הלוי (גן שני אליהו)", lat: 31.265328, lng: 34.792422, opening_hours: null, surface: null, website: null },
-  { id: 900008, name: "פארק ד' שני אליהו", city: "באר שבע", lat: 31.264289, lng: 34.789428, opening_hours: null, surface: null, website: null },
-  { id: 900010, name: "פארק המכתש", city: "באר שבע", lat: 31.264289, lng: 34.789428, opening_hours: null, surface: null, website: null },
-  { id: 900011, name: "מתנס מרגליות", city: "באר שבע", address: "ההגנה 10", lat: 31.236536, lng: 34.784988, opening_hours: null, surface: null, website: null },
-  { id: 900012, name: "פארק גדולי ישראל", city: "באר שבע", lat: 31.252284, lng: 34.777913, opening_hours: null, surface: null, website: null },
-  { id: 900013, name: "רחבת החיל", city: "באר שבע", address: "רחבת החיל", lat: 31.247, lng: 34.786, opening_hours: null, surface: null, website: null },
-  { id: 900014, name: "פארק אופירה", city: "באר שבע", lat: 31.245174, lng: 34.770274, opening_hours: null, surface: null, website: null },
-  { id: 900015, name: "גינת חתם סופר", city: "באר שבע", lat: 31.2505, lng: 34.7855, opening_hours: null, surface: null, website: null },
-  { id: 900016, name: "פארק כלניות", city: "באר שבע", lat: 31.271939, lng: 34.752732, opening_hours: null, surface: null, website: null },
-  { id: 900018, name: "פארק האגדות", city: "באר שבע", lat: 31.238683, lng: 34.773129, opening_hours: null, surface: null, website: null },
-  { id: 900019, name: "גינת פלח 7", city: "באר שבע", lat: 31.230295, lng: 34.764308, opening_hours: null, surface: null, website: null },
-  { id: 900020, name: "גינת דב רונאל", city: "באר שבע", lat: 31.240213, lng: 34.770748, opening_hours: null, surface: null, website: null },
-  { id: 900022, name: "פארק תנועות הנוער", city: "באר שבע", lat: 31.268522, lng: 34.757066, opening_hours: null, surface: null, website: null },
-  { id: 900023, name: "גינת מרווה", city: "באר שבע", lat: 31.256809, lng: 34.755374, opening_hours: null, surface: null, website: null },
-  { id: 900024, name: "מתחם האגם - נחל באר שבע", city: "באר שבע", lat: 31.233104, lng: 34.800596, opening_hours: null, surface: null, website: null },
-  { id: 900025, name: "פארק ההייטק גב ים", city: "באר שבע", lat: 31.2625, lng: 34.821, opening_hours: null, surface: null, website: null },
-  { id: 900026, name: "מסוף כיוונים", city: "באר שבע", lat: 31.269662, lng: 34.809618, opening_hours: null, surface: null, website: null },
-  { id: 900027, name: "פארק האנדרטה", city: "באר שבע", lat: 31.273799, lng: 34.820838, opening_hours: null, surface: null, website: null },
+  { id: 900001, name: "גן הראשונים", city: "באר שבע", address: "שדרות יצחק רגר / מונטיפיורי", lat: 31.247161, lng: 34.796025, opening_hours: null, surface: null, website: null },
+  { id: 900002, name: "פארק קפלן", city: "באר שבע", lat: 31.248675, lng: 34.790466, opening_hours: null, surface: null, website: null },
+  { id: 900005, name: "פארק וינגייט-סורוקה", city: "באר שבע", lat: 31.258354, lng: 34.803674, opening_hours: null, surface: null, website: null },
+  { id: 900007, name: "גן הפיל (פארק ד')", city: "באר שבע", address: "יהודה הלוי", lat: 31.265927, lng: 34.791496, opening_hours: null, surface: null, website: null },
+  { id: 900008, name: "פארק ד' שני אליהו", city: "באר שבע", lat: 31.267112, lng: 34.788193, opening_hours: null, surface: null, website: null },
+  { id: 900010, name: "פארק המכתש", city: "באר שבע", lat: 31.261215, lng: 34.788602, opening_hours: null, surface: null, website: null },
+  { id: 900011, name: "מתנ\"ס מרגליות", city: "באר שבע", address: "ההגנה 10", lat: 31.237050, lng: 34.784983, opening_hours: null, surface: null, website: null },
+  { id: 900013, name: "רחבת החי\"ל", city: "באר שבע", lat: 31.261240, lng: 34.775837, opening_hours: null, surface: null, website: null },
+  { id: 900014, name: "פארק אופירה", city: "באר שבע", address: "שכונה ט'", lat: 31.245397, lng: 34.770736, opening_hours: null, surface: null, website: null },
+  { id: 900016, name: "פארק כלניות", city: "באר שבע", lat: 31.272992, lng: 34.752869, opening_hours: null, surface: null, website: null },
+  { id: 900018, name: "פארק האגדות", city: "באר שבע", lat: 31.234550, lng: 34.770704, opening_hours: null, surface: null, website: null },
+  { id: 900019, name: "גינת פשוש-ינשוף (פלח 7)", city: "באר שבע", lat: 31.229134, lng: 34.762853, opening_hours: null, surface: null, website: null },
+  { id: 900020, name: "גינת דב רונאל", city: "באר שבע", lat: 31.240548, lng: 34.771509, opening_hours: null, surface: null, website: null },
+  { id: 900022, name: "פארק תנועות הנוער", city: "באר שבע", lat: 31.263166, lng: 34.753578, opening_hours: null, surface: null, website: null },
+  { id: 900023, name: "גינת מרווה-סיגליות", city: "באר שבע", lat: 31.257093, lng: 34.755788, opening_hours: null, surface: null, website: null },
+  { id: 900024, name: "פארק נחל באר שבע, מתחם האגם", city: "באר שבע", lat: 31.237763, lng: 34.822747, opening_hours: null, surface: null, website: null },
+  { id: 900025, name: "גינת ההייטק גב-ים", city: "באר שבע", lat: 31.263889, lng: 34.808620, opening_hours: null, surface: null, website: null },
+  { id: 900026, name: "מסוף האוטובוסים", city: "באר שבע", lat: 31.279608, lng: 34.822219, opening_hours: null, surface: null, website: null },
+  { id: 900027, name: "פארק האנדרטה", city: "באר שבע", lat: 31.272478, lng: 34.821566, opening_hours: null, surface: null, website: null },
+  { id: 950008, name: "גינת חת\"ם סופר", city: "באר שבע", address: "רחבת חת\"ם סופר, שכונה י\"א", lat: 31.255849, lng: 34.769122, opening_hours: null, surface: null, website: null },
+  { id: 950011, name: "טיילת הרכבת", city: "באר שבע", address: "שדרות צה\"ל / שדרות הערים התאומות", lat: 31.287335, lng: 34.796851, opening_hours: null, surface: null, website: null },
+  { id: 950012, name: "מתחם הספורט (כיוונים)", city: "באר שבע", address: "קלישר 7", lat: 31.255950, lng: 34.812416, opening_hours: null, surface: null, website: null },
+  { id: 950014, name: "גינת סיאטל", city: "באר שבע", address: "יצחק רגר 132", lat: 31.266634, lng: 34.798387, opening_hours: null, surface: null, website: null },
+  { id: 950015, name: "פארק גדולי ישראל (פארק ה')", city: "באר שבע", address: "בורלא / ש\"י עגנון", lat: 31.251497, lng: 34.776794, opening_hours: null, surface: null, website: null },
+  { id: 950016, name: "פארק הסופרים", city: "באר שבע", address: "אינשטיין", lat: 31.255744, lng: 34.787871, opening_hours: null, surface: null, website: null },
+  { id: 950017, name: "פארק הצנחנים", city: "באר שבע", address: "חנוך גיבתון 2", lat: 31.223311, lng: 34.778662, opening_hours: null, surface: null, website: null },
+  { id: 950019, name: "גינת שומרון", city: "באר שבע", address: "שומרון 57", lat: 31.246860, lng: 34.765764, opening_hours: null, surface: null, website: null },
 
   // ── מודיעין מכבים רעות (אתר העירייה) ──
   { id: 900102, name: "פארק כלבים חטיבת הצנחנים", city: "מודיעין", address: "חטיבת הצנחנים, מול 31", lat: 31.907935, lng: 34.998845, opening_hours: null, surface: null, website: null },
@@ -75,14 +81,6 @@ export const manualParks: DogPark[] = [
   { id: 950005, name: "גולדה", city: "אשדוד", address: "הרי גולן / הר חרמון", lat: 31.784209, lng: 34.631704, opening_hours: null, surface: null, website: null },
   { id: 950006, name: "הלוחמים", city: "אשדוד", address: "יוספטל", lat: 31.807517, lng: 34.652715, opening_hours: null, surface: null, website: null },
   { id: 950007, name: "פארק אבנר גרעין", city: "אשדוד", address: "יהושפט המלך", lat: 31.776662, lng: 34.645326, opening_hours: null, surface: null, website: null },
-  { id: 950008, name: "בית סמואל", city: "באר שבע", address: "רחבת חת\"ם סופר", lat: 31.255402, lng: 34.768571, opening_hours: null, surface: null, website: null },
-  { id: 950011, name: "טיילת הרכבת", city: "באר שבע", address: "שדרות צה\"ל / שדרות הערים התאומות", lat: 31.287677, lng: 34.796514, opening_hours: null, surface: null, website: null },
-  { id: 950012, name: "מתחם כיוונים", city: "באר שבע", address: "קלישר 7", lat: 31.256045, lng: 34.811865, opening_hours: null, surface: null, website: null },
-  { id: 950014, name: "סיאטל", city: "באר שבע", address: "יצחק רגר 132", lat: 31.266586, lng: 34.798367, opening_hours: null, surface: null, website: null },
-  { id: 950015, name: "פארק ה' (פארק יעלים)", city: "באר שבע", address: "בורלא / ש\"י עגנון", lat: 31.251587, lng: 34.776875, opening_hours: null, surface: null, website: null },
-  { id: 950016, name: "פארק הסופרים", city: "באר שבע", address: "אינשטיין", lat: 31.255909, lng: 34.788832, opening_hours: null, surface: null, website: null },
-  { id: 950017, name: "פארק הצנחנים", city: "באר שבע", address: "חנוך גיבתון 2", lat: 31.223169, lng: 34.778087, opening_hours: null, surface: null, website: null },
-  { id: 950019, name: "שומרון", city: "באר שבע", address: "שומרון 57", lat: 31.247622, lng: 34.765855, opening_hours: null, surface: null, website: null },
   { id: 950020, name: "דניאל", city: "בת ים", address: "דניאל", lat: 32.018069, lng: 34.750191, opening_hours: null, surface: null, website: null },
   { id: 950021, name: "האורגים", city: "בת ים", address: "האורגים פינת צילה", lat: 32.008553, lng: 34.744349, opening_hours: null, surface: null, website: null },
   { id: 950022, name: "הי\"א מצד כ\"ט בנובמבר", city: "בת ים", address: "כ\"ט בנובמבר", lat: 32.009482, lng: 34.756322, opening_hours: null, surface: null, website: null },

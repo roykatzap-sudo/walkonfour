@@ -24,10 +24,14 @@ export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
 }
 
-/** מרנדר הדגשות markdown (**טקסט**) כ-<strong> אמיתי. התוכן שלנו, לא קלט משתמש. */
+/** מרנדר הדגשות markdown (**טקסט**) וקישורים פנימיים ([טקסט](/נתיב)). התוכן שלנו, לא קלט משתמש. */
 function renderBold(text: string) {
-  const parts = text.split('**')
-  return parts.map((part, i) => (i % 2 === 1 ? <strong key={i}>{part}</strong> : part))
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>
+    const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/)
+    if (link) return <Link key={i} href={link[2]!} className="link">{link[1]}</Link>
+    return part
+  })
 }
 
 /** תאריך ISO -> "יוני 2026". התאריך הגלוי חייב להתאים לתאריך שבסכמה. */
@@ -95,7 +99,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             image: guideImg(guide.photo, 1200),
             steps: guide.sections.map((s) => ({
               name: s.heading,
-              text: [...s.paragraphs, ...(s.bullets ?? [])].join(' ').replace(/\*\*/g, ''),
+              text: [...s.paragraphs, ...(s.bullets ?? [])].join(' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
             })),
           }),
         ]

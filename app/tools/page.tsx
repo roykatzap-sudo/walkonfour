@@ -22,6 +22,14 @@ type Tool = {
 
 const TOOLS: Tool[] = [
   {
+    href: '/rabies-map',
+    icon: 'shield',
+    title: 'מפת הכלבת לפי יישוב',
+    desc: 'כותבים שם של יישוב ורואים אילו אירועי כלבת נרשמו עד 20 ק"מ ממנו, לפי המאגר של משרד החקלאות.',
+    tag: 'מידע רשמי',
+    d: 1,
+  },
+  {
     href: '/tools/vaccine-reminder',
     icon: 'calendar',
     title: 'תזכורת חיסון ליומן',

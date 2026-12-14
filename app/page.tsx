@@ -15,6 +15,7 @@ import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedImg } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { Icon, type IconName } from '@/components/shared/Icon'
 
 const MARQUEE = [
   'מדריכי גזעים בלי לייפות',
@@ -47,13 +48,13 @@ const FEATURES = [
 
 
 
-const TOOLS = [
-  { href: '/match', icon: '🧭', title: 'מתאם הגזע', sub: 'שמונה שאלות, שלוש המלצות. בכנות, כולל הגזעים שלא יסתדרו עם הסלון שלכם', d: 1 as const },
-  { href: '/names', icon: '🏷️', title: 'מחולל שמות', sub: 'מקס, לונה, בלו - או משהו שאף אחד בגינה עוד לא חשב עליו', d: 2 as const },
-  { href: '/calculator', icon: '🧮', title: 'מחשבון עלות', sub: 'כמה כלב באמת עולה בחודש, כולל וטרינר פתאומי שאף אחד לא מספר עליו מראש', d: 3 as const },
-  { href: '/health', icon: '🩺', title: 'מרכז בריאות', sub: 'מתי "נחכה לבוקר" ומתי "עכשיו לווטרינר". וגם לוח חיסונים', d: 4 as const },
-  { href: '/walks', icon: '🥾', title: 'מסלולי טיול', sub: 'מסלולים שאנשים באמת הולכים אליהם, לא רק שמופיעים על המפה', d: 1 as const },
-  { href: '/tools', icon: '+', title: 'עוד כלים', sub: 'שישה כלים חינמיים, בלי הרשמה. בוחרים ומתחילים', d: 2 as const },
+const TOOLS: { href: string; icon: IconName; title: string; sub: string; d: 1 | 2 | 3 | 4 }[] = [
+  { href: '/rabies-map', icon: 'shield', title: 'מפת הכלבת', sub: 'כותבים את שם היישוב ורואים מה נרשם עד 20 ק"מ מהבית, לפי המאגר של משרד החקלאות', d: 1 as const },
+  { href: '/match', icon: 'compass', title: 'מתאם הגזע', sub: 'שמונה שאלות, שלוש המלצות. בכנות, כולל הגזעים שלא יסתדרו עם הסלון שלכם', d: 1 as const },
+  { href: '/calculator', icon: 'calculator', title: 'מחשבון עלות', sub: 'כמה כלב באמת עולה בחודש, כולל וטרינר פתאומי שאף אחד לא מספר עליו מראש', d: 3 as const },
+  { href: '/health', icon: 'health', title: 'מרכז בריאות', sub: 'מתי "נחכה לבוקר" ומתי "עכשיו לווטרינר". וגם לוח חיסונים', d: 4 as const },
+  { href: '/walks', icon: 'route', title: 'מסלולי טיול', sub: 'מסלולים שאנשים באמת הולכים אליהם, לא רק שמופיעים על המפה', d: 1 as const },
+  { href: '/tools', icon: 'checklist', title: 'עוד כלים', sub: 'תזכורת חיסון, מודעת כלב אבד, תעודת זהות לכלב, שמות ועוד', d: 2 as const },
 ]
 
 
@@ -442,7 +443,7 @@ export default function Home() {
                         border: '1px solid rgba(201,154,91,.2)',
                       }}
                     >
-                      {t.icon}
+                      <Icon name={t.icon} size={32} />
                     </div>
                     <div className="kv-card-name" style={{ marginBottom: 6 }}>{t.title}</div>
                     <div className="kv-card-meta" style={{ lineHeight: 1.7, flex: 1 }}>{t.sub}</div>

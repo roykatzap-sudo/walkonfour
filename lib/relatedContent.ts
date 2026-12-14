@@ -297,6 +297,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
   ],
   'rabies-israel-2026': [
+    { href: '/rabies-map', label: 'מפת הכלבת לפי יישוב', reason: 'אילו אירועים נרשמו עד 20 ק"מ מהבית' },
     { href: '/laws/dog-bite', label: 'כלב נשך: מה עושים', reason: 'לנפגע ולבעל הכלב, שלב אחר שלב' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/guides/dog-license-fee', label: 'אגרת רישיון לכלב', reason: 'מה צריך כדי לחדש' },
