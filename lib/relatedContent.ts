@@ -62,6 +62,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה הניתוח נכנס בתקציב השנה הראשונה' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב תנאי לסבסוד העירוני, 86-160 ש"ח' },
     { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'dog-insurance': [
     { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש שבגללו קונים פוליסה, 4,000-15,000 ש"ח' },
@@ -137,6 +138,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 70-280 ש"ח לחודש' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'dog-microchip-cost': [
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'השבב הוא תנאי לרישוי, כ-44 ש"ח למעוקר' },
@@ -273,6 +275,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'dog-not-eating': [
     { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
@@ -282,6 +285,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
     { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'dog-lifespan': [
     { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
@@ -291,6 +295,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מחירים, ומתי צריך' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'dog-died-what-to-do': [
     { href: '/laws/dog-license', label: 'רישיון לכלב', reason: 'מה מדווחים לווטרינר העירוני ומתי' },
@@ -315,6 +320,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-beaches-israel', label: 'חופים לכלבים', reason: 'איפה מותר ומה הכללים' },
     { href: '/guides/dog-first-aid', label: 'עזרה ראשונה לכלב', reason: 'מה עושים עד שמגיעים לווטרינר' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'fireworks-and-thunder': [
     { href: '/guides/thunder-fear', label: 'פחד מרעמים', reason: 'מה עוזר לכלב בסערה' },
@@ -334,6 +340,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-snake-bite-viper', label: 'כלב הוכש על ידי צפע', reason: 'מה עושים ומה אסור לעשות' },
     { href: '/guides/summer-heat', label: 'כלב בחום של הקיץ', reason: 'איך מונעים מכת חום' },
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'why-dog-licks': [
     { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
@@ -342,6 +349,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב נלחץ לבד' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'dog-vomit-what-to-do': [
     { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
@@ -352,6 +360,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/why-dog-eats-grass', label: 'למה כלבים אוכלים דשא', reason: 'מתי זה רגיל ומתי לבדוק' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'dog-ate-chocolate': [
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
@@ -374,6 +383,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-alone-time', label: 'כמה זמן כלב יכול להישאר לבד', reason: 'ואיך מקצרים את היום' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'כשאין מי שיוציא באמצע היום' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
+    { href: '/guides/dog-drinking-a-lot', label: 'כלב שותה הרבה מים', reason: 'כמה זה יותר מדי לפי משקל, ואיך מודדים' },
   ],
   'why-dog-eats-grass': [
     { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
@@ -451,6 +461,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-snake-bite-viper', label: 'כלב הוכש על ידי צפע', reason: 'מה עושים ומה אסור לעשות' },
     { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומה חייב להיות לכלב בחצר' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'dog-adoption-israel': [
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
@@ -539,6 +550,21 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד, כאב או מחלה' },
     { href: '/guides/thunder-fear', label: 'כלב שמפחד מרעמים', reason: 'איך מרגיעים, ומתי צריך עזרה' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+    { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
+  ],
+  'dog-drinking-a-lot': [
+    { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת', reason: 'ולמה שתייה מרובה אחרי הייחום היא סימן אזהרה' },
+    { href: '/guides/how-often-pee', label: 'כל כמה זמן כלב צריך לצאת', reason: 'לפי גיל, ומה לא תקין' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים, ומתי נוסעים' },
+    { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מה עושים, ומתי זה חירום' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+  ],
+  'dog-limping': [
+    { href: '/guides/dog-first-aid', label: 'עזרה ראשונה לכלב', reason: 'דימום, שבר ומה עושים בדרך למרפאה' },
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-itching', label: 'כלב מתגרד', reason: 'גם כשהוא מלקק ונושך את הכפות' },
+    { href: '/guides/summer-heat', label: 'כלבים בחום הישראלי', reason: 'מדרכה לוהטת ומכת חום' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
   ],
   'dog-eats-poop': [

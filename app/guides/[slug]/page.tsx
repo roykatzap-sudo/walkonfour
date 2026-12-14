@@ -22,7 +22,7 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 const EMERGENCY_SLUGS = new Set([
   'lost-dog-first-24-hours', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
   'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
-  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing',
+  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping', 'dog-drinking-a-lot',
 ])
 
 export function generateStaticParams() {
