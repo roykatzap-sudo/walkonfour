@@ -8,6 +8,7 @@ import { allDogParks } from '@/lib/dogParksAll'
 import { dogParksUpdated } from '@/lib/dogParkTable'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { comparisons } from '@/lib/comparisons'
+import { polls } from '@/lib/polls'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
 import { getRabiesEvents, rabiesStats, RABIES_PUBLISHED } from '@/lib/rabies'
@@ -66,6 +67,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/near-me', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/glossary', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/quiz', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/polls', priority: 0.7, changeFrequency: 'weekly' },
+    ...polls.map((p) => ({ path: `/polls/${p.slug}`, priority: 0.6, changeFrequency: 'weekly' as ChangeFrequency })),
     { path: '/checklists', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/tools/dog-id-card', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/welcome', priority: 0.5, changeFrequency: 'monthly' },

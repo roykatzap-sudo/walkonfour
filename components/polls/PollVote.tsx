@@ -1,0 +1,219 @@
+'use client'
+
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import Link from 'next/link'
+import { communities } from '@/lib/communities'
+import { votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { GroupLink } from '@/components/shared/GroupLink'
+import { ShareResult } from '@/components/shared/ShareResult'
+import { PollComments } from './PollComments'
+import { PollDuel } from './PollDuel'
+import { POLL_TONE, PollScene } from './PollScene'
+import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
+
+/* שאלה אחת בעמוד. לחיצה אחת מצביעה, והתשובות עצמן הופכות במקום לעמודות של
+   התוצאות. אחר כך: העיר מול כל הארץ, ותגובות. המספרים מתרעננים כל כמה שניות,
+   רק כשהעמוד גלוי. העיר מגיעה מהקישור (?city=) או נבחרת אחרי ההצבעה. */
+
+const REFRESH_MS = 5000
+const cityName = (slug: string | null | undefined) => communities.find((c) => c.slug === slug)?.name ?? null
+const pct = (n: number, total: number) => (total ? Math.round((n / total) * 100) : 0)
+
+type Phase = 'vote' | 'results'
+type Problem = null | 'vote' | 'rate'
+
+export function PollVote({ poll, heading: H = 'h1' }: { poll: Poll; heading?: 'h1' | 'h2' }) {
+  const [me, setMe] = useState<MyVote | null>(null)
+  const [results, setResults] = useState<PollResults | null>(null)
+  const [offline, setOffline] = useState(false)
+  const [phase, setPhase] = useState<Phase>('vote')
+  const [sending, setSending] = useState<number | null>(null)
+  const [problem, setProblem] = useState<Problem>(null)
+  const [fresh, setFresh] = useState(false)
+  const [said, setSaid] = useState('')
+  const headRef = useRef<HTMLParagraphElement>(null)
+
+  // תשובה שנקראה לפני מה שכבר מוצג (עותק שמור בדרך) לא דורסת אותו.
+  const accept = useCallback((r: PollResults) => setResults((cur) => (cur && cur.asOf > r.asOf ? cur : r)), [])
+
+  const load = useCallback(async () => {
+    try {
+      const data = await (await fetch(`/api/polls/${poll.slug}`)).json()
+      if (!data.ok) throw new Error(data.error)
+      accept(data.results)
+      setOffline(false)
+    } catch {
+      setOffline(true)
+    }
+  }, [poll.slug, accept])
+
+  useEffect(() => {
+    const mine = loadVote(poll.slug)
+    const fromLink = new URLSearchParams(window.location.search).get('city')
+    const city = mine.opt !== null ? mine.city : [fromLink, lastCity()].find((c) => cityName(c)) ?? null
+    setMe({ ...mine, city })
+    if (mine.opt !== null) setPhase('results')
+  }, [poll.slug])
+
+  useEffect(() => {
+    let timer: number | null = null
+    const start = () => {
+      if (timer !== null) window.clearInterval(timer)
+      timer = null
+      if (document.visibilityState !== 'visible') return
+      load()
+      timer = window.setInterval(load, REFRESH_MS)
+    }
+    start()
+    document.addEventListener('visibilitychange', start)
+    return () => {
+      if (timer !== null) window.clearInterval(timer)
+      document.removeEventListener('visibilitychange', start)
+    }
+  }, [load])
+
+  const remember = useCallback((next: MyVote) => {
+    setMe(next)
+    saveVote(poll.slug, next)
+  }, [poll.slug])
+
+  async function send(opt: number, city: string | null): Promise<boolean> {
+    if (!me) return false
+    setProblem(null)
+    try {
+      const res = await fetch(`/api/polls/${poll.slug}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ opt, city, voter: me.voter }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!data.ok) { setProblem(res.status === 429 ? 'rate' : 'vote'); return false }
+      remember({ ...me, opt, city })
+      accept(data.results)
+      return true
+    } catch {
+      setProblem('vote')
+      return false
+    }
+  }
+
+  async function vote(opt: number) {
+    if (sending !== null || !me) return
+    setSending(opt)
+    const ok = await send(opt, me.city)
+    setSending(null)
+    if (!ok) return
+    setSaid(`ההצבעה נשמרה: ${poll.options[opt]}`)
+    setFresh(true)
+    setPhase('results')
+    window.setTimeout(() => headRef.current?.focus({ preventScroll: true }), 0)
+  }
+
+  async function chooseCity(slug: string | null) {
+    if (!me || me.opt === null) return false
+    const ok = await send(me.opt, slug)
+    if (ok) setSaid(slug ? `העיר נשמרה: ${cityName(slug)}` : 'העיר נמחקה מההצבעה')
+    return ok
+  }
+
+  const voted = me?.opt ?? null
+  const name = cityName(me?.city)
+  const total = results?.total ?? 0
+  const top = results && total ? Math.max(...results.counts) : 0
+  const tone = POLL_TONE[poll.slug] ?? POLL_TONE.beach!
+  const shareUrl = useMemo(() => {
+    const u = new URL(`https://walkonfour.org/polls/${poll.slug}`)
+    if (me?.city) u.searchParams.set('city', me.city)
+    u.searchParams.set('utm_source', 'share')
+    return u.toString()
+  }, [poll.slug, me?.city])
+
+  return (
+    <div className="pl" style={{ '--tone': tone.bg, '--deep': tone.deep } as CSSProperties}>
+      <p className="kv-sr-only" role="status">{said}</p>
+
+      <section className={`pl-hero${phase === 'results' ? ' pl-done' : ''}`}>
+        <PollScene slug={poll.slug} happy={fresh && phase === 'results'} />
+        <div className="pl-card">
+          <p className="pl-live" ref={headRef} tabIndex={-1}>
+            {total > 0 && <span className="pl-lw"><span className="pl-dot" aria-hidden="true" />חי</span>}
+            <span className="pl-count" key={total}>
+              {results ? (total ? votesLabel(total) : 'עוד אין הצבעות, תהיו הראשונים') : offline ? 'מתחבר מחדש' : 'טוען'}
+            </span>
+          </p>
+          <H className="pl-q">{poll.q}</H>
+
+          {phase === 'vote' ? (
+            <>
+              <div className="pl-opts" role="group" aria-label={poll.q}>
+                {poll.options.map((o, i) => (
+                  <button key={o} type="button" className={`pl-opt${voted === i ? ' pl-mine' : ''}${sending === i ? ' pl-sending' : ''}`} aria-busy={sending === i} aria-disabled={sending !== null} onClick={() => vote(i)}>
+                    <span className="pl-ring" aria-hidden="true" />
+                    <span className="pl-ot">{o}</span>
+                    {voted === i && <span className="pl-tag">הבחירה שלכם</span>}
+                  </button>
+                ))}
+              </div>
+              <div className="pl-foot">
+                <span>{voted !== null ? 'התשובה החדשה תחליף את הקודמת.' : name ? <>נספר גם ל<b>{name}</b></> : 'לחיצה אחת וזהו'}</span>
+                <button type="button" className="pl-link" onClick={() => setPhase('results')}>{voted === null ? 'רק לראות תוצאות' : 'ביטול'}</button>
+              </div>
+              <p className="pl-priv">ההצבעה נשמרת בלי שם. <Link href="/privacy">מה כן נשמר?</Link></p>
+            </>
+          ) : (
+            <>
+              <ul className={`pl-opts pl-res${fresh ? ' pl-grow' : ''}`}>
+                {poll.options.map((o, i) => {
+                  const n = results?.counts[i] ?? 0
+                  return (
+                    <li key={o} className={`pl-opt pl-row${voted === i ? ' pl-mine' : ''}`}>
+                      <span className={`pl-bar${n && n === top ? ' pl-top' : ''}`} style={{ transform: `scaleX(${total ? n / total : 0})` }} aria-hidden="true" />
+                      <span className="pl-ot">
+                        {o}
+                        {voted === i && <span className="pl-tag">הבחירה שלכם</span>}
+                      </span>
+                      <span className="pl-num"><b>{results ? `${pct(n, total)}%` : ''}</b>{n > 0 && <span>{votesLabel(n)}</span>}</span>
+                    </li>
+                  )
+                })}
+              </ul>
+              <div className="pl-foot">
+                <span>דעת המשתתפים, לא מדגם מייצג.</span>
+                <button type="button" className={voted === null ? 'pl-go pl-go-s' : 'pl-link'} aria-label={voted === null ? undefined : 'לשנות תשובה'} onClick={() => setPhase('vote')}>{voted === null ? 'להצביע' : 'לשנות'}</button>
+              </div>
+            </>
+          )}
+
+          {problem && (
+            <p className="pl-err" role="alert">
+              {problem === 'rate' ? 'היו הרבה הצבעות מהרשת שלכם בדקה האחרונה. נסו שוב בעוד דקה.' : 'זה לא נשמר. בדקו את החיבור ונסו שוב.'}
+            </p>
+          )}
+        </div>
+      </section>
+
+      {phase === 'results' && (
+        <div className="pl-below">
+          <div className="pl-col">
+            {voted !== null && <PollDuel poll={poll} results={results} city={me?.city ?? null} onCity={chooseCity} />}
+            {voted !== null && (
+              <ShareResult
+                text={name ? `${poll.q} אנחנו מצביעים מ${name}, תעזרו לנו מול כל הארץ:` : poll.shareText}
+                url={shareUrl}
+                label={name ? `מכירים עוד אנשים מ${name}?` : 'מי יענה אחרת מכם?'}
+              />
+            )}
+          </div>
+          <div className="pl-talk">
+            {me && <PollComments poll={poll} me={me} remember={remember} onVote={() => setPhase('vote')} />}
+          </div>
+          <section className="pl-group" aria-labelledby="pl-group-h">
+            <h2 id="pl-group-h">הוויכוח ממשיך בקבוצה</h2>
+            <p>קבוצת הפייסבוק של קהילה על ארבע פתוחה לכל מי שיש לו כלב, או דעה על כלבים.</p>
+            <GroupLink src={`poll-${poll.slug}`} className="pl-fb">להצטרף לקבוצת הפייסבוק</GroupLink>
+          </section>
+        </div>
+      )}
+    </div>
+  )
+}

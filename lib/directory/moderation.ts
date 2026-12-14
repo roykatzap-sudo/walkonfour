@@ -5,7 +5,7 @@
    ================================================================ */
 
 /** נירמול לצורך התאמה: אותיות קטנות, ניקוד החוצה, סימני פיסוק לרווחים */
-function normalize(s: string): string {
+export function normalize(s: string): string {
   return s
     .toLowerCase()
     .replace(/[\u0591-\u05C7]/g, '') // ניקוד וטעמים
@@ -60,7 +60,7 @@ const PROFANITY_SET = new Set(PROFANITY_WORDS)
 /** מילים לגיטימיות שקילוף תחילית שלהן מייצר קללה בטעות ("אוכל מזין", "הזין פרטים") */
 const PROFANITY_STRIP_EXCLUDE = new Set(['מזין', 'הזין'])
 
-function hasProfanity(normalized: string): boolean {
+export function hasProfanity(normalized: string): boolean {
   for (const w of normalized.split(' ')) {
     if (PROFANITY_STRIP_EXCLUDE.has(w)) continue
     if (stripVariants(w).some((v) => PROFANITY_SET.has(v))) return true
@@ -68,7 +68,7 @@ function hasProfanity(normalized: string): boolean {
   return PROFANITY_PHRASES.some((p) => normalized.includes(p))
 }
 
-function hasSpam(normalized: string): boolean {
+export function hasSpam(normalized: string): boolean {
   return SPAM_MARKERS.some((m) => normalized.includes(m))
 }
 

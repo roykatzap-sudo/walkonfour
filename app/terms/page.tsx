@@ -90,6 +90,12 @@ const SECTIONS: Section[] = [
     ],
   },
   {
+    h: '8ב. סקרים ותגובות',
+    body: [
+      'הסקרים משקפים את דעת המשתתפים בלבד ואינם מחקר או מדגם מייצג. האחריות לתוכן התגובה היא של מי שכתב אותה. אין לפרסם פרטים אישיים, שמות של אנשים, פרסומות, דברי הסתה או תוכן פוגעני. המפעיל רשאי להסתיר או למחוק תגובות, ותגובה שדווחה עשויה להיות מוסתרת עד לבדיקה.',
+    ],
+  },
+  {
     h: '9. שימושים אסורים',
     body: [
       'המשתמש מתחייב שלא יעשה, ולא יאפשר לאחר לעשות, אחת מאלה:',
@@ -213,7 +219,7 @@ export default function TermsPage() {
       ))}
 
       <p className="muted" style={{ fontSize: 13, borderTop: '1px solid #ece4d4', paddingTop: 18, marginTop: 8 }}>
-        עודכן לאחרונה: ספטמבר 2026 · <Link href="/privacy" className="link">למדיניות הפרטיות</Link> ·{' '}
+        עודכן לאחרונה: דצמבר 2026 · <Link href="/privacy" className="link">למדיניות הפרטיות</Link> ·{' '}
         <Link href="/contact" className="link">צרו קשר</Link>
       </p>
     </main>

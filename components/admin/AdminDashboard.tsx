@@ -10,12 +10,14 @@ import { AdminGroupClicks } from './AdminGroupClicks'
 import { AdminPostVisits } from './AdminPostVisits'
 import { AdminParkFeatures } from './AdminParkFeatures'
 import { AdminGuideFeedback } from './AdminGuideFeedback'
+import { AdminPollComments } from './AdminPollComments'
 
 const TABS = [
   { key: 'waitlist', label: 'רשימת המתנה', icon: '📋' },
   { key: 'suggestions', label: 'הצעות', icon: '💡' },
   { key: 'park-reports', label: 'דיווחי גינות', icon: '🌳' },
   { key: 'directory', label: 'מדריך עסקים', icon: '🏪' },
+  { key: 'poll-comments', label: 'תגובות בסקרים', icon: '💬' },
   { key: 'post-visits', label: 'כניסות מפוסטים', icon: '📣' },
   { key: 'group-clicks', label: 'הקלקות לקבוצה', icon: '👥' },
   { key: 'park-features', label: 'מה יש בגינה', icon: '🌳' },
@@ -25,6 +27,8 @@ const TABS = [
 export function AdminDashboard() {
   const [tab, setTab] = useState('waitlist')
   const [dirPending, setDirPending] = useState(0)
+  const [pollPending, setPollPending] = useState(0)
+  const pending: Record<string, number> = { directory: dirPending, 'poll-comments': pollPending }
 
   return (
     <AdminGate>
@@ -54,7 +58,7 @@ export function AdminDashboard() {
             }}
           >
             {t.icon} {t.label}
-            {t.key === 'directory' && dirPending > 0 && (
+            {(pending[t.key] ?? 0) > 0 && (
               <span style={{
                 marginInlineStart: 6,
                 fontSize: 12,
@@ -65,7 +69,7 @@ export function AdminDashboard() {
                 padding: '1px 8px',
                 verticalAlign: 'middle',
               }}>
-                {dirPending}
+                {pending[t.key]}
               </span>
             )}
           </button>
@@ -76,6 +80,7 @@ export function AdminDashboard() {
       <div style={{ display: tab === 'suggestions' ? 'block' : 'none' }}><AdminSuggestions /></div>
       <div style={{ display: tab === 'park-reports' ? 'block' : 'none' }}><AdminParkReports /></div>
       <div style={{ display: tab === 'directory' ? 'block' : 'none' }}><AdminDirectory onPendingCount={setDirPending} /></div>
+      <div style={{ display: tab === 'poll-comments' ? 'block' : 'none' }}><AdminPollComments onPendingCount={setPollPending} /></div>
       {tab === 'post-visits' && <AdminPostVisits />}
       {tab === 'group-clicks' && <AdminGroupClicks />}
       {tab === 'park-features' && <AdminParkFeatures />}

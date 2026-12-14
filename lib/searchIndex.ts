@@ -11,6 +11,7 @@ import { hasArticle } from './articles'
 import { allCityHubs } from './cityHubs'
 import { lawSpokes } from './lawSpokes'
 import { glossary } from './glossary'
+import { polls } from './polls'
 
 export type SearchKind = 'מדריך' | 'גזע' | 'עיר' | 'חוק' | 'כלי' | 'מושג' | 'עמוד'
 
@@ -34,6 +35,7 @@ const PAGES: SearchEntry[] = [
   { t: 'מודעת כלב אבד', d: 'מודעה להדפסה ותמונה לשיתוף, מוכנה בדקה.', u: '/tools/lost-dog-poster', k: 'כלי', x: 'נמצא כלב אבוד פוסטר' },
   { t: 'תעודת זהות לכלב', d: 'כרטיס עם תמונה, מספר שבב וטלפון של הווטרינר.', u: '/tools/dog-id-card', k: 'כלי', x: 'כרטיס שבב פרטים' },
   { t: 'חידון: כמה אתם מכירים את חוקי הכלבים?', d: 'עשר שאלות קצרות על רצועה, רישיון, שבב ותחבורה ציבורית.', u: '/quiz', k: 'כלי', x: 'מבחן חוק שאלות' },
+  { t: 'השאלה של היום: סקרים על כלבים', d: 'מצביעים בלחיצה אחת ורואים את התוצאות בזמן אמת.', u: '/polls', k: 'עמוד', x: 'סקר הצבעה דעה' },
   { t: 'צ\'קליסטים להדפסה', d: 'תיק חירום לכלב, ושבוע ראשון עם גור.', u: '/checklists', k: 'כלי', x: 'רשימה תיק חירום גור ציוד' },
   { t: 'מילון לבעלי כלבים', d: 'הגדרות קצרות: שבב, רישיון, משושה, עיקור ועוד.', u: '/glossary', k: 'עמוד', x: 'מושגים הגדרות מה זה' },
   { t: 'מדריכי ערים', d: 'גינות כלבים, וטרינרים ומסלולים בכל עיר.', u: '/cities', k: 'עמוד', x: 'עיר גינות' },
@@ -82,6 +84,9 @@ export function buildSearchIndex(): SearchEntry[] {
   }
   for (const l of lawSpokes) {
     out.push({ t: l.title, d: l.description.slice(0, 120), u: `/laws/${l.slug}`, k: 'חוק' })
+  }
+  for (const p of polls) {
+    out.push({ t: p.q, d: 'סקר: מצביעים ורואים מה ענו כולם.', u: `/polls/${p.slug}`, k: 'עמוד', x: 'סקר הצבעה' })
   }
   for (const g of glossary) {
     out.push({ t: g.term, d: g.def.slice(0, 120), u: `/glossary#${g.id}`, k: 'מושג', x: (g.also ?? []).join(' ') })

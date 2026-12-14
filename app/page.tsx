@@ -10,6 +10,7 @@ import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
+import { PollTeaser } from '@/components/home/PollTeaser'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedImg } from '@/lib/breeds'
@@ -190,6 +191,8 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      <PollTeaser />
 
       {/* סרטון תדמית */}
       <script

@@ -21,7 +21,7 @@ import { cityThreadUrl, citySlugFromPath } from '@/lib/cityThreads'
 const RESHOW_MS = 3 * 60_000
 const QUIET_AFTER_CLICK_MS = 7 * 24 * 60 * 60_000
 
-const HIDE_ON = ['/emergency', '/tools/', '/search', '/quiz', '/near-me', '/admin', '/facebook', '/welcome', '/community', '/unsubscribe', '/privacy', '/terms', '/post-kit']
+const HIDE_ON = ['/emergency', '/tools/', '/search', '/quiz', '/polls', '/near-me', '/admin', '/facebook', '/welcome', '/community', '/unsubscribe', '/privacy', '/terms', '/post-kit']
 
 function copyFor(path: string): { title: string; sub: string } {
   if (path.startsWith('/city/')) {
