@@ -10,6 +10,8 @@ export const EMERGENCY_CASES: { q: string; slug: string }[] = [
   { q: 'הכלב משלשל. מתי זה חירום?', slug: 'dog-diarrhea' },
   { q: 'הכלב לא אוכל. מתי זה חירום?', slug: 'dog-not-eating' },
   { q: 'חשד למכת חום. מה עושים?', slug: 'summer-heat' },
+  { q: 'הכלב נושם מהר במנוחה. מתי זה חירום?', slug: 'dog-fast-breathing' },
+  { q: 'הכלב משתעל או נחנק. מתי זה חירום?', slug: 'dog-coughing' },
   { q: 'אזעקה, והכלב בפאניקה. מה עושים?', slug: 'dog-sirens-safe-room' },
   { q: 'מצאתי קרצייה על הכלב. מה עושים?', slug: 'dog-ticks-ehrlichiosis' },
   { q: 'פציעה או תאונה. מה עושים בדקות הראשונות?', slug: 'dog-first-aid' },

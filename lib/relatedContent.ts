@@ -71,12 +71,14 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-training-cost': [
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'אילוף בפנסיון מתומחר אחרת, 80-300 ש"ח ללילה' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'חלופה יומיומית זולה יותר, 30-75 ש"ח לחצי שעה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך סדרת אילוף נראית בתקציב השנתי' },
     { href: '/guides/german-shepherd-price', label: 'כמה עולה רועה גרמני', reason: 'גזע שהאילוף בו הוא חלק מהעלות האמיתית' },
   ],
   'dog-boarding-cost': [
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 60-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה חופשה אחת מזיזה את התקציב השנתי' },
@@ -100,6 +102,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'vaccinations-2026': [
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הביקור עצמו מתומחר בנפרד, 160-430 ש"ח' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב נעשה באותו ביקור, 86-160 ש"ח' },
@@ -125,6 +128,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
 
   /* ── שמונת מדריכי העלויות החדשים ── */
   'vet-visit-cost': [
+    { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'החיסונים שנעשים בביקור השגרתי' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הניתוח הנפוץ ביותר, 500-2,500 ש"ח' },
@@ -141,12 +145,15 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'הוצאות הפתיחה של כלב חדש' },
   ],
   'dog-grooming-cost': [
+    { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'טיפוח קבוע בתוך התקציב החודשי' },
     { href: '/guides/pomeranian-price', label: 'כמה עולה פומרניאן', reason: 'פרווה כפולה שמחייבת מספרה קבועה' },
     { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'גזע ארוך פרווה עם עלות טיפוח גבוהה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בעיות עור וכפות מגיעות לקליניקה' },
+    { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
   ],
   'dog-dental-cost': [
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הבדיקה שמזהה אבנית, 160-430 ש"ח' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'סעיף שנחשב טיפול מונע ולרוב לא מכוסה' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'סוג המזון משפיע ישירות על קצב האבנית' },
@@ -182,6 +189,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
 
   /* ── מדריכים מקושרים היטב שמזרימים סמכות אל אשכול העלויות ── */
   'puppy-first-week': [
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב שכדאי לבנות עוד לפני שהגור מגיע' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'לוח החיסונים של השבועות הראשונים' },
@@ -190,12 +198,15 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ההוצאה הגדולה של השנה הראשונה' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
   ],
   'house-training': [
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה עוד מחכה לכם בתקציב השנה הראשונה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'מתי שווה מאלף, 250-500 ש"ח לשיעור' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'יציאות באמצע היום, 30-75 ש"ח לחצי שעה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מתי בעיית ניקיון היא בעצם רפואית' },
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
   ],
   'leash-pulling': [
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'מחירון שיעורים פרטיים וקורסים קבוצתיים' },
@@ -237,13 +248,16 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
   ],
   'park-worm': [
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/dog-parks', label: 'גינות כלבים לפי עיר', reason: 'איפה יש גינה ליד הבית' },
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
   ],
   'dog-diarrhea': [
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
@@ -261,6 +275,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
   ],
   'dog-not-eating': [
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
@@ -269,6 +284,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
   ],
   'dog-lifespan': [
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
     { href: '/dog-age', label: 'מחשבון גיל כלב', reason: 'גיל הכלב בשנות אדם, לפי גודל' },
     { href: '/breeds', label: 'כל הגזעים', reason: 'אופי, בריאות והתאמה, גזע אחרי גזע' },
     { href: '/food-calculator', label: 'כמה אוכל הכלב צריך', reason: 'כמות יומית לפי משקל וגיל' },
@@ -292,6 +308,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
   ],
   'summer-heat': [
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
     { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'צל ומחסה: מה התקנות דורשות' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/perfect-hike', label: 'טיול טוב עם הכלב', reason: 'מה לוקחים ואיך מתכננים' },
@@ -306,6 +323,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד או בעיה רפואית' },
   ],
   'co-sleeping': [
+    { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב נלחץ לבד' },
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
@@ -318,12 +336,15 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
   ],
   'why-dog-licks': [
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד או בעיה רפואית' },
     { href: '/guides/why-dog-eats-grass', label: 'למה כלבים אוכלים דשא', reason: 'מתי זה רגיל ומתי לבדוק' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב נלחץ לבד' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
   ],
   'dog-vomit-what-to-do': [
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
@@ -355,12 +376,14 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
   ],
   'why-dog-eats-grass': [
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/guides/choosing-food', label: 'איך בוחרים אוכל לכלב', reason: 'מה לבדוק על השק' },
     { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
   ],
   'lost-dog-first-24-hours': [
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
@@ -381,6 +404,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-national-parks-israel', label: 'כלבים בשמורות ובגנים לאומיים', reason: 'איפה מותר להיכנס עם כלב' },
   ],
   'dog-ticks-ehrlichiosis': [
+    { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/perfect-hike', label: 'טיול טוב עם הכלב', reason: 'מה לוקחים ואיך מתכננים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
@@ -389,6 +413,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'rabies-israel-2026': [
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/rabies-map', label: 'מפת הכלבת לפי יישוב', reason: 'אילו אירועים נרשמו עד 20 ק"מ מהבית' },
     { href: '/laws/dog-bite', label: 'כלב נשך: מה עושים', reason: 'לנפגע ולבעל הכלב, שלב אחר שלב' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
@@ -403,18 +428,22 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-beaches-israel', label: 'חופים לכלבים', reason: 'איפה מותר ומה הכללים' },
   ],
   'why-dog-shakes': [
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומה חייב להיות לכלב בחצר' },
     { href: '/guides/thunder-fear', label: 'פחד מרעמים', reason: 'מה עוזר לכלב בסערה' },
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
   ],
   'thunder-fear': [
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
     { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומה חייב להיות לכלב בחצר' },
     { href: '/guides/fireworks-and-thunder', label: 'כלב שמפחד מזיקוקים ורעמים', reason: 'איך מכינים את הבית' },
     { href: '/guides/dog-sirens-safe-room', label: 'כלב באזעקה ובממ"ד', reason: 'איך מתרגלים כניסה רגועה' },
     { href: '/guides/lost-dog-first-24-hours', label: 'כלב אבד', reason: 'מה עושים ב-24 השעות הראשונות' },
   ],
   'dog-first-aid': [
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
     { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
@@ -424,6 +453,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-adoption-israel': [
+    { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/laws/dangerous-breeds', label: 'גזעים מסוכנים: הרשימה בחוק', reason: 'לבדוק לפני שמאמצים כלב מהגזעים האלה' },
     { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה לסגור עם בעל הדירה לפני האימוץ' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'מה עושים כשהכלב מגיע הביתה' },
@@ -432,6 +462,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב החדש נלחץ כשאתם יוצאים' },
   ],
   'separation-anxiety': [
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'שובר את היום הארוך לבד, 30-75 ש"ח' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'ליווי מקצועי לחרדת נטישה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה כשנוסעים, 80-300 ש"ח ללילה' },
@@ -470,6 +501,60 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'שבב תקני נדרש לתעודה הווטרינרית' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'הבדיקה שלפני הנפקת התעודה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'החלופה אם מחליטים לא להטיס' },
+  ],
+
+  /* ── מדריכי יום-יום, דצמבר 2026 ── */
+  'dogs-that-dont-shed': [
+    { href: '/match', label: 'איזה כלב מתאים לי', reason: 'שאלון קצר, כולל שיער בבית' },
+    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'מחירים לפי גודל ופרווה' },
+    { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
+    { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איך בוחרים, ומה שואלים' },
+    { href: '/breeds', label: 'כל הגזעים', reason: 'אופי, בריאות והתאמה, גזע אחרי גזע' },
+  ],
+  'puppy-biting': [
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה עושים מהיום הראשון' },
+    { href: '/guides/house-training', label: 'חינוך גור לצרכים', reason: 'צעד אחר צעד' },
+    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'קורס, שיעור פרטי ומה כדאי' },
+    { href: '/guides/rabies-israel-2026', label: 'נשיכה וחשש לכלבת', reason: 'מה עושים, ולמי מתקשרים' },
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
+  ],
+  'dog-coughing': [
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-fast-breathing', label: 'כלב נושם מהר במנוחה', reason: 'כמה נשימות בדקה זה תקין, ואיך סופרים' },
+    { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
+    { href: '/guides/park-worm', label: 'תולעת הפארק', reason: 'סימנים, מניעה ומה המחקרים מצאו' },
+    { href: '/guides/vaccinations-2026', label: 'חיסונים לכלבים', reason: 'לוח לפי גיל' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+  ],
+  'dog-itching': [
+    { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
+    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'מחירים לפי גודל ופרווה' },
+    { href: '/guides/why-dog-licks', label: 'למה כלבים מלקקים', reason: 'מתי זה הרגל ומתי זה סימן' },
+    { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+  ],
+  'dog-fast-breathing': [
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/summer-heat', label: 'מכת חום בכלבים', reason: 'איך מזהים, ואיך מקררים נכון' },
+    { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
+    { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד, כאב או מחלה' },
+    { href: '/guides/thunder-fear', label: 'כלב שמפחד מרעמים', reason: 'איך מרגיעים, ומתי צריך עזרה' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+  ],
+  'dog-eats-poop': [
+    { href: '/guides/park-worm', label: 'תולעת הפארק', reason: 'סימנים, מניעה ומה המחקרים מצאו' },
+    { href: '/guides/why-dog-eats-grass', label: 'למה כלבים אוכלים דשא', reason: 'מה נבדק, ומתי לדאוג' },
+    { href: '/guides/house-training', label: 'חינוך גור לצרכים', reason: 'צעד אחר צעד' },
+    { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
+    { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
+  ],
+  'why-dogs-do-that': [
+    { href: '/guides/why-dog-licks', label: 'למה כלבים מלקקים', reason: 'מתי זה הרגל ומתי זה סימן' },
+    { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד, כאב או מחלה' },
+    { href: '/guides/why-dog-eats-grass', label: 'למה כלבים אוכלים דשא', reason: 'מה נבדק, ומתי לדאוג' },
+    { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'איך מזהים, ומה עושים' },
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
+    { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
   ],
 }
 

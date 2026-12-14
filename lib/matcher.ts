@@ -1,4 +1,5 @@
 import { breeds, type Breed, type BreedSize } from '@/lib/breeds'
+import { LOW_SHEDDING_SLUGS } from '@/lib/shedding'
 
 /**
  * "מתאם הגזע" - מנוע התאמה פשוט ושקוף בין תשובות המשתמש לגזעים.
@@ -95,11 +96,11 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'shedding',
-    title: 'רגישות לשיער?',
-    subtitle: 'יש גזעים שכמעט אינם נושרים - נוחים לרגישים ולאלרגיים.',
+    title: 'כמה מפריע לכם שיער בבית?',
+    subtitle: 'יש גזעים שכמעט אינם נושרים. זה פחות ניקיון, אבל לא פתרון לאלרגיה.',
     icon: '🧶',
     options: [
-      { value: 'sensitive', label: 'מאוד רגיש', hint: 'עדיף גזע שכמעט לא נושר' },
+      { value: 'sensitive', label: 'מפריע מאוד', hint: 'עדיף גזע שכמעט לא נושר' },
       { value: 'okay', label: 'לא מפריע לי', hint: 'שיער זה חלק מהחבילה' },
       { value: 'dont-care', label: 'לגמרי בסדר', hint: 'אין שום בעיה עם פרווה' },
     ],
@@ -158,14 +159,8 @@ export const EASY_FOR_BEGINNERS: readonly string[] = [
   'shih-tzu', 'maltese', 'mixed', 'pug', 'corgi',
 ] as const
 
-/** גזעים שכמעט אינם נושרים - מתאימים לרגישים לשיער. */
-const LOW_SHEDDING = new Set([
-  'poodle',
-  'maltese',
-  'shih-tzu',
-  'yorkshire',
-  'french-bulldog',
-])
+/** גזעים שכמעט אינם נושרים. המקור: lib/shedding.ts. */
+const LOW_SHEDDING = new Set<string>(LOW_SHEDDING_SLUGS)
 
 /** גזעים שסובלים בחום הישראלי - פרווה כבדה/כפולה או אף שטוח (ברכיצפלי). */
 export const HEAT_SENSITIVE_LIST: readonly string[] = [
