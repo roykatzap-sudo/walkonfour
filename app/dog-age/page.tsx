@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { DogAgeCalculator } from '@/components/tools/DogAgeCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
@@ -47,6 +48,11 @@ export default function DogAgePage() {
       </div>
 
       <DogAgeCalculator />
+
+      <p style={{ margin: '26px 0 0', fontSize: 17, lineHeight: 1.8 }}>
+        רוצים לדעת כמה שנים חי הגזע שלכם, וכמה שנים נשארות בממוצע לכלב בן 10?{' '}
+        <Link href="/guides/dog-lifespan" className="link" style={{ fontWeight: 800 }}>כמה זמן כלבים חיים, לפי גזע</Link>
+      </p>
     </main>
   )
 }

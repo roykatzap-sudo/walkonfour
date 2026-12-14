@@ -47,6 +47,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ההוצאה השוטפת הכי בלתי צפויה, 160-430 ש"ח' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'הוצאה חד-פעמית בשנה הראשונה, 500-2,500 ש"ח' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'אגרה שנתית חובה, כ-44 ש"ח לכלב מעוקר' },
+    { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-food-prices': [
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התמונה המלאה, 600-1,200 ש"ח לחודש' },
@@ -60,12 +61,14 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני ניתוח וביקורת אחריו, 160-430 ש"ח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה הניתוח נכנס בתקציב השנה הראשונה' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'לרוב תנאי לסבסוד העירוני, 86-160 ש"ח' },
+    { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
   ],
   'dog-insurance': [
     { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש שבגללו קונים פוליסה, 4,000-15,000 ש"ח' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'מה משלמים גם עם ביטוח, 160-430 ש"ח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'הפרמיה בתוך התקציב החודשי הכולל' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'אחד הסעיפים שכמעט תמיד לא מכוסים' },
+    { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-training-cost': [
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'אילוף בפנסיון מתומחר אחרת, 80-300 ש"ח ללילה' },
@@ -93,6 +96,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'חיסון כלבת בתוקף נדרש לרישיון' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'האגרה בתוך התמונה התקציבית המלאה' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
+    { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
+    { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'vaccinations-2026': [
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
@@ -101,6 +106,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'חיסון כלבת הוא תנאי לרישיון תקף' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'שתי ההוצאות הגדולות של השנה הראשונה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך פורסים את עלות השנה הראשונה' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'labrador-price': [
     { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'ההשוואה הכי נפוצה, 3,500-9,000 ש"ח לגור' },
@@ -125,6 +131,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'נעשה בהרדמה, 500-1,100 ש"ח' },
     { href: '/guides/dog-surgery-cost', label: 'כמה עולה ניתוח לכלב', reason: 'התרחיש היקר, 4,000-15,000 ש"ח' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 70-280 ש"ח לחודש' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'dog-microchip-cost': [
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'השבב הוא תנאי לרישוי, כ-44 ש"ח למעוקר' },
@@ -143,12 +151,14 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'סעיף שנחשב טיפול מונע ולרוב לא מכוסה' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'סוג המזון משפיע ישירות על קצב האבנית' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך פורסים הוצאה שחוזרת כל שנה-שנתיים' },
+    { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-surgery-cost': [
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'ההבדל בין 70-280 ש"ח לחודש לחשבון של אלפים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור החירום שלפני הניתוח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'למה כדאי קרן חירום בתוך התקציב' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'הרדמה מלאה גם כאן, 500-1,100 ש"ח' },
+    { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'german-shepherd-price': [
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'בגזע עבודה זו לא הוצאה אופציונלית' },
@@ -179,6 +189,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'האגרה השנתית וההנחה לכלב מעוקר' },
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ההוצאה הגדולה של השנה הראשונה' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים ומה החוק מחייב' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'house-training': [
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה עוד מחכה לכם בתקציב השנה הראשונה' },
@@ -198,6 +209,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה האוכל יושב בתקציב הכולל' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מה שהכלב אוכל משפיע על השיניים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני מעבר למזון רפואי' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-barking-neighbors-law': [
     { href: '/laws/dog-in-building', label: 'כלב בבית משותף', reason: 'מה ועד הבית יכול לאסור ומה לא' },
@@ -214,6 +227,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/choosing-food', label: 'איך בוחרים אוכל לכלב', reason: 'מה לבדוק על השק' },
     { href: '/guides/dogs-eat-bananas', label: 'מותר לכלב לאכול בננה?', reason: 'כמה ומתי לא' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-ate-grapes': [
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
@@ -236,6 +250,38 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה נותנים, כל כמה זמן וכמה זה עולה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+  ],
+  'dog-in-heat': [
+    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'מחירים לפי גודל, וסבסוד של העירייה' },
+    { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: '44 ש"ח לכלב מעוקר, 404 לכלב שלא' },
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+  ],
+  'dog-not-eating': [
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
+    { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
+    { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
+    { href: '/guides/dog-ticks-ehrlichiosis', label: 'קרציות ומחלות שהן מעבירות', reason: 'איך מזהים ואיך מונעים' },
+    { href: '/guides/dog-in-heat', label: 'כלבה מיוחמת: כמה זמן זה נמשך', reason: 'הימים הפוריים, הריון ומתי מעקרים' },
+  ],
+  'dog-lifespan': [
+    { href: '/dog-age', label: 'מחשבון גיל כלב', reason: 'גיל הכלב בשנות אדם, לפי גודל' },
+    { href: '/breeds', label: 'כל הגזעים', reason: 'אופי, בריאות והתאמה, גזע אחרי גזע' },
+    { href: '/food-calculator', label: 'כמה אוכל הכלב צריך', reason: 'כמות יומית לפי משקל וגיל' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מחירים, ומתי צריך' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
+  ],
+  'dog-died-what-to-do': [
+    { href: '/laws/dog-license', label: 'רישיון לכלב', reason: 'מה מדווחים לווטרינר העירוני ומתי' },
+    { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
   ],
   'dog-winter-israel': [
     { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'מחסה, צל ו-16 מ"ר: מה התקנות דורשות' },
@@ -251,6 +297,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/perfect-hike', label: 'טיול טוב עם הכלב', reason: 'מה לוקחים ואיך מתכננים' },
     { href: '/guides/dog-beaches-israel', label: 'חופים לכלבים', reason: 'איפה מותר ומה הכללים' },
     { href: '/guides/dog-first-aid', label: 'עזרה ראשונה לכלב', reason: 'מה עושים עד שמגיעים לווטרינר' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'fireworks-and-thunder': [
     { href: '/guides/thunder-fear', label: 'פחד מרעמים', reason: 'מה עוזר לכלב בסערה' },
@@ -283,6 +330,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-ate-chocolate', label: 'הכלב אכל שוקולד', reason: 'מה עושים ומתי זה מסוכן' },
     { href: '/guides/why-dog-eats-grass', label: 'למה כלבים אוכלים דשא', reason: 'מתי זה רגיל ומתי לבדוק' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-ate-chocolate': [
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
@@ -338,6 +386,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'rabies-israel-2026': [
     { href: '/rabies-map', label: 'מפת הכלבת לפי יישוב', reason: 'אילו אירועים נרשמו עד 20 ק"מ מהבית' },
@@ -372,6 +421,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-vomit-what-to-do', label: 'כלב מקיא', reason: 'מתי זה עובר לבד ומתי נוסעים' },
     { href: '/guides/dog-snake-bite-viper', label: 'כלב הוכש על ידי צפע', reason: 'מה עושים ומה אסור לעשות' },
     { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומה חייב להיות לכלב בחצר' },
+    { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-adoption-israel': [
     { href: '/laws/dangerous-breeds', label: 'גזעים מסוכנים: הרשימה בחוק', reason: 'לבדוק לפני שמאמצים כלב מהגזעים האלה' },
@@ -753,6 +803,7 @@ export const getBreedsForGuide = (slug: string): RelatedItem[] => {
 
 export const getGuidesForBreed = (slug: string): RelatedItem[] => [
   ...(breedToGuides[slug] ?? breedDefaultGuides),
+  { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה של יותר מ-60 גזעים ממחקר אחד' },
   matchGeneric,
 ]
 

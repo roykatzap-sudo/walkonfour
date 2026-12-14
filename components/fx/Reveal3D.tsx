@@ -33,7 +33,8 @@ export function Reveal3D({ children, delay, className = '', as = 'div', ...rest 
           obs.disconnect()
         }
       },
-      { threshold: 0.12 }
+      // לא אחוז מהגובה: בקטע ארוך (טבלה של 64 שורות) האחוז לא מושג במסך נמוך, והתוכן נשאר מוסתר
+      { threshold: 0, rootMargin: '0px 0px -60px 0px' }
     )
     obs.observe(el)
     return () => obs.disconnect()

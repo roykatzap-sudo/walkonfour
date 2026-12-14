@@ -61,7 +61,7 @@ export function useSignatureMotion(): void {
       },
       // מרווח שלילי קטן מלמטה: החשיפה מתחילה מעט לפני שהאלמנט ממש נכנס,
       // כך שהתנועה מרגישה מכוונת ולא "מאחרת".
-      { threshold: 0.12, rootMargin: '0px 0px -8% 0px' }
+      { threshold: 0, rootMargin: '0px 0px -8% 0px' }
     )
 
     const observeAll = () => collect().forEach((el) => io.observe(el))

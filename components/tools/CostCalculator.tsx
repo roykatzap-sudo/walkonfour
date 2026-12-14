@@ -274,7 +274,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           {/* ===== כמה שנים ===== */}
           <fieldset className="cc-field">
             <legend className="cc-legend">לכמה שנים לחשב?</legend>
-            <p className="cc-sub">תוחלת החיים הממוצעת היא 12-15 שנים. בחרו טווח להערכת העלות הכוללת.</p>
+            <p className="cc-sub">מחצית מהכלבים חיים יותר מ-12.5 שנים. בחרו טווח להערכת העלות הכוללת.</p>
             <div className="cc-years">
               <input
                 type="range"

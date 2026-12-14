@@ -2,7 +2,7 @@ import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { guides, getGuide, guideImg } from '@/lib/guides'
+import { guides, getGuide, guideImg, type GuideTable } from '@/lib/guides'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { GroupLink } from '@/components/shared/GroupLink'
@@ -22,7 +22,7 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 const EMERGENCY_SLUGS = new Set([
   'lost-dog-first-24-hours', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
   'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
-  'dog-ate-grapes', 'dog-diarrhea',
+  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating',
 ])
 
 export function generateStaticParams() {
@@ -37,6 +37,37 @@ function renderBold(text: string) {
     if (link) return <Link key={i} href={link[2]!} className="link">{link[1]}</Link>
     return part
   })
+}
+
+/** טבלה במדריך: בטלפון כל שורה מוצגת ככרטיס. */
+function GuideTableView({ table }: { table: GuideTable }) {
+  return (
+    <figure style={{ margin: '0 0 34px' }}>
+      <figcaption style={{ fontSize: 20, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>{table.caption}</figcaption>
+      <div className="guide-table-wrap">
+        {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
+        <table className={table.compact ? 'guide-table guide-table-c' : 'guide-table'} role="table">
+          <thead role="rowgroup">
+            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{h}</th>)}</tr>
+          </thead>
+          <tbody role="rowgroup">
+            {table.rows.map((row, r) => (
+              <tr key={r} role="row">
+                {row.map((c, k) =>
+                  k === 0 ? (
+                    <th key={k} scope="row" role="rowheader">{c}</th>
+                  ) : (
+                    <td key={k} role="cell" data-label={table.head[k]}>{c}</td>
+                  ),
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {table.note && <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: '8px 0 0' }}>{table.note}</p>}
+    </figure>
+  )
 }
 
 /** תאריך ISO -> "יוני 2026". התאריך הגלוי חייב להתאים לתאריך שבסכמה. */
@@ -142,14 +173,17 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             .guide-table tbody tr:last-child th, .guide-table tbody tr:last-child td { border-bottom: none; }
             @media (max-width: 600px) {
               .guide-table { min-width: 0; }
-              .guide-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-              .guide-table tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(201,154,91,.25); }
-              .guide-table tbody tr:last-child { border-bottom: none; }
-              .guide-table th, .guide-table td { display: block; border-bottom: none; padding: 3px 16px; }
-              .guide-table tbody th { white-space: normal; font-size: 16.5px; padding-bottom: 6px; }
-              .guide-table td::before { content: attr(data-label); display: block; font-size: 13.5px; font-weight: 800; color: #8a6431; }
-              .guide-table td:empty { display: none; }
-              .guide-table td + td { margin-top: 6px; }
+              .guide-table:not(.guide-table-c) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+              .guide-table:not(.guide-table-c) tr { display: block; padding: 12px 0; border-bottom: 1px solid rgba(201,154,91,.25); }
+              .guide-table:not(.guide-table-c) tbody tr:last-child { border-bottom: none; }
+              .guide-table:not(.guide-table-c) th, .guide-table:not(.guide-table-c) td { display: block; border-bottom: none; padding: 3px 16px; }
+              .guide-table:not(.guide-table-c) tbody th { white-space: normal; font-size: 16.5px; padding-bottom: 6px; }
+              .guide-table:not(.guide-table-c) td::before { content: attr(data-label); display: block; font-size: 13.5px; font-weight: 800; color: #8a6431; }
+              .guide-table:not(.guide-table-c) td:empty { display: none; }
+              .guide-table:not(.guide-table-c) td + td { margin-top: 6px; }
+              .guide-table-c { font-size: 15px; }
+              .guide-table-c th, .guide-table-c td { padding: 9px 8px; }
+              .guide-table-c tbody th { white-space: normal; }
             }
             @media (prefers-reduced-motion: reduce) { .guide-faq { transition: none; } }
           `,
@@ -203,33 +237,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         {guide.slug === 'what-dogs-can-eat' && <FoodChecker />}
 
         {/* טבלת סיכום - עובדות בשליש הראשון של העמוד, בפורמט שקל לסרוק */}
-        {guide.table && (
-          <figure style={{ margin: '0 0 34px' }}>
-            <figcaption style={{ fontSize: 20, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>{guide.table.caption}</figcaption>
-            <div className="guide-table-wrap">
-              {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
-              <table className="guide-table" role="table">
-                <thead role="rowgroup">
-                  <tr role="row">{guide.table.head.map((h) => <th key={h} scope="col" role="columnheader">{h}</th>)}</tr>
-                </thead>
-                <tbody role="rowgroup">
-                  {guide.table.rows.map((row, r) => (
-                    <tr key={r} role="row">
-                      {row.map((c, k) =>
-                        k === 0 ? (
-                          <th key={k} scope="row" role="rowheader">{c}</th>
-                        ) : (
-                          <td key={k} role="cell" data-label={guide.table!.head[k]}>{c}</td>
-                        ),
-                      )}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {guide.table.note && <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: '8px 0 0' }}>{guide.table.note}</p>}
-          </figure>
-        )}
+        {guide.table && <GuideTableView table={guide.table} />}
 
         {/* SECTIONS */}
         <article>
@@ -247,6 +255,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                     ))}
                   </ul>
                 )}
+                {s.table && <GuideTableView table={s.table} />}
               </div>
               {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך */}
               {i === 0 && guide.communityAsk && (
