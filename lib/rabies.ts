@@ -89,6 +89,11 @@ export async function getRabiesEvents(): Promise<RabiesEvent[]> {
   }
 }
 
+/** האם הנתונים הגיעו עכשיו מהמאגר הרשמי, או מהעותק ששמור באתר (כשהמאגר לא זמין). */
+export function isLiveRabiesData(events: RabiesEvent[]): boolean {
+  return events !== snapshotEvents
+}
+
 /** אותו חישוב מרחק (קו ישר) שמשמש את דפי הערים. */
 export function distKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
   return Math.hypot((aLat - bLat) * 111, (aLng - bLng) * 94)

@@ -6,7 +6,7 @@ import { GroupLink } from '@/components/shared/GroupLink'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/LawParts'
 import { RabiesExplorer, type RabiesPoint } from '@/components/rabies/RabiesExplorer'
-import { getRabiesEvents, isInCity, rabiesStats, yearAgo, RABIES_DATASET_URL, RABIES_PUBLISHED, type RabiesEvent } from '@/lib/rabies'
+import { getRabiesEvents, isInCity, isLiveRabiesData, rabiesStats, yearAgo, RABIES_DATASET_URL, RABIES_PUBLISHED, type RabiesEvent } from '@/lib/rabies'
 import { allCityHubs } from '@/lib/cityHubs'
 
 // המאגר הרשמי נבדק מחדש פעמיים ביום
@@ -226,7 +226,12 @@ export default async function RabiesMapPage() {
           עד {hebrewDate(s.lastDate)} נרשמו {n} אירועי כלבת בבעלי חיים ב-{s.year}, לעומת {s.prevSamePeriod} בתקופה המקבילה ב-{s.year - 1}.{s.recordYear ? ` זה המספר השנתי הגבוה ביותר במאגר, שמתחיל ב-${s.firstYear}.` : ''} {dogs} מהאירועים היו בכלבים ו-{jackals} בתנים.
         </p>
         <p style={{ margin: '12px 0 0', fontSize: 14.5, color: '#5b4d3c', lineHeight: 1.6 }}>
-          מקור: <a href={RABIES_DATASET_URL} target="_blank" rel="noopener noreferrer" className="link">אירועי מחלת הכלבת בישראל, משרד החקלאות וביטחון המזון</a>. האירוע האחרון במאגר: <time dateTime={s.lastDate}>{hebrewDate(s.lastDate)}</time>. העמוד בודק אם המאגר התעדכן פעמיים ביום.
+          מקור: <a href={RABIES_DATASET_URL} target="_blank" rel="noopener noreferrer" className="link">אירועי מחלת הכלבת בישראל, משרד החקלאות וביטחון המזון</a>. האירוע האחרון במאגר: <time dateTime={s.lastDate}>{hebrewDate(s.lastDate)}</time>.{' '}
+          <span data-rabies-source={isLiveRabiesData(events) ? 'live' : 'saved'}>
+            {isLiveRabiesData(events)
+              ? 'העמוד בודק פעמיים ביום אם המאגר התעדכן.'
+              : 'המאגר הרשמי לא היה זמין בבדיקה האחרונה, ולכן מוצג עותק ששמרנו ב-14 בדצמבר 2026.'}
+          </span>
         </p>
       </section>
       </RabiesExplorer>
