@@ -1,5 +1,6 @@
 'use client'
 
+import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef, useState } from 'react'
 import type * as L from 'leaflet'
@@ -86,11 +87,7 @@ export function CommunitiesMap() {
         LRef.current = L
         const map = L.map(mapEl.current, { center: [31.5, 34.9], zoom: 8, zoomControl: false })
         mapRef.current = map
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-          attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-          maxNativeZoom: 16,
-          maxZoom: 19,
-        }).addTo(map)
+        L.tileLayer(OSM_TILES, { attribution: OSM_CREDIT, maxZoom: 19 }).addTo(map)
         L.control.zoom({ position: 'bottomright' }).addTo(map)
 
         communities.forEach((c) => {

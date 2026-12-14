@@ -1,5 +1,6 @@
 'use client'
 
+import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 
@@ -137,9 +138,9 @@ export function RabiesExplorer({ points, since, year, firstYear, siteUrl, childr
             const L = (mod.default ?? mod) as typeof import('leaflet')
             LRef.current = L
             const map = L.map(boxRef.current, { scrollWheelZoom: false, preferCanvas: true }).setView([32.2, 35.1], 8)
-            L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            L.tileLayer(OSM_TILES, {
               maxZoom: 16,
-              attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">תורמי OpenStreetMap</a>',
+              attribution: OSM_CREDIT,
             }).addTo(map)
             layerRef.current = L.layerGroup().addTo(map)
             ringRef.current = L.layerGroup().addTo(map)

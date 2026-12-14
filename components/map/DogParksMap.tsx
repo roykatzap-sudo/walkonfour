@@ -1,5 +1,6 @@
 'use client'
 
+import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
@@ -186,11 +187,7 @@ export function DogParksMap() {
         LRef.current = L
         const map = L.map(mapEl.current, { center: [32.05, 34.85], zoom: 8, zoomControl: false })
         mapRef.current = map
-        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-          attribution: '&copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
-          maxNativeZoom: 16,
-          maxZoom: 19,
-        }).addTo(map)
+        L.tileLayer(OSM_TILES, { attribution: OSM_CREDIT, maxZoom: 19 }).addTo(map)
         L.control.zoom({ position: 'bottomright' }).addTo(map)
 
         // קלאסטרינג: גינות מתקבצות לעיגולים זהובים עם מספרים ב-zoom רחב,

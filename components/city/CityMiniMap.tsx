@@ -1,5 +1,6 @@
 'use client'
 
+import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef, useState } from 'react'
 
@@ -22,9 +23,9 @@ export function CityMiniMap({ points, city }: { points: MapPoint[]; city: string
         if (cancelled || !boxRef.current) return
         const L = (mod.default ?? mod) as typeof import('leaflet')
         map = L.map(boxRef.current, { scrollWheelZoom: false })
-        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        L.tileLayer(OSM_TILES, {
           maxZoom: 18,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">תורמי OpenStreetMap</a>',
+          attribution: OSM_CREDIT,
         }).addTo(map)
         const bounds = L.latLngBounds([])
         for (const p of points) {

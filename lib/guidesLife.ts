@@ -322,7 +322,7 @@ export const lifeGuides: Guide[] = [
       compact: true,
       head: LIFE_HEAD,
       rows: COMMON.map((slug) => lifeRow(BREED_LIFESPAN[slug]!)).sort((a, b) => Number(b[1]) - Number(a[1])),
-      note: `חציון: מחצית מהכלבים חיו יותר ומחצית פחות. המקור: McMillan ואחרים, 2024, טבלה S3. הכלבים חיו בבריטניה. ${lifespanRows().length - 1} גזעים וכלבים מעורבים בטבלה המלאה בהמשך.`,
+      note: `חציון: מחצית מהכלבים חיו יותר ומחצית פחות. המקור: McMillan ואחרים, 2024, טבלה S3, ברישיון CC BY 4.0. תרגמנו את השמות ובחרנו גזעים. הכלבים חיו בבריטניה. ${lifespanRows().length - 1} גזעים וכלבים מעורבים בטבלה המלאה בהמשך.`,
     },
     sections: [
       {

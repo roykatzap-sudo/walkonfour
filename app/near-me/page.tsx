@@ -32,6 +32,9 @@ export default function NearMePage() {
       </p>
 
       <NearestParks />
+      <p style={{ margin: '14px 0 0', fontSize: 14.5, lineHeight: 1.7, color: '#5b4d3c' }}>
+        רוב הגינות ברשימה מופו על ידי <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>, ברישיון ODbL.
+      </p>
 
       <section style={{ marginTop: 44 }}>
         <h2 style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>מעדיפים לבחור עיר?</h2>
