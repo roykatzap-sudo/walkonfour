@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
@@ -29,13 +30,21 @@ export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
 }
 
+/** טווח מספרים כמו 95-150. הדפדפן שובר שורה אחרי המקף, ואז המחיר נקרא לא נכון. */
+const NUM_RANGE = /(\d[\d,.]*-\d(?:[\d,.]*\d)?(?: ₪)?)/g
+function keepRanges(text: string) {
+  return text.split(NUM_RANGE).map((part, i) =>
+    i % 2 ? <span key={i} style={{ whiteSpace: 'nowrap' }}>{part}</span> : part,
+  )
+}
+
 /** מרנדר הדגשות markdown (**טקסט**) וקישורים פנימיים ([טקסט](/נתיב)). התוכן שלנו, לא קלט משתמש. */
 function renderBold(text: string) {
   return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>
     const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/)
     if (link) return <Link key={i} href={link[2]!} className="link">{link[1]}</Link>
-    return part
+    return <Fragment key={i}>{keepRanges(part)}</Fragment>
   })
 }
 
@@ -210,7 +219,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             <span className="chip3d-dark">{guide.category}</span>
           </div>
           <h1 className="display" style={{ fontSize: 'clamp(28px,4.4vw,46px)', fontWeight: 900, lineHeight: 1.18, margin: '6px 0 10px' }}>
-            {guide.title}
+            {keepRanges(guide.title)}
           </h1>
           <p style={{ fontSize: 17.5, color: 'rgba(255,255,255,.9)', maxWidth: 620, lineHeight: 1.65 }}>{guide.excerpt}</p>
           <span className="kv-shimmer-line" data-kv-reveal="in" aria-hidden="true" style={{ marginTop: 14 }} />
@@ -365,7 +374,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
         {/* responsibility note for health/safety guides */}
         <p className="muted" style={{ marginTop: 18, fontSize: 14, lineHeight: 1.7 }}>
-          המדריך הוא מידע כללי מתוך ניסיון קהילתי, ולא תחליף לייעוץ מקצועי. בכל חשש בריאותי או התנהגותי
+          המדריך הוא מידע כללי, ולא תחליף לייעוץ מקצועי. בכל חשש בריאותי או התנהגותי
           ממשי - כדאי להתייעץ עם וטרינר או מאלף מוסמך.
         </p>
 
