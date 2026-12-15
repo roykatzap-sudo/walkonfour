@@ -1,5 +1,6 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import { Heebo, Fredoka } from 'next/font/google'
+import { FREDOKA, HEEBO } from './fonts'
 import './globals.css'
 import './fx3d.css'
 import './signature.css'
@@ -7,14 +8,10 @@ import './homepage.css'
 import { Navbar } from '@/components/nav/Navbar'
 import { Footer } from '@/components/shared/Footer'
 import { ToastProvider } from '@/components/shared/Toast'
-import { CursorFX } from '@/components/shared/CursorFX'
 import { SkipLink } from '@/components/a11y/SkipLink'
 import { AccessibilityMenu } from '@/components/a11y/AccessibilityMenu'
-import { ClickBurst } from '@/components/fx/ClickBurst'
 import { FacebookCTA } from '@/components/fx/FacebookCTA'
-import { WanderingDog } from '@/components/fx/WanderingDog'
-import { PawTrail } from '@/components/fx/PawTrail'
-import { GlobalSuggest } from '@/components/fx/GlobalSuggest'
+import { LazyFx } from '@/components/fx/LazyFx'
 import { RouteProgress } from '@/components/fx/RouteProgress'
 import { SignatureMotion } from '@/components/fx/useSignatureMotion'
 import { JsonLd, organizationSchema, websiteSchema } from '@/components/seo/JsonLd'
@@ -27,21 +24,6 @@ import {
   SITE_LOCALE,
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo'
-
-const heebo = Heebo({
-  subsets: ['hebrew', 'latin'],
-  weight: ['300', '400', '600', '700', '800', '900'],
-  variable: '--font-heebo',
-  display: 'swap',
-})
-
-// גופן כותרות "בלון" - Fredoka, עגול וכיפי, נותן תחושה חמה ושמנתית
-const fredoka = Fredoka({
-  subsets: ['hebrew', 'latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-display',
-  display: 'swap',
-})
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -91,29 +73,24 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="he" dir="rtl" className={`${heebo.variable} ${fredoka.variable}`}>
+    <html lang="he" dir="rtl" style={{ '--font-heebo': HEEBO, '--font-display': FREDOKA } as CSSProperties}>
       <head>
-        {/* פתיחת חיבור מוקדמת ל-CDN של התמונות (Unsplash) - חוסך DNS+TLS לפני ה-LCP */}
-        <link rel="preconnect" href="https://images.unsplash.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://images.unsplash.com" />
+        {/* תמונות מ-Unsplash. בלי crossOrigin: תמונה רגילה לא משתמשת בחיבור שנפתח במצב הזה, והוא נשאר פתוח לשווא. */}
+        <link rel="preconnect" href="https://images.unsplash.com" />
       </head>
-      <body className={heebo.className}>
+      <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
         <ToastProvider>
           <RouteProgress />
           <SignatureMotion />
           <SkipLink />
-          <CursorFX />
           <Navbar />
           {/* יעד הקישור "דלג לתוכן". ה-main עצמו נמצא בכל עמוד, כדי שלא יהיו שניים מקוננים. */}
           <div id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</div>
           <Footer />
           <AccessibilityMenu />
-          <ClickBurst />
           <FacebookCTA />
-          <WanderingDog />
-          <PawTrail />
-          <GlobalSuggest />
+          <LazyFx />
           <PostVisitBeacon />
         </ToastProvider>
         <Analytics />
