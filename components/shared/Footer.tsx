@@ -1,5 +1,6 @@
 import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { CSSProperties } from 'react'
+import { SuggestButton } from '@/components/fx/SuggestButton'
 import { GroupLink } from '@/components/shared/GroupLink'
 
 // קיבוץ קישורי הפוטר לעמודות עם כותרת - קריאות טובה יותר לקהל 40+
@@ -73,6 +74,7 @@ export function Footer() {
           <Link href="/faq" className="kv-underline">שאלות נפוצות</Link>
           <Link href="/how-we-check" className="kv-underline">איך אנחנו בודקים מידע</Link>
           <Link href="/contact" className="kv-underline">צרו קשר</Link>
+          <SuggestButton className="kv-underline kv-footer-suggest" />
         </nav>
       </div>
       <div className="kv-reveal" style={footerGroupStyle}>

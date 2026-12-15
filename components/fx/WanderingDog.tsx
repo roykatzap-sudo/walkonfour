@@ -64,7 +64,7 @@ export function WanderingDog() {
     const push = (t: number) => timers.current.push(t)
 
     const addCross = (dir: 1 | -1) => {
-      if (!alive) return
+      if (!alive || motionOff() || document.hidden) return
       seq.current += 1
       const id = seq.current
       const dog = DOGS[Math.floor(Math.random() * DOGS.length)]
@@ -86,6 +86,7 @@ export function WanderingDog() {
 
     const runPeek = () => {
       if (!alive) return
+      if (motionOff() || document.hidden) { push(window.setTimeout(runPeek, 20000)); return }
       seq.current += 1
       const id = seq.current
       setPeek({ id, dog: '🐶', left: 8 + Math.random() * 82 })
@@ -130,7 +131,7 @@ export function WanderingDog() {
 
       {peek && (
         <div className="wdog-peek-layer" aria-hidden="true">
-          <button type="button" className={`wdog-peek${petting ? ' pet' : ''}`} style={{ left: `${peek.left}vw` }} aria-label="ללטף את הכלב" onClick={(e) => petAt(e.clientX, e.clientY)}>
+          <button type="button" tabIndex={-1} className={`wdog-peek${petting ? ' pet' : ''}`} style={{ left: `${peek.left}vw` }} aria-label="ללטף את הכלב" onClick={(e) => petAt(e.clientX, e.clientY)}>
             <span className="wdog-peek-em">{peek.dog}</span>
           </button>
         </div>
