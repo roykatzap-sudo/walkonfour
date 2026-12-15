@@ -53,7 +53,7 @@ const TOOLS: { href: string; icon: IconName; title: string; sub: string; d: 1 | 
   { href: '/match', icon: 'compass', title: 'מתאם הגזע', sub: 'שמונה שאלות, שלוש המלצות. בכנות, כולל הגזעים שלא יסתדרו עם הסלון שלכם', d: 1 as const },
   { href: '/calculator', icon: 'calculator', title: 'מחשבון עלות', sub: 'כמה כלב באמת עולה בחודש, כולל וטרינר פתאומי שאף אחד לא מספר עליו מראש', d: 3 as const },
   { href: '/health', icon: 'health', title: 'מרכז בריאות', sub: 'מתי "נחכה לבוקר" ומתי "עכשיו לווטרינר". וגם לוח חיסונים', d: 4 as const },
-  { href: '/walks', icon: 'route', title: 'מסלולי טיול', sub: 'לאן יוצאים עם הכלב, לפי אזור בארץ', d: 1 as const },
+  { href: '/walks', icon: 'route', title: 'לאן מותר לטייל', sub: 'לכל מקום: מותר או אסור, אם צריך מחסום פה, וקישור למקור הרשמי', d: 1 as const },
   { href: '/tools', icon: 'checklist', title: 'עוד כלים', sub: 'תזכורת חיסון, מודעת כלב אבד, תעודת זהות לכלב, שמות ועוד', d: 2 as const },
 ]
 
@@ -139,7 +139,7 @@ export default function Home() {
           <div className="hero-stats-lead">כבר עכשיו באתר, בלי הרשמה:</div>
           <div className="hs"><div className="hs-val"><Counter to={breeds.length} /></div><div className="hs-lbl">גזעים</div></div>
           <div className="hs"><div className="hs-val"><Counter to={DOG_PARK_COUNT} /></div><div className="hs-lbl">גינות על המפה</div></div>
-          <div className="hs"><div className="hs-val"><Counter to={demoWalks.length} /></div><div className="hs-lbl">מסלולים</div></div>
+          <div className="hs"><div className="hs-val"><Counter to={demoWalks.length} /></div><div className="hs-lbl">מקומות לטיול</div></div>
           <div className="hs"><div className="hs-val"><Counter to={CITY_GUIDE_COUNT} /></div><div className="hs-lbl">ערים</div></div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'center', padding: '10px 0 46px', position: 'relative', zIndex: 2 }}>

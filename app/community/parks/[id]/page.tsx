@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { redirect, notFound } from 'next/navigation'
 import { buildMetadata } from '@/lib/seo'
 import { getCurrentUser } from '@/lib/community/auth'
-import { allDogParks } from '@/lib/dogParksAll'
+import { allDogParks, currentParkId } from '@/lib/dogParksAll'
 import { CommunityHeader } from '@/components/community/CommunityHeader'
 import { ParkPlansList } from '@/components/community/ParkPlansList'
 import { ParkChat } from '@/components/community/ParkChat'
@@ -21,7 +21,7 @@ export default async function CommunityParkPage({ params }: { params: { id: stri
   if (!user) redirect('/community/login')
 
   const parkId = params.id
-  const park = allDogParks.find((p) => String(p.id) === parkId)
+  const park = allDogParks.find((p) => p.id === currentParkId(Number(parkId)))
   if (!park) notFound()
 
   return (

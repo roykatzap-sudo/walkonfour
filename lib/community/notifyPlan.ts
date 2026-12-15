@@ -10,7 +10,7 @@
 import type { Client } from 'pg'
 import { Resend } from 'resend'
 import { emailFooterHtml, emailFooterText } from './emailFooter'
-import { allDogParks } from '../dogParksAll'
+import { allDogParks, currentParkId } from '../dogParksAll'
 
 const RESEND_KEY = process.env.RESEND_API_KEY
 const FROM = process.env.COMMUNITY_EMAIL_FROM || 'קהילה על ארבע <community@ez-suit.org>'
@@ -60,7 +60,7 @@ export async function notifyCoplanners(
   arrivalAt: Date,
 ): Promise<void> {
   if (!RESEND_KEY || !recipients.length) return
-  const park = allDogParks.find((p) => String(p.id) === parkKey)
+  const park = allDogParks.find((p) => p.id === currentParkId(Number(parkKey)))
   const parkName = park?.name || 'גינה'
   const cityName = park?.city || ''
   const timeStr = formatTime(arrivalAt)

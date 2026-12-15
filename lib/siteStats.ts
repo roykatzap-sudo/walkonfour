@@ -1,9 +1,9 @@
 /* ════════════════════════════════════════════════════════════
    מספרי-תצוגה שיווקיים - מקור אמת יחיד.
-   DOG_PARK_COUNT מסונכרן ידנית עם allDogParks.length (lib/dogParksAll.ts).
+   DOG_PARK_COUNT מסונכרן ידנית עם allDogParks.length (lib/dogParksAll.ts), שלא כולל כפילויות.
    נבדק ב-build (app/sitemap.ts זורק שגיאה אם המספר לא תואם לנתונים); עדכן כאן אם עורכים את רשימות הגינות. קובץ קליל בכוונה
    (בלי import של הדאטה) כדי לא לנפח את באנדל דף הבית.
    ════════════════════════════════════════════════════════════ */
-export const DOG_PARK_COUNT = 849
+export const DOG_PARK_COUNT = 733
 /** מספר מדריכי הערים (cityHubSlugs().length). גם הוא נבדק ב-build. */
 export const CITY_GUIDE_COUNT = 57

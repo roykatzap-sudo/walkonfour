@@ -129,7 +129,7 @@ export default function CitiesPage() {
               )}
               {h.walks.length > 0 && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(90,140,80,.1)', borderRadius: 999, padding: '4px 11px', fontWeight: 700 }}>
-                  {h.walks.length === 1 ? 'מסלול אחד' : `${h.walks.length} מסלולים`}
+                  {h.walks.length === 1 ? 'מקום אחד לטיול' : `${h.walks.length} מקומות לטיול`}
                 </span>
               )}
             </div>

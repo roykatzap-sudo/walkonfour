@@ -7,12 +7,16 @@ import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/LawParts'
 import { dogParkTable, dogParksPublished, dogParksUpdated } from '@/lib/dogParkTable'
 import { bakedParks } from '@/lib/dogParksBaked'
+import { manualParks } from '@/lib/dogParksManual'
+import { PARK_SOURCES } from '@/lib/parkSources'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
 import { PageArt } from '@/components/shared/PageArt'
 
 const CSV_PATH = '/data/dog-parks-israel.csv'
 const t = dogParkTable()
 const top = t.withPage.slice(0, 3)
+const municipal = Array.from(new Set(manualParks.map((m) => m.src)), (src) => ({ url: PARK_SOURCES[src].url, city: manualParks.find((m) => m.src === src)!.city }))
+  .filter((s, i, all) => all.findIndex((o) => o.city === s.city) === i)
 
 const TITLE = 'גינות כלבים בישראל לפי עיר: טבלה, מפה וניווט'
 const DESCRIPTION = `${t.total} גינות כלבים ב-${t.places} יישובים: כמה גינות מיפינו בכל עיר, קישור לרשימה עם ניווט לכל גינה, וקובץ פתוח להורדה.`
@@ -50,8 +54,9 @@ const FAQ = [
 const UNCHECKED = [
   'לא ביקרנו בגינות. המיקומים הגיעו ממפות ומרשימות, ולכן גינה יכולה להיות סגורה, להיות בשיפוץ או לעבור מקום.',
   'לא בדקנו מול כל עירייה שהרשימה שלה מלאה.',
-  'ייתכנו כמה גינות שמופיעות פעמיים, כשאותה גינה סומנה בשני המקורות בנקודות רחוקות זו מזו.',
-  'גדר, תאורה ונגישות מסומנות רק כשמישהו הזין אותן במפה. גינה בלי סימון יכולה להיות מגודרת.',
+  'ייתכנו כמה גינות שעדיין מופיעות פעמיים. איחדנו רק רשומות שבדקנו ומצאנו שהן אותה גינה, ובמקרה של ספק השארנו את שתיהן.',
+  'חלק מהגינות שמופיעות ברשימות של עיריות עוד לא נמצאות אצלנו, למשל כשלא הצלחנו לקבוע איפה בדיוק הן.',
+  'גדר, תאורה ונגישות מסומנות רק כשמישהו הזין אותן במפה או כשהעירייה כתבה זאת על הגינה עצמה. גינה בלי סימון יכולה להיות מגודרת.',
 ]
 
 const h2 = { fontSize: 23, fontWeight: 900, color: 'var(--ink)', margin: '0 0 12px', borderBottom: '2px solid rgba(201,154,91,.25)', paddingBottom: 8, lineHeight: 1.35 } as const
@@ -64,7 +69,7 @@ export default function DogParksPage() {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
       name: 'גינות כלבים בישראל (OpenStreetMap)',
-      description: `${bakedParks.length} גינות כלבים בישראל כפי שמופו ב-OpenStreetMap: יישוב, רחוב קרוב, שכונה, קואורדינטות וסימוני גדר, תאורה ונגישות. הרשימה אינה מלאה ואינה רשמית.`,
+      description: `${bakedParks.length} סימונים של גינות כלבים בישראל כפי שמופו ב-OpenStreetMap: יישוב, רחוב קרוב, שכונה, קואורדינטות וסימוני גדר, תאורה ונגישות. הרשימה אינה מלאה ואינה רשמית.`,
       url: `${SITE_URL}/dog-parks`,
       inLanguage: 'he-IL',
       license: 'https://opendatacommons.org/licenses/odbl/1-0/',
@@ -187,7 +192,11 @@ export default function DogParksPage() {
         <ul className="dp-others">
           {t.others.map((o) => <li key={o.city}>{o.city}: <strong>{o.count}</strong></li>)}
         </ul>
-        <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: '12px 0 0', color: '#6b5d4a' }}>עוד {t.unassigned} גינות ברשימה נמצאות בנקודות שלא שויכו ליישוב.</p>
+        {t.unassigned > 0 && (
+          <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: '12px 0 0', color: '#6b5d4a' }}>
+            {t.unassigned === 1 ? 'עוד גינה אחת ברשימה נמצאת בנקודה שלא שויכה ליישוב.' : `עוד ${t.unassigned} גינות ברשימה נמצאות בנקודות שלא שויכו ליישוב.`}
+          </p>
+        )}
       </section>
 
       <section style={{ marginBottom: 32 }}>
@@ -202,22 +211,21 @@ export default function DogParksPage() {
 
       <section style={{ marginBottom: 32 }}>
         <h2 style={h2}>איך ספרנו</h2>
-        <p style={p}>חיברנו שלושה מקורות, ואיחדנו רשומות של אותה גינה: כשהשם או הכתובת היו זהים, או כשהגינה במפה הייתה במרחק של פחות מ-120 מטר מגינה ברשימה.</p>
+        <p style={p}>גינה נכנסת לרשימה רק אם היא מופיעה באחד משני מקורות: מפה פתוחה, או רשימה שעירייה פרסמה. כשאותה גינה מופיעה בשניהם היא נספרת פעם אחת, ובדקנו כל איחוד כזה בנפרד.</p>
         <ul style={{ margin: '0 0 12px', paddingInlineStart: 24, maxWidth: '66ch' }}>
           <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" className="link">OpenStreetMap</a>, מפה פתוחה שמתנדבים מעדכנים. הנתונים נשאבו ב-{hebrewDate(OSM_DATA_DATE)}.
           </li>
-          <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>רשימות באתרי העיריות של באר שבע, מודיעין וראשון לציון.</li>
-          <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>
-            רשימת גינות הכלבים של <a href="https://artza.org.il/" target="_blank" rel="noopener" className="link">ארצה</a>.
-          </li>
+          <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>רשימות וקבצים של עיריות. משם לקחנו שם, כתובת ומה שנכתב על הגינה עצמה:{' '}
+            {municipal.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener" className="link">{s.city}</a></span>)}. הדפים נקראו ב-16 בדצמבר 2026.</li>
         </ul>
+        <p style={p}>ב-16 בדצמבר 2026 הורדנו מהרשימה גינות שלא מצאנו להן אף אחד משני המקורות, ואיחדנו כפילויות. לכן המספר קטן ממה שהופיע כאן קודם.</p>
       </section>
 
       <section style={{ marginBottom: 32, padding: '20px 22px', background: '#fff', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16 }}>
         <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)', margin: '0 0 8px' }}>הורדת הנתונים</h2>
         <p style={{ ...p, marginBottom: 14 }}>
-          קובץ טבלה עם {bakedParks.length} גינות מ-OpenStreetMap: יישוב, רחוב קרוב, שכונה וקואורדינטות. אפשר להשתמש בו בכתבה, במחקר או באפליקציה, לפי <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" className="link">רישיון ODbL</a>, עם קרדיט לתורמי OpenStreetMap. הגינות מהרשימות האחרות לא נכללות בקובץ.
+          קובץ טבלה עם {bakedParks.length} סימונים של גינות מ-OpenStreetMap, כולל כמה סימונים כפולים שאיחדנו באתר: יישוב, רחוב קרוב, שכונה וקואורדינטות. אפשר להשתמש בו בכתבה, במחקר או באפליקציה, לפי <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" className="link">רישיון ODbL</a>, עם קרדיט לתורמי OpenStreetMap. השמות והכתובות מהרשימות של העיריות לא נכללים בקובץ.
         </p>
         <a href={CSV_PATH} download className="btn btn-ghost kv-press">הורדת הקובץ לאקסל</a>
       </section>
