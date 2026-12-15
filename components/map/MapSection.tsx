@@ -20,7 +20,7 @@ export function MapSection({ showHeader = true }: { showHeader?: boolean } = {})
   const ref = useRef<HTMLDivElement>(null)
   const [inView, setInView] = useState(false)
 
-  // טוענים את המפה (Leaflet + מאות markers + Overpass) רק כשמתקרבים אליה
+  // טוענים את המפה (Leaflet ומאות סמנים) רק כשמתקרבים אליה
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -55,7 +55,7 @@ export function MapSection({ showHeader = true }: { showHeader?: boolean } = {})
               </h2>
             </div>
             <p className="map-sub">
-              {DOG_PARK_COUNT} גינות כלבים בכל הארץ - לחצו "גינות לידי" לראות את הקרובות.
+              {DOG_PARK_COUNT} גינות כלבים בכל הארץ - לחצו "גינות קרובות אליי" לראות את הקרובות.
             </p>
           </div>
         </div>
@@ -65,7 +65,7 @@ export function MapSection({ showHeader = true }: { showHeader?: boolean } = {})
           <DogParksMap />
         ) : (
           <div className="map-wrap" style={{ display: 'grid', placeItems: 'center', color: 'rgba(255,255,255,.72)' }}>
-            🐕 גוללו לכאן כדי לטעון את מפת הגינות
+            גוללו לכאן כדי לטעון את מפת הגינות
           </div>
         )}
       </div>
