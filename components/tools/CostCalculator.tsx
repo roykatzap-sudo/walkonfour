@@ -5,8 +5,7 @@ import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'
-import { breeds, type BreedSize } from '@/lib/breeds'
-import { getBreedDetail } from '@/lib/breedDetails'
+import type { BreedSize } from '@/lib/breeds'
 import {
   SIZES,
   FOODS,
@@ -22,6 +21,9 @@ import {
   type OptionId,
   type Projection,
 } from '@/lib/costs'
+
+/** מה שהמחשבון צריך לדעת על גזע. מגיע מהשרת דרך CostCalculatorBox. */
+export type CostBreed = { slug: string; name: string; size: BreedSize; kg: string | null }
 
 /** מיפוי גודל הגזע (עברית) למזהה הגודל במחשבון. */
 const BREED_SIZE_MAP: Record<BreedSize, 'small' | 'medium' | 'large' | 'giant'> = {
@@ -161,7 +163,7 @@ type Snapshot = {
   breedName: string | null
 }
 
-export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
+export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; breeds: CostBreed[] }) {
   // כשמוטמע בעמוד גזע - נעולים לגזע הזה (בלי בוחר גזע/גודל), ומחושב מראש.
   const presetBreedObj = presetBreed ? breeds.find((b) => b.slug === presetBreed) : null
   const [input, setInput] = useState<CalcInput>(
@@ -179,7 +181,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
   useEffect(() => { if (presetBreed) compute() }, [])
 
   const selectedBreed = breedSlug ? breeds.find((b) => b.slug === breedSlug) : null
-  const selectedWeight = selectedBreed ? getBreedDetail(selectedBreed.slug)?.weightKg : null
+  const selectedWeight = selectedBreed?.kg ?? null
 
   /** מסמן שהבחירות השתנו - התוצאה הקיימת (אם יש) הופכת ל"לא מעודכנת". */
   function markDirty() {

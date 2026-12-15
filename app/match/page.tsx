@@ -12,6 +12,7 @@ import {
 } from '@/components/seo/JsonLd'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { breeds } from '@/lib/breeds'
+import { breedArticles } from '@/lib/articles'
 import { breedSeo } from '@/lib/breedSeo'
 import {
   BREED_COUNT,
@@ -62,6 +63,8 @@ function renderParagraph(text: string) {
   if (last < text.length) parts.push(text.slice(last))
   return parts
 }
+
+const ARTICLE_SLUGS = breedArticles.map((a) => a.slug)
 
 export default function MatchPage() {
   const structuredData = [
@@ -178,7 +181,7 @@ export default function MatchPage() {
       </section>
 
       {/* ── החידון ── */}
-      <BreedMatcher />
+      <BreedMatcher articleSlugs={ARTICLE_SLUGS} />
 
       {/* ── תוכן, כולו מתחת לחידון ── */}
       <article style={{ marginTop: 44, maxWidth: 760, marginInline: 'auto' }}>

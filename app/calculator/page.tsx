@@ -1,5 +1,5 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
-import { CostCalculator } from '@/components/tools/CostCalculator'
+import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
 import { PageArt } from '@/components/shared/PageArt'

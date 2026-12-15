@@ -7,7 +7,7 @@ import { Reveal3D } from '@/components/fx/Reveal3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
-import { CostCalculator } from '@/components/tools/CostCalculator'
+import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 
 const ENERGY_LABEL: Record<number, string> = {
   1: 'רגוע מאוד',

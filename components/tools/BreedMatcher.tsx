@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { breedFace } from '@/lib/breeds'
-import { hasArticle } from '@/lib/articles'
 import { QUESTIONS, topMatches, type Answers, type MatchResult } from '@/lib/matcher'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
@@ -32,7 +31,8 @@ function reduceMotion(): boolean {
   return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export function BreedMatcher() {
+/** articleSlugs: הגזעים שיש להם מדריך מלא. מגיע מהשרת, כדי שהדפדפן לא יוריד את כל המאמרים. */
+export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
   const toast = useToast()
   const { toggle, isFav } = useFavorites()
   const [step, setStep] = useState(0) // 0..QUESTIONS.length-1, ואז === length = תוצאות
@@ -397,7 +397,7 @@ export function BreedMatcher() {
           <div style={{ display: 'grid', gap: 22 }}>
             {results.map((r, i) => (
               <Reveal3D key={r.breed.slug} delay={(Math.min(i + 1, 3) as 1 | 2 | 3)}>
-                <ResultCard result={r} rank={i + 1} />
+                <ResultCard result={r} rank={i + 1} showArticle={articleSlugs.includes(r.breed.slug)} />
               </Reveal3D>
             ))}
           </div>
@@ -445,10 +445,9 @@ export function BreedMatcher() {
 }
 
 /** כרטיס תוצאה בודד עם אחוז התאמה, סיבות וקישורים. */
-function ResultCard({ result, rank }: { result: MatchResult; rank: number }) {
+function ResultCard({ result, rank, showArticle }: { result: MatchResult; rank: number; showArticle: boolean }) {
   const { breed, score, reasons } = result
   const topReasons = reasons.slice(0, 3)
-  const showArticle = hasArticle(breed.slug)
 
   // "מילוי" מדורג: המד ועיגול האחוז מתחילים מ-0 וזוחלים ליעד אחרי הרכבה,
   // כדי שהתוצאה תיחת כמו פרס. תחת הפחתת-תנועה - קופצים מיד ליעד.

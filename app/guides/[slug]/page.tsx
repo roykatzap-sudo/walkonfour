@@ -16,7 +16,7 @@ import { buildMetadata } from '@/lib/seo'
 import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'
 import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
-import { CostCalculator } from '@/components/tools/CostCalculator'
+import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 
 /** טבלת המאכלים נטענת רק במדריך המזון, כדי לא להכביד על שאר המדריכים. */
