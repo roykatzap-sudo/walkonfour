@@ -10,6 +10,8 @@ import type { DogPark } from '@/types'
 import { fallbackParks, fetchParksFromOSM, MAP_CITIES, withCities } from '@/lib/dogParks'
 import { bakedParks } from '@/lib/dogParksBaked'
 import { allDogParks, withManual } from '@/lib/dogParksAll'
+import { mainId, ownParkPath } from '@/lib/parkPaths'
+import { rememberPlace, takePlace } from '@/lib/backPlace'
 import { trackGroupClick } from '@/components/shared/GroupLink'
 import { FB_GROUP_URL } from '@/lib/social'
 
@@ -45,6 +47,12 @@ function askAbout(park: DogPark): { title: string; question: string } {
     title: generic ? 'מי עוד מטייל בגינה הזאת?' : `מי עוד מטייל ב${name}?`,
     question: `מי מכיר את ${what}? באיזו שעה הכי נעים להגיע, ויש שם צל ומים?`,
   }
+}
+
+/** עמוד הגינה, רק לגינות שבמאגר. גינה חדשה שהגיעה עכשיו מ-Overpass עוד לא קיבלה עמוד. */
+function parkPagePath(id: number): string | null {
+  const main = allDogParks.find((p) => p.id === mainId(id))
+  return main ? ownParkPath(main) : null
 }
 
 export function DogParksMap() {
@@ -121,6 +129,7 @@ export function DogParksMap() {
     const detailRows = `${hoursRow}${surfaceRow}${websiteRow}`
     const body = detailRows ? `<hr class="pp-divider">${detailRows}` : ''
 
+    const pagePath = parkPagePath(park.id)
     const ask = askAbout(park)
     // נשאר ריק (ולא תופס מקום) עד שמתברר שיש דירוגים.
     const ratingPlaceholder = `<div class="pp-rating" data-park="${escapeHtml(String(park.id))}"></div>`
@@ -138,6 +147,7 @@ export function DogParksMap() {
           ${body}
           <div class="pp-actions">
             <a class="pp-btn pp-btn-ghost pp-nav" href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer">ניווט לגינה<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
+            ${pagePath ? `<a class="pp-btn pp-btn-ghost pp-nav pp-page" href="${escapeHtml(pagePath)}">לעמוד הגינה</a>` : ''}
           </div>
           <div class="pp-join">
             <div class="pp-join-top">
@@ -172,6 +182,7 @@ export function DogParksMap() {
       // מעבר ישיר מגינה לגינה: החלון החדש כבר רשום כפתוח, ולא מחזירים את הסרגלים.
       if (openPopupRef.current === popup) wrap?.classList.remove('map-popup-open')
     })
+    box?.querySelector('.pp-page')?.addEventListener('click', () => rememberPlace(park.id))
     box?.querySelector('.pp-fb')?.addEventListener('click', () => trackGroupClick('map-park'))
     box?.querySelector('.pp-copy')?.addEventListener('click', async () => {
       const out = box.querySelector('.pp-copied')
@@ -288,6 +299,10 @@ export function DogParksMap() {
         allParks.current = withCities(allDogParks)
         setAllCities(cityNames(allParks.current))
         render(allParks.current)
+        // חזרה מעמוד גינה בכפתור "אחורה": פותחים את אותה גינה במקום להתחיל מכל הארץ
+        const backTo = takePlace()
+        const backPark = backTo ? allParks.current.find((p) => p.id === backTo) : undefined
+        if (backPark) openPark(backPark)
         showNotif(`${allDogParks.length} גינות כלבים בכל הארץ 🐕`)
         fetchParksFromOSM()
           .then((parks) => {

@@ -11,6 +11,7 @@ import { comparisons } from '@/lib/comparisons'
 import { polls } from '@/lib/polls'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
+import { parkSitemap } from '@/lib/parkPages'
 import { getRabiesEvents, rabiesStats, RABIES_PUBLISHED } from '@/lib/rabies'
 
 /**
@@ -160,5 +161,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cityEntries,
     ...compareEntries,
     ...lawSpokeEntries,
+    ...parkSitemap.map((p) => ({ url: join(p.path), ...day(p.updated), changeFrequency: 'monthly' as ChangeFrequency, priority: 0.6 })),
   ]
 }
