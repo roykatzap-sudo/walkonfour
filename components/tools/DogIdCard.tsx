@@ -226,12 +226,12 @@ export function DogIdCard() {
         .dic-f span { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
         .dic-f input[type='text'] { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16.5px; border: 1.5px solid rgba(90,77,60,.4); border-radius: 12px; background: #fff; color: #2a2018; }
         .dic-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; }
-        .dic-f input:focus-visible { outline: 3px solid rgba(201,154,91,.7); outline-offset: 2px; }
+        .dic-f input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .dic-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
         .dic-b { min-height: 50px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800; background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201,154,91,.55); }
         .dic-b1 { background: #241a12; color: #fff; border-color: #241a12; }
         .dic-b:disabled { opacity: .6; cursor: default; }
-        .dic-b:focus-visible { outline: 3px solid rgba(201,154,91,.7); outline-offset: 3px; }
+        .dic-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .dic-msg { min-height: 22px; margin: 10px 0 0; font-size: 15px; font-weight: 700; color: #1b7a43; }
         .dic-note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; color: #5f574c; }
 

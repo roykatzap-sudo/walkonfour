@@ -207,7 +207,7 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
           <span style={{ fontWeight: 800, color: TEXT, fontSize: 16 }}>
             {isResults ? 'סיימתם! הנה ההתאמות' : `שאלה ${step + 1} מתוך ${total}`}
           </span>
-          <span style={{ fontWeight: 800, color: PRIMARY, fontSize: 16 }} aria-hidden="true">
+          <span style={{ fontWeight: 800, color: 'var(--brand-dark)', fontSize: 16 }} aria-hidden="true">
             {progress}%
           </span>
         </div>
@@ -336,7 +336,7 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
                           {opt.label}
                         </span>
                         {opt.hint && (
-                          <span style={{ display: 'block', fontSize: 14, color: '#8a8073', marginTop: 3 }}>
+                          <span style={{ display: 'block', fontSize: 14, color: '#6b5d4c', marginTop: 3 }}>
                             {opt.hint}
                           </span>
                         )}
@@ -350,7 +350,7 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
                           style={{
                             flex: '0 0 auto',
                             fontSize: 22,
-                            color: PRIMARY,
+                            color: 'var(--brand-dark)',
                             fontWeight: 900,
                           }}
                         >
@@ -540,7 +540,7 @@ function ResultCard({ result, rank, showArticle }: { result: MatchResult; rank: 
               <h3 style={{ fontSize: 24, fontWeight: 900, color: TEXT, margin: 0 }}>
                 {breed.name}
               </h3>
-              <span style={{ fontSize: 14, color: '#8a8073' }}>{breed.en}</span>
+              <span style={{ fontSize: 14, color: '#6b5d4c' }}>{breed.en}</span>
             </div>
             <MatchBadge score={score} shown={shown} />
           </div>

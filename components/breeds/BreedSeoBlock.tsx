@@ -53,11 +53,11 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
             aria-hidden="true"
             style={{
               position: 'absolute',
-              top: -10,
+              top: -13,
               insetInlineStart: 18,
-              background: 'var(--brand)',
+              background: 'var(--brand-dark)',
               color: '#fff',
-              fontSize: 11,
+              fontSize: 13,
               fontWeight: 800,
               padding: '3px 10px',
               borderRadius: 999,
@@ -108,6 +108,7 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
           <div style={{ display: 'grid', gap: 14 }}>
             {faq.map((item, i) => (
               <details
+                className="breed-faq"
                 key={i}
                 style={{
                   background: '#fbf7ef',

@@ -31,7 +31,7 @@ function aggColor(level: number, n: number): string {
   if (n > level) return '#e5e2da'
   if (level <= 2) return '#c99a5b'
   if (level === 3) return '#cf8a3a'
-  return '#b4502e'
+  return '#a3472a'
 }
 
 /** טקסט "האם מתאים לי" שנגזר חכם מאנרגיה + גודל. */
@@ -68,12 +68,12 @@ function Chip({ children, dark = false }: { children: React.ReactNode; dark?: bo
   return <span className={dark ? 'chip3d-dark' : 'chip3d'}>{children}</span>
 }
 
-export function BreedProfile({ breed }: { breed: Breed }) {
+export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; titleAs?: 'h1' | 'h2' }) {
   const fit = fitText(breed)
   const detail = getBreedDetail(breed.slug)
 
   return (
-    <main className="page" style={{ paddingTop: 0 }}>
+    <div className="page" style={{ paddingTop: 0 }}>
       {/* סגנון משולב-רכיב: hero רספונסיבי שמתקפל לעמודה אחת במובייל */}
       <style
         dangerouslySetInnerHTML={{
@@ -214,9 +214,9 @@ export function BreedProfile({ breed }: { breed: Breed }) {
             <span className="section-tag" style={{ color: '#e8c887' }}>
               מדריך הגזע
             </span>
-            <h1 className="grad-text breed-hero-title">
+            <Title className="grad-text breed-hero-title">
               {breed.name}
-            </h1>
+            </Title>
             <div
               lang="en"
               style={{
@@ -372,11 +372,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 style={{ marginBottom: 14, fontSize: 15, display: 'flex', alignItems: 'baseline', gap: 8 }}
               >
                 <span>{ENERGY_LABEL[breed.energy]}</span>
-                <strong style={{ color: '#c99a5b', fontSize: 15 }}>{breed.energy}/5</strong>
+                <strong style={{ color: '#8a5f2e', fontSize: 15 }}>{breed.energy}/5</strong>
               </div>
               {/* .kv-reveal מדליק את המילוי; .kv-meter נותן לכל מקטע scaleX מדורג */}
               <div className="kv-reveal">
-                <div className="kv-meter" aria-label={`${breed.energy} מתוך 5`}>
+                <div className="kv-meter" role="img" aria-label={`${breed.energy} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span
                       key={n}
@@ -423,7 +423,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 </strong>
               </div>
               <div className="kv-reveal">
-                <div className="kv-meter" aria-label={`${breed.aggression} מתוך 5`}>
+                <div className="kv-meter" role="img" aria-label={`${breed.aggression} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span
                       key={n}
@@ -458,7 +458,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>גודל</h3>
               <div className="muted" style={{ marginBottom: 14, fontSize: 15 }}>מבנה הגוף</div>
-              <div style={{ fontSize: 28, fontWeight: 900, color: '#c99a5b', lineHeight: 1 }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: '#8a5f2e', lineHeight: 1 }}>
                 {breed.size}
               </div>
             </div>
@@ -514,7 +514,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>קבוצת ייעוד</h3>
               <div className="muted" style={{ marginBottom: 14, fontSize: 15 }}>למה הגזע נועד</div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: '#c99a5b', lineHeight: 1.1 }}>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#8a5f2e', lineHeight: 1.1 }}>
                 {breed.group}
               </div>
             </div>
@@ -534,7 +534,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
             padding: '14px 18px',
           }}
         >
-          <strong style={{ color: '#b4502e' }}>חשוב להבין:</strong> מדד התוקפנות הוא הכללה
+          <strong style={{ color: '#a3472a' }}>חשוב להבין:</strong> מדד התוקפנות הוא הכללה
           על הגזע, לא נבואה על כלב מסוים. בפועל סוציאליזציה, אילוף, בריאות ובעיקר היחס שהכלב
           מקבל משפיעים הרבה יותר מהגנטיקה - וכל כלב, מכל גזע, יכול להיות עדין או תוקפני בהתאם
           לאיך שגידלו אותו. המדד נועד לעזור לבחור נכון ולהתכונן, לא לתייג.
@@ -573,7 +573,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
                 {detail.quickFacts.map((f, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, color: '#3a3128' }}>
-                    <span aria-hidden style={{ color: '#c99a5b', fontWeight: 900 }}>•</span>
+                    <span aria-hidden style={{ color: '#8a5f2e', fontWeight: 900 }}>•</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -601,7 +601,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px', display: 'grid', gap: 10 }}>
                 {detail.health.map((h, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, color: '#3a3128' }}>
-                    <span aria-hidden style={{ color: '#b4502e', fontWeight: 900 }}>‹</span>
+                    <span aria-hidden style={{ color: '#a3472a', fontWeight: 900 }}>‹</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -775,6 +775,6 @@ export function BreedProfile({ breed }: { breed: Breed }) {
           </div>
         </div>
       </Reveal3D>
-    </main>
+    </div>
   )
 }

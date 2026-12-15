@@ -106,16 +106,16 @@
 .chip3d {
   display: inline-flex; align-items: center; gap: 6px;
   padding: var(--chip-lg-pad); border-radius: var(--pill-radius); font-size: 12px; font-weight: 800;
-  background: rgba(232,200,135,.12); color: #c99a5b; border: 1px solid rgba(232,200,135,.25);
+  background: rgba(232,200,135,.12); color: #7a5a2e; border: 1px solid rgba(232,200,135,.25);
 }
 /* צ'יפים לחיצים - מעבר חלק בסגנון upwind (בלי קפיצת ספרינג) */
 /* צ'יפים שהם קישורים: טקסט כהה וגדול מספיק לקריאה (ניגודיות 5.6:1) ושטח לחיצה נוח */
-a.chip3d { color: #7a5a2e; font-size: 15px; min-height: 40px; border-color: rgba(201,154,91,.45); }
+a.chip3d { color: #7a5a2e; font-size: 15px; min-height: 44px; border-color: rgba(201,154,91,.45); }
 a.chip3d:hover { background: rgba(232,200,135,.28); }
-a.chip3d:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+a.chip3d:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 button.chip3d { transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out, opacity .2s ease-out; }
 button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px rgba(216,176,106,.25); background: rgba(232,200,135,.2); }
-.chip3d-dark { background: rgba(232,200,135,.1); color: #e8c887; border-color: rgba(232,200,135,.2); }
+.chip3d-dark { background: rgba(20,13,8,.55); color: #f1d9a6; border-color: rgba(232,200,135,.2); }
 
 /* ── shiny hover sweep ── */
 .sweep { position: relative; overflow: hidden; }
@@ -187,10 +187,10 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
 .live-pop-body { flex: 1; min-width: 0; }
 .live-pop-text { font-size: 13.5px; font-weight: 700; color: #2a2018; line-height: 1.4; }
 .live-pop-icon { margin-inline-end: 4px; }
-.live-pop-sub { font-size: 12px; color: #8a7c66; font-weight: 600; margin-top: 2px; }
+.live-pop-sub { font-size: 12px; color: #6b5d4c; font-weight: 600; margin-top: 2px; }
 .live-pop-x {
   flex-shrink: 0; width: 26px; height: 26px; border: none; background: transparent;
-  color: #8a7c66; font-size: 14px; cursor: pointer; border-radius: 8px; line-height: 1;
+  color: #6b5d4c; font-size: 14px; cursor: pointer; border-radius: 8px; line-height: 1;
 }
 .live-pop-x:hover { background: rgba(42,32,24,.06); color: #2a2018; }
 
@@ -216,6 +216,7 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
   gap: 16px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;            /* כמו הריפוד: בלי זה הפס גלל את עצמו בטעינה ועצר את מדידת ה-LCP */
   scroll-behavior: smooth;
   padding: 10px 4px 22px;
   cursor: grab;
@@ -232,7 +233,7 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
   flex: 0 0 var(--item-min, 280px);
   max-width: 86vw;
 }
-.kv-carousel-track:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; border-radius: 16px; }
+.kv-carousel-track:focus-visible { outline: 3px solid #5c3d17; outline-offset: 4px; border-radius: 16px; }
 
 .kv-carousel-arrow {
   position: absolute; top: 42%; transform: translateY(-50%);

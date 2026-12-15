@@ -113,7 +113,7 @@ function CostGraph({ projection }: { projection: Projection }) {
 
   return (
     <figure className="cc-graph" aria-label={`גרף עלות מצטברת לאורך ${projection.years} שנים, סך הכל ${shekel(projection.total)}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="גרף: ההוצאה המצטברת לאורך השנים" preserveAspectRatio="xMidYMid meet">
         <defs>
           <linearGradient id="ccArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#c99a5b" stopOpacity="0.34" />
@@ -126,7 +126,7 @@ function CostGraph({ projection }: { projection: Projection }) {
           return (
             <g key={f}>
               <line x1={padL} x2={W - padR} y1={gy} y2={gy} stroke="#ece4d4" strokeWidth="1" />
-              <text x={padL - 7} y={gy + 3.5} textAnchor="end" fontSize="9.5" fill="#9a8c74" fontWeight="700">
+              <text x={padL - 7} y={gy + 3.5} textAnchor="end" fontSize="11" fill="#5f5240" fontWeight="700">
                 {compactShekel(maxY * f)}
               </text>
             </g>
@@ -148,7 +148,7 @@ function CostGraph({ projection }: { projection: Projection }) {
         </g>
         {/* תוויות שנים */}
         {labelIdx.map((i) => (
-          <text key={i} x={x(i)} y={H - 9} textAnchor="middle" fontSize="11" fill="#7a6c58" fontWeight="700">
+          <text key={i} x={x(i)} y={H - 9} textAnchor="middle" fontSize="12" fill="#5f5240" fontWeight="700">
             {pts[i].year === 1 ? 'שנה 1' : `שנה ${pts[i].year}`}
           </text>
         ))}
@@ -313,7 +313,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           {!snap && (
             <div className="cc-summary card cc-idle">
               <div className="cc-idle-ico"><Icon name="chart" size={44} /></div>
-              <h3 className="cc-idle-title">מוכנים לתחזית?</h3>
+              <p className="cc-idle-title">מוכנים לתחזית?</p>
               <p className="cc-idle-body">
                 בחרו גזע או גודל, מזון, וטרינר, טיפוח, אבזור ומספר שנים - ואנחנו נבנה לכם
                 תחזית עלות מותאמת אישית לאורך כל חיי הכלב.
@@ -434,13 +434,13 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 28px;
           align-items: start;
         }
         @media (min-width: 920px) {
           .cc-grid {
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
             gap: 40px;
           }
           .cc-result {
@@ -454,6 +454,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           border: 0;
           margin: 0 0 26px;
           padding: 0;
+          min-width: 0;
         }
         .cc-legend {
           font-size: 18px;
@@ -469,7 +470,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-opts {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
           gap: 10px;
         }
         .cc-opt {
@@ -509,8 +510,8 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           color: #8a5a2b;
         }
         .cc-opt-hint {
-          font-size: 12.5px;
-          color: #7a6c58;
+          font-size: 14px;
+          color: #6b5d4c;
           line-height: 1.45;
         }
 
@@ -686,29 +687,29 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-range {
           flex: 1;
+          min-width: 0;
           appearance: none;
           -webkit-appearance: none;
-          height: 8px;
-          border-radius: 100px;
-          background: #efe7d6;
+          height: 44px;                  /* שטח נגיעה מלא, הפס עצמו נשאר דק */
+          background: linear-gradient(#e2d5bb, #e2d5bb) center / 100% 8px no-repeat;
           cursor: pointer;
           direction: ltr;
         }
         .cc-range::-webkit-slider-thumb {
           -webkit-appearance: none;
-          width: 24px;
-          height: 24px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
-          background: var(--brand);
+          background: var(--brand-dark);
           border: 3px solid #fff;
           box-shadow: 0 2px 8px rgba(201, 154, 91, 0.5);
           cursor: pointer;
         }
         .cc-range::-moz-range-thumb {
-          width: 24px;
-          height: 24px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
-          background: var(--brand);
+          background: var(--brand-dark);
           border: 3px solid #fff;
           cursor: pointer;
         }
@@ -732,8 +733,9 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           background: #fff;
           border: 1.5px solid #e3dccd;
           border-radius: 100px;
-          padding: 8px 16px;
-          font-size: 13.5px;
+          padding: 8px 18px;
+          min-height: 44px;
+          font-size: 15px;
           font-weight: 700;
           color: #6b5d4c;
           cursor: pointer;
@@ -744,8 +746,8 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           border-color: var(--brand);
         }
         .cc-preset.on {
-          border-color: var(--brand);
-          background: var(--brand);
+          border-color: var(--brand-dark);
+          background: var(--brand-dark);
           color: #fff;
         }
 
@@ -777,7 +779,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           text-align: center;
           padding: 40px 28px;
         }
-        .cc-idle-ico { font-size: 44px; }
+        .cc-idle-ico { color: var(--brand-dark); }
         .cc-idle-title {
           font-size: 24px;
           font-weight: 900;

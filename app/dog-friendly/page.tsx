@@ -97,7 +97,7 @@ const PAGE_CSS = `
     transition: transform .22s var(--kv-ease-warm, ease), box-shadow .22s ease;
   }
   .df-glance-i:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(42,32,24,.11); }
-  .df-glance-i:focus-visible { outline: 3px solid rgba(201,154,91,.6); outline-offset: 3px; }
+  .df-glance-i:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-glance-ico { font-size: 20px; flex: none; }
   .df-glance-l { font-size: 14.6px; font-weight: 800; flex: 1; line-height: 1.25; }
 
@@ -117,7 +117,7 @@ const PAGE_CSS = `
     background: radial-gradient(circle, rgba(201,154,91,.16), transparent 70%);
   }
   .df-asset:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(42,32,24,.13); border-color: rgba(201,154,91,.55); }
-  .df-asset:focus-visible { outline: 3px solid rgba(201,154,91,.6); outline-offset: 3px; }
+  .df-asset:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-asset-ico {
     flex: none; width: 52px; height: 52px; border-radius: 15px;
     display: grid; place-items: center; font-size: 25px;
@@ -163,7 +163,7 @@ const PAGE_CSS = `
     transition: transform .25s var(--kv-ease-warm, ease), box-shadow .25s ease, border-color .2s ease;
   }
   .df-hotel:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(42,32,24,.1); border-color: rgba(201,154,91,.5); }
-  .df-hotel:focus-visible { outline: 3px solid rgba(201,154,91,.6); outline-offset: 3px; }
+  .df-hotel:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-hotel-n { font-weight: 900; font-size: 17px; display: flex; align-items: center; gap: 8px; }
   .df-hotel-w { font-size: 13.5px; font-weight: 700; color: var(--brand-dark); margin-top: 3px; }
   .df-hotel-p { font-size: 14.8px; color: #5b4d3c; line-height: 1.7; margin: 8px 0 0; }
@@ -196,7 +196,7 @@ const PAGE_CSS = `
     transform: rotate(90deg); transition: transform .3s var(--kv-ease-spring, ease); flex: none;
   }
   .df-faq[open] summary::after { transform: rotate(-90deg); }
-  .df-faq:focus-within { outline: 3px solid rgba(201,154,91,.55); outline-offset: 2px; }
+  .df-faq:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
   .df-faq[open] .df-faq-b { animation: dfFaq .42s var(--kv-ease-spring, ease); }
   @keyframes dfFaq { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 

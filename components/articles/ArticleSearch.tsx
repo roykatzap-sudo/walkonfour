@@ -61,7 +61,6 @@ export function ArticleSearch({ articles }: { articles: ArticleCard[] }) {
                 <Link
                   href={`/articles/${a.slug}`}
                   className="article-card-link"
-                  aria-label={`${a.title} - קריאה של ${a.readMinutes} דקות`}
                   style={{ textDecoration: 'none', color: 'inherit', display: 'block', borderRadius: 20 }}
                 >
                   <Tilt3D className="sweep" max={8} glare>

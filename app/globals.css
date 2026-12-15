@@ -386,7 +386,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 
 /* ── FavButton - כפתור לב לשמירה למועדפים (בפינת כרטיס) ── */
 .kv-fav {
-  width: 38px; height: 38px;                 /* קומפקטי אך עדיין לחיץ בנוחות */
+  width: 44px; height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
   padding: 0; border: 1px solid rgba(255,255,255,.55);
   border-radius: 50%; cursor: pointer;
@@ -461,7 +461,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 .kv-burger:focus-visible,
 .kv-drawer-close:focus-visible,
 .kv-drawer-links a:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;
   outline-offset: 2px;
   border-radius: 12px;
 }
@@ -931,7 +931,7 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 /* ── טבעת מיקוד אלגנטית לשימוש חוזר (a11y, בגוון המותג) ──
    הוסיפו .kv-focus-ring לכל אלמנט מותאם אישית שאין לו טבעת ברירת מחדל. */
 .kv-focus-ring:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;
   outline-offset: 2px;
   border-radius: 8px;
   box-shadow: 0 0 0 5px rgba(201,154,91,.16);
@@ -1130,3 +1130,9 @@ html { scrollbar-color: #d3c5ab var(--cream); }
    מחוץ למסך הדפדפן מדלג על הציור שלהן, וגם האנימציה נעצרת. */
 .mq-wrap, .reel-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
 .mq-wrap { contain-intrinsic-size: auto 60px; }
+
+/* שאלות נפתחות: כל גובה הכרטיס לחיץ (44px), בלי לשנות איך הוא נראה */
+:is(.guide-faq, .law-faq, .match-faq, .cmp-faq, .df-faq, .city-faq, .breed-faq) > summary { min-height: 44px; margin-block: -9px; align-content: center; }
+.kv-logo { min-height: 44px; align-items: center; }
+.kv-footer-links a { min-width: 44px; }
+

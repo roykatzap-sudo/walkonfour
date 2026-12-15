@@ -44,7 +44,7 @@ export default function GlossaryPage() {
             .gl-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 30px; }
             .gl-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(201,154,91,.5); color: #5a4d3c; font-weight: 700; font-size: 15px; text-decoration: none; }
             .gl-nav a:hover { background: #fdf6ea; }
-            .gl-nav a:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .gl-nav a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .gl-term { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; scroll-margin-top: 96px; }
             .gl-term h3 { margin: 0 0 6px; font-size: 21px; font-weight: 900; color: var(--ink); }
             .gl-term p { margin: 0; font-size: 17px; line-height: 1.8; color: #3a3128; }

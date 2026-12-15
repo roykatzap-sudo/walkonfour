@@ -212,7 +212,7 @@ export function FacebookCTA() {
           color: #5a4d3c; font-size: 17px; cursor: pointer; border-radius: 50%;
           display: grid; place-items: center;
         }
-        .fbcta-x:focus-visible, .fbcta-btn:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+        .fbcta-x:focus-visible, .fbcta-btn:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .fbcta-row { display: flex; gap: 12px; align-items: flex-start; padding-inline-end: 34px; }
         .fbcta-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #1877f2; display: grid; place-items: center; }
         .fbcta-title { font-weight: 900; font-size: 18px; color: var(--ink); line-height: 1.3; }

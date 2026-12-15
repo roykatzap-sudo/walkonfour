@@ -101,7 +101,7 @@ export default function FoodPricesPage() {
 
       {/* מקורות */}
       <section style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(42,32,24,.1)' }}>
-        <h2 style={{ fontSize: 15, fontWeight: 800, color: '#8a7c66', margin: '0 0 8px' }}>מקורות</h2>
+        <h2 style={{ fontSize: 15, fontWeight: 800, color: '#6b5d4c', margin: '0 0 8px' }}>מקורות</h2>
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {FOOD_SOURCES.map((s) => (
             <li key={s.url} style={{ fontSize: 14.5 }}>

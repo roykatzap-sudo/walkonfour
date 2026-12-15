@@ -124,8 +124,7 @@ export default function Home() {
           <HeroParallax className="hero-parallax" y={-46} grow={0.03}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              loading="eager"
-              fetchPriority="high"
+              loading="lazy"
               decoding="async"
               src="/hero-opener.webp"
               srcSet="/hero-opener-640.webp 640w, /hero-opener-780.webp 780w, /hero-opener.webp 1122w"
@@ -226,7 +225,6 @@ export default function Home() {
                 <Link
                   href={`/city/${c.slug}`}
                   className="lift-3d kv-card-link"
-                  aria-label={`מדריך לבעלי כלבים ב${c.name}`}
                 >
                   <div className="kv-card">
                     <div className="kv-card-media">
@@ -339,7 +337,6 @@ export default function Home() {
                 <Link
                   href={`/breeds/${b.slug}`}
                   className="lift-3d kv-card-link"
-                  aria-label={`מדריך הגזע ${b.name}`}
                 >
                   <div className="kv-card kv-card--breeds">
                     <div className="kv-card-media kv-card-media--breeds">
@@ -393,7 +390,6 @@ export default function Home() {
                 <Link
                   href={t.href}
                   className="lift-3d kv-card-link"
-                  aria-label={`${t.title} - ${t.sub}`}
                 >
                   <div className="kv-card" style={{ padding: '26px 24px', display: 'flex', flexDirection: 'column', height: '100%' }}>
                     <div

@@ -29,7 +29,7 @@ export function FoodCalculator() {
       {/* משקל */}
       <div style={{ marginBottom: 26 }}>
         <label htmlFor="fc-weight" style={{ display: 'block', fontWeight: 700, marginBottom: 10, color: '#3a3128', fontSize: 16 }}>
-          משקל הכלב: <strong style={{ color: '#a87a3e' }}>{weight} ק״ג</strong>
+          משקל הכלב: <strong style={{ color: '#8a5f2e' }}>{weight} ק״ג</strong>
         </label>
         <div className="fc-slider-wrap">
           <input
@@ -196,7 +196,7 @@ export function FoodCalculator() {
           background: #efe7d6;
         }
         .fc-range:focus-visible {
-          outline: 3px solid var(--brand);
+          outline: 3px solid #5c3d17;
           outline-offset: 4px;
         }
         .fc-bubble {
@@ -220,7 +220,7 @@ export function FoodCalculator() {
           margin-top: 8px;
           font-size: 13px;
           font-weight: 700;
-          color: #9a8c74;
+          color: #6b5d4c;
         }
 
         /* ---- כפתורי מצב ---- */

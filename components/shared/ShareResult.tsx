@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Icon } from '@/components/shared/Icon'
 
 /**
@@ -47,7 +47,9 @@ export function ShareResult({
     }
   }
 
-  const hasNative = typeof navigator !== 'undefined' && typeof navigator.share === 'function'
+  // נבדק רק אחרי הטעינה: השרת לא יודע אם יש שיתוף מובנה, והבדל בין השניים גרם ל-React לצייר את כל העמוד מחדש
+  const [hasNative, setHasNative] = useState(false)
+  useEffect(() => setHasNative(typeof navigator.share === 'function'), [])
 
   return (
     <div className="shr">
@@ -110,7 +112,7 @@ export function ShareResult({
           transform: translateY(-2px);
         }
         .shr-b:focus-visible {
-          outline: 3px solid rgba(201, 154, 91, 0.6);
+          outline: 3px solid #5c3d17;
           outline-offset: 3px;
         }
         .shr-wa {

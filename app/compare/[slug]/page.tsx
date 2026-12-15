@@ -67,7 +67,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
               transition: transform var(--kv-dur-2, .34s) var(--kv-ease-spring, ease); flex-shrink: 0;
             }
             .cmp-faq[open] summary::after { transform: rotate(-90deg); }
-            .cmp-faq:focus-within { outline: 3px solid rgba(201,154,91,.5); outline-offset: 2px; }
+            .cmp-faq:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .cmp-faq-body { overflow: hidden; }
             .cmp-faq[open] .cmp-faq-body { animation: cmpFaqIn var(--kv-dur-3, .5s) var(--kv-ease-spring, ease); }
             @keyframes cmpFaqIn { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
@@ -81,7 +81,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
             .cmp-table tbody tr { transition: background .15s ease; }
             .cmp-table tbody tr:hover { background: rgba(201,154,91,.09); }
             .cmp-scroll-hint {
-              display: none; font-size: 13px; color: #a87a3e; font-weight: 700;
+              display: none; font-size: 13px; color: #8a5f2e; font-weight: 700;
               margin-top: 8px; text-align: center;
             }
             @media (max-width: 560px) { .cmp-scroll-hint { display: block; } }
@@ -161,7 +161,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       <section className="kv-reveal" style={{ marginTop: 40 }}>
         <h2 className="cmp-section-h" style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', margin: '0 0 14px' }}>השוואה צד-בצד</h2>
         <div className="cmp-table-wrap">
-          <div className="cmp-table-scroll">
+          <div className="cmp-table-scroll" tabIndex={0} role="region" aria-label="טבלת ההשוואה">
             <table className="cmp-table">
               <thead>
                 <tr>

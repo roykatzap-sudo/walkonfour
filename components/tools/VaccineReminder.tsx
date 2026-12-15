@@ -155,7 +155,7 @@ export function VaccineReminder() {
         .vr-f { display: block; margin-bottom: 14px; }
         .vr-f span { display: block; font-size: 15.500px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
         .vr-f input { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16.500px; border: 1.500px solid rgba(90,77,60,.4); border-radius: 12px; background: #fff; color: #2a2018; }
-        .vr-f input:focus-visible { outline: 3px solid rgba(201,154,91,.7); outline-offset: 2px; }
+        .vr-f input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .vr-mode { border: none; padding: 0; margin: 0 0 14px; display: grid; gap: 2px; }
         .vr-mode legend { font-size: 15.500px; font-weight: 800; color: var(--ink); margin-bottom: 4px; padding: 0; }
         .vr-mode label { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 16.500px; cursor: pointer; }
@@ -168,7 +168,7 @@ export function VaccineReminder() {
         .vr-b { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 20px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800; text-decoration: none; background: #fff; color: #7a5a2e; border: 1.500px solid rgba(201,154,91,.55); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease; }
         .vr-b1 { background: #241a12; color: #fff; border-color: #241a12; }
         .vr-b:active { transform: scale(.97); }
-        .vr-b:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+        .vr-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         @media (max-width: 820px) { .vr { grid-template-columns: 1fr; } }
         @media (prefers-reduced-motion: reduce) { .vr-b { transition: none; } .vr-b:active { transform: none; } }
       `}</style>

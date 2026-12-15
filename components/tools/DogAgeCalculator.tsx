@@ -153,7 +153,7 @@ export function DogAgeCalculator() {
           background: #efe7d6;
         }
         .da-range:focus-visible {
-          outline: 3px solid var(--brand);
+          outline: 3px solid #5c3d17;
           outline-offset: 4px;
         }
         .da-bubble {

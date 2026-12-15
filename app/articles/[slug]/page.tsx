@@ -119,7 +119,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             .article-faq:hover { box-shadow: 0 4px 16px rgba(42,32,24,.07); }
             .article-faq[open] { box-shadow: 0 6px 20px rgba(42,32,24,.08); }
             .article-faq:focus-within {
-              outline: 3px solid #c99a5b;
+              outline: 3px solid #5c3d17;
               outline-offset: 2px;
             }
             .article-faq summary {

@@ -35,7 +35,7 @@ export function SkipLink() {
         .kv-skip-link:focus,
         .kv-skip-link:focus-visible {
           transform: translateY(0);
-          outline: 3px solid #c99a5b;
+          outline: 3px solid #5c3d17;
           outline-offset: 2px;
         }
       ` }} />

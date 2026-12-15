@@ -158,10 +158,10 @@ export default async function RabiesMapPage() {
             .rb-label { display: block; font-size: 16px; font-weight: 800; color: #3a2e22; margin: 0 0 6px; }
             .rb-row { display: flex; gap: 10px; flex-wrap: wrap; }
             .rb-input { flex: 1 1 220px; min-height: 52px; padding: 0 16px; font: inherit; font-size: 18px; color: #2a2018; background: #fffdf9; border: 1.5px solid #a9854f; border-radius: 12px; }
-            .rb-input:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .rb-input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .rb-btn { min-height: 52px; padding-inline: 28px; }
             .rb-locate { margin-top: 8px; min-height: 44px; padding: 0 4px; background: none; border: none; font: inherit; font-size: 16px; font-weight: 700; color: #7a5a2e; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
-            .rb-locate:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; border-radius: 8px; }
+            .rb-locate:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; border-radius: 8px; }
             .rb-msg { margin: 12px 0 0; font-size: 16.5px; font-weight: 700; color: #7a2e1e; }
             .rb-result { margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(201,154,91,.3); }
             .rb-big { margin: 0 0 10px; font-size: 20px; font-weight: 800; line-height: 1.5; color: #2a2018; }
@@ -174,7 +174,7 @@ export default async function RabiesMapPage() {
             .rb-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
             .rb-chip { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1.5px solid rgba(169,124,70,.6); background: #fff; color: #5a4d3c; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
             .rb-chip[aria-pressed="true"] { background: #2a2018; border-color: #2a2018; color: #fff; }
-            .rb-chip:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .rb-chip:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .rb-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0 0 10px; font-size: 16px; color: #3a2e22; }
             .rb-legend span { display: inline-flex; align-items: center; gap: 7px; }
             .rb-legend .rb-count { margin-inline-start: auto; color: #5b4d3c; }
@@ -185,7 +185,7 @@ export default async function RabiesMapPage() {
             .rb-table tbody th { font-weight: 700; }
             .rb-table .rb-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
             .rb-more summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 800; color: #7a5a2e; background: #fdf6e9; border: 1px solid rgba(201,154,91,.3); border-top: none; border-radius: 0 0 14px 14px; }
-            .rb-more summary:focus-visible { outline: 3px solid #c99a5b; outline-offset: -3px; }
+            .rb-more summary:focus-visible { outline: 3px solid #5c3d17; outline-offset: -3px; }
             .rb-num { display: flex; align-items: center; gap: 12px; }
             .rb-num b { min-width: 2.2em; font-weight: 800; color: #2a2018; font-variant-numeric: tabular-nums; }
             .rb-bar { flex: 1; height: 10px; }
