@@ -1,3 +1,4 @@
+import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { Fragment } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -22,11 +23,7 @@ import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then((m) => m.FoodChecker))
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
-const EMERGENCY_SLUGS = new Set([
-  'lost-dog-first-24-hours', 'found-dog-what-to-do', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
-  'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
-  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping',
-])
+const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
@@ -242,6 +239,11 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           >
             <div style={{ fontSize: 14, fontWeight: 800, color: 'var(--brand-dark, #a97c46)', marginBottom: 6 }}>בקצרה</div>
             <p style={{ margin: 0, fontSize: 17.5, lineHeight: 1.75, color: '#2a2018', fontWeight: 600 }}>{renderBold(guide.quickAnswer)}</p>
+            {guide.sources && guide.sources.length > 0 && (
+              <p style={{ margin: '8px 0 0', fontSize: 15 }}>
+                <a href="#sources" className="link" style={{ display: 'inline-block', padding: '10px 0' }}>{guide.sources.length === 1 ? 'המקור לתשובה' : `${guide.sources.length} מקורות למדריך`}</a>
+              </p>
+            )}
           </div>
         )}
 
@@ -372,7 +374,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
         {/* מקורות - קישורים חיצוניים שעליהם נשען המדריך */}
         {guide.sources && guide.sources.length > 0 && (
-          <section style={{ marginTop: 36 }}>
+          <section id="sources" style={{ marginTop: 36, scrollMarginTop: 96 }}>
             <h2 style={{ fontSize: 20, fontWeight: 900, color: '#2a2018', margin: '0 0 10px' }}>מקורות</h2>
             <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6 }}>
               {guide.sources.map((src) => (
