@@ -141,6 +141,9 @@ export default function ParkPageView({ params }: Props) {
           הנקודה הגדולה היא {p.label}.{near.length > 0 && ' הנקודות הקטנות הן הגינות הקרובות שמופיעות בהמשך העמוד.'} המפה: ©{' '}
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>.
         </p>
+        <Link href={`/map?park=${p.id}`} prefetch={false} className="pk-btn" style={{ marginTop: 12 }}>
+          <Icon name="pin" size={20} /> הצגה על המפה הגדולה
+        </Link>
       </section>
 
       {reportCity && (
