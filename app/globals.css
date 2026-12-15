@@ -1076,3 +1076,24 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 @media (hover: hover) and (pointer: fine) { .city-lost-go:hover { filter: brightness(1.07); } }
 @media (max-width: 480px) { .city-lost-go { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .city-lost-go { transition: none; } .city-lost-go:active { transform: none; } }
+
+/* חלון של גינה במפה: ניווט, ואז הזמנה לקבוצה עם שאלה מוכנה */
+.dp .pp-name { font-size: 17px; }
+.dp .pp-city { font-size: 14.5px; }
+.dp .pp-row { font-size: 15px; }
+.pp-nav { flex: 1 1 auto; min-height: 46px; font-size: 16px; }
+.pp-join { margin-top: 12px; padding: 12px; border-radius: 14px; background: #fff8e9; color: #2a1d13; }
+.pp-join-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.pp-join-top img { display: block; width: 84px; height: 70px; max-width: none; }
+.pp-join-h { font-size: 17px; line-height: 1.3; font-weight: 900; overflow-wrap: anywhere; }
+.pp-join-p { margin-top: 3px; font-size: 15px; line-height: 1.45; color: #4a3826; }
+.dp .pp-fb, .dp .pp-fb:visited, .dp .pp-fb:hover { min-height: 48px; background: #1565d8; color: #fff; font-size: 16px; text-decoration: none; }
+.pp-copy { display: block; width: 100%; min-height: 44px; margin-top: 4px; padding: 6px; border: 0; background: none; color: #5a3d1c; font: inherit; font-size: 15.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.pp-copy:focus-visible, .pp-fb:focus-visible { outline: 3px solid #c98a1e; outline-offset: 2px; }
+.pp-copied:not(:empty) { font-size: 15px; line-height: 1.45; color: #135549; user-select: text; }
+@media (max-width: 700px) { .map-popup-open .map-controls, .map-popup-open .map-bottom-bar { visibility: hidden; } }
+.dp .pp-nav, .dp .pp-nav:visited, .dp .pp-nav:hover { color: #f0d199; }
+.leaflet-container .dp a.leaflet-popup-close-button { width: 44px; height: 44px; font-size: 24px; line-height: 42px; color: #fff3df; right: auto; left: 2px; top: 2px; }
+.dp .pp-top { padding-inline-end: 34px; }
+.pp-rating:empty { display: none; }
+.dp .pp { direction: rtl; text-align: right; }

@@ -10,6 +10,8 @@ import type { DogPark } from '@/types'
 import { fallbackParks, fetchParksFromOSM, MAP_CITIES, withCities } from '@/lib/dogParks'
 import { bakedParks } from '@/lib/dogParksBaked'
 import { allDogParks, withManual } from '@/lib/dogParksAll'
+import { trackGroupClick } from '@/components/shared/GroupLink'
+import { FB_GROUP_URL } from '@/lib/social'
 
 /** מקודד תווים מסוכנים כדי למנוע שבירת HTML / XSS בתוכן הפופאפ. */
 function escapeHtml(text: string | number | null | undefined): string {
@@ -30,6 +32,21 @@ function safeUrl(url: string | null | undefined): string | null {
   return /^https?:\/\//i.test(url) ? url : null
 }
 
+const cityNames = (parks: DogPark[]): string[] =>
+  Array.from(new Set(parks.map((p) => p.city?.trim()).filter((c): c is string => !!c))).sort((a, b) => a.localeCompare(b, 'he'))
+
+/** לרוב הגינות במאגר אין שם משלהן, ואז "מי מכיר את גינת כלבים" לא נשמע טבעי. */
+function askAbout(park: DogPark): { title: string; question: string } {
+  const name = park.name?.trim()
+  const generic = !name || /^(גינת|גן|פארק|גינה ל)\s?(ה)?כלבים$/.test(name)
+  const inCity = park.city ? ` ב${park.city}` : ''
+  const what = generic ? `גינת הכלבים${inCity}` : `${name}${park.city && !name.includes(park.city) ? inCity : ''}`
+  return {
+    title: generic ? 'מי עוד מטייל בגינה הזאת?' : `מי עוד מטייל ב${name}?`,
+    question: `מי מכיר את ${what}? באיזו שעה הכי נעים להגיע, ויש שם צל ומים?`,
+  }
+}
+
 export function DogParksMap() {
   const mapEl = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
@@ -40,6 +57,7 @@ export function DogParksMap() {
   const allParks = useRef<DogPark[]>([])
   const approvedMarkersRef = useRef<L.Marker[]>([])
   const reportModeRef = useRef(false)
+  const openPopupRef = useRef<L.Popup | null>(null)
 
   const [search, setSearch] = useState('')
   const [city, setCity] = useState('all')
@@ -48,6 +66,7 @@ export function DogParksMap() {
   const [locErr, setLocErr] = useState('')
   const [mapReady, setMapReady] = useState(false)
   const [count, setCount] = useState(0)
+  const [allCities, setAllCities] = useState<string[]>([])
   // דיווח על גינה חסרה
   const [reportMode, setReportMode] = useState(false)
   const [reportPoint, setReportPoint] = useState<{ lat: number; lng: number } | null>(null)
@@ -71,7 +90,7 @@ export function DogParksMap() {
     const size = sel ? 38 : 32
     return L.divIcon({
       className: '',
-      html: `<div style="width:${size}px;height:${size}px;background:${bg};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s">🐕</div>`,
+      html: `<div style="width:${size}px;height:${size}px;background:${bg};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s" aria-hidden="true">🐕</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     })
@@ -84,10 +103,8 @@ export function DogParksMap() {
     if (cluster) {
       cluster.eachLayer((m: any) => { if (m.setIcon) m.setIcon(icon(L, m.pid === park.id)) })
     }
-    map.flyTo([park.lat, park.lng], 15, { duration: 0.7 })
-
     const parkName = escapeHtml(park.name ?? 'גינת כלבים')
-    const cityTxt = park.city ? `📍 ${escapeHtml(park.city)}` : '📍 ישראל'
+    const cityTxt = park.city ? escapeHtml(park.city) : 'ישראל'
     const openingHours = park.opening_hours ? escapeHtml(park.opening_hours) : null
     const surface = park.surface ? escapeHtml(park.surface) : null
     const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${park.lat},${park.lng}`
@@ -101,23 +118,17 @@ export function DogParksMap() {
     const surfaceRow = surface
       ? `<div class="pp-row"><span>🌿</span><span>משטח: ${surface}</span></div>`
       : ''
-    // אם אין מידע נוסף מעבר לעיר - מציגים שורת עידוד במקום פופאפ ריק.
     const detailRows = `${hoursRow}${surfaceRow}${websiteRow}`
-    const body = detailRows
-      ? `<hr class="pp-divider">${detailRows}`
-      : `<hr class="pp-divider"><div class="pp-row"><span>🐕</span><span>גינה לשחרור רצועה - נווטו והגיעו</span></div>`
+    const body = detailRows ? `<hr class="pp-divider">${detailRows}` : ''
 
-    const communityUrl = `/community/parks/${park.id}`
-    const ratingPlaceholder = `<div class="pp-rating" data-park="${escapeHtml(String(park.id))}">
-      <span class="pp-rating-stars" style="color:rgba(232,200,135,.35)">☆☆☆☆☆</span>
-      <span class="pp-rating-text" style="font-size:11.5px;color:rgba(255,255,255,.45)">טוען...</span>
-    </div>`
-    const popup = L.popup({ className: 'dp', closeButton: true, maxWidth: 280 })
-      .setLatLng([park.lat, park.lng])
-      .setContent(`
+    const ask = askAbout(park)
+    // נשאר ריק (ולא תופס מקום) עד שמתברר שיש דירוגים.
+    const ratingPlaceholder = `<div class="pp-rating" data-park="${escapeHtml(String(park.id))}"></div>`
+    // אלמנט ולא מחרוזת: ב-update() של Leaflet מחרוזת נבנית מחדש, והכפתורים מאבדים את הפעולה שלהם.
+    const content = document.createElement('div')
+    content.innerHTML = `
         <div class="pp">
           <div class="pp-top">
-            <div class="pp-ico">🐕</div>
             <div>
               <div class="pp-name">${parkName}</div>
               <div class="pp-city">${cityTxt}</div>
@@ -126,12 +137,61 @@ export function DogParksMap() {
           ${ratingPlaceholder}
           ${body}
           <div class="pp-actions">
-            <a class="pp-btn pp-btn-primary" href="${escapeHtml(communityUrl)}" aria-label="הקהילה של הגינה">🐾 הקהילה של הגינה</a>
-            <a class="pp-btn pp-btn-ghost" href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer" aria-label="נווט עם Google Maps">🗺️ נווט</a>
+            <a class="pp-btn pp-btn-ghost pp-nav" href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer">ניווט לגינה<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
+          </div>
+          <div class="pp-join">
+            <div class="pp-join-top">
+              <div>
+                <div class="pp-join-h">${escapeHtml(ask.title)}</div>
+                <div class="pp-join-p">שאלו בקבוצת הפייסבוק מתי נעים להגיע ואם יש צל.</div>
+              </div>
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="/art/park-pals-still.svg"><img src="/art/park-pals.svg" width="84" height="70" alt=""></picture>
+            </div>
+            <a class="pp-btn pp-fb" data-group-src="map-park" href="${FB_GROUP_URL}" target="_blank" rel="noopener noreferrer">לקבוצת הפייסבוק<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
+            <button type="button" class="pp-copy">להעתיק שאלה מוכנה</button>
+            <div class="pp-copied" role="status"></div>
           </div>
         </div>
-      `)
+      `
+    const popup = L.popup({ className: 'dp', closeButton: true, maxWidth: 280, autoPan: false })
+      .setLatLng([park.lat, park.lng])
+      .setContent(content)
+    openPopupRef.current = popup
     popup.openOn(map)
+    // ממרכזים את החלון ולא את הסמן, כדי שכולו ייראה גם במסך של טלפון. סרגלי המפה
+    // מוסתרים בטלפון כל עוד החלון פתוח (ראו map-popup-open).
+    const box = popup.getElement()
+    const center = () => {
+      const target = map.project([park.lat, park.lng], 15).subtract([0, (box?.offsetHeight ?? 0) / 2])
+      return map.unproject(target, 15)
+    }
+    map.flyTo(center(), 15, { duration: 0.7 })
+    const wrap = mapEl.current?.parentElement
+    wrap?.classList.add('map-popup-open')
+    popup.on('remove', () => {
+      // מעבר ישיר מגינה לגינה: החלון החדש כבר רשום כפתוח, ולא מחזירים את הסרגלים.
+      if (openPopupRef.current === popup) wrap?.classList.remove('map-popup-open')
+    })
+    box?.querySelector('.pp-fb')?.addEventListener('click', () => trackGroupClick('map-park'))
+    box?.querySelector('.pp-copy')?.addEventListener('click', async () => {
+      const out = box.querySelector('.pp-copied')
+      if (!out) return
+      try {
+        // יש דפדפנים שבהם הבקשה נתקעת בלי תשובה, ואז הכפתור נראה שבור.
+        await Promise.race([
+          navigator.clipboard.writeText(ask.question),
+          new Promise((_, no) => window.setTimeout(() => no(new Error('timeout')), 1200)),
+        ])
+        out.textContent = 'השאלה הועתקה. נשאר להדביק אותה בקבוצה.'
+      } catch {
+        // הדפדפן חסם העתקה: מציגים את השאלה כדי שאפשר יהיה לסמן אותה ביד.
+        out.textContent = ask.question
+      }
+      // ההודעה באה במקום שורת ההסבר, כדי שהחלון לא יגבה מעבר למפה בטלפון.
+      box.querySelector('.pp-join-p')?.remove()
+      popup.update()
+      if (map.getZoom() === 15) map.panTo(center())
+    })
     // טעינת הדירוג async ועדכון ה-placeholder
     void fetchAndFillRating(park.id)
   }
@@ -144,10 +204,8 @@ export function DogParksMap() {
       const el = document.querySelector(`.pp-rating[data-park="${parkId}"]`) as HTMLDivElement | null
       if (!el || !data.ok) return
       const s = data.summary as { avg: number; count: number }
-      if (s.count === 0) {
-        el.innerHTML = `<span class="pp-rating-text" style="font-size:12px;color:rgba(255,255,255,.5)">⭐ עוד אין דירוגים - היו ראשונים</span>`
-        return
-      }
+      // אין דירוגים: לא מזמינים לדרג, כי הדירוג נמצא באזור שעדיין סגור.
+      if (s.count === 0) { el.remove(); return }
       const full = Math.floor(s.avg)
       const half = s.avg - full >= 0.5
       let stars = ''
@@ -168,7 +226,7 @@ export function DogParksMap() {
     cluster.clearLayers()
     const batch: L.Marker[] = []
     parks.forEach((p) => {
-      const m = L.marker([p.lat, p.lng], { icon: icon(L, false) })
+      const m = L.marker([p.lat, p.lng], { icon: icon(L, false), title: [p.name || 'גינת כלבים', p.city].filter(Boolean).join(', ') })
       ;(m as any).pid = p.id
       m.on('click', () => openPark(p))
       batch.push(m)
@@ -228,12 +286,14 @@ export function DogParksMap() {
         // ואז מנסים לרענן מ-Overpass ברקע. לא מחליפים אם Overpass
         // מחזיר פחות (כדי שכשל/מענה חלקי לא יקטין את המפה).
         allParks.current = withCities(allDogParks)
+        setAllCities(cityNames(allParks.current))
         render(allParks.current)
         showNotif(`${allDogParks.length} גינות כלבים בכל הארץ 🐕`)
         fetchParksFromOSM()
           .then((parks) => {
             if (cancelled || parks.length < bakedParks.length * 0.8) return
             allParks.current = withCities(withManual(parks))
+            setAllCities(cityNames(allParks.current))
             render(allParks.current)
             showNotif(`עודכנו ${parks.length} גינות מ-OpenStreetMap 🐕`)
           })
@@ -456,11 +516,15 @@ export function DogParksMap() {
           value={city}
           onChange={(e) => setCity(e.target.value)}
         >
-          {MAP_CITIES.map((c) => (
-            <option key={c.value} value={c.value}>
-              {c.value === 'all' ? '🏙️ כל הערים' : `📍 ${c.label}`}
-            </option>
-          ))}
+          <option value="all">כל הערים</option>
+          <optgroup label="ערים נפוצות">
+            {MAP_CITIES.filter((c) => c.value !== 'all').map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+          </optgroup>
+          {allCities.length > 0 && (
+            <optgroup label="כל היישובים במפה">
+              {allCities.filter((c) => !MAP_CITIES.some((m) => m.value === c)).map((c) => <option key={c} value={c}>{c}</option>)}
+            </optgroup>
+          )}
         </select>
       </div>
 

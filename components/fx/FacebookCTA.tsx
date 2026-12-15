@@ -49,12 +49,22 @@ function alreadyClicked(): boolean {
   }
 }
 
+/** האם כרגע רואים במסך הזמנה אחרת לקבוצה בגוף העמוד. הכפתור הקבוע בתפריט לא נחשב. */
+function inviteInView(): boolean {
+  return Array.from(document.querySelectorAll<HTMLElement>('a[data-group-src]')).some((a) => {
+    if (a.dataset.groupSrc?.startsWith('nav')) return false
+    const r = a.getBoundingClientRect()
+    return r.width > 0 && r.bottom > 70 && r.top < window.innerHeight
+  })
+}
+
 export function FacebookCTA() {
   const pathname = usePathname() || '/'
   const hidden = HIDE_ON.some((p) => pathname.startsWith(p))
   const [show, setShow] = useState(false)
   const [closing, setClosing] = useState(false)
   const [fromFb, setFromFb] = useState(false)
+  const [covered, setCovered] = useState(true)
   const reshowRef = useRef<number | null>(null)
 
   useEffect(() => {
@@ -96,6 +106,15 @@ export function FacebookCTA() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [show])
 
+  // כשכבר רואים הזמנה בגוף העמוד (או בחלון של גינה במפה), החלונית הצפה נעלמת.
+  useEffect(() => {
+    if (!show || hidden) return
+    const check = () => setCovered(inviteInView())
+    check()
+    const timer = window.setInterval(check, 500)
+    return () => window.clearInterval(timer)
+  }, [show, hidden, pathname])
+
   function dismiss() {
     setClosing(true)
     window.setTimeout(() => {
@@ -108,7 +127,7 @@ export function FacebookCTA() {
     }, RESHOW_MS)
   }
 
-  if (!show || hidden) return null
+  if (!show || hidden || covered) return null
   const base = copyFor(pathname)
   const slug = citySlugFromPath(pathname)
   const threadUrl = slug ? cityThreadUrl(slug) : null
