@@ -231,7 +231,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             גינות כלבים ב{community.name}
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            {parks.length === 0 ? 'עוד לא מיפינו כאן גינה' : parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומסלול טיול אחד באזור' : ` ו-${walks.length} מסלולי טיול באזור`) : ''}{parks.length > 0 ? ', עם ניווט ישיר לכל אחת.' : '.'}
+            {parks.length === 0 ? 'עוד לא מיפינו כאן גינת כלבים. בהמשך העמוד: הגינות הקרובות' : parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומסלול טיול אחד באזור' : ` ו-${walks.length} מסלולי טיול באזור`) : ''}{parks.length > 0 ? ', עם ניווט ישיר לכל אחת.' : '.'}
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
             {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
