@@ -56,7 +56,7 @@ ${lawSpokes.map((l) => `- [${l.label}](${u(`/laws/${l.slug}`)}): ${l.quickAnswer
 
 ## גינות כלבים לפי עיר (${hubs.length} ערים)
 - [גינות כלבים בישראל לפי עיר](${u('/dog-parks')}): טבלה של ${allDogParks.length} גינות ממופות לפי יישוב, וקובץ פתוח להורדה
-${hubs.map((h) => `- [גינות כלבים ב${h.community.name}](${u(`/city/${h.community.slug}`)}): ${h.parks.length === 1 ? 'גינה אחת' : `${h.parks.length} גינות`} עם ניווט`).join('\n')}
+${hubs.map((h) => `- [גינות כלבים ב${h.community.name}](${u(`/city/${h.community.slug}`)}): ${h.parks.length === 0 ? 'עוד לא מופתה גינה ביישוב, יש הפניה לקרובות' : `${h.parks.length === 1 ? 'גינה אחת' : `${h.parks.length} גינות`} עם ניווט`}`).join('\n')}
 
 ## הקהילה
 - [קבוצת הפייסבוק של קהילה על ארבע](${u('/facebook')}): קהילת בעלי כלבים בישראל בפייסבוק - שאלות ותשובות, המלצות על וטרינרים ומאלפים לפי עיר, אזהרות בזמן אמת וחברים לטיול
