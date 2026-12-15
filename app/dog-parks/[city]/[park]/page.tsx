@@ -38,18 +38,27 @@ function rowsOf(p: ParkPage): FacilityRow[] {
   const row = (key: FacilityRow['key'], label: string, value: string | null, s: Source | null): FacilityRow => ({
     key, label, value, source: s?.name ?? null, sourceUrl: s?.url ?? null, date: s ? heDate(s.date) : null,
   })
+  // שורות שמופיעות רק כשיש מה לכתוב. "לא ידוע" נשאר לשאלות הבסיסיות.
+  const extra = (key: FacilityRow['key'], label: string, f: { value: string | true | null; source: Source | null }) =>
+    f.value ? [row(key, label, f.value === true ? 'כן' : f.value, f.source)] : []
   return [
     row('fence', 'גדר', p.fence.value && 'כן', p.fence.source),
     row('shade', 'צל', null, null),
-    row('water', 'ברזייה או מים לכלבים', null, null),
+    row('water', 'ברזייה או מים לכלבים', p.water.value && 'כן', p.water.source),
     row('light', 'תאורה', p.light.value && 'כן', p.light.source),
     row('wheelchair', 'גישה לכיסא גלגלים', p.wheelchair.value && 'כן', p.wheelchair.source),
-    row('hours', 'שעות פתיחה', p.hours.value, p.hours.source),
+    row('hours', 'שעות פתיחה', p.hours.value === '24/7' ? 'פתוחה כל היום והלילה' : p.hours.value, p.hours.source),
+    ...extra('dogSizes', 'כלבים קטנים וגדולים', p.dogSizes),
+    ...extra('size', 'שטח', p.size),
+    ...extra('surface', 'משטח', p.surface),
+    ...extra('doubleGate', 'שער כפול', p.doubleGate),
+    ...extra('entrances', 'כניסות', p.entrances),
+    ...extra('enclosures', 'מתחמים', p.enclosures),
   ]
 }
 
 function schemaOf(p: ParkPage): Record<string, unknown> {
-  const features = [p.fence.value && 'גדר', p.light.value && 'תאורה', p.wheelchair.value && 'גישה לכיסא גלגלים'].filter(Boolean)
+  const features = [p.fence.value && 'גדר', p.light.value && 'תאורה', p.wheelchair.value && 'גישה לכיסא גלגלים', p.water.value && 'מים לכלבים'].filter(Boolean)
   return {
     '@context': 'https://schema.org',
     '@type': 'Place',

@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react'
 
 type Tri = boolean | null | undefined
 export type FacilityRow = {
-  key: 'fence' | 'light' | 'wheelchair' | 'hours' | 'shade' | 'water'
+  key: 'fence' | 'light' | 'wheelchair' | 'hours' | 'shade' | 'water' | 'dogSizes' | 'size' | 'surface' | 'doubleGate' | 'entrances' | 'enclosures'
   label: string
   /** טקסט לתצוגה: "כן" או שעות. null = לא ידוע. */
   value: string | null

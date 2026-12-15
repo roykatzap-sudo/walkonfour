@@ -121,4 +121,22 @@ export type DogPark = {
   lit?: boolean
   /** מסומנת ב-OSM כנגישה לכיסא גלגלים. */
   wheelchair?: boolean
+  /** מאיזו רשימה עירונית הגיעו השם והכתובת (lib/parkSources.ts). ריק = OpenStreetMap בלבד. */
+  src?: string
+  /** מה שהעירייה כתבה על הגינה הזאת עצמה. אמירה כללית על כל גינות העיר לא נכנסת לכאן. */
+  facts?: ParkFacts
+}
+
+export type ParkFacts = {
+  fence?: true
+  doubleGate?: true
+  light?: true
+  water?: true
+  wheelchair?: true
+  sizeSqm?: number
+  /** הפרדה בין כלבים קטנים לגדולים. */
+  dogSizes?: string
+  surface?: string
+  entrances?: string
+  enclosures?: string
 }

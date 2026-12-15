@@ -4,8 +4,8 @@
    ════════════════════════════════════════════════════════════ */
 import type { DogPark } from '@/types'
 import { allDogParks } from './dogParksAll'
-import { bakedParks } from './dogParksBaked'
 import { manualParks } from './dogParksManual'
+import { PARK_SOURCES } from './parkSources'
 import { communities } from './communities'
 import { cityHubSlugs } from './cityHubs'
 import { OSM_DATA_DATE } from './cityPlaces'
@@ -13,7 +13,7 @@ import redirects from './parkRedirects.json'
 import { NO_CITY_SLUG, citySlugOf, corrected, hasProperName, mainId, ownParkPath, parkLabel, parkOverrides, parkSlug } from './parkPaths'
 
 /** מתי עודכנה אצלנו רשימת הגינות (לא תאריך build). מעדכנים כשהנתונים משתנים באמת. */
-export const parkPagesUpdated = '2026-12-14'
+export const parkPagesUpdated = '2026-12-16'
 
 // ── מקורות ──────────────────────────────────────────────────
 
@@ -21,18 +21,14 @@ export type Source = { name: string; url: string; date: string }
 
 const OSM: Source = { name: 'OpenStreetMap', url: 'https://www.openstreetmap.org/copyright', date: OSM_DATA_DATE }
 
-/** מקור הרשומה ברשימה הידנית, לפי טווחי המזהים שמתועדים ב-dogParksManual.ts. */
-function listSource(id: number): Source {
-  if (id < 900100) return { name: 'קובץ גינות הכלבים של עיריית באר שבע', url: 'https://data.gov.il', date: '2026-12-13' }
-  if (id < 900200) return { name: 'הרשימה של עיריית מודיעין', url: '/dog-parks', date: parkPagesUpdated }
-  if (id < 950000) return { name: 'הרשימה של עיריית ראשון לציון', url: '/dog-parks', date: parkPagesUpdated }
-  return { name: 'רשימת גינות הכלבים של ארצה', url: 'https://artza.org.il/', date: parkPagesUpdated }
-}
-
 const manualById = new Map(manualParks.map((p) => [p.id, p]))
-const osmPoints = new Set(bakedParks.map((p) => `${p.lat},${p.lng}`))
 
 // ── סף האיכות ───────────────────────────────────────────────
+
+export type FactKind = 'fence' | 'light' | 'wheelchair' | 'hours' | 'size' | 'water' | 'doubleGate' | 'dogSizes' | 'surface' | 'entrances' | 'enclosures'
+
+/** עובדות שחוזרות על עצמן בהרבה גינות. אחת כזאת לבדה לא מבדילה עמוד אחד מהשני. */
+const COMMON_FACTS: FactKind[] = ['hours', 'size', 'fence']
 
 export type GateInput = {
   named: boolean
@@ -40,16 +36,17 @@ export type GateInput = {
   city: boolean
   /** נקודה שמופתה ב-OpenStreetMap או בקובץ רשמי. מיקום שחושב מכתובת לא נחשב. */
   trustedLocation: boolean
-  /** גדר, תאורה, נגישות או שעות פתיחה, ממקור שאפשר להצביע עליו. */
-  onSiteFacts: number
+  /** סוגי העובדות שידועות על הגינה הזאת עצמה, ממקור שאפשר להצביע עליו. */
+  facts: FactKind[]
   hold: boolean
 }
-export type GateReason = 'ok' | 'hold' | 'no-name' | 'name-not-unique' | 'no-city' | 'location-approximate' | 'no-on-site-fact'
+export type GateReason = 'ok' | 'hold' | 'no-name' | 'name-not-unique' | 'no-city' | 'location-approximate' | 'too-few-facts'
 
 /**
  * מי נכנס לגוגל ולמפת האתר: רק גינה שמתקיימים בה כל התנאים.
  * 1. לא ממתינה לבדיקה. 2. יש לה שם משלה, יחיד בעיר. 3. ידוע באיזה יישוב היא.
- * 4. הנקודה על המפה אמינה. 5. ידוע עליה לפחות דבר אחד מהשטח.
+ * 4. הנקודה על המפה אמינה. 5. ידועות עליה שתי עובדות לפחות, או אחת
+ * שמבדילה אותה (תאורה, נגישות, מים, הפרדה לפי גודל, משטח). שעות, שטח או גדר לבדם לא מספיקים.
  * כתובת בלבד לא מספיקה: עמודים כאלה נבדלים זה מזה רק בשם.
  * השאר נפתחים כרגיל למי שמגיע אליהם, עם noindex, follow.
  */
@@ -59,13 +56,14 @@ export function indexGate(g: GateInput): GateReason {
   if (!g.city) return 'no-city'
   if (!g.nameUniqueInCity) return 'name-not-unique'
   if (!g.trustedLocation) return 'location-approximate'
-  if (g.onSiteFacts < 1) return 'no-on-site-fact'
+  if (g.facts.length < 2 && g.facts.every((f) => COMMON_FACTS.includes(f))) return 'too-few-facts'
   return 'ok'
 }
 
 // ── הרשומה המלאה ────────────────────────────────────────────
 
 export type Fact = { value: true | null; source: Source | null }
+export type TextFact = { value: string | null; source: Source | null }
 
 export type ParkPage = {
   id: number
@@ -87,7 +85,14 @@ export type ParkPage = {
   fence: Fact
   light: Fact
   wheelchair: Fact
-  hours: { value: string | null; source: Source | null }
+  water: Fact
+  doubleGate: Fact
+  hours: TextFact
+  size: TextFact
+  dogSizes: TextFact
+  surface: TextFact
+  entrances: TextFact
+  enclosures: TextFact
   gate: GateReason
 }
 
@@ -99,12 +104,27 @@ for (const p of mains) labelCount.set(cityKey(p), (labelCount.get(cityKey(p)) ??
 function build(raw: DogPark): ParkPage {
   const p = corrected(raw)
   const manual = manualById.get(p.id)
-  const onOsm = osmPoints.has(`${p.lat},${p.lng}`)
-  const list = manual ? listSource(p.id) : null
-  const fact = (v?: boolean): Fact => (v ? { value: true, source: OSM } : { value: null, source: null })
+  const onOsm = !manual?.pos
+  const list: Source | null = manual ? PARK_SOURCES[manual.src] : null
+  const m = manual?.facts ?? {}
+  // מה שהעירייה כתבה קודם לתגית במפה
+  const fact = (muni?: true, osm?: boolean): Fact => ({ value: muni || osm ? true : null, source: muni ? list : osm ? OSM : null })
+  const text = (muni?: string | null, osm?: string | null): TextFact => ({ value: muni || osm || null, source: muni ? list : osm ? OSM : null })
+  const known = {
+    fence: fact(m.fence, p.fenced),
+    light: fact(m.light, p.lit),
+    wheelchair: fact(m.wheelchair, p.wheelchair),
+    water: fact(m.water),
+    doubleGate: fact(m.doubleGate),
+    hours: text(manual?.opening_hours, p.opening_hours),
+    size: text(m.sizeSqm ? `${manual?.src === 'bs' ? '' : 'כ-'}${m.sizeSqm.toLocaleString('en-US')} מ"ר` : null),
+    dogSizes: text(m.dogSizes),
+    surface: text(m.surface, p.surface),
+    entrances: text(m.entrances),
+    enclosures: text(m.enclosures),
+  }
   const city = (p.city ?? '').trim()
-  const trustedLocation = onOsm || (!!manual && p.id < 900100)
-  const on = [p.fenced, p.lit, p.wheelchair, p.opening_hours].filter(Boolean).length
+  const trustedLocation = manual?.pos !== 'approx'
   return {
     id: p.id,
     path: ownParkPath(raw),
@@ -122,16 +142,13 @@ function build(raw: DogPark): ParkPage {
     trustedLocation,
     locationSource: onOsm ? OSM : (list ?? OSM),
     listSource: list,
-    fence: fact(p.fenced),
-    light: fact(p.lit),
-    wheelchair: fact(p.wheelchair),
-    hours: p.opening_hours ? { value: p.opening_hours, source: manual?.opening_hours ? list : OSM } : { value: null, source: null },
+    ...known,
     gate: indexGate({
       named: hasProperName(p.name),
       nameUniqueInCity: labelCount.get(cityKey(raw)) === 1,
       city: !!city,
       trustedLocation,
-      onSiteFacts: on,
+      facts: (Object.keys(known) as FactKind[]).filter((k) => known[k].value),
       hold: !!parkOverrides[String(p.id)]?.hold,
     }),
   }
@@ -189,11 +206,10 @@ export const parksInTown = (slug: string) =>
 export function expectedRedirects(): { source: string; destination: string }[] {
   const out = communities.filter((c) => hubSlugs.has(c.slug)).map((c) => ({ source: `/dog-parks/${c.slug}`, destination: `/city/${c.slug}` }))
   out.push({ source: `/dog-parks/${NO_CITY_SLUG}`, destination: '/dog-parks' })
-  for (const p of allDogParks) {
-    const main = byId.get(mainId(p.id))
-    if (!main || main.id === p.id) continue
-    const sources = new Set([ownParkPath(p), `/dog-parks/${citySlugOf(p)}/${parkSlug(p, true)}`])
-    sources.forEach((source) => out.push({ source, destination: main.path }))
+  for (const [id, o] of Object.entries(parkOverrides)) {
+    if (!o.dupOf) continue
+    const main = byId.get(mainId(Number(id)))!
+    out.push({ source: `/dog-parks/${main.citySlug}/park-${id}`, destination: main.path })
   }
   return out
 }
@@ -228,7 +244,10 @@ export function nearbyParks(p: ParkPage, count = 3): { park: ParkPage; m: number
 // ── ניסוח ───────────────────────────────────────────────────
 
 export const factWords = (p: ParkPage): string[] =>
-  [p.fence.value && 'מגודרת', p.light.value && 'מוארת', p.wheelchair.value && 'נגישה לכיסא גלגלים', p.hours.value].filter(Boolean) as string[]
+  [
+    p.fence.value && 'מגודרת', p.light.value && 'מוארת', p.wheelchair.value && 'נגישה לכיסא גלגלים', p.water.value && 'מים לכלבים',
+    p.dogSizes.value && 'הפרדה בין קטנים לגדולים', p.surface.value && `משטח: ${p.surface.value}`, p.size.value && `שטח ${p.size.value}`, p.hours.value,
+  ].filter(Boolean) as string[]
 
 const joinAnd = (w: string[]) => (w.length < 2 ? w.join('') : `${w.slice(0, -1).join(', ')} ו${w[w.length - 1]}`)
 
@@ -253,10 +272,20 @@ export function introText(p: ParkPage, near: { park: ParkPage; m: number }[]): s
   if (p.hood && !p.label.includes(p.hood)) where.push(`האזור: ${p.hood}`)
   const kind = /כלבים/.test(p.label) ? p.label : `${p.label}: גינת כלבים`
   out.push(`${kind}${p.city && !p.label.includes(p.city) ? ` ב${p.city}` : ''}.${where.length ? ` ${where.join('. ')}.` : ''}`)
-  const w = [p.fence.value && 'מגודרת', p.light.value && 'מוארת', p.wheelchair.value && 'נגישה לכיסא גלגלים'].filter(Boolean) as string[]
-  if (w.length) out.push(`במפת OpenStreetMap היא מסומנת כ${joinAnd(w)}.`)
+  const marks: [Fact, string][] = [[p.fence, 'מגודרת'], [p.light, 'מוארת'], [p.wheelchair, 'נגישה לכיסא גלגלים']]
+  const by = (osm: boolean) => marks.filter(([f]) => f.value && (f.source === OSM) === osm).map(([, w]) => w)
+  const city = by(false)
+  const map = by(true)
+  if (city.length) out.push(`לפי העירייה היא ${joinAnd(city)}.`)
+  if (map.length) out.push(`במפת OpenStreetMap היא מסומנת כ${joinAnd(map)}.`)
+  if (p.water.value) out.push('יש בה מים לכלבים.')
+  if (p.dogSizes.value) out.push(`חלוקה לפי גודל: ${p.dogSizes.value}.`)
+  if (p.size.value) out.push(`השטח: ${p.size.value}.`)
+  if (p.surface.value) out.push(`המשטח: ${p.surface.value}.`)
+  if (p.enclosures.value) out.push(`יש בה ${p.enclosures.value}.`)
+  if (p.entrances.value) out.push(`כניסות: ${p.entrances.value}.`)
   if (p.hours.value) out.push(`שעות הפתיחה שרשומות לנו: ${p.hours.value}.`)
-  if (!w.length && !p.hours.value) out.push('עדיין לא ידוע לנו אם יש בה גדר, תאורה, צל או מים.')
+  if (!factWords(p).length) out.push('עדיין לא ידוע לנו אם יש בה גדר, תאורה, צל או מים.')
   if (!where.length && !p.city && !p.near && near[0]) out.push(`הגינה הממופה הקרובה אליה היא ${near[0].park.label}${inCity(near[0].park)}, ${distanceLabel(near[0].m)} בקו אווירי.`)
   const twin = near.find((o) => o.park.label === p.label && o.park.city === p.city)
   if (twin) out.push(`יש עוד גינה ממופה בשם דומה, ${distanceLabel(twin.m)} מכאן בקו אווירי.`)

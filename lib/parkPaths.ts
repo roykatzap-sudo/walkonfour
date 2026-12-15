@@ -18,6 +18,8 @@ export type ParkOverride = {
   city?: string | null
   hood?: string | null
   slug?: string | null
+  /** מקום לכלבים שאינו גינה ציבורית (אילוף, פנסיון). לא מופיע באתר ולא נספר. */
+  notPark?: boolean
   /** הרשומה ממתינה לבדיקה: העמוד קיים, אבל לא נכנס לגוגל. */
   hold?: boolean | string | null
 }
@@ -35,6 +37,7 @@ const TOWN_SLUGS: Record<string, string> = {
   'טבריה': 'tiberias', 'טירת כרמל': 'tirat-carmel', 'ירוחם': 'yeruham', 'להבים': 'lehavim', 'מועצה אזורית עמק יזרעאל': 'emek-yizrael',
   'מועצה אזורית רמת נגב': 'ramat-negev', 'מעוז ציון': 'maoz-zion', 'מעלות תרשיחא': 'maalot-tarshiha', 'מצפה רמון': 'mitzpe-ramon',
   'סביון': 'savyon', 'סתריה': 'sitria', 'קרית מלאכי': 'kiryat-malakhi', 'קרית שמונה': 'kiryat-shmona', 'ראש פינה': 'rosh-pina',
+  'אריאל': 'ariel', 'קיסריה': 'caesarea', 'אלון הגליל': 'alon-hagalil', 'צור יצחק': 'tzur-yitzhak', 'מדרשת בן גוריון': 'midreshet-ben-gurion',
   'רמת הדסה': 'ramat-hadassah', 'רמת ישי': 'ramat-yishai', 'רשפון': 'rishpon',
 }
 

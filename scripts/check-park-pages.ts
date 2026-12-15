@@ -7,28 +7,35 @@ import assert from 'node:assert/strict'
 import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { allDogParks } from '../lib/dogParksAll'
-import { expectedRedirects, indexGate, metaDescription, metaTitle, nearbyParks, parkPages, parkSitemap, resolvePark, type GateInput } from '../lib/parkPages'
-import { mainId, ownParkPath } from '../lib/parkPaths'
+import { expectedRedirects, indexGate, mainParkPath, metaDescription, metaTitle, nearbyParks, parkPages, parkSitemap, resolvePark, type GateInput } from '../lib/parkPages'
+import { ownParkPath, parkOverrides } from '../lib/parkPaths'
 
 if (process.argv.includes('--write')) writeFileSync(join(__dirname, '../lib/parkRedirects.json'), `${JSON.stringify(expectedRedirects(), null, 1)}\n`)
 
-const good: GateInput = { named: true, nameUniqueInCity: true, city: true, trustedLocation: true, onSiteFacts: 1, hold: false }
+const good: GateInput = { named: true, nameUniqueInCity: true, city: true, trustedLocation: true, facts: ['fence', 'hours'], hold: false }
 assert.equal(indexGate(good), 'ok')
 assert.equal(indexGate({ ...good, hold: true }), 'hold')
 assert.equal(indexGate({ ...good, named: false }), 'no-name')
 assert.equal(indexGate({ ...good, city: false }), 'no-city')
 assert.equal(indexGate({ ...good, nameUniqueInCity: false }), 'name-not-unique')
 assert.equal(indexGate({ ...good, trustedLocation: false }), 'location-approximate')
-assert.equal(indexGate({ ...good, onSiteFacts: 0 }), 'no-on-site-fact')
+assert.equal(indexGate({ ...good, facts: [] }), 'too-few-facts')
+assert.equal(indexGate({ ...good, facts: ['hours'] }), 'too-few-facts')
+assert.equal(indexGate({ ...good, facts: ['light'] }), 'ok')
 
-// כל גינה במאגר מגיעה לעמוד: שלה, או של הגינה הראשית
+// כל גינה במאגר מגיעה לעמוד שלה, וכל כפילות לגינה הראשית
 const redirects = new Map(expectedRedirects().map((r) => [r.source, r.destination]))
 for (const p of allDogParks) {
-  const own = ownParkPath(p)
-  const path = redirects.get(own) ?? own
-  assert.equal(resolvePark(path.split('/')[2], path.split('/')[3])?.id, mainId(p.id), `אין עמוד לגינה ${p.id}`)
-  assert.equal(redirects.has(own), mainId(p.id) !== p.id, `הפניה לא צפויה לגינה ${p.id}`)
+  const [, , city, slug] = ownParkPath(p).split('/')
+  assert.equal(resolvePark(city, slug)?.id, p.id, `אין עמוד לגינה ${p.id}`)
+  assert.ok(!redirects.has(ownParkPath(p)), `הפניה לא צפויה לגינה ${p.id}`)
 }
+const dupIds = Object.keys(parkOverrides).filter((id) => parkOverrides[id].dupOf).map(Number)
+for (const id of dupIds) {
+  assert.ok(!allDogParks.some((p) => p.id === id), `כפילות שעדיין נספרת: ${id}`)
+  assert.equal(redirects.get(`/dog-parks/${resolvePark('x', `park-${id}`)!.citySlug}/park-${id}`), mainParkPath(id))
+}
+assert.equal(new Set(allDogParks.map((p) => p.id)).size, allDogParks.length, 'מזהה כפול')
 redirects.forEach((to, from) => assert.ok(!redirects.has(to), `שרשרת הפניות: ${from}`))
 assert.equal(resolvePark('modiin', 'no-such-park'), null)
 assert.equal(resolvePark('modiin', 'park-99999999999'), null)
@@ -44,7 +51,6 @@ for (const p of parkPages) {
 
 const counts: Record<string, number> = {}
 for (const p of parkPages) counts[p.gate] = (counts[p.gate] ?? 0) + 1
-console.log(`רשומות: ${allDogParks.length}, עמודים: ${parkPages.length}, הפניות מכפילויות: ${allDogParks.length - parkPages.length}`)
+console.log(`רשומות: ${allDogParks.length}, עמודים: ${parkPages.length}, הפניות מכפילויות: ${dupIds.length}`)
 console.log('סף האיכות:', counts)
-console.log('עמודים שיעברו את הסף אם כתובת או רחוב ייחשבו לעובדה מספיקה:', parkPages.filter((p) => p.gate === 'no-on-site-fact' && (p.address || p.near)).length)
 console.log('הכול תקין')

@@ -8,7 +8,7 @@ import { allDogParks } from './dogParksAll'
 import { allCityHubs } from './cityHubs'
 
 /** מתי עודכנה הרשימה בפועל (לא תאריך build). */
-export const dogParksUpdated = '2026-12-14'
+export const dogParksUpdated = '2026-12-16'
 export const dogParksPublished = '2026-12-14'
 
 export type CityRow = { city: string; count: number; slug: string }

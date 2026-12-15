@@ -230,5 +230,209 @@
  {
   "source": "/dog-parks/israel",
   "destination": "/dog-parks"
+ },
+ {
+  "source": "/dog-parks/modiin/park-900102",
+  "destination": "/dog-parks/modiin/chativat-hatzanchanim"
+ },
+ {
+  "source": "/dog-parks/modiin/park-900112",
+  "destination": "/dog-parks/modiin/rabin-hachashmonaim"
+ },
+ {
+  "source": "/dog-parks/modiin/park-900115",
+  "destination": "/dog-parks/modiin/nachal-tzalmon"
+ },
+ {
+  "source": "/dog-parks/modiin/park-900116",
+  "destination": "/dog-parks/modiin/binyamin"
+ },
+ {
+  "source": "/dog-parks/rishon/park-900207",
+  "destination": "/dog-parks/rishon/gan-hazikaron"
+ },
+ {
+  "source": "/dog-parks/rishon/park-900215",
+  "destination": "/dog-parks/rishon/park-cholot-tzafon"
+ },
+ {
+  "source": "/dog-parks/rishon/park-900234",
+  "destination": "/dog-parks/rishon/park-neot-hashikma"
+ },
+ {
+  "source": "/dog-parks/herzliya/park-950063",
+  "destination": "/dog-parks/herzliya/ynait-624461603"
+ },
+ {
+  "source": "/dog-parks/jerusalem/park-950093",
+  "destination": "/dog-parks/jerusalem/mala-zab-1557741206"
+ },
+ {
+  "source": "/dog-parks/kfar-saba/park-950104",
+  "destination": "/dog-parks/kfar-saba/hadekel"
+ },
+ {
+  "source": "/dog-parks/kfar-saba/park-950107",
+  "destination": "/dog-parks/kfar-saba/choron"
+ },
+ {
+  "source": "/dog-parks/modiin/park-950114",
+  "destination": "/dog-parks/modiin/begin-hachashmonaim"
+ },
+ {
+  "source": "/dog-parks/nes-tziona/park-950136",
+  "destination": "/dog-parks/nes-tziona/ahrn-boksr-1267909045"
+ },
+ {
+  "source": "/dog-parks/nes-tziona/park-950137",
+  "destination": "/dog-parks/nes-tziona/sportek"
+ },
+ {
+  "source": "/dog-parks/netanya/park-950154",
+  "destination": "/dog-parks/netanya/loi-ashkol-1556378030"
+ },
+ {
+  "source": "/dog-parks/petah-tikva/park-950172",
+  "destination": "/dog-parks/petah-tikva/hrb-aobdia-yosf-1578883548"
+ },
+ {
+  "source": "/dog-parks/kiryat-yam/park-950195",
+  "destination": "/dog-parks/kiryat-yam/tsiporn-1557382212"
+ },
+ {
+  "source": "/dog-parks/rishon/park-950201",
+  "destination": "/dog-parks/rishon/neve-dekalim"
+ },
+ {
+  "source": "/dog-parks/rishon/park-950203",
+  "destination": "/dog-parks/rishon/drobin"
+ },
+ {
+  "source": "/dog-parks/rehovot/park-950220",
+  "destination": "/dog-parks/rehovot/krml-1555184921"
+ },
+ {
+  "source": "/dog-parks/ramat-hasharon/park-950232",
+  "destination": "/dog-parks/ramat-hasharon/ben-gurion"
+ },
+ {
+  "source": "/dog-parks/ramat-hasharon/park-950241",
+  "destination": "/dog-parks/ramat-hasharon/park-hanetzach"
+ },
+ {
+  "source": "/dog-parks/raanana/park-950243",
+  "destination": "/dog-parks/raanana/beit-shamai"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950258",
+  "destination": "/dog-parks/tel-aviv/alfred-bir"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950259",
+  "destination": "/dog-parks/tel-aviv/ashkenazi"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950262",
+  "destination": "/dog-parks/tel-aviv/beit-yad-labanim"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950263",
+  "destination": "/dog-parks/tel-aviv/bnei-efraim"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950264",
+  "destination": "/dog-parks/tel-aviv/bnei-dan"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950270",
+  "destination": "/dog-parks/tel-aviv/florentin"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950277",
+  "destination": "/dog-parks/tel-aviv/gan-hair"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950298",
+  "destination": "/dog-parks/tel-aviv/chaim-mevorach"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950319",
+  "destination": "/dog-parks/tel-aviv/park-wolfson"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950321",
+  "destination": "/dog-parks/tel-aviv/park-menachem-begin"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-950333",
+  "destination": "/dog-parks/tel-aviv/rosh-tzipor"
+ },
+ {
+  "source": "/dog-parks/haifa/park-950348",
+  "destination": "/dog-parks/haifa/gan-haem"
+ },
+ {
+  "source": "/dog-parks/ramat-gan/park-950387",
+  "destination": "/dog-parks/ramat-gan/hrozim-1554362947"
+ },
+ {
+  "source": "/dog-parks/ramat-gan/park-950397",
+  "destination": "/dog-parks/ramat-gan/uziel"
+ },
+ {
+  "source": "/dog-parks/rishon/park-585522524",
+  "destination": "/dog-parks/rishon/gan-shaar-hamelech-darom"
+ },
+ {
+  "source": "/dog-parks/rishon/park-682132671",
+  "destination": "/dog-parks/rishon/park-hekefi-pras-nobel"
+ },
+ {
+  "source": "/dog-parks/modiin/park-723308001",
+  "destination": "/dog-parks/modiin/maccabim"
+ },
+ {
+  "source": "/dog-parks/rishon/park-847586450",
+  "destination": "/dog-parks/rishon/gan-hamanhigim"
+ },
+ {
+  "source": "/dog-parks/rishon/park-1272165808",
+  "destination": "/dog-parks/rishon/gan-leshem"
+ },
+ {
+  "source": "/dog-parks/shoham/park-1360180000",
+  "destination": "/dog-parks/shoham/hachevel"
+ },
+ {
+  "source": "/dog-parks/modiin/park-1455120999",
+  "destination": "/dog-parks/modiin/moreshet"
+ },
+ {
+  "source": "/dog-parks/givatayim/park-1554321073",
+  "destination": "/dog-parks/givatayim/park-givatayim"
+ },
+ {
+  "source": "/dog-parks/rishon/park-1558093037",
+  "destination": "/dog-parks/rishon/gan-yigal-alon"
+ },
+ {
+  "source": "/dog-parks/rishon/park-1558093040",
+  "destination": "/dog-parks/rishon/gan-rappaport"
+ },
+ {
+  "source": "/dog-parks/holon/park-1558103286",
+  "destination": "/dog-parks/holon/gan-hageonim"
+ },
+ {
+  "source": "/dog-parks/kfar-saba/park-1558893096",
+  "destination": "/dog-parks/kfar-saba/david-zehavi"
+ },
+ {
+  "source": "/dog-parks/kfar-saba/park-1558893106",
+  "destination": "/dog-parks/kfar-saba/zetler"
+ },
+ {
+  "source": "/dog-parks/netanya/park-1576621179",
+  "destination": "/dog-parks/netanya/thomas-edison"
  }
 ]

@@ -1,9 +1,9 @@
 /* ════════════════════════════════════════════════════════════
    דאטה סטטי של גינות כלבים בישראל - נשאב מ-OpenStreetMap (Overpass)
    ב-2026-11-15 ונאפה לקוד כדי שהמפה תהיה אמינה גם כש-Overpass מושבת.
-   המפה טוענת את אלה מיד, ומנסה לרענן מ-Overpass ברקע.
+   הדפדפן לא פונה ל-Overpass.
    near / hood = הרחוב והשכונה הקרובים לנקודה (Nominatim, גאוקודינג הפוך) -
-   קירוב לצורך התמצאות, לא כתובת רשמית. fenced / lit / wheelchair = תגיות OSM.
+   קירוב לצורך התמצאות, לא כתובת רשמית. fenced / lit / wheelchair / surface = תגיות OSM.
    © תורמי OpenStreetMap, רישיון ODbL.
    ════════════════════════════════════════════════════════════ */
 import type { DogPark } from '@/types'
@@ -37,7 +37,7 @@ export const bakedParks: DogPark[] = [
   { id: 203418479, name: "גינת כלבים", city: "", lat: 32.049675, lng: 34.802629, opening_hours: null, surface: null, website: null },
   { id: 223588740, name: "גינת כלבים", city: "רמת גן", lat: 32.093321, lng: 34.818072, opening_hours: null, surface: null, website: null, near: "רחוב העמל", hood: "נחלת גנים" },
   { id: 224197560, name: "גינת כלבים", city: "רמת גן", lat: 32.092623, lng: 34.818579, opening_hours: null, surface: null, website: null, near: "רחוב העמל", hood: "נחלת גנים" },
-  { id: 236675572, name: "Dog Beach", city: "חיפה", lat: 32.835785, lng: 34.980186, opening_hours: null, surface: null, website: null, hood: "בת גלים" },
+  { id: 236675572, name: "Dog Beach", city: "חיפה", lat: 32.835785, lng: 34.980186, opening_hours: null, surface: "חול", website: null, hood: "בת גלים" },
   { id: 240194282, name: "גינת כלבים", city: "תל אביב-יפו", lat: 32.037906, lng: 34.759498, opening_hours: null, surface: null, website: null, hood: "דקר", fenced: true },
   { id: 253911965, name: "גינת כלבים", city: "ראשון לציון", lat: 31.968785, lng: 34.820492, opening_hours: null, surface: null, website: null, near: "רחוב כתריאל רפפורט", hood: "מרום ראשון" },
   { id: 253996963, name: "גינת כלבים", city: "ראשון לציון", lat: 31.963282, lng: 34.817556, opening_hours: null, surface: null, website: null, near: "רחוב גבעתי", hood: "נווה הדרים" },
@@ -72,7 +72,7 @@ export const bakedParks: DogPark[] = [
   { id: 532053039, name: "גינת כלבים", city: "ראשון לציון", lat: 32.002052, lng: 34.733478, opening_hours: null, surface: null, website: null, near: "רחוב הטיילת", hood: "שער הים" },
   { id: 533732109, name: "גינת כלבים", city: "ראשון לציון", lat: 31.974138, lng: 34.767254, opening_hours: null, surface: null, website: null, near: "שדרות יצחק רבין", hood: "קרית חתני פרס נובל", fenced: true },
   { id: 537201837, name: "גינת כלבים", city: "ראשון לציון", lat: 31.955636, lng: 34.798824, opening_hours: null, surface: null, website: null, near: "רחוב יואל דרובין", hood: "רמז", fenced: true },
-  { id: 544593497, name: "פארק הכלבים רבין", city: "כרמיאל", lat: 32.908864, lng: 35.283194, opening_hours: null, surface: null, website: null, near: "שדרות נשיאי ישראל", hood: "הגליל" },
+  { id: 544593497, name: "פארק הכלבים רבין", city: "כרמיאל", lat: 32.908864, lng: 35.283194, opening_hours: null, surface: "אדמה", website: null, near: "שדרות נשיאי ישראל", hood: "הגליל" },
   { id: 544802880, name: "גינת כלבים", city: "רעננה", lat: 32.182857, lng: 34.880358, opening_hours: null, surface: null, website: null, near: "רחוב בית שמאי", hood: "קרית רמז" },
   { id: 546379309, name: "גינת כלבים", city: "ראשון לציון", lat: 31.959883, lng: 34.787399, opening_hours: null, surface: null, website: null, near: "רחוב ארבל", hood: "נווה הלל", fenced: true },
   { id: 552563671, name: "פארק רוסים", city: "אשדוד", lat: 31.777581, lng: 34.632264, opening_hours: null, surface: null, website: null, near: "שדרות הרצל", hood: "רובע י\"ב" },
@@ -94,7 +94,7 @@ export const bakedParks: DogPark[] = [
   { id: 723308001, name: "גינת כלבים", city: "מודיעין-מכבים-רעות", lat: 31.888981, lng: 35.030739, opening_hours: null, surface: null, website: null, near: "רחוב שדרת המכבים", hood: "מכבים", wheelchair: true },
   { id: 723308583, name: "גינת כלבים", city: "מודיעין-מכבים-רעות", lat: 31.905774, lng: 35.018365, opening_hours: null, surface: null, website: null, near: "רחוב עמק איילון", hood: "הפרחים" },
   { id: 725398264, name: "גינת כלבים", city: "רמת השרון", lat: 32.146247, lng: 34.846967, opening_hours: null, surface: null, website: null, near: "רחוב השילוח", hood: "ארינה", fenced: true },
-  { id: 729271429, name: "מתחם לאילוף כלבים", city: "", lat: 32.105799, lng: 35.190171, opening_hours: null, surface: null, website: null },
+  { id: 729271429, name: "מתחם לאילוף כלבים", city: "", lat: 32.105799, lng: 35.190171, opening_hours: null, surface: "דשא", website: null },
   { id: 739880422, name: "גינת כלבים", city: "ראשון לציון", lat: 31.946979, lng: 34.81686, opening_hours: null, surface: null, website: null, near: "רחוב רבי יהודה הנשיא", hood: "קרית שמחה", fenced: true },
   { id: 740675582, name: "גינת כלבים", city: "ירושלים", lat: 31.820235, lng: 35.234939, opening_hours: null, surface: null, website: null, near: "רחוב כצנלסון שמואל תמיר", hood: "בית חנינא" },
   { id: 750047779, name: "גינת כלבים", city: "ראש העין", lat: 32.084932, lng: 34.969217, opening_hours: null, surface: null, website: null, near: "רחוב גרטי קורי", hood: "פרס נובל" },
@@ -169,7 +169,7 @@ export const bakedParks: DogPark[] = [
   { id: 1183058428, name: "גינת כלבים", city: "תל אביב-יפו", lat: 32.095613, lng: 34.781239, opening_hours: null, surface: null, website: null, near: "רחוב אוסישקין", hood: "הצפון הישן - החלק הצפוני", fenced: true },
   { id: 1184843956, name: "גינת כלבים", city: "כרמיאל", lat: 32.916991, lng: 35.27878, opening_hours: null, surface: null, website: null, near: "רחוב קציר", hood: "רמת רבין" },
   { id: 1185165562, name: "גינת כלבים", city: "רמת גן", lat: 32.096472, lng: 34.814856, opening_hours: null, surface: null, website: null, near: "שביל יונתן", hood: "הגפן" },
-  { id: 1185369424, name: "גינת כלבים", city: "תל אביב-יפו", lat: 32.051249, lng: 34.750607, opening_hours: null, surface: null, website: null, near: "רחוב יהודה הימית", hood: "יפו", fenced: true, wheelchair: true },
+  { id: 1185369424, name: "גינת כלבים", city: "תל אביב-יפו", lat: 32.051249, lng: 34.750607, opening_hours: null, surface: "אדמה וחול", website: null, near: "רחוב יהודה הימית", hood: "יפו", fenced: true, wheelchair: true },
   { id: 1191496906, name: "גינת כלבים", city: "הרצליה", lat: 32.167415, lng: 34.817971, opening_hours: null, surface: null, website: null, near: "רחוב האירוסים", hood: "הרצליה ב'" },
   { id: 1216670088, name: "גינת כלבים", city: "אור עקיבא", lat: 32.486665, lng: 34.91594, opening_hours: null, surface: null, website: null, near: "רחוב דוד המלך" },
   { id: 1229872237, name: "גינת כלבים", city: "נס ציונה", lat: 31.921014, lng: 34.80952, opening_hours: null, surface: null, website: null, near: "רחוב ברקת", hood: "סביוני נצר" },
@@ -178,7 +178,7 @@ export const bakedParks: DogPark[] = [
   { id: 1241964103, name: "גינת כלבים", city: "חיפה", lat: 32.793934, lng: 35.006702, opening_hours: null, surface: null, website: null, near: "רחוב אבא הלל סילבר", hood: "יזרעאליה" },
   { id: 1243227153, name: "פארק כלבים", city: "כפר יונה", lat: 32.311057, lng: 34.923611, opening_hours: null, surface: null, website: null, near: "רחוב נחל בשור" },
   { id: 1253268991, name: "גינת כלבים", city: "נס ציונה", lat: 31.912142, lng: 34.790203, opening_hours: null, surface: null, website: null, near: "רחוב עונות השנה", hood: "העמק" },
-  { id: 1256321136, name: "גינת כלבים", city: "גבעתיים", lat: 32.078531, lng: 34.810282, opening_hours: null, surface: null, website: null, near: "רחוב השניים", hood: "בורוכוב" },
+  { id: 1256321136, name: "גינת כלבים", city: "גבעתיים", lat: 32.078531, lng: 34.810282, opening_hours: null, surface: "דשא סינתטי", website: null, near: "רחוב השניים", hood: "בורוכוב" },
   { id: 1258558524, name: "גינת כלבים", city: "ירושלים", lat: 31.828539, lng: 35.237216, opening_hours: null, surface: null, website: null, hood: "בית חנינא" },
   { id: 1265787659, name: "גינת כלבים", city: "נשר", lat: 32.774139, lng: 35.032387, opening_hours: "פתוח 24 שעות ביממה", surface: null, website: null, near: "רחוב המתמיד", hood: "בן דור", fenced: true, lit: true, wheelchair: true },
   { id: 1267909045, name: "גינת כלבים", city: "נס ציונה", lat: 31.922799, lng: 34.782606, opening_hours: null, surface: null, website: null, near: "רחוב אהרן בוקסר", hood: "שמורת מליבו" },
@@ -226,7 +226,7 @@ export const bakedParks: DogPark[] = [
   { id: 1420402872, name: "גינת כלבים", city: "פרדס חנה-כרכור", lat: 32.467188, lng: 34.985381, opening_hours: null, surface: null, website: null, near: "רחוב קמה" },
   { id: 1420964943, name: "גינת כלבים", city: "פתח תקווה", lat: 32.072186, lng: 34.885629, opening_hours: null, surface: null, website: null, near: "רחוב יעקב זרובבל", hood: "כפר גנים ובת גנים" },
   { id: 1424861724, name: "גינת כלבים", city: "אשקלון", lat: 31.696381, lng: 34.585038, opening_hours: null, surface: null, website: null, near: "רחוב הציונות", hood: "הנשיא הרצוג" },
-  { id: 1433106802, name: "גינת כלבים", city: "ירושלים", lat: 31.750513, lng: 35.229795, opening_hours: null, surface: null, website: null, near: "רחוב אייזיק רמבה", hood: "תלפיות מזרח", fenced: true },
+  { id: 1433106802, name: "גינת כלבים", city: "ירושלים", lat: 31.750513, lng: 35.229795, opening_hours: null, surface: "דשא", website: null, near: "רחוב אייזיק רמבה", hood: "תלפיות מזרח", fenced: true },
   { id: 1453437042, name: "גינת כלבים", city: "שדרות", lat: 31.531946, lng: 34.604111, opening_hours: null, surface: null, website: null, near: "רחוב הרב אליישיב", hood: "כרמים" },
   { id: 1455120999, name: "גינת כלבים", city: "מודיעין-מכבים-רעות", lat: 31.902238, lng: 34.975056, opening_hours: null, surface: null, website: null, near: "שדרות ענבה", hood: "אבני חן" },
   { id: 1456781347, name: "גינת כלבים", city: "ירושלים", lat: 31.814128, lng: 35.192496, opening_hours: null, surface: null, website: null, near: "רחוב צונדק", hood: "רמות" },
