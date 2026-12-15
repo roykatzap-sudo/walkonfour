@@ -1,4 +1,9 @@
+import Link from 'next/link'
 import type { DogPark } from '@/types'
+import { KeepPlace } from '@/components/parks/KeepPlace'
+import { mainParkPath } from '@/lib/parkPages'
+import { parkOverrides } from '@/lib/parkPaths'
+import { absoluteUrl } from '@/lib/seo'
 
 /* רשימת גינות הכלבים של עיר.
    רכיב שרת: כל הגינות נמצאות ב-HTML (גם אלה שמאחורי "עוד גינות"), כך שמנועי
@@ -50,7 +55,8 @@ const waze = (p: DogPark) => `https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=
 const gmaps = (p: DogPark) => `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`
 
 function ParkCard({ p, city }: { p: DogPark; city: string }) {
-  const title = parkTitle(p)
+  const title = parkOverrides[String(p.id)]?.name?.trim() || parkTitle(p)
+  const href = mainParkPath(p.id)
   const where = [isNamedPark(p) && p.near ? `ליד ${p.near}` : null, p.address ?? null, p.hood ?? null, p.city || city]
     .filter(Boolean)
     .join(' · ')
@@ -72,8 +78,13 @@ function ParkCard({ p, city }: { p: DogPark; city: string }) {
         </a>
       </div>
       <div className="cpl-more-actions">
+        {href && (
+          <Link href={href} prefetch={false} className="cpl-report" data-park-page="">
+            לעמוד הגינה<span className="kv-sr-only">: {title}</span>
+          </Link>
+        )}
         <a
-          href={`https://wa.me/?text=${encodeURIComponent(`גינת כלבים: ${title}\nניווט: ${waze(p)}\nעוד גינות ב${city}: https://walkonfour.org/cities?utm_source=wa_park`)}`}
+          href={`https://wa.me/?text=${encodeURIComponent(href ? `גינת כלבים: ${title}\nפרטים וניווט: ${absoluteUrl(href)}?utm_source=wa_park` : `גינת כלבים: ${title}\nניווט: ${waze(p)}`)}`}
           target="_blank"
           rel="noopener noreferrer"
           className="cpl-report"
@@ -98,6 +109,7 @@ export function CityParksList({ parks, city, first = 8 }: { parks: DogPark[]; ci
 
   return (
     <div className="cpl">
+      <KeepPlace />
       <ul className="cpl-grid">
         {head.map((p) => <ParkCard key={p.id} p={p} city={city} />)}
       </ul>

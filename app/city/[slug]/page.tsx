@@ -6,6 +6,7 @@ import { cityThreadUrl } from '@/lib/cityThreads'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema, placeListSchema } from '@/components/seo/JsonLd'
 import { getCityHub, cityHubSlugs, allCityHubs } from '@/lib/cityHubs'
+import { parkPages } from '@/lib/parkPages'
 import { buildCitySeo } from '@/lib/citySeo'
 import { walkDate, walkRules } from '@/lib/walks'
 import { CityParksList, isNamedPark, parkTitle, CITY_LIST_CSS } from '@/components/city/CityParksList'
@@ -43,19 +44,24 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   // הכותרת לא מבטיחה מסלולי טיול כשאין כאלה, והתיאור לא מבטיח חוקים ווטרינרים
   // שלא קיימים על העמוד (מלכודת CTR שמייצרת נטישה).
   const one = parks.length === 1
-  const title = one
+  const none = parks.length === 0
+  const title = none
+    ? `כלבים ב${community.name}: גינות קרובות, רצועה ורישיון`
+    : one
     ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה 2026`
-    : `גינות כלבים ב${community.name}: ${parks.length} מיקומים${parks.length > inCityCount ? ' בעיר ובסביבה' : ' עם ניווט'} 2026`
+    : `גינות כלבים ב${community.name}: ${parks.length} גינות${parks.length > inCityCount ? ' בעיר ובסביבה' : ' עם ניווט'} 2026`
   const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מקום לטיול' : `${walks.length} מקומות לטיול`} באזור, ` : ''
   const vetsClause = vets.length > 0 ? `${vets.length === 1 ? 'מרפאה וטרינרית' : `${vets.length} מרפאות וטרינריות`} באזור, ` : ''
-  const description = `${one ? 'גינת הכלבים' : `רשימת ${parks.length} גינות הכלבים`} ב${community.name} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
+  const description = none
+    ? `עוד לא מיפינו גינת כלבים ב${community.name}. בעמוד: הגינות הקרובות מחוץ ליישוב, ${vetsClause}${walksClause}וכללי הרצועה והרישוי.`
+    : `${one ? 'גינת הכלבים' : `רשימת ${parks.length} גינות הכלבים`} ב${community.name} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
   return buildMetadata({
     title,
     description,
     path: `/city/${community.slug}`,
     image: ogImageUrl({
       title: `גינות כלבים ב${community.name}`,
-      subtitle: `${parks.length} מיקומים · ${community.district}`,
+      subtitle: none ? community.district : `${parks.length} ${one ? 'גינה' : 'גינות'} · ${community.district}`,
       tag: 'מדריך עירוני',
     }),
   })
@@ -99,6 +105,11 @@ export default function CityPage({ params }: { params: { slug: string } }) {
   if (!hub) notFound()
   const { community, parks, inCityCount, walks, vets, municipalVets, petShops } = hub
   const nearbyCount = parks.length - inCityCount
+  const closest = parks.length > 0 ? [] : parkPages
+    .filter((p) => p.gate !== 'hold')
+    .map((p) => ({ p, km: distKm(community.lat, community.lng, p.lat, p.lng) }))
+    .sort((a, b) => a.km - b.km)
+    .slice(0, 4)
   // ערים שכנות אמיתיות: קודם אותו מחוז, ואז לפי מרחק. המיון הקודם (לפי מספר
   // גינות) גרם לכל 41 העמודים להצביע על אותן שמונה ערים גדולות.
   const others = allCityHubs()
@@ -131,7 +142,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
         .slice(0, 3)
   // קישורי קפיצה בתוך העמוד - רק לחלקים שבאמת קיימים בעיר הזאת
   const jumps = [
-    parks.length > 0 ? { href: '#parks', label: 'גינות כלבים' } : null,
+    { href: '#parks', label: parks.length > 0 ? 'גינות כלבים' : 'גינות קרובות' },
     { href: '#vets', label: 'וטרינרים' },
     petShops.length > 0 ? { href: '#shops', label: 'חנויות' } : null,
     walks.length > 0 ? { href: '#walks', label: 'אטרקציות וטיולים' } : null,
@@ -222,7 +233,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             גינות כלבים ב{community.name}
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            {parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומקום אחד לטיול באזור' : ` ו-${walks.length} מקומות לטיול באזור`) : ''}, עם ניווט ישיר לכל אחת.
+            {parks.length === 0 ? 'עוד לא מיפינו כאן גינת כלבים. בהמשך העמוד: הגינות הקרובות' : parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומקום אחד לטיול באזור' : ` ו-${walks.length} מקומות לטיול באזור`) : ''}{parks.length > 0 ? ', עם ניווט ישיר לכל אחת.' : '.'}
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
             {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
@@ -279,6 +290,24 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             <Link href="/map" className="btn btn-ghost">לכל הגינות על המפה</Link>
             <Link href="/dog-parks" className="btn btn-ghost">גינות כלבים בערים אחרות</Link>
           </div>
+        </section>
+      )}
+
+      {/* עיר בלי גינה ממופה: אומרים את זה, ומפנים לקרובות */}
+      {parks.length === 0 && (
+        <section id="parks" style={{ marginTop: 36, scrollMarginTop: 96 }}>
+          <h2 style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>הגינות הקרובות ל{community.name}</h2>
+          <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 12px' }}>
+            עוד לא מיפינו גינת כלבים ב{community.name} עצמה. זה לא אומר שאין כזאת. אלה הגינות הקרובות שכן מופיעות אצלנו, לפי מרחק בקו אווירי ממרכז היישוב:
+          </p>
+          <ul style={{ margin: '0 0 16px', paddingInlineStart: 22, fontSize: 16.5, lineHeight: 2 }}>
+            {closest.map(({ p, km }) => (
+              <li key={p.id}><Link href={p.path} prefetch={false} className="link">{p.label}{p.city ? `, ${p.city}` : ''}</Link>, כ-{Math.max(1, Math.round(km))} ק&quot;מ</li>
+            ))}
+          </ul>
+          <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: 0 }}>
+            מכירים גינה ב{community.name}? <a href="#suggest" className="link">ספרו לנו בטופס</a>, ונוסיף אותה אחרי בדיקה.
+          </p>
         </section>
       )}
 
@@ -362,7 +391,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       />
 
       {/* הצעה למשהו חסר - בכל מדריכי הערים */}
-      <SuggestMissing city={community.name} />
+      <div id="suggest" style={{ scrollMarginTop: 96 }}><SuggestMissing city={community.name} /></div>
 
       {/* ערים נוספות - קישור פנימי */}
       {others.length > 0 && (
@@ -384,7 +413,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 8 }}>
         מיקומי הגינות, המרפאות והחנויות: ©{' '}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>
-        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות גינות שפורסמו ברשת. מצאתם טעות? הטופס שלמעלה מגיע אלינו. <HowWeCheckLink />.
+        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות שפרסמו עיריות. מצאתם טעות? הטופס שלמעלה מגיע אלינו. <HowWeCheckLink />.
       </p>
 
       {/* CTA */}

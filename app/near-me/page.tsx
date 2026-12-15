@@ -35,7 +35,7 @@ export default function NearMePage() {
 
       <NearestParks />
       <p style={{ margin: '14px 0 0', fontSize: 14.5, lineHeight: 1.7, color: '#5b4d3c' }}>
-        רוב הגינות ברשימה מופו על ידי <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>, ברישיון ODbL.
+        מיקומי הגינות הם בעיקר של <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>, ברישיון <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer" className="link">ODbL</a>. חלק מהשמות והכתובות הם מרשימות של עיריות.
       </p>
 
       <section style={{ marginTop: 44 }}>

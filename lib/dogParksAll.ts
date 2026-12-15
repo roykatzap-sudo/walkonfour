@@ -1,80 +1,73 @@
 /* ════════════════════════════════════════════════════════════
-   מקור גינות מאוחד: OSM (bakedParks) + רשימה ידנית (manualParks:
-   רשימות עירוניות ורשימת הגינות של ארצה).
-   כלל (תוסף-בלבד): שתי הרשימות מתמזגות. גינת OSM נשמטת רק אם היא
-   כפילות אמיתית - בתוך ~120מ' מגינה רשמית. כך אף גינה קיימת לא
-   נמחקת; הרשימות הרשמיות רק מוסיפות כיסוי ומחליפות כפילויות מדויקות.
+   כל גינות הכלבים באתר: OpenStreetMap (bakedParks) ורשימות של עיריות (manualParks).
+   אין כאן איחוד אוטומטי לפי מרחק. כשרשומה עירונית ושטח ב-OSM הם אותה גינה, זה כתוב
+   במפורש בשדה osm של הרשומה: השם והכתובת מהעירייה, המיקום והתגיות מ-OSM.
+   תיקוני שם ויישוב, וכפילויות (dupOf), נמצאים ב-parkOverrides.json. כפילות לא נספרת
+   ולא מופיעה, והכתובת שלה מפנה לגינה הראשית.
    ════════════════════════════════════════════════════════════ */
 import type { DogPark } from '@/types'
 import { bakedParks } from './dogParksBaked'
 import { manualParks } from './dogParksManual'
+import rawOverrides from './parkOverrides.json'
 
-function distKm(aLat: number, aLng: number, bLat: number, bLng: number): number {
-  return Math.hypot((aLat - bLat) * 111, (aLng - bLng) * 94)
-}
-
-/** מרחק (מטרים) שמתחתיו גינת OSM נחשבת כפילות של גינה רשמית ונשמטת. */
-const DEDUP_M = 120
+const overrides = rawOverrides as Record<string, { dupOf?: number; notPark?: boolean; name?: string; city?: string; hood?: string }>
 
 /** אותו יישוב בכתיבים שונים בין המקורות. בלי זה העיר מופיעה פעמיים בסינון ובספירה. */
 const CITY_ALIASES: Record<string, string> = {
   'באר-שבע': 'באר שבע',
   'מודיעין-מכבים-רעות': 'מודיעין',
   'שהם': 'שוהם',
+  'יהוד מונוסון': 'יהוד-מונוסון',
   'צורן': 'קדימה-צורן',
+  'קדימה': 'קדימה-צורן',
   'קריית אונו': 'קרית אונו',
   'קריית ביאליק': 'קרית ביאליק',
   'קריית ים': 'קרית ים',
 }
 
 export function normalizeCity(p: DogPark): DogPark {
-  const city = CITY_ALIASES[(p.city || '').trim()]
-  return city ? { ...p, city } : p
+  const raw = overrides[String(p.id)]?.city ?? (p.city || '').trim()
+  const city = CITY_ALIASES[raw] ?? raw
+  return city && city !== p.city ? { ...p, city } : p
 }
 
-/**
- * מצרף את שתי הרשימות. גינת OSM שנמצאת בתוך 120 מ' מגינה ברשימה הידנית היא אותה
- * גינה: נשארת הרשומה הידנית (יש לה שם וכתובת), והיא מקבלת מ-OSM את מה שמופה בשטח -
- * המיקום, גדר, תאורה, נגישות, רחוב ושכונה. קודם המאפיינים האלה הלכו לאיבוד.
- */
-export function withManual(primary: DogPark[]): DogPark[] {
-  const kept: DogPark[] = []
-  const matches = new Map<number, { osm: DogPark; m: number }>()
-  for (const p of primary) {
-    let best: DogPark | null = null
-    let bestM = DEDUP_M
-    for (const m of manualParks) {
-      const d = distKm(p.lat, p.lng, m.lat, m.lng) * 1000
-      if (d < bestM) {
-        best = m
-        bestM = d
-      }
-    }
-    if (!best) {
-      kept.push(p)
-      continue
-    }
-    const prev = matches.get(best.id)
-    if (!prev || bestM < prev.m) matches.set(best.id, { osm: p, m: bestM })
-  }
-  const manual = manualParks.map((m) => {
-    const o = matches.get(m.id)?.osm
-    if (!o) return m
-    return {
-      ...m,
-      lat: o.lat,
-      lng: o.lng,
-      opening_hours: m.opening_hours ?? o.opening_hours,
-      website: m.website ?? o.website,
-      ...(o.near ? { near: o.near } : {}),
-      ...(o.hood ? { hood: o.hood } : {}),
-      ...(o.fenced ? { fenced: true } : {}),
-      ...(o.lit ? { lit: true } : {}),
-      ...(o.wheelchair ? { wheelchair: true } : {}),
-    }
+function fixed(p: DogPark): DogPark {
+  const o = overrides[String(p.id)]
+  const q = normalizeCity(p)
+  return o?.name || o?.hood ? { ...q, name: o.name ?? q.name, hood: o.hood ?? q.hood } : q
+}
+
+const osmById = new Map(bakedParks.map((p) => [p.id, p]))
+const usedShapes = new Set(manualParks.flatMap((p) => p.osm ?? []))
+
+const municipal: DogPark[] = manualParks.map(({ osm, ...m }) => {
+  const shapes = (osm ?? []).map((id) => {
+    const s = osmById.get(id)
+    if (!s) throw new Error(`dogParksManual.ts: גינה ${m.id} מצביעה על שטח ${id} שלא קיים ב-OSM`)
+    return s
   })
-  return [...kept, ...manual].map(normalizeCity)
-}
+  const first = shapes[0]
+  if (!first) return m
+  return {
+    ...m,
+    lat: first.lat,
+    lng: first.lng,
+    // עיריית ראשון לציון מפרסמת שעות לכל הגינות, ותגיות "24 שעות" במפה סותרות אותן. במחלוקת כותבים "לא ידוע"
+    opening_hours: m.opening_hours ?? (m.src === 'ris' ? null : first.opening_hours),
+    surface: m.surface ?? first.surface,
+    website: m.website ?? first.website,
+    ...(first.near ? { near: first.near } : {}),
+    ...(first.hood ? { hood: first.hood } : {}),
+    ...(shapes.some((s) => s.fenced) ? { fenced: true } : {}),
+    ...(shapes.some((s) => s.lit) ? { lit: true } : {}),
+    ...(shapes.some((s) => s.wheelchair) ? { wheelchair: true } : {}),
+  }
+})
 
-/** המקור המלא לתצוגה. */
-export const allDogParks: DogPark[] = withManual(bakedParks)
+/** המזהה שבו הגינה מופיעה היום. קישור ישן לכפילות ממשיך לעבוד. */
+export const currentParkId = (id: number): number => overrides[String(id)]?.dupOf ?? id
+
+/** המקור המלא לתצוגה ולספירה, בלי כפילויות. */
+export const allDogParks: DogPark[] = [...bakedParks.filter((p) => !usedShapes.has(p.id)), ...municipal]
+  .filter((p) => !overrides[String(p.id)]?.dupOf && !overrides[String(p.id)]?.notPark)
+  .map(fixed)

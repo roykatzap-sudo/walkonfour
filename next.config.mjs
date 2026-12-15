@@ -1,3 +1,8 @@
+import { readFileSync } from 'node:fs'
+
+// הפניות של עמודי הגינות (ערים וכפילויות). נוצר ונבדק ע"י scripts/check-park-pages.ts
+const parkRedirects = JSON.parse(readFileSync(new URL('./lib/parkRedirects.json', import.meta.url), 'utf8'))
+
 /** @type {import('next').NextConfig} */
 
 // CSP מאוזן: מגן מפני clickjacking/הזרקת base/חטיפת טפסים/אובייקטים,
@@ -45,6 +50,7 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      ...parkRedirects.map((r) => ({ ...r, permanent: true })),
       // עמוד האודות הוסר. העמוד שעונה היום על "מי כותב כאן ואיך בודקים" הוא /how-we-check.
       { source: '/about', destination: '/how-we-check', permanent: true },
     ]

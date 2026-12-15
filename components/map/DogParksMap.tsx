@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type * as L from 'leaflet'
 import type { DogPark } from '@/types'
 import { MAP_CITIES, withCities } from '@/lib/dogParks'
-import { allDogParks } from '@/lib/dogParksAll'
+import { allDogParks, currentParkId } from '@/lib/dogParksAll'
 import { Icon } from '@/components/shared/Icon'
 import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '@/components/map/parkSearch'
 import { trackGroupClick } from '@/components/shared/GroupLink'
@@ -78,6 +78,9 @@ function askAbout(park: DogPark): { title: string; question: string } {
     question: `מי מכיר את ${what}? באיזו שעה הכי נעים להגיע, ויש שם צל ומים?`,
   }
 }
+
+/** עמוד הגינה, לפי מזהה: השרת מפנה לכתובת המלאה, ואין כאן טבלת כתובות. לגינה מדיווח (מזהה שלילי) אין עמוד. */
+const parkPagePath = (id: number): string | null => (id > 0 ? `/dog-parks/go/${id}` : null)
 
 export function DogParksMap() {
   const mapEl = useRef<HTMLDivElement>(null)
@@ -245,6 +248,7 @@ export function DogParksMap() {
     const detailRows = `${hoursRow}${surfaceRow}${websiteRow}`
     const body = detailRows ? `<hr class="pp-divider">${detailRows}` : ''
 
+    const pagePath = parkPagePath(park.id)
     const ask = askAbout(park)
     // נשאר ריק (ולא תופס מקום) עד שמתברר שיש דירוגים.
     const ratingPlaceholder = `<div class="pp-rating" data-park="${escapeHtml(String(park.id))}"></div>`
@@ -262,6 +266,7 @@ export function DogParksMap() {
           ${body}
           <div class="pp-actions">
             <a class="pp-btn pp-btn-ghost pp-nav" href="${escapeHtml(navUrl)}" target="_blank" rel="noopener noreferrer">ניווט לגינה<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
+            ${pagePath ? `<a class="pp-btn pp-btn-ghost pp-nav pp-page" href="${escapeHtml(pagePath)}">לעמוד הגינה</a>` : ''}
           </div>
           <div class="pp-join">
             <div class="pp-join-top">
@@ -466,7 +471,7 @@ export function DogParksMap() {
     const wanted = cityKey(params.get('city'))
     const known = !!wanted && BASE_PARKS.some((p) => cityKey(p.city) === wanted)
     const parkId = params.get('park')
-    const park = parkId ? BASE_PARKS.find((p) => String(p.id) === parkId) : undefined
+    const park = parkId ? BASE_PARKS.find((p) => p.id === currentParkId(Number(parkId))) : undefined
     if (known) {
       // גינה מסוימת קודמת לעיר: לא מזיזים את המפה פעמיים
       if (park) lastFilter.current = `|${wanted}|false`
@@ -767,6 +772,11 @@ export function DogParksMap() {
         }
         .map-list button:active { transform: scale(.97); }
         .map-list button:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 2px; }
+        .map-list li { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: rgba(232,200,135,.08); border: 1px solid rgba(232,200,135,.22); }
+        .map-list li > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+        .map-list li > button { width: auto; flex: none; min-height: 46px; padding: 8px 14px; font-size: 15.5px; font-weight: 800; white-space: nowrap; }
+        .map-list a { display: flex; align-items: center; min-height: 44px; color: #f7dca6; text-decoration: underline; text-underline-offset: 4px; }
+        .map-list a:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 2px; border-radius: 8px; }
         .map-list b { display: block; font-size: 17px; line-height: 1.35; }
         .map-list span { font-size: 15px; line-height: 1.45; color: #e3cfae; }
         .map-list .map-more { width: auto; min-height: 48px; margin-top: 14px; font-size: 16px; font-weight: 800; }
@@ -905,17 +915,22 @@ export function DogParksMap() {
         <ul>
           {results.slice(0, shown).map(({ p, d }) => {
             const where = [d !== null ? distLabel(d) : null, p.address, p.hood, p.city].filter((x, i, all) => x && all.indexOf(x) === i).join(' · ')
+            const page = parkPagePath(p.id)
             return (
               <li key={p.id}>
+                <div>
+                  {page ? <a href={page}><b>{parkTitle(p)}</b></a> : <b>{parkTitle(p)}</b>}
+                  <span>{where}</span>
+                </div>
                 <button
                   type="button"
+                  aria-label={`הצגה במפה: ${parkTitle(p)}`}
                   onClick={(e) => {
                     open(p, e.currentTarget)
                     mapEl.current?.scrollIntoView({ block: 'center', behavior: 'animate' in motion() ? 'auto' : 'smooth' })
                   }}
                 >
-                  <b>{parkTitle(p)}</b>
-                  <span>{where}</span>
+                  הצגה במפה
                 </button>
               </li>
             )

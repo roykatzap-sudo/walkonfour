@@ -139,7 +139,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-הקיבוצים-עמקים',
+    id: 'place-נחל-הקיבוצים-עמקים',
     name: 'נחל הקיבוצים ופארק המעיינות',
     city: 'עמק המעיינות',
     region: 'צפון',
@@ -167,7 +167,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-כלח-כרמל',
+    id: 'place-נחל-כלח-כרמל',
     name: 'נחל כלח עילי, פארק הכרמל',
     city: 'חיפה',
     region: 'כרמל',
@@ -195,7 +195,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-פרת-ואדי-קלט-ירושלים',
+    id: 'place-נחל-פרת-ואדי-קלט-ירושלים',
     name: 'עין פרת (נחל פרת)',
     city: 'ירושלים',
     region: 'ירושלים',
@@ -250,7 +250,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-פארק-אפולוניה-מרכז',
+    id: 'place-פארק-אפולוניה-מרכז',
     name: 'גן לאומי אפולוניה',
     city: 'הרצליה',
     region: 'שרון',
@@ -845,7 +845,7 @@ export const allWalks: Walk[] = [
       'לא. בדף שמורת נחל פולג כתוב שכניסת כלבים אסורה. שער פולג נמצא בשמורת אודים הסמוכה, וגם בשבילים שלה אסור לכלבים ללכת, לפי הכלל הכללי של הרשות.',
     lat: 32.2665,
     lng: 34.843,
-    alternatives: ['nahal-alexander', 'artza-פארק-אפולוניה-מרכז'],
+    alternatives: ['nahal-alexander', 'place-פארק-אפולוניה-מרכז'],
     policy: {
       entry: 'forbidden',
       leash: 'not-relevant',
@@ -858,7 +858,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-פארק-גורן-ונחל-כזיב-גליל מערבי',
+    id: 'place-פארק-גורן-ונחל-כזיב-גליל מערבי',
     name: 'פארק גורן והירידה לנחל כזיב',
     city: 'מעלות-תרשיחא',
     region: 'צפון',
@@ -870,8 +870,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'לא. המסלול יורד לשמורת נחל כזיב, ושם אסור להכניס כלבים. גם במבצר מונפור אסור לטייל עם כלב. בדף של קק"ל על פארק גורן עצמו מסומן שכלבים לא מותרים.',
-    lat: 33.0573,
-    lng: 35.2522,
+    lat: 33.0537,
+    lng: 35.2286,
     alternatives: ['park-yehiam'],
     policy: {
       entry: 'forbidden',
@@ -885,7 +885,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-כזיב-גליל מערבי',
+    id: 'place-נחל-כזיב-גליל מערבי',
     name: 'נחל כזיב',
     city: 'מעלות-תרשיחא',
     region: 'צפון',
@@ -897,8 +897,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'לא. בדף השמורה כתוב שאין להכניס אליה כלבים.',
-    lat: 33.05,
-    lng: 35.235,
+    lat: 33.0444,
+    lng: 35.2266,
     alternatives: ['park-yehiam'],
     policy: {
       entry: 'forbidden',
@@ -911,7 +911,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-מערת-קשת-גליל מערבי',
+    id: 'place-מערת-קשת-גליל מערבי',
     name: 'מערת קשת (פארק אדמית)',
     city: 'גליל מערבי',
     region: 'צפון',
@@ -940,7 +940,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-שרך-ונחל-בצת-גליל מערבי',
+    id: 'place-נחל-שרך-ונחל-בצת-גליל מערבי',
     name: 'נחל שרך ונחל בצת',
     city: 'שלומי',
     region: 'צפון',
@@ -969,7 +969,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-דישון-גליל עליון',
+    id: 'place-נחל-דישון-גליל עליון',
     name: 'נחל דישון',
     city: 'גליל עליון',
     region: 'צפון',
@@ -998,7 +998,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-עין-תינה-גליל עליון',
+    id: 'place-עין-תינה-גליל עליון',
     name: 'עין תינה',
     city: 'רמת הגולן',
     region: 'צפון',
@@ -1024,7 +1024,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-סער-רמת הגולן',
+    id: 'place-נחל-סער-רמת הגולן',
     name: 'נחל סער',
     city: 'רמת הגולן',
     region: 'צפון',
@@ -1053,7 +1053,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-טיילת-אכזיב-גליל מערבי',
+    id: 'place-טיילת-אכזיב-גליל מערבי',
     name: 'גן לאומי אכזיב וחוף אכזיב',
     city: 'נהריה',
     region: 'צפון',
@@ -1065,8 +1065,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'לא. בטבלת הכלבים של רשות הטבע והגנים אכזיב רשום כגן שאסור להיכנס אליו עם כלב.',
-    lat: 33.05,
-    lng: 35.102,
+    lat: 33.0459,
+    lng: 35.1025,
     alternatives: ['park-yehiam'],
     policy: {
       entry: 'forbidden',
@@ -1190,7 +1190,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-השופט-עמקים',
+    id: 'place-נחל-השופט-עמקים',
     name: 'פארק נחל השופט',
     city: 'יקנעם',
     region: 'צפון',
@@ -1217,7 +1217,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-יער-בארי-דרום',
+    id: 'place-יער-בארי-דרום',
     name: 'יער בארי',
     city: 'הנגב המערבי',
     region: 'דרום',
@@ -1229,8 +1229,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'בדף של קק"ל מסומן שכלבים לא מותרים. בשנת 2023 קק"ל עצמה הזמינה לטייל באתריה עם כלבים. בנוסף, היער נמצא בעוטף עזה, וחלק מהאתרים בו סגורים.',
-    lat: 31.4136,
-    lng: 34.4845,
+    lat: 31.4043,
+    lng: 34.4703,
     alternatives: ['park-ashkelon'],
     policy: {
       entry: 'disputed',
@@ -1244,7 +1244,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-יער-לביא-גליל עליון',
+    id: 'place-יער-לביא-גליל עליון',
     name: 'יער לביא',
     city: 'צומת גולני',
     region: 'צפון',
@@ -1256,8 +1256,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'בדף של קק"ל מסומן שכלבים לא מותרים. בשנת 2023 קק"ל עצמה הזמינה לטייל באתריה עם כלבים.',
-    lat: 32.7892,
-    lng: 35.4196,
+    lat: 32.7728,
+    lng: 35.4142,
     alternatives: ['park-arbel', 'park-zippori'],
     policy: {
       entry: 'disputed',
@@ -1271,7 +1271,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-אזור-הסטף-ירושלים',
+    id: 'place-אזור-הסטף-ירושלים',
     name: 'הסטף',
     city: 'הרי ירושלים',
     region: 'ירושלים',
@@ -1298,7 +1298,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-כרמלה-ונחל-כסלון-ירושלים',
+    id: 'place-נחל-כרמלה-ונחל-כסלון-ירושלים',
     name: 'יער הקדושים ונחל כסלון',
     city: 'הרי ירושלים',
     region: 'ירושלים',
@@ -1310,8 +1310,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'בדף של קק"ל מסומן שכלבים לא מותרים. בשנת 2023 קק"ל עצמה הזמינה לטייל באתריה עם כלבים.',
-    lat: 31.766,
-    lng: 35.095,
+    lat: 31.7706,
+    lng: 35.0419,
     alternatives: ['park-ein-hemed'],
     policy: {
       entry: 'disputed',
@@ -1325,7 +1325,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-יערות-חוף-הכרמל-כרמל',
+    id: 'place-יערות-חוף-הכרמל-כרמל',
     name: 'יער חוף הכרמל',
     city: 'חוף הכרמל',
     region: 'כרמל',
@@ -1337,8 +1337,8 @@ export const allWalks: Walk[] = [
     fenced: false,
     description:
       'בדף של קק"ל מסומן שכלבים לא מותרים. בשנת 2023 קק"ל עצמה הזמינה לטייל באתריה עם כלבים.',
-    lat: 32.685,
-    lng: 34.955,
+    lat: 32.6538,
+    lng: 34.9712,
     alternatives: ['park-caesarea'],
     policy: {
       entry: 'disputed',
@@ -1352,7 +1352,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-באר-שבע-דרום',
+    id: 'place-נחל-באר-שבע-דרום',
     name: 'פארק נחל באר שבע',
     city: 'באר שבע',
     region: 'דרום',
@@ -1379,7 +1379,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-ציר-המעיינות-ירושלים',
+    id: 'place-ציר-המעיינות-ירושלים',
     name: 'שביל המעיינות, יער עמינדב',
     city: 'הרי ירושלים',
     region: 'ירושלים',
@@ -1406,7 +1406,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-גבעת-הרקפות-כרמל',
+    id: 'place-גבעת-הרקפות-כרמל',
     name: 'גבעת הרקפות, רמת מנשה',
     city: 'גלעד',
     region: 'צפון',
@@ -1459,7 +1459,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-פארק-העמקים-עמקים',
+    id: 'place-פארק-העמקים-עמקים',
     name: 'פארק העמקים, נחל קישון',
     city: 'קריית טבעון',
     region: 'צפון',
@@ -1486,7 +1486,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-מפלי-פרוד-גליל עליון',
+    id: 'place-מפלי-פרוד-גליל עליון',
     name: 'מפלי פרוד',
     city: 'גליל עליון',
     region: 'צפון',
@@ -1526,7 +1526,7 @@ export const allWalks: Walk[] = [
       'ואדי בתוך העיר חיפה. לא מצאנו דף רשמי של העירייה עם כלל על כלבים בנחל. חובת הרצועה חלה כאן כמו בכל מקום ציבורי.',
     lat: 32.8012,
     lng: 34.9734,
-    alternatives: ['artza-נחל-כלח-כרמל'],
+    alternatives: ['place-נחל-כלח-כרמל'],
     policy: {
       entry: 'unknown',
       leash: 'required',
@@ -1552,7 +1552,7 @@ export const allWalks: Walk[] = [
       'לא מצאנו באתר העירייה כלל על כניסת כלבים לפארק עצמו, ולא גינת כלבים שרשומה בתוך הפארק. ברשימה של העירייה יש 18 גינות כלבים ברחבי העיר, ובהן מותר לשחרר מהרצועה.',
     lat: 32.1882,
     lng: 34.84765,
-    alternatives: ['artza-פארק-אפולוניה-מרכז'],
+    alternatives: ['place-פארק-אפולוניה-מרכז'],
     policy: {
       entry: 'unknown',
       leash: 'required',
@@ -1564,7 +1564,7 @@ export const allWalks: Walk[] = [
     },
   },
   {
-    id: 'artza-נחל-שורק-דרך-חורבת-חנות-ירושלים',
+    id: 'place-נחל-שורק-דרך-חורבת-חנות-ירושלים',
     name: 'חורבת חנות',
     city: 'הרי יהודה',
     region: 'ירושלים',
