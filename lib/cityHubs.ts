@@ -150,11 +150,15 @@ function mergeVets(slug: string, cityName: string, kind: VetKind, osm: HubPlace[
   const own = verifiedVets
     .filter((v) => v.citySlug === slug && v.kind === kind)
     .sort((a, b) => a.name.localeCompare(b.name, 'he'))
-    .map((v) => fromVerified(v, cityName))
+    .map((v) => {
+      const card = fromVerified(v, cityName)
+      return { ...card, nav: card.nav ?? osm.find((p) => p.id === v.osmId)?.nav ?? null }
+    })
+  const replaced = new Set(verifiedVets.map((v) => v.osmId).filter(Boolean))
   // שירות עירוני אחד לעיר: אם יש רשומה שנבדקה, היא מחליפה את זו של OSM
   if (kind === 'municipal' && own.length > 0) return own
   const rest = osm.filter(
-    (p) => !own.some((o) => (p.phone && p.phone === o.phone) || (host(p.website) && host(p.website) === host(o.website)) || p.name === o.name),
+    (p) => !replaced.has(p.id) && !own.some((o) => (p.phone && p.phone === o.phone) || (host(p.website) && host(p.website) === host(o.website)) || p.name === o.name),
   )
   return [...own, ...rest]
 }
