@@ -71,6 +71,7 @@ export function Footer() {
           <Link href="/guides" className="kv-underline">אילוף וטיפול</Link>
           <Link href="/vet" className="kv-underline">שאלות לווטרינר</Link>
           <Link href="/faq" className="kv-underline">שאלות נפוצות</Link>
+          <Link href="/how-we-check" className="kv-underline">איך אנחנו בודקים מידע</Link>
           <Link href="/contact" className="kv-underline">צרו קשר</Link>
         </nav>
       </div>
@@ -100,6 +101,7 @@ export function Footer() {
           <Link href="/terms" className="kv-underline">תקנון</Link>
           <Link href="/cookies" className="kv-underline">מדיניות עוגיות</Link>
           <Link href="/accessibility" className="kv-underline">נגישות</Link>
+          <Link href="/how-we-check#rights" className="kv-underline">דיווח על בעיית זכויות או פרטיות</Link>
         </nav>
       </div>
       <div className="kv-footer-copy kv-reveal" style={{ marginTop: 14 }}>

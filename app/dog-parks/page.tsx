@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata, SITE_URL } from '@/lib/seo'
+import { buildMetadata, SITE_URL, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { GroupLink } from '@/components/shared/GroupLink'
@@ -22,6 +22,7 @@ export function generateMetadata() {
     title: TITLE,
     description: DESCRIPTION,
     path: '/dog-parks',
+    image: ogImageUrl({ title: 'גינות כלבים בישראל', subtitle: `${t.total} גינות לפי יישוב`, tag: 'גינות' }),
     type: 'article',
     article: { section: 'גינות כלבים', publishedTime: dogParksPublished, modifiedTime: dogParksUpdated },
   })

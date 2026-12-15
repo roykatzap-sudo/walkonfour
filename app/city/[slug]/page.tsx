@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { buildMetadata, ogImageUrl, SITE_URL } from '@/lib/seo'
+import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'
 import { cityThreadUrl } from '@/lib/cityThreads'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema, placeListSchema } from '@/components/seo/JsonLd'
@@ -388,7 +389,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 8 }}>
         מיקומי הגינות, המרפאות והחנויות: ©{' '}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>
-        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות גינות שפורסמו ברשת. מצאתם טעות? הטופס שלמעלה מגיע אלינו.
+        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות גינות שפורסמו ברשת. מצאתם טעות? הטופס שלמעלה מגיע אלינו. <HowWeCheckLink />.
       </p>
 
       {/* CTA */}

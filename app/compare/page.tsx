@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { comparisons } from '@/lib/comparisons'
@@ -10,6 +10,7 @@ export const metadata = buildMetadata({
   description:
     'השוואות צד-בצד בין גזעי הכלבים הפופולריים בישראל: לברדור מול גולדן, רוטוויילר מול דוברמן, האסקי מול מלינואה ועוד - טבלה, מחירים ופסק דין כן.',
   path: '/compare',
+  image: ogImageUrl({ title: 'איזה גזע מתאים לכם יותר?', subtitle: 'השוואות צד בצד', tag: 'השוואת גזעים' }),
 })
 
 export default function CompareHubPage() {

@@ -1,3 +1,4 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import Link from 'next/link'
 import { WalkBoard } from '@/components/walks/WalkCard'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
@@ -6,12 +7,13 @@ import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { demoWalks, walkCities, fencedCount, totalKm } from '@/lib/walks'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata = {
-  alternates: { canonical: '/walks' },
-  title: 'איפה מטיילים עם הכלב · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'איפה מטיילים עם הכלב',
   description:
     'חופים, נחלים, יערות מוצלים ומתחמים מגודרים בכל הארץ. סננו לפי עיר ורמת קושי, בדקו אם יש צל ומים בדרך, ולחצו ניווט ישר לנקודת ההתחלה.',
-}
+  path: '/walks',
+  image: ogImageUrl({ title: 'איפה מטיילים עם הכלב?', subtitle: 'מסלולים לפי אזור ורמת קושי', tag: 'טיולים' }),
+})
 
 export default function WalksPage() {
   return (

@@ -1,15 +1,17 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { Icon, type IconName } from '@/components/shared/Icon'
 import Link from 'next/link'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { Tilt3D } from '@/components/fx/Tilt3D'
 
-export const metadata = {
-  alternates: { canonical: '/tools' },
-  title: 'כלים חינמיים · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'כלים חינמיים',
   description:
     '15 כלים שבנינו כי חיפשנו אותם בעצמנו: כמה באמת עולה כלב בחודש, איזה גזע יסתדר עם הסלון שלכם, כמה אוכל למדוד, מתי לרוץ לווטרינר. בלי הרשמה, בלי תשלום.',
-}
+  path: '/tools',
+  image: ogImageUrl({ title: 'כלים לבעלי כלבים', subtitle: 'מחשבונים, מודעת כלב אבד ותזכורת חיסון', tag: 'כלים' }),
+})
 
 type Tool = {
   href: string

@@ -1,14 +1,16 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { CostCalculator } from '@/components/tools/CostCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata = {
-  alternates: { canonical: '/calculator' },
-  title: 'כמה עולה כלב בחודש · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'כמה עולה כלב בחודש',
   description:
     'מזון, וטרינר, ביטוח, טיפוח ואבזור - המספר האמיתי שאף אחד לא אומר לכם לפני שהגור בבית. בוחרים גודל וסגנון, ומקבלים עלות חודשית ושנתית עם פירוק מלא.',
-}
+  path: '/calculator',
+  image: ogImageUrl({ title: 'כמה עולה כלב בחודש?', subtitle: 'מחשבון עלויות לפי גודל וסגנון', tag: 'מחשבון' }),
+})
 
 export default function CalculatorPage() {
   return (

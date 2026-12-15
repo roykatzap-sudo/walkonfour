@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { comparisons, getComparison } from '@/lib/comparisons'
@@ -15,8 +15,11 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const c = getComparison(params.slug)
   if (!c) return buildMetadata({ title: 'השוואה לא נמצאה', path: `/compare/${params.slug}`, noindex: true })
-  return buildMetadata({ title: c.title, description: c.excerpt, path: `/compare/${c.slug}` })
+  return buildMetadata({ title: c.title, description: c.excerpt, path: `/compare/${c.slug}`, image: ogImageUrl({ title: c.title, subtitle: 'השוואה צד בצד', tag: 'השוואת גזעים' }) })
 }
+
+/** מועד העדכון האחרון של תוכן ההשוואות. מוצג בעמוד ומופיע גם בנתונים המובנים: לשנות בשני המקומות. */
+const COMPARE_UPDATED = '2026-12-16'
 
 export default function ComparePage({ params }: { params: { slug: string } }) {
   const c = getComparison(params.slug)
@@ -31,7 +34,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       path: `/compare/${c.slug}`,
       section: 'השוואות גזעים',
       datePublished: '2026-07-01',
-      dateModified: '2026-07-01',
+      dateModified: COMPARE_UPDATED,
     }),
     breadcrumbSchema([
       { name: 'בית', path: '/' },
@@ -142,6 +145,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
           <span className="section-tag">השוואת גזעים</span>
           <h1 className="page-title" style={{ fontSize: 38 }}>{c.title}</h1>
           <p className="page-sub" style={{ maxWidth: 620, fontSize: 17, color: '#5b4d3c', lineHeight: 1.7 }}>{c.excerpt}</p>
+          <p style={{ margin: '-22px 0 0', fontSize: 15, color: '#5b4d3c' }}>עודכן ב-<time dateTime={COMPARE_UPDATED}>16 בדצמבר 2026</time></p>
         </div>
       </div>
 

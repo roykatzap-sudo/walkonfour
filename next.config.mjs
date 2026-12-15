@@ -45,8 +45,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
-      // עמוד האודות הוסר - מפנים לדף הבית כדי לא ליצור 404 (הדף היה מאונדקס).
-      { source: '/about', destination: '/', permanent: true },
+      // עמוד האודות הוסר. העמוד שעונה היום על "מי כותב כאן ואיך בודקים" הוא /how-we-check.
+      { source: '/about', destination: '/how-we-check', permanent: true },
     ]
   },
 }

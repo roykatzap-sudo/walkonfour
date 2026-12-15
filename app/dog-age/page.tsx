@@ -1,14 +1,16 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import Link from 'next/link'
 import { DogAgeCalculator } from '@/components/tools/DogAgeCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
 
-export const metadata = {
-  alternates: { canonical: '/dog-age' },
-  title: 'בן כמה הכלב באמת · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'בן כמה הכלב באמת',
   description:
     '"להכפיל בשבע" זו אגדה. כלב גדול מזדקן אחרת מכלב קטן, והמחשבון יודע את ההבדל - מהיר, ומותאם לגודל הגזע.',
-}
+  path: '/dog-age',
+  image: ogImageUrl({ title: 'בן כמה הכלב באמת?', subtitle: 'גיל הכלב בשנות אדם, לפי גודל', tag: 'מחשבון' }),
+})
 
 export default function DogAgePage() {
   return (

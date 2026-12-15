@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { lawsContent, lawsPublished, lawsSources, lawsUpdated } from '@/lib/lawsContent'
@@ -30,6 +30,7 @@ export function generateMetadata() {
     title: lawsContent.title,
     description: lawsContent.description,
     path: '/laws',
+    image: ogImageUrl({ title: 'חוקים על כלבים בישראל', subtitle: 'רישיון, רצועה, קנסות ושכנים, עם מספרי סעיפים', tag: 'חוק' }),
     type: 'article',
     article: { section: 'חוקים על כלבים', publishedTime: lawsPublished, modifiedTime: lawsUpdated },
   })

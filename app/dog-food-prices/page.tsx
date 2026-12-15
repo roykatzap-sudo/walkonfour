@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { FoodPriceTable } from '@/components/tools/FoodPriceTable'
 import { FOOD_PRICES_UPDATED, FOOD_SOURCES } from '@/lib/foodPrices'
@@ -10,6 +10,7 @@ export const metadata = buildMetadata({
     'השוואת מחירי מזון כלבים פופולרי בישראל - רויאל קנין, הילס, אקאנה, פרו פלאן ועוד. מחיר לק״ג, מחשבון השוואה, וקישור להשוואה חיה. מעודכן ' +
     FOOD_PRICES_UPDATED + '.',
   path: '/dog-food-prices',
+  image: ogImageUrl({ title: 'כמה עולה אוכל לכלב?', subtitle: 'מחירון לפי מותג ומחיר לקילו', tag: 'מחירון' }),
 })
 
 export default function FoodPricesPage() {

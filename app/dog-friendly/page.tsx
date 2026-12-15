@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { dogFriendlyContent } from '@/lib/dogFriendlyContent'
@@ -18,6 +18,7 @@ export function generateMetadata() {
     title: c.title,
     description: c.description,
     path: '/dog-friendly',
+    image: ogImageUrl({ title: 'לאן מותר להיכנס עם כלב?', subtitle: 'מה החוק אומר, ומה תלוי בבעל המקום', tag: 'חוק' }),
     type: 'article',
     rawTitle: true,
     article: { section: 'לאן מותר להיכנס עם כלב', publishedTime: '2026-07-05', modifiedTime: '2026-07-05' },

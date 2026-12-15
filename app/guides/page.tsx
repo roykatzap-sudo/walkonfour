@@ -1,3 +1,4 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import Link from 'next/link'
 import { guides, guideImg } from '@/lib/guides'
 import { breedArticles } from '@/lib/articles'
@@ -7,12 +8,13 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { CostCalculator } from '@/components/tools/CostCalculator'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata = {
-  alternates: { canonical: '/guides' },
-  title: 'מדריכי טיפול ואילוף · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'מדריכי טיפול ואילוף',
   description:
     'המדריכים שבאמת עוזרים: גמילה, משיכה ברצועה, חרדת נטישה, חום בקיץ הישראלי וזיקוקים. בלי תיאוריה מנופחת, רק מה שעובד.',
-}
+  path: '/guides',
+  image: ogImageUrl({ title: 'מדריכים לבעלי כלבים', subtitle: 'אילוף, בריאות, עלויות וחוק, עם מקורות', tag: 'מדריכים' }),
+})
 
 /** גוון חם מובחן לכל קטגוריה - נגיעת צבע שקטה שעוזרת לזהות סוג מדריך במבט. */
 const CATEGORY_ACCENT: Record<string, string> = {
