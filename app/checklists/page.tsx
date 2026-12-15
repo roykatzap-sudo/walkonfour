@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
 import { Checklist, type ChecklistGroup } from '@/components/checklists/Checklist'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'צ\'קליסטים להדפסה: תיק חירום לכלב ושבוע ראשון עם גור'
 const DESC =
@@ -83,6 +84,7 @@ export default function ChecklistsPage() {
     <main className="page page-narrow" style={{ maxWidth: 820 }}>
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'צ\'קליסטים', path: '/checklists' }])]} />
       <div className="no-print">
+        <PageArt name="10-checklist" />
         <span className="section-tag">להדפסה</span>
         <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>צ&#39;קליסטים לבעלי כלבים</h1>
         <p className="page-sub" style={{ maxWidth: 640 }}>

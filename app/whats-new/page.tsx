@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { changelog } from '@/lib/changelog'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata: Metadata = {
   title: 'מה חדש באתר · קהילה על ארבע',
@@ -17,6 +18,7 @@ export default function WhatsNewPage() {
   return (
     <main className="page page-narrow" style={{ maxWidth: 820 }}>
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'מה חדש', path: '/whats-new' }])]} />
+      <PageArt name="12-launch" />
       <span className="section-tag">עדכונים</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.600vw,44px)' }}>מה חדש באתר</h1>
       <p className="page-sub" style={{ maxWidth: 640 }}>

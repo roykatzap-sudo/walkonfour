@@ -15,6 +15,7 @@ import { buildMetadata } from '@/lib/seo'
 import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { CostCalculator } from '@/components/tools/CostCalculator'
+import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 
 /** טבלת המאכלים נטענת רק במדריך המזון, כדי לא להכביד על שאר המדריכים. */
 const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then((m) => m.FoodChecker))
@@ -276,9 +277,11 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                     background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 16, padding: '16px 20px',
                   }}
                 >
+                  {GUIDE_ART[guide.slug] ? <PageArt name={GUIDE_ART[guide.slug]!} size="sm" lazy /> : (
                   <span aria-hidden="true" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: '50%', background: '#1877f2', display: 'grid', placeItems: 'center' }}>
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z" /></svg>
                   </span>
+                  )}
                   <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
                     {guide.communityAsk}{' '}
                     <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>

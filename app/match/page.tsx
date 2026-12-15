@@ -21,6 +21,7 @@ import {
   MATCH_SECTIONS,
   QUESTION_COUNT,
 } from '@/lib/matchContent'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
   title: 'איזה כלב מתאים לי? חידון התאמת גזע חינם',
@@ -154,6 +155,7 @@ export default function MatchPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 1 }}>
+          <PageArt name="09-breed-match" />
           <span className="section-tag" style={{ fontSize: 14 }}>
             החידון החינמי לבחירת גזע
           </span>

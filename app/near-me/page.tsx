@@ -6,6 +6,7 @@ import { NearestParks } from '@/components/parks/NearestParks'
 import { allCityHubs } from '@/lib/cityHubs'
 import { allDogParks } from '@/lib/dogParksAll'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'גינת כלבים קרובה אליי: מוצאים לפי מיקום'
 const DESC =
@@ -25,6 +26,7 @@ export default function NearMePage() {
   return (
     <main className="page" style={{ maxWidth: 1000 }}>
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'הגינה הקרובה אליי', path: '/near-me' }])]} />
+      <PageArt name="14-paw-trail" />
       <span className="section-tag">כלי</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>גינת כלבים קרובה אליי</h1>
       <p className="page-sub" style={{ maxWidth: 660 }}>

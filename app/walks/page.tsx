@@ -4,6 +4,7 @@ import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { DemoBanner } from '@/components/shared/DemoBanner'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { demoWalks, walkCities, fencedCount, totalKm } from '@/lib/walks'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = {
   alternates: { canonical: '/walks' },
@@ -30,6 +31,7 @@ export default function WalksPage() {
       >
         <FloatingPaws />
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <PageArt name="04-trail-trot" />
           <span className="section-tag">יוצאים החוצה</span>
           <h1 className="page-title" style={{ marginTop: 8 }}>
             איפה מטיילים השבת?

@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
 import { VaccineReminder } from '@/components/tools/VaccineReminder'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'תזכורת חיסון לכלב: מוסיפים ליומן בדקה'
 const DESC =
@@ -22,6 +23,7 @@ export default function VaccineReminderPage() {
   return (
     <main className="page" style={{ maxWidth: 1000 }}>
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'כלים', path: '/tools' }, { name: 'תזכורת חיסון', path: '/tools/vaccine-reminder' }])]} />
+      <PageArt name="04-reminder" />
       <span className="section-tag">כלי</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.600vw,44px)' }}>תזכורת חיסון, ישר ליומן</h1>
       <p className="page-sub" style={{ maxWidth: 680 }}>

@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl, SITE_URL } from '@/lib/seo'
 import { glossary, GLOSSARY_GROUPS } from '@/lib/glossary'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'מילון לבעלי כלבים: שבב, רישיון, משושה ועוד'
 const DESC =
@@ -51,6 +52,7 @@ export default function GlossaryPage() {
           `,
         }}
       />
+      <PageArt name="06-saved" />
       <span className="section-tag">מילון</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>מילון לבעלי כלבים</h1>
       <p className="page-sub" style={{ maxWidth: 660 }}>

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { groupQuestions } from '@/lib/groupQuestions'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'שאלות מהקבוצה · קהילה על ארבע'
 
@@ -17,6 +18,7 @@ export default function QuestionsPage() {
   const list = [...groupQuestions].sort((a, b) => b.date.localeCompare(a.date))
   return (
     <main className="page page-narrow" style={{ maxWidth: 820 }}>
+      <PageArt name="05-group-chat" />
       <span className="section-tag">מהקבוצה</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>שאלות מהקבוצה</h1>
       <p className="page-sub" style={{ maxWidth: 640 }}>

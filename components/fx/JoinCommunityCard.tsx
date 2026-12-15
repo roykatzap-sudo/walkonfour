@@ -1,4 +1,5 @@
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 /* כרטיס הזמנה inline לקבוצת הפייסבוק - מתאים להטמעה באמצע עמודי תוכן
    (מסלולים, גינות, מדריכים). מציג טון ספציפי לפי context. */
@@ -48,11 +49,7 @@ export function JoinCommunityCard({ tone = 'general', src }: { tone?: Tone; src?
       }}
       aria-label="הזמנה לקבוצת הפייסבוק"
     >
-      <div style={{ fontSize: 38, marginBottom: 4 }} aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="46" height="46" fill="#fff" style={{ verticalAlign: 'middle' }}>
-          <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z" />
-        </svg>
-      </div>
+      <div className="page-art-center"><PageArt name="05-group-chat" lazy /></div>
       <h3 style={{ fontSize: 22, fontWeight: 900, margin: '6px 0 8px', color: '#fff', letterSpacing: '-.3px' }}>{c.title}</h3>
       <p style={{ fontSize: 15.5, color: 'rgba(255,255,255,.94)', maxWidth: 520, margin: '0 auto', lineHeight: 1.65 }}>{c.sub}</p>
       <GroupLink

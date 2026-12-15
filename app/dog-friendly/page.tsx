@@ -6,7 +6,10 @@ import { dogFriendlyContent } from '@/lib/dogFriendlyContent'
 import { DOG_PARK_COUNT } from '@/lib/siteStats'
 import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
+import { PageArt, type ArtName } from '@/components/shared/PageArt'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
+
+const DF_ART: Partial<Record<string, ArtName>> = { beaches: '07-beach-day', business: '09-coffee' }
 
 const c = dogFriendlyContent
 
@@ -339,6 +342,7 @@ export default function DogFriendlyPage() {
           const v = s.verdict ? VERDICT[s.verdict.tone] : null
           return (
             <section key={s.id} id={s.id} className="df-card kv-reveal">
+              {DF_ART[s.id] && <PageArt name={DF_ART[s.id]!} size="sm" lazy />}
               <div className="df-head">
                 <h2 className="df-title">
                   <span className="df-ico" aria-hidden="true">{s.icon}</span>

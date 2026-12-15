@@ -22,6 +22,7 @@ import { SuggestMissing } from '@/components/city/SuggestMissing'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { getGuidesForCity } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
+import { ParkInvite } from '@/components/parks/ParkInvite'
 
 export function generateStaticParams() {
   return cityHubSlugs().map((slug) => ({ slug }))
@@ -266,6 +267,11 @@ export default function CityPage({ params }: { params: { slug: string } }) {
           <CityMiniMap city={community.name} points={parks.map((p) => ({ id: p.id, t: parkTitle(p), lat: p.lat, lng: p.lng }))} />
           <CityParksList parks={parks} city={community.name} />
           <CityParkFeatures citySlug={community.slug} />
+          <ParkInvite
+            src="park-invite-city"
+            title={`מי מכיר גינה שקטה ב${community.name}?`}
+            question={`מי מכיר גינת כלבים שקטה ב${community.name}? באיזו שעה הכי נעים להגיע לשם, ויש שם צל?`}
+          />
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 16 }}>
             <Link href="/map" className="btn btn-ghost">לכל הגינות על המפה</Link>
             <Link href="/dog-parks" className="btn btn-ghost">גינות כלבים בערים אחרות</Link>

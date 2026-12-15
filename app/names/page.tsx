@@ -1,5 +1,6 @@
 import { NameGenerator } from '@/components/tools/NameGenerator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = {
   alternates: { canonical: '/names' },
@@ -28,6 +29,7 @@ export default function NamesPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 1 }}>
+          <PageArt name="12-weekly-star" />
           <span className="section-tag">החלק הכיפי</span>
           <h1 className="page-title grad-text" style={{ marginTop: 10 }}>
             שם לכלב

@@ -1,6 +1,7 @@
 import { FoodCalculator } from '@/components/tools/FoodCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = {
   alternates: { canonical: '/food-calculator' },
@@ -34,6 +35,7 @@ export default function FoodCalculatorPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <PageArt name="10-meal-time" />
           <span className="section-tag">הקערה הנכונה</span>
           <h1 className="page-title">
             כמה אוכל הכלב שלכם <span className="grad-text">באמת צריך?</span>

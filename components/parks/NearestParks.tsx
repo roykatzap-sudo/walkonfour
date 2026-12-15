@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import type { DogPark } from '@/types'
+import { ParkInvite } from '@/components/parks/ParkInvite'
 
 /* "הגינה הקרובה אליי": לוחצים על כפתור, הדפדפן מבקש רשות למיקום, ומוצגות
    הגינות הקרובות עם מרחק וכפתורי ניווט. המיקום נשאר בדפדפן: החישוב נעשה
@@ -10,6 +11,9 @@ import type { DogPark } from '@/types'
 const GENERIC = new Set(['גינת כלבים', 'גן כלבים', 'גינת הכלבים', ''])
 const named = (p: DogPark) => !!p.name && !GENERIC.has(p.name.trim())
 const title = (p: DogPark) => (named(p) ? (p.name as string) : p.near ? `גינת כלבים ליד ${p.near}` : p.hood ? `גינת כלבים ב${p.hood}` : 'גינת כלבים')
+
+/** איך קוראים לגינה בתוך שאלה: "מי מכיר את גינת הכלבים ליד הרצל בחיפה". */
+const asked = (p: DogPark) => `${title(p).replace(/^גינת כלבים/, 'גינת הכלבים')}${p.city && !title(p).includes(p.city) ? ` ב${p.city}` : ''}`
 
 /** מרחק בק"מ בין שתי נקודות (נוסחת האברסין). */
 function km(aLat: number, aLng: number, bLat: number, bLng: number): number {
@@ -93,6 +97,14 @@ export function NearestParks({ count = 6 }: { count?: number }) {
             </li>
           ))}
         </ol>
+      )}
+
+      {state === 'done' && found[0] && (
+        <ParkInvite
+          src="park-invite-near"
+          title={`מי מכיר את ${asked(found[0].p)}?`}
+          question={`מי מכיר את ${asked(found[0].p)}? באיזו שעה הכי נעים להגיע לשם עם כלב, ויש שם צל?`}
+        />
       )}
 
       <style jsx>{`

@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SiteSearch } from '@/components/search/SiteSearch'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata: Metadata = {
   title: 'חיפוש באתר · קהילה על ארבע',
@@ -22,6 +23,7 @@ const SHORTCUTS: { href: string; label: string }[] = [
 export default function SearchPage() {
   return (
     <main className="page page-narrow" style={{ maxWidth: 760 }}>
+      <PageArt name="02-sniff-search" />
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,42px)' }}>חיפוש באתר</h1>
       <SiteSearch />
 

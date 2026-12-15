@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
 import { DogIdCard } from '@/components/tools/DogIdCard'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'תעודת זהות לכלב: כרטיס עם שבב, טלפון ווטרינר'
 const DESC =
@@ -29,6 +30,7 @@ export default function DogIdCardPage() {
     <main className="page" style={{ maxWidth: 1100 }}>
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'כלים', path: '/tools' }, { name: 'תעודת זהות לכלב', path: '/tools/dog-id-card' }])]} />
       <div className="no-print">
+        <PageArt name="05-dog-id" />
         <span className="section-tag">כלי</span>
         <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>תעודת זהות לכלב</h1>
         <p className="page-sub" style={{ maxWidth: 680 }}>

@@ -1,6 +1,7 @@
 import { CostCalculator } from '@/components/tools/CostCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = {
   alternates: { canonical: '/calculator' },
@@ -35,6 +36,7 @@ export default function CalculatorPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <PageArt name="08-dog-budget" />
           <span className="section-tag">המספר שלפני ההחלטה</span>
           <h1 className="page-title">כמה כלב עולה בחודש</h1>
           <p className="page-sub" style={{ maxWidth: 560 }}>

@@ -8,6 +8,7 @@ import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/L
 import { dogParkTable, dogParksPublished, dogParksUpdated } from '@/lib/dogParkTable'
 import { bakedParks } from '@/lib/dogParksBaked'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
+import { PageArt } from '@/components/shared/PageArt'
 
 const CSV_PATH = '/data/dog-parks-israel.csv'
 const t = dogParkTable()
@@ -117,6 +118,7 @@ export default function DogParksPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <PageArt name="07-fetch" />
           <h1 className="page-title" style={{ fontSize: 42 }}>גינות כלבים בישראל לפי עיר</h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
             לוחצים על העיר ומקבלים את כל הגינות שמיפינו בה, עם כפתור ניווט לכל אחת.

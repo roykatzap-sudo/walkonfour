@@ -4,6 +4,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
 import { LostDogPoster } from '@/components/tools/LostDogPoster'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'מודעת כלב אבד להדפסה ולשיתוף: מחולל מודעות'
 const DESC =
@@ -38,6 +39,7 @@ export default function LostDogPosterPage() {
         ]}
       />
       <div className="no-print">
+        <PageArt name="13-share" />
         <span className="section-tag">כלי</span>
         <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>מודעת כלב אבד, מוכנה בדקה</h1>
         <p className="page-sub" style={{ maxWidth: 680 }}>

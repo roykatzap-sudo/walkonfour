@@ -1,5 +1,6 @@
 import { buildMetadata } from '@/lib/seo'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
   title: 'צרו קשר',
@@ -12,6 +13,7 @@ export const metadata = buildMetadata({
 export default function ContactPage() {
   return (
     <main className="page page-narrow">
+      <PageArt name="06-fan-mail" />
       <span className="section-tag">דברו איתנו</span>
       <h1 className="page-title display">יש משהו על הלב? בואו לקבוצה</h1>
       <p className="page-sub">

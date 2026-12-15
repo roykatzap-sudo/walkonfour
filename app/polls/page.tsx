@@ -6,6 +6,7 @@ import { CityBoard } from '@/components/polls/CityBoard'
 import { pollOfTheDay, polls } from '@/lib/polls'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import './polls.css'
+import { PageArt } from '@/components/shared/PageArt'
 
 const DESC = 'שאלה אחת ביום שכולם מתווכחים עליה: כלבים בחוף, רצועה, זמם, מעלית. לוחצים על תשובה ורואים מיד מה ענו בכל הארץ ובעיר שלכם.'
 
@@ -29,6 +30,7 @@ export default function PollsPage() {
       <PollVote poll={today} key={today.slug} heading="h2" />
       <div className="pl-board"><CityBoard /></div>
       <section className="pl-more">
+        <PageArt name="03-poll-vote" size="sm" lazy />
         <h2>שאלות נוספות</h2>
         <PollList items={rest} />
       </section>

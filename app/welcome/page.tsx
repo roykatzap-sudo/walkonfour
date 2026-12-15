@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ogImageUrl } from '@/lib/seo'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { allCityHubs } from '@/lib/cityHubs'
+import { PageArt } from '@/components/shared/PageArt'
 
 const TITLE = 'ברוכים הבאים לקהילה על ארבע'
 const DESC = 'הצטרפתם לקבוצה? הנה חמישה דברים באתר ששווה להכיר: מצבי חירום, הגינה הקרובה, מדריכי הערים, הכלים והמדריכים.'
@@ -27,6 +28,7 @@ export default function WelcomePage() {
   ]
   return (
     <main className="page page-narrow" style={{ maxWidth: 820 }}>
+      <PageArt name="15-high-five" />
       <span className="section-tag">ברוכים הבאים</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>טוב שבאתם</h1>
       <p className="page-sub" style={{ maxWidth: 640 }}>

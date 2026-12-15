@@ -1097,3 +1097,27 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 .dp .pp-top { padding-inline-end: 34px; }
 .pp-rating:empty { display: none; }
 .dp .pp { direction: rtl; text-align: right; }
+
+/* איור בראש עמוד (components/shared/PageArt) */
+.page-art { display: block; margin: 0 0 6px; line-height: 0; }
+.page-art img { display: inline-block; width: 180px; max-width: none; height: auto; }
+.page-art-sm { margin: 0; flex: none; }
+.page-art-sm img { width: 112px; }
+.page-art-center { text-align: center; }
+@media (max-width: 600px) { .page-art-md img { width: 124px; } .page-art-sm img { width: 88px; } }
+
+/* הזמנה לקבוצה ליד רשימת גינות (components/parks/ParkInvite) */
+.park-invite { margin-top: 20px; padding: 18px 20px; border-radius: 20px; background: #fff8e9; border: 1.5px solid #e8ce9c; max-width: 620px; }
+.park-invite-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.park-invite-t { margin: 0; font-size: 20px; line-height: 1.35; font-weight: 900; color: var(--ink); overflow-wrap: anywhere; }
+.park-invite-s { margin: 4px 0 0; font-size: 16.5px; line-height: 1.6; color: #584536; }
+.park-invite-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.park-invite-go, .park-invite-copy { flex: 1 1 200px; display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 18px; border-radius: 999px; border: none; cursor: pointer; font: inherit; font-size: 17px; font-weight: 800; text-align: center; text-decoration: none; transition: transform 160ms var(--ease-out), filter 160ms ease; }
+.park-invite-go { background: #1565d8; color: #fff; }
+.park-invite-copy { background: #f7d994; color: #241a12; }
+.park-invite-go:active, .park-invite-copy:active { transform: scale(.97); }
+.park-invite-go:focus-visible, .park-invite-copy:focus-visible { outline: 3px solid #197e75; outline-offset: 3px; }
+.park-invite-note { margin: 0; font-size: 16px; line-height: 1.6; color: #135549; font-weight: 700; }
+.park-invite-note:not(:empty) { margin-top: 10px; }
+@media (hover: hover) and (pointer: fine) { .park-invite-go:hover, .park-invite-copy:hover { filter: brightness(1.06); } }
+@media (prefers-reduced-motion: reduce) { .park-invite-go, .park-invite-copy { transition: none; } .park-invite-go:active, .park-invite-copy:active { transform: none; } }

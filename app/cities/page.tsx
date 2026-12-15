@@ -4,6 +4,7 @@ import { buildMetadata } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { allCityHubs } from '@/lib/cityHubs'
 import { CITY_GUIDE_COUNT } from '@/lib/siteStats'
+import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
   title: 'מדריכי ערים לבעלי כלבים',
@@ -31,6 +32,7 @@ export default function CitiesPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
+          <PageArt name="01-road-trip" />
           <span className="section-tag">מדריכי ערים</span>
           <h1 className="page-title" style={{ fontSize: 44 }}>
             כלבים בעיר שלכם
