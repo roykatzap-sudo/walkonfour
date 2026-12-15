@@ -1,6 +1,6 @@
 import { CityFilter } from '@/components/city/CityFilter'
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { allCityHubs } from '@/lib/cityHubs'
 import { CITY_GUIDE_COUNT } from '@/lib/siteStats'
@@ -11,6 +11,7 @@ export const metadata = buildMetadata({
   description:
     `מדריכים לבעלי כלבים ב-${CITY_GUIDE_COUNT} ערים בישראל: גינות כלבים עם ניווט, וטרינרים ומסלולי טיול. בחרו את העיר שלכם.`,
   path: '/cities',
+  image: ogImageUrl({ title: 'מדריכי ערים לבעלי כלבים', subtitle: `גינות, וטרינרים ומסלולים ב-${CITY_GUIDE_COUNT} ערים`, tag: 'ערים' }),
 })
 
 export default function CitiesPage() {

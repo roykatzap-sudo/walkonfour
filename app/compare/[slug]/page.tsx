@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { comparisons, getComparison } from '@/lib/comparisons'
@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const c = getComparison(params.slug)
   if (!c) return buildMetadata({ title: 'השוואה לא נמצאה', path: `/compare/${params.slug}`, noindex: true })
-  return buildMetadata({ title: c.title, description: c.excerpt, path: `/compare/${c.slug}` })
+  return buildMetadata({ title: c.title, description: c.excerpt, path: `/compare/${c.slug}`, image: ogImageUrl({ title: c.title, subtitle: 'השוואה צד בצד', tag: 'השוואת גזעים' }) })
 }
 
 export default function ComparePage({ params }: { params: { slug: string } }) {

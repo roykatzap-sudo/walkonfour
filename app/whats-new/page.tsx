@@ -1,15 +1,16 @@
-import type { Metadata } from 'next'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import Link from 'next/link'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { changelog } from '@/lib/changelog'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata: Metadata = {
-  title: 'מה חדש באתר · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'מה חדש באתר',
   description: 'רשימת העדכונים באתר קהילה על ארבע, לפי תאריך: כלים חדשים, מדריכים חדשים ושיפורים.',
-  alternates: { canonical: '/whats-new' },
-}
+  path: '/whats-new',
+  image: ogImageUrl({ title: 'מה חדש באתר', subtitle: 'עדכונים ותיקונים לפי תאריך', tag: 'עדכונים' }),
+})
 
 const heDate = (iso: string) => new Intl.DateTimeFormat('he-IL', { day: 'numeric', month: 'long', year: 'numeric' }).format(new Date(iso))
 
