@@ -1,3 +1,4 @@
+import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { Fragment } from 'react'
 import Link from 'next/link'
 import dynamic from 'next/dynamic'
@@ -21,11 +22,7 @@ import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then((m) => m.FoodChecker))
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
-const EMERGENCY_SLUGS = new Set([
-  'lost-dog-first-24-hours', 'found-dog-what-to-do', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
-  'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
-  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping', 'dog-drinking-a-lot',
-])
+const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))

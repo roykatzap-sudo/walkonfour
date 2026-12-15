@@ -72,7 +72,7 @@ export const FOODS: Food[] = [
   { slug: 'bamba', name: `במבה וחטיפים מלוחים`, aka: [`במבה`, `ביסלי`, `חטיף`, `צ'יפס בשקית`], verdict: 'no', text: `לא מצאנו מקור וטרינרי שבדק במבה. ידוע שעודף מלח מזיק לכלבים ושמותרים להם רק בוטנים בלי מלח. במבה אחת שנפלה היא לא הרעלה, שקית שלמה היא הרבה מלח ושומן.`, source: ASPCA },
   { slug: 'tahini', name: `טחינה גולמית ושומשום`, aka: [`טחינה`, `שומשום`, `חלבה`], verdict: 'care', text: `ליקוק של טחינה גולמית. לא טחינה מוכנה, שיש בה לרוב שום, לימון ומלח. המקורות שמצאנו כאן חלשים יחסית.`, source: { label: `Dial A Vet`, url: `https://www.dialavet.com/blog/can-dogs-eat-sesame-seeds` } },
   { slug: 'hummus', name: `ממרח חומוס`, aka: [`חומוס`], verdict: 'no', text: `יש בו שום, לימון, מלח ושמן. גרגירי חומוס מבושלים בלי מלח הם בסדר.`, source: { label: `Dial A Vet`, url: `https://www.dialavet.com/blog/can-dogs-eat-hummus` } },
-  { slug: 'honey', name: `דבש`, verdict: 'care', text: `רבע כפית לכלב עד 9 ק"ג. דבש לא מפוסטר אסור לגורים ולכלבים עם מערכת חיסון חלשה.`, source: petmd('can-dogs-eat-honey') },
+  { slug: 'honey', name: `דבש`, verdict: 'care', text: `רבע כפית לכלב עד 9 ק"ג. לא לגורים עד גיל שנה, לא לכלבים עם סוכרת, ודבש לא מפוסטר לא לכלבים עם מערכת חיסון חלשה.`, source: petmd('can-dogs-eat-honey') },
   // ── פחמימות ומאפים ──
   { slug: 'rice', name: `אורז`, verdict: 'ok', text: `מבושל ובלי תיבול, כף או שתיים לכלב קטן.`, source: petmd('can-dogs-eat-rice') },
   { slug: 'pasta', name: `פסטה`, aka: [`ספגטי`, `מקרוני`], verdict: 'care', text: `מבושלת ובלי רוטב, מעט. ברוטב יש לרוב שום, בצל ומלח.`, source: petmd('can-dogs-eat-pasta') },
