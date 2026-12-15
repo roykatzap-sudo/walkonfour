@@ -1,6 +1,13 @@
 import Link from 'next/link'
 import { GroupLink } from '@/components/shared/GroupLink'
 
+/* בלי זה, עמודי 404 יורשים מה-layout את הכותרת ואת הכתובת הקנונית של דף הבית. */
+export const metadata = {
+  title: 'העמוד לא נמצא · קהילה על ארבע',
+  description: 'העמוד שחיפשתם לא נמצא באתר קהילה על ארבע.',
+  alternates: { canonical: null },
+}
+
 export default function NotFound() {
   return (
     <main className="page" style={{ maxWidth: 640, textAlign: 'center', paddingTop: 48 }}>
