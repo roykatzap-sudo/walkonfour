@@ -1,3 +1,8 @@
+import { readFileSync } from 'node:fs'
+
+// הפניות של עמודי הגינות (ערים וכפילויות). נוצר ונבדק ע"י scripts/check-park-pages.ts
+const parkRedirects = JSON.parse(readFileSync(new URL('./lib/parkRedirects.json', import.meta.url), 'utf8'))
+
 /** @type {import('next').NextConfig} */
 
 // CSP מאוזן: מגן מפני clickjacking/הזרקת base/חטיפת טפסים/אובייקטים,
@@ -47,6 +52,7 @@ const nextConfig = {
     return [
       // עמוד האודות הוסר - מפנים לדף הבית כדי לא ליצור 404 (הדף היה מאונדקס).
       { source: '/about', destination: '/', permanent: true },
+      ...parkRedirects.map((r) => ({ ...r, permanent: true })),
     ]
   },
 }

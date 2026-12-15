@@ -1,13 +1,17 @@
 import Link from 'next/link'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { buildMetadata } from '@/lib/seo'
+import { NO_CITY_SLUG } from '@/lib/parkPaths'
 import { PARK_PAGE_CSS } from '@/components/parks/parkPageCss'
-import { cityPath, factWords, hasCityPage, parkCitySlugs, parksInTown } from '@/lib/parkPages'
+import { factWords, hasCityPage, parkCitySlugs, parksInTown } from '@/lib/parkPages'
 
-/* /dog-parks/<עיר>: מפנה לדף העיר אם יש כזה. ביישוב בלי דף עיר מוצגת רשימה קצרה
-   של הגינות שלו, בלי אינדוקס, כדי שלעמודי הגינות יהיה לאן לחזור. */
+/* /dog-parks/<יישוב> ליישובים שאין להם דף עיר: רשימה קצרה של הגינות שלהם,
+   (עיר עם דף מופנית אליו ב-next.config.mjs, לפי lib/parkRedirects.json.)
+   בלי אינדוקס, כדי שלעמודי הגינות יהיה לאן לחזור. */
 
-export const generateStaticParams = () => parkCitySlugs().map((city) => ({ city }))
+const isTown = (slug: string) => !hasCityPage(slug) && slug !== NO_CITY_SLUG
+
+export const generateStaticParams = () => parkCitySlugs().filter(isTown).map((city) => ({ city }))
 
 export function generateMetadata({ params }: { params: { city: string } }) {
   const name = parksInTown(params.city)[0]?.city
@@ -16,11 +20,8 @@ export function generateMetadata({ params }: { params: { city: string } }) {
 }
 
 export default function TownParksPage({ params }: { params: { city: string } }) {
-  const path = cityPath(params.city)
-  if (hasCityPage(params.city)) permanentRedirect(path as string)
-  const parks = parksInTown(params.city)
+  const parks = isTown(params.city) ? parksInTown(params.city) : []
   if (!parks.length) notFound()
-  if (!path) permanentRedirect('/dog-parks')
   const name = parks[0].city
 
   return (

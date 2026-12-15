@@ -9,6 +9,7 @@ import { manualParks } from './dogParksManual'
 import { communities } from './communities'
 import { cityHubSlugs } from './cityHubs'
 import { OSM_DATA_DATE } from './cityPlaces'
+import redirects from './parkRedirects.json'
 import { NO_CITY_SLUG, citySlugOf, corrected, hasProperName, mainId, ownParkPath, parkLabel, parkOverrides, parkSlug } from './parkPaths'
 
 /** מתי עודכנה אצלנו רשימת הגינות (לא תאריך build). מעדכנים כשהנתונים משתנים באמת. */
@@ -153,20 +154,17 @@ for (const [id, o] of Object.entries(parkOverrides)) {
 }
 
 /**
- * מאתר עמוד לפי הכתובת.
- * park = הכתובת המדויקת. redirect = כפילות, כתובת ישנה או עיר שגויה. null = לא קיים (404).
+ * מאתר עמוד לפי הכתובת. כתובת ישנה של גינה קיימת (הטקסט השתנה, המזהה נשאר) מציגה את
+ * הגינה הנכונה, והקנוניקל מוביל לכתובת העדכנית. מזהה לא מוכר = null = 404 אמיתי.
+ * הפניות 308 (כפילויות וערים) יושבות ב-parkRedirects.json ולא כאן: ב-Next 14 הפניה
+ * מתוך עמוד סטטי נשמרת במטמון בלי כותרת Location, והדפדפן נתקע.
  */
-export function resolvePark(citySlug: string, slug: string): { park: ParkPage } | { redirect: string } | null {
+export function resolvePark(citySlug: string, slug: string): ParkPage | null {
   const exact = byPath.get(`/dog-parks/${citySlug}/${slug}`)
-  if (exact) return { park: exact }
-  const dup = dupBySlug.get(`/dog-parks/${citySlug}/${slug}`)
-  const id = dup ?? Number(/(?:^|-)(\d{4,})$/.exec(slug)?.[1] ?? NaN)
-  if (!Number.isSafeInteger(id)) return null
-  const target = byId.get(mainId(id))
-  return target ? { redirect: target.path } : null
+  if (exact) return exact
+  const id = Number(/(?:^|-)(\d{4,})$/.exec(slug)?.[1] ?? NaN)
+  return Number.isSafeInteger(id) ? (byId.get(mainId(id)) ?? null) : null
 }
-/** כתובות מפורשות של כפילויות. */
-const dupBySlug = new Map(allDogParks.filter((p) => mainId(p.id) !== p.id).map((p) => [ownParkPath(p), p.id]))
 
 /** הכתובת של גינה לפי מזהה. כפילות מקבלת את הכתובת של הגינה הראשית. */
 export const mainParkPath = (id: number): string | null => byId.get(mainId(id))?.path ?? null
@@ -184,6 +182,25 @@ export const hasCityPage = (slug: string) => hubSlugs.has(slug)
 export const parkCitySlugs = () => Array.from(new Set(parkPages.map((p) => p.citySlug)))
 export const parksInTown = (slug: string) =>
   parkPages.filter((p) => p.citySlug === slug).sort((a, b) => a.label.localeCompare(b.label, 'he') || a.id - b.id)
+
+// ── הפניות קבועות ───────────────────────────────────────────
+
+/** כל ההפניות: /dog-parks/<עיר> לדף העיר, וכתובות של כפילויות לגינה הראשית. */
+export function expectedRedirects(): { source: string; destination: string }[] {
+  const out = communities.filter((c) => hubSlugs.has(c.slug)).map((c) => ({ source: `/dog-parks/${c.slug}`, destination: `/city/${c.slug}` }))
+  out.push({ source: `/dog-parks/${NO_CITY_SLUG}`, destination: '/dog-parks' })
+  for (const p of allDogParks) {
+    const main = byId.get(mainId(p.id))
+    if (!main || main.id === p.id) continue
+    const sources = new Set([ownParkPath(p), `/dog-parks/${citySlugOf(p)}/${parkSlug(p, true)}`])
+    sources.forEach((source) => out.push({ source, destination: main.path }))
+  }
+  return out
+}
+if (JSON.stringify(redirects) !== JSON.stringify(expectedRedirects())) {
+  // הסקריפט עצמו מעדכן את הקובץ, ולכן הוא היחיד שלא נעצר כאן
+  if (!process.env.PARK_REDIRECTS_WRITE) throw new Error('lib/parkRedirects.json לא מעודכן. הריצו: npx tsx scripts/check-park-pages.ts --write')
+}
 
 // ── גינות קרובות ────────────────────────────────────────────
 
@@ -240,6 +257,7 @@ export function introText(p: ParkPage, near: { park: ParkPage; m: number }[]): s
   if (w.length) out.push(`במפת OpenStreetMap היא מסומנת כ${joinAnd(w)}.`)
   if (p.hours.value) out.push(`שעות הפתיחה שרשומות לנו: ${p.hours.value}.`)
   if (!w.length && !p.hours.value) out.push('עדיין לא ידוע לנו אם יש בה גדר, תאורה, צל או מים.')
+  if (!where.length && !p.city && !p.near && near[0]) out.push(`הגינה הממופה הקרובה אליה היא ${near[0].park.label}${inCity(near[0].park)}, ${distanceLabel(near[0].m)} בקו אווירי.`)
   const twin = near.find((o) => o.park.label === p.label && o.park.city === p.city)
   if (twin) out.push(`יש עוד גינה ממופה בשם דומה, ${distanceLabel(twin.m)} מכאן בקו אווירי.`)
   return out
@@ -248,7 +266,9 @@ export function introText(p: ParkPage, near: { park: ParkPage; m: number }[]): s
 export function metaTitle(p: ParkPage): string {
   const words = [p.fence.value && 'מגודרת', p.light.value && 'מוארת', p.wheelchair.value && 'נגישה', p.hours.value && (/24/.test(p.hours.value) ? 'פתוחה 24 שעות' : 'שעות פתיחה')].filter(Boolean) as string[]
   const base = `${dogPhrase(p)}${p.city && !p.label.includes(p.city) ? `, ${p.city}` : ''}`
-  for (const tail of [`: ${[...words, 'מפה וניווט'].join(', ')}`, ': מפה וניווט', '']) if ((base + tail).length <= 65) return base + tail
+  // עובדות קודם: אם הכותרת ארוכה מדי יורד "מפה וניווט", ואחר כך העובדות מהסוף
+  const tails = [[...words, 'מפה וניווט'], ...words.map((_, i) => words.slice(0, words.length - i)), ['מפה וניווט']].map((t) => `: ${t.join(', ')}`)
+  for (const tail of [...tails, '']) if ((base + tail).length <= 65) return base + tail
   return base
 }
 

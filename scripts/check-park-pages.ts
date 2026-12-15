@@ -1,9 +1,16 @@
 /* בדיקת עמודי הגינות: כתובות, סף האיכות וכותרות, בלי build.
-   הרצה: npx tsx scripts/check-park-pages.ts */
+   הרצה: npx tsx scripts/check-park-pages.ts
+   אחרי שינוי ב-parkOverrides.json או בערים: להוסיף --write, כדי לעדכן את lib/parkRedirects.json. */
+// חייב לרוץ לפני טעינת parkPages, שעוצר כשקובץ ההפניות לא מעודכן
+import './allow-stale-redirects'
 import assert from 'node:assert/strict'
+import { writeFileSync } from 'node:fs'
+import { join } from 'node:path'
 import { allDogParks } from '../lib/dogParksAll'
-import { indexGate, metaDescription, metaTitle, nearbyParks, parkPages, parkSitemap, resolvePark, type GateInput } from '../lib/parkPages'
+import { expectedRedirects, indexGate, metaDescription, metaTitle, nearbyParks, parkPages, parkSitemap, resolvePark, type GateInput } from '../lib/parkPages'
 import { mainId, ownParkPath } from '../lib/parkPaths'
+
+if (process.argv.includes('--write')) writeFileSync(join(__dirname, '../lib/parkRedirects.json'), `${JSON.stringify(expectedRedirects(), null, 1)}\n`)
 
 const good: GateInput = { named: true, nameUniqueInCity: true, city: true, trustedLocation: true, onSiteFacts: 1, hold: false }
 assert.equal(indexGate(good), 'ok')
@@ -15,11 +22,14 @@ assert.equal(indexGate({ ...good, trustedLocation: false }), 'location-approxima
 assert.equal(indexGate({ ...good, onSiteFacts: 0 }), 'no-on-site-fact')
 
 // כל גינה במאגר מגיעה לעמוד: שלה, או של הגינה הראשית
+const redirects = new Map(expectedRedirects().map((r) => [r.source, r.destination]))
 for (const p of allDogParks) {
-  const r = resolvePark(ownParkPath(p).split('/')[2], ownParkPath(p).split('/')[3])
-  assert.ok(r, `אין עמוד לגינה ${p.id}`)
-  assert.equal('redirect' in r, mainId(p.id) !== p.id, `הפניה לא צפויה לגינה ${p.id}`)
+  const own = ownParkPath(p)
+  const path = redirects.get(own) ?? own
+  assert.equal(resolvePark(path.split('/')[2], path.split('/')[3])?.id, mainId(p.id), `אין עמוד לגינה ${p.id}`)
+  assert.equal(redirects.has(own), mainId(p.id) !== p.id, `הפניה לא צפויה לגינה ${p.id}`)
 }
+redirects.forEach((to, from) => assert.ok(!redirects.has(to), `שרשרת הפניות: ${from}`))
 assert.equal(resolvePark('modiin', 'no-such-park'), null)
 assert.equal(resolvePark('modiin', 'park-99999999999'), null)
 

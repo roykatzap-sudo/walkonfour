@@ -1,0 +1,234 @@
+[
+ {
+  "source": "/dog-parks/tel-aviv",
+  "destination": "/city/tel-aviv"
+ },
+ {
+  "source": "/dog-parks/jerusalem",
+  "destination": "/city/jerusalem"
+ },
+ {
+  "source": "/dog-parks/haifa",
+  "destination": "/city/haifa"
+ },
+ {
+  "source": "/dog-parks/rishon",
+  "destination": "/city/rishon"
+ },
+ {
+  "source": "/dog-parks/petah-tikva",
+  "destination": "/city/petah-tikva"
+ },
+ {
+  "source": "/dog-parks/ashdod",
+  "destination": "/city/ashdod"
+ },
+ {
+  "source": "/dog-parks/netanya",
+  "destination": "/city/netanya"
+ },
+ {
+  "source": "/dog-parks/beer-sheva",
+  "destination": "/city/beer-sheva"
+ },
+ {
+  "source": "/dog-parks/holon",
+  "destination": "/city/holon"
+ },
+ {
+  "source": "/dog-parks/ramat-gan",
+  "destination": "/city/ramat-gan"
+ },
+ {
+  "source": "/dog-parks/rehovot",
+  "destination": "/city/rehovot"
+ },
+ {
+  "source": "/dog-parks/herzliya",
+  "destination": "/city/herzliya"
+ },
+ {
+  "source": "/dog-parks/kfar-saba",
+  "destination": "/city/kfar-saba"
+ },
+ {
+  "source": "/dog-parks/raanana",
+  "destination": "/city/raanana"
+ },
+ {
+  "source": "/dog-parks/modiin",
+  "destination": "/city/modiin"
+ },
+ {
+  "source": "/dog-parks/bat-yam",
+  "destination": "/city/bat-yam"
+ },
+ {
+  "source": "/dog-parks/givatayim",
+  "destination": "/city/givatayim"
+ },
+ {
+  "source": "/dog-parks/eilat",
+  "destination": "/city/eilat"
+ },
+ {
+  "source": "/dog-parks/even-yehuda",
+  "destination": "/city/even-yehuda"
+ },
+ {
+  "source": "/dog-parks/ofakim",
+  "destination": "/city/ofakim"
+ },
+ {
+  "source": "/dog-parks/givat-shmuel",
+  "destination": "/city/givat-shmuel"
+ },
+ {
+  "source": "/dog-parks/ganot-hadar",
+  "destination": "/city/ganot-hadar"
+ },
+ {
+  "source": "/dog-parks/hod-hasharon",
+  "destination": "/city/hod-hasharon"
+ },
+ {
+  "source": "/dog-parks/hadera",
+  "destination": "/city/hadera"
+ },
+ {
+  "source": "/dog-parks/yehud",
+  "destination": "/city/yehud"
+ },
+ {
+  "source": "/dog-parks/nahariya",
+  "destination": "/city/nahariya"
+ },
+ {
+  "source": "/dog-parks/nordiya",
+  "destination": "/city/nordiya"
+ },
+ {
+  "source": "/dog-parks/nes-tziona",
+  "destination": "/city/nes-tziona"
+ },
+ {
+  "source": "/dog-parks/nesher",
+  "destination": "/city/nesher"
+ },
+ {
+  "source": "/dog-parks/akko",
+  "destination": "/city/akko"
+ },
+ {
+  "source": "/dog-parks/afula",
+  "destination": "/city/afula"
+ },
+ {
+  "source": "/dog-parks/kiryat-ono",
+  "destination": "/city/kiryat-ono"
+ },
+ {
+  "source": "/dog-parks/kiryat-gat",
+  "destination": "/city/kiryat-gat"
+ },
+ {
+  "source": "/dog-parks/kiryat-yam",
+  "destination": "/city/kiryat-yam"
+ },
+ {
+  "source": "/dog-parks/ramla",
+  "destination": "/city/ramla"
+ },
+ {
+  "source": "/dog-parks/ramat-hasharon",
+  "destination": "/city/ramat-hasharon"
+ },
+ {
+  "source": "/dog-parks/shoham",
+  "destination": "/city/shoham"
+ },
+ {
+  "source": "/dog-parks/tel-mond",
+  "destination": "/city/tel-mond"
+ },
+ {
+  "source": "/dog-parks/omer",
+  "destination": "/city/omer"
+ },
+ {
+  "source": "/dog-parks/katzrin",
+  "destination": "/city/katzrin"
+ },
+ {
+  "source": "/dog-parks/kadima-tzoran",
+  "destination": "/city/kadima-tzoran"
+ },
+ {
+  "source": "/dog-parks/mevaseret",
+  "destination": "/city/mevaseret"
+ },
+ {
+  "source": "/dog-parks/or-yehuda",
+  "destination": "/city/or-yehuda"
+ },
+ {
+  "source": "/dog-parks/kfar-yona",
+  "destination": "/city/kfar-yona"
+ },
+ {
+  "source": "/dog-parks/ashkelon",
+  "destination": "/city/ashkelon"
+ },
+ {
+  "source": "/dog-parks/beer-yaakov",
+  "destination": "/city/beer-yaakov"
+ },
+ {
+  "source": "/dog-parks/yavne",
+  "destination": "/city/yavne"
+ },
+ {
+  "source": "/dog-parks/rosh-haayin",
+  "destination": "/city/rosh-haayin"
+ },
+ {
+  "source": "/dog-parks/kiryat-ata",
+  "destination": "/city/kiryat-ata"
+ },
+ {
+  "source": "/dog-parks/gan-yavne",
+  "destination": "/city/gan-yavne"
+ },
+ {
+  "source": "/dog-parks/pardes-hanna",
+  "destination": "/city/pardes-hanna"
+ },
+ {
+  "source": "/dog-parks/karmiel",
+  "destination": "/city/karmiel"
+ },
+ {
+  "source": "/dog-parks/lod",
+  "destination": "/city/lod"
+ },
+ {
+  "source": "/dog-parks/kiryat-bialik",
+  "destination": "/city/kiryat-bialik"
+ },
+ {
+  "source": "/dog-parks/sderot",
+  "destination": "/city/sderot"
+ },
+ {
+  "source": "/dog-parks/harish",
+  "destination": "/city/harish"
+ },
+ {
+  "source": "/dog-parks/mazkeret-batya",
+  "destination": "/city/mazkeret-batya"
+ },
+ {
+  "source": "/dog-parks/israel",
+  "destination": "/dog-parks"
+ }
+]

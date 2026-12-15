@@ -66,7 +66,7 @@ export function ParkFacilities({ rows, parkId, citySlug, caption }: { rows: Faci
                   </span>
                 )}
                 {visitor && <span>{r.source ? `${dispute ? 'מבקרים סימנו שלא' : 'גם מבקרים סימנו שכן'}` : VISITOR}</span>}
-                {!r.source && !visitor && <span>אין לנו מקור</span>}
+                {!r.source && !visitor && <span>עוד אין דיווח</span>}
               </td>
             </tr>
           )

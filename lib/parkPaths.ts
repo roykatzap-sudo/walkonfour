@@ -5,7 +5,7 @@
    הכתובת יציבה:
    - אם ב-parkOverrides.json יש slug, זו הכתובת.
    - אחרת: תעתיק של השם או הרחוב + מזהה הגינה. המזהה לא תלוי בסדר הנתונים,
-     והעמוד מזהה גינה לפיו. גם אם השם ישתנה, הכתובת הישנה תפנה לחדשה.
+     והעמוד מזהה גינה לפיו. גם אם השם ישתנה, הכתובת הישנה תמשיך לעבוד.
    ════════════════════════════════════════════════════════════ */
 import type { DogPark } from '@/types'
 import { communities } from './communities'
@@ -108,8 +108,9 @@ export function citySlugOf(raw: DogPark): string {
   return slugByCommunity.get(city) ?? TOWN_SLUGS[city] ?? (translit(city) || NO_CITY_SLUG)
 }
 
-export function parkSlug(raw: DogPark): string {
-  const explicit = parkOverrides[String(raw.id)]?.slug?.trim()
+/** auto = הכתובת האוטומטית גם כשיש slug מפורש. */
+export function parkSlug(raw: DogPark, auto = false): string {
+  const explicit = auto ? '' : parkOverrides[String(raw.id)]?.slug?.trim()
   if (explicit) return explicit
   const p = corrected(raw)
   const base = hasProperName(p.name) ? (p.name as string).replace(/^גינת ה?כלבים\s+/, '') : (p.near ?? '').replace(/^רחוב\s+/, '')

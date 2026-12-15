@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import { absoluteUrl, buildMetadata, ogImageUrl } from '@/lib/seo'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { Icon } from '@/components/shared/Icon'
@@ -17,15 +17,14 @@ import {
 
 type Props = { params: { city: string; park: string } }
 
-/** כל הגינות נבנות מראש. כתובות אחרות (כפילות, כתובת ישנה, שגיאה) נפתרות בבקשה הראשונה. */
+/** כל הגינות נבנות מראש. כתובות אחרות (כתובת ישנה או שגויה) נפתרות בבקשה הראשונה. */
 export const generateStaticParams = () => parkPages.map((p) => ({ city: p.citySlug, park: p.slug }))
 
 const heDate = (iso: string) => iso.split('-').map(Number).reverse().join('.')
 
 export function generateMetadata({ params }: Props) {
-  const r = resolvePark(params.city, params.park)
-  if (!r || 'redirect' in r) return { robots: { index: false } }
-  const p = r.park
+  const p = resolvePark(params.city, params.park)
+  if (!p) return { robots: { index: false } }
   const meta = buildMetadata({
     title: metaTitle(p),
     description: metaDescription(p, nearbyParks(p)),
@@ -66,10 +65,8 @@ function schemaOf(p: ParkPage): Record<string, unknown> {
 }
 
 export default function ParkPageView({ params }: Props) {
-  const r = resolvePark(params.city, params.park)
-  if (!r) notFound()
-  if ('redirect' in r) permanentRedirect(r.redirect)
-  const p = r.park
+  const p = resolvePark(params.city, params.park)
+  if (!p) notFound()
   const near = nearbyParks(p)
   const hub = cityPath(p.citySlug)
   const reportCity = isCommunity(p.citySlug) ? p.citySlug : null
@@ -77,8 +74,8 @@ export default function ParkPageView({ params }: Props) {
   const title = `${p.label}${p.city && !p.label.includes(p.city) ? `, ${p.city}` : ''}`
   const share = `${title}\nפרטים וניווט: ${url}?utm_source=wa_park`
   const reason = (o: ParkPage) => {
-    const w = [o.fence.value && 'מסומנת כמגודרת', o.light.value && 'מסומנת כמוארת', o.wheelchair.value && 'מסומנת כנגישה', o.hours.value].filter(Boolean)
-    return [w.join(', '), o.address ? `כתובת: ${o.address}` : o.hood ? `אזור: ${o.hood}` : ''].filter(Boolean).join('. ') || 'מיקום וניווט. אין לנו עדיין מידע על המתקנים'
+    const w = factWords(o).join(', ')
+    return [w && `ידוע: ${w}`, o.address ? `כתובת: ${o.address}` : o.hood ? `אזור: ${o.hood}` : ''].filter(Boolean).join('. ') || 'מיקום וניווט. אין לנו עדיין מידע על המתקנים'
   }
 
   return (
