@@ -18,6 +18,9 @@ export type Breed = {
   origin?: string
 }
 
+/** איור כללי של האתר, לגזעים שאין להם כרגע תמונה שאפשר להשתמש בה. */
+const NO_PHOTO = '/wof/still/09-breed-match.svg'
+
 const rawBreeds: Breed[] = [
   { slug: 'canaan',        name: 'כלב כנעני',          en: 'Canaan Dog',        size: 'בינוני', energy: 4, aggression: 3, group: 'הגזע הלאומי', temperament: ['נאמן','עצמאי','עירני'], blurb: 'הגזע היחיד שבאמת מהארץ. כלב מדבר ששרד פה אלפי שנים, וזה ניכר: חכם, עצמאי, וחושב בעצמו לפני שהוא מקשיב לכם. עם המשפחה שלו הוא נאמן עד העצם, עם זרים הוא קודם בודק ורק אחר כך מחליט. אם אתם מחפשים כלב שיעשה כל מה שאומרים לו בלי שאלות - זה לא הוא. אם אתם מחפשים שותף חכם שמתאים לאקלים פה כמו אף אחד אחר - הנה.', lifespan: '12-15', goodWithKids: true,  photo: '/breeds-wc/canaan.png', origin: 'ישראל' },
   { slug: 'labrador',      name: 'לברדור רטריבר',     en: 'Labrador Retriever',size: 'גדול',  energy: 4, aggression: 1, group: 'מאחזרים', temperament: ['ידידותי','אנרגטי','סבלני'], blurb: 'הכלב המשפחתי שכולם רוצים, ובצדק. טוב לב עד כדי כך שהוא יקבל גם את הפורץ בכניסה בכשכוש זנב. סבלני עם ילדים בצורה שמרגיעה את הלב, מוכן ללמוד כל דבר, ויעשה הכול בשביל לקפוץ למים. רק אל תתבלבלו מהמראה הנינוח: בלי טיול רציני כל יום, האנרגיה הזו מוצאת לעצמה תעסוקה - לרוב על חשבון הנעליים שלכם.', lifespan: '10-12', goodWithKids: true,  photo: '/breeds-wc/labrador.png' },
@@ -91,9 +94,6 @@ const rawBreeds: Breed[] = [
 ]
 
 /** גזעי כלבים נפוצים בישראל (כולל הכלב הכנעני - הגזע הישראלי). */
-/** איור כללי של האתר, לגזעים שאין להם כרגע תמונה שאפשר להשתמש בה. */
-const NO_PHOTO = '/wof/still/09-breed-match.svg'
-
 export const breeds: Breed[] = rawBreeds.map((b) => {
   const row = BREED_LIFESPAN[b.slug]
   return row ? { ...b, lifespan: fmtYears(row.median) } : b
