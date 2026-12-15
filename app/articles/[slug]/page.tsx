@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { breedArticles, getArticle, hasArticle } from '@/lib/articles'
-import { getBreed, breedImg, breedFace, breeds, type Breed } from '@/lib/breeds'
+import { getBreed, breedAlt, breedImg, breedFace, breeds, type Breed } from '@/lib/breeds'
 import { getRelatedBreeds } from '@/lib/relatedBreeds'
 import { getGuidesForBreed } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
@@ -221,7 +221,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           fetchPriority="high"
           decoding="async"
           src={breed ? breedImg(breed.photo, 1400) : ''}
-          alt={breed ? `כלב מגזע ${breed.name}` : article.title}
+          alt={breed ? breedAlt(breed) : article.title}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(42,32,24,.94), rgba(42,32,24,.45) 55%, rgba(42,32,24,.25))' }} />
@@ -334,7 +334,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 {showBand && breed && (
                   <figure className="article-photoband">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img loading="lazy" decoding="async" src={breedImg(breed.photo, 1000)} alt={`${breed.name} - תמונת המחשה`} />
+                    <img loading="lazy" decoding="async" src={breedImg(breed.photo, 1000)} alt={breedAlt(breed)} />
                     <figcaption>{breed.name} · {breed.en ?? ''}</figcaption>
                   </figure>
                 )}
@@ -366,21 +366,18 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         {/* אשכול העלויות - חיבור בין דף הגזע למחירונים שבאמת מדורגים */}
         <RelatedContentBlock heading="כמה עולה לגדל את הגזע הזה" items={getGuidesForBreed(article.slug)} />
 
-        {/* CTA */}
-        <div className="card" style={{ marginTop: 44, textAlign: 'center', padding: 32 }}>
-          <h3 className="display" style={{ fontSize: 22, fontWeight: 800, marginBottom: 8 }}>
-            {breed ? `שוקלים ${breed.name}? יש קהילה שלמה שתשמח לעזור` : 'הצטרפו לקהילה'}
-          </h3>
-          <p className="muted" style={{ marginBottom: 20, color: '#5f574c', fontSize: 15.5, lineHeight: 1.6 }}>
-            קהילת בעלי הכלבים בהקמה: קבוצות רכישה, גינות, המלצות ותשובות אמיתיות. הצטרפו לרשימה ותהיו מהראשונים.
-          </p>
-          <div style={{ display: 'flex', gap: 10, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <MagneticButton href="/waitlist" className="btn btn-primary">הצטרפו לרשימת ההמתנה</MagneticButton>
-            {breed && <MagneticButton href={`/breeds/${breed.slug}`} className="btn btn-ghost">לעמוד הגזע</MagneticButton>}
-          </div>
-        </div>
+        <JoinCommunityCard
+          tone="guides"
+          src="article-end"
+          title={breed ? `רוצים לשמוע איך נראה יום רגיל עם ${breed.name}?` : undefined}
+          sub={breed ? 'שאלו בקבוצת הפייסבוק את מי שמגדל אותו, גם על החלקים הפחות נוחים. הקבוצה חדשה, וכל שאלה פותחת בה שיחה.' : undefined}
+        />
 
-        <JoinCommunityCard tone="guides" />
+        {breed && (
+          <p style={{ textAlign: 'center', margin: '-18px 0 0' }}>
+            <MagneticButton href={`/breeds/${breed.slug}`} className="btn btn-ghost">לעמוד הגזע: {breed.name}</MagneticButton>
+          </p>
+        )}
 
         {/* RELATED */}
         <section style={{ marginTop: 48 }}>

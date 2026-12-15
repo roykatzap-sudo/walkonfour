@@ -168,12 +168,12 @@
 /* מד אנרגיה (גזעים) */
 .kv-energy {
   margin-top: 12px;
-  color: #c99a5b;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #5f4d38;
   font-size: 14px;
-  letter-spacing: 1px;
-}
-.kv-energy-off {
-  opacity: 0.25;
+  font-weight: 700;
 }
 
 /* ── עדות: איפוס margin של figure בתוך .tc ── */
@@ -799,3 +799,28 @@
 .hero-sub.hero-sub-after { margin: 26px auto 0; font-size: 17.5px; color: rgba(255, 255, 255, .8); }
 @media (max-width: 480px) { .hp-wait { min-height: 520px; } }
 .hp-board:not(:empty) { margin-top: 26px; }
+
+/* ── חיפוש גינה לפי עיר, בראש העמוד ── */
+.hps { width: 100%; max-width: 640px; margin: -4px 0 18px; text-align: start; }
+.hps-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 4px; }
+.hps-l { font-size: 17px; font-weight: 800; color: #fff; }
+.hps-row { display: flex; gap: 8px; }
+.hps select { flex: 1; min-width: 0; min-height: 54px; padding: 8px 14px; border-radius: 15px; border: 2px solid #e8c887; background: #fffaf1; color: #2a1d13; font: inherit; font-size: 18px; font-weight: 700; }
+.hps button { flex: none; min-height: 54px; padding: 8px 22px; border: 0; border-radius: 15px; background: #e8c887; color: #2a1d13; font: inherit; font-size: 18px; font-weight: 800; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out), filter 160ms ease; }
+.hps button:active { transform: scale(.97); }
+.hps select:focus-visible, .hps button:focus-visible, .hps-near:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hps-e { margin: 8px 4px 0; font-size: 16px; font-weight: 700; color: #ffd9b0; }
+.hps-near { display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 700; color: #f3dcb2; text-decoration: underline; text-underline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) { .hps button:hover { filter: brightness(1.06); } }
+@media (prefers-reduced-motion: reduce) { .hps button { transition: none; } .hps button:active { transform: none; } }
+@media (max-width: 600px) {
+  .hero-content .hero-eyebrow { display: none; }
+  .hero { padding-top: 92px; }
+  .hero-sub.hero-sub-s { margin-bottom: 8px; }
+  .hps { margin: 0 0 14px; }
+}
+/* אחרי ההצבעה כפתור הקבוצה כבר מופיע ליד התוצאה, ולכן לא חוזרים עליו מיד מתחת. */
+.hp:has(.pl-group) + .hero-join { display: none; }
+.kv-energy-dots { display: inline-flex; gap: 4px; }
+.kv-energy-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(122, 90, 46, .22); }
+.kv-energy-dots i.on { background: #c99a5b; }

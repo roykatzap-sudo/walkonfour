@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
@@ -9,13 +10,13 @@ export const metadata = buildMetadata({
 })
 
 const OPEN = [
-  { href: '/businesses', label: '⭐ מדריך בעלי מקצוע' },
-  { href: '/breeds', label: '🐕 גזעי הכלבים' },
-  { href: '/articles', label: '📚 מדריכי הגזעים' },
-  { href: '/vet', label: '🩺 שאלות לווטרינר' },
-  { href: '/tools', label: '🧰 הכלים החינמיים' },
-  { href: '/match', label: '🎯 איזה כלב מתאים לי' },
-  { href: '/map', label: '📍 מפת גינות כלבים' },
+  { href: '/businesses', label: 'מדריך בעלי מקצוע' },
+  { href: '/breeds', label: 'גזעי הכלבים' },
+  { href: '/articles', label: 'מדריכי הגזעים' },
+  { href: '/vet', label: 'שאלות לווטרינר' },
+  { href: '/tools', label: 'הכלים' },
+  { href: '/match', label: 'איזה כלב מתאים לי' },
+  { href: '/map', label: 'מפת גינות כלבים' },
 ]
 
 export default function SoonPage() {
@@ -34,8 +35,11 @@ export default function SoonPage() {
         אזור הקהילה <span className="grad-text">בדרך אלינו</span>
       </h1>
       <p className="page-sub" style={{ maxWidth: 540, margin: '0 auto 28px' }}>
-        אנחנו בונים את הקהילה בזהירות - פורום, אירועים, קבוצות רכישה ויד שנייה ייפתחו בקרוב.
-        בינתיים, <strong>כל התוכן והכלים פתוחים וחינמיים</strong>:
+        העמוד שחיפשתם עוד לא פתוח. כרגע הקהילה נמצאת בקבוצת הפייסבוק שלנו, והתוכן והכלים באתר פתוחים לכולם.
+      </p>
+
+      <p style={{ margin: '0 0 28px' }}>
+        <GroupLink src="soon" className="btn btn-primary kv-press">לקבוצת הפייסבוק</GroupLink>
       </p>
 
       <div
@@ -59,7 +63,7 @@ export default function SoonPage() {
         ))}
       </div>
 
-      <Link href="/" className="btn btn-primary">← חזרה לדף הבית</Link>
+      <Link href="/" className="btn btn-ghost">← חזרה לדף הבית</Link>
     </main>
   )
 }

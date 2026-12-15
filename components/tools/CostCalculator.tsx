@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { BreedSize } from '@/lib/breeds'
 import {
   SIZES,
@@ -398,6 +399,8 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
             )
           })()}
 
+          {snap && <GroupAsk q="מה הייתה ההוצאה שהכי הפתיעה אתכם בחודש הראשון?" src="calc-cost" cta="לספר בקבוצת הפייסבוק" />}
+
           {/* ===== באנר חיסכון ===== */}
           <Reveal3D>
             <div className="cc-save">
@@ -418,7 +421,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           {snap && (
             <ShareResult
               label="שווה שחברים ידעו את המספר האמיתי"
-              text={`בדקתי בקהילה על ארבע כמה הכלב שלי עולה בחודש: כ-${snap.result.monthly.toLocaleString('he-IL')} ש"ח. תבדקו גם, המחשבון חינם:`}
+              text={`בדקתי בקהילה על ארבע כמה הכלב שלי עולה בחודש: כ-${snap.result.monthly.toLocaleString('he-IL')} ש"ח. תבדקו גם:`}
             />
           )}
         </div>

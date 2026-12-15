@@ -191,6 +191,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
 
   /* ── מדריכים מקושרים היטב שמזרימים סמכות אל אשכול העלויות ── */
   'puppy-first-week': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'כמה לילות זה נמשך, ומה עושים' },
     { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב שכדאי לבנות עוד לפני שהגור מגיע' },
@@ -202,7 +203,17 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
     { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
   ],
+  'puppy-crying-at-night': [
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'וטרינר, צרכים והיכרות עם העולם' },
+    { href: '/guides/house-training', label: 'חינוך גור לצרכים', reason: 'כל כמה זמן יוצאים, גם בלילה' },
+    { href: '/guides/dog-alone-time', label: 'כמה זמן כלב יכול להישאר לבד', reason: 'טבלה לפי גיל' },
+    { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'הסימנים, ובמה מתחילים' },
+    { href: '/guides/co-sleeping', label: 'לישון עם הכלב במיטה', reason: 'מה נמצא במחקרים, ומי צריך לוותר' },
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
+    { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה התקנה דורשת' },
+  ],
   'house-training': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'איך יודעים אם הוא צריך לצאת' },
     { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה עוד מחכה לכם בתקציב השנה הראשונה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'מתי שווה מאלף, 250-500 ש"ח לשיעור' },
@@ -226,6 +237,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-barking-neighbors-law': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'כשהבכי של גור חדש מעיר את הבניין' },
     { href: '/laws/dog-in-building', label: 'כלב בבית משותף', reason: 'מה ועד הבית יכול לאסור ומה לא' },
     { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה החוזה קובע' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'הסיבה הנפוצה לנביחות כשאין אף אחד בבית' },
@@ -269,7 +281,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-in-heat': [
-    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'מחירים לפי גודל, וסבסוד של העירייה' },
+    { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'מחירים לפי גודל, ומה לשאול את העירייה' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: '44 ש"ח לכלב מעוקר, 404 לכלב שלא' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
@@ -329,6 +341,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/why-dog-shakes', label: 'למה כלב רועד', reason: 'קור, פחד או בעיה רפואית' },
   ],
   'co-sleeping': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'איפה הגור ישן בשבועות הראשונים' },
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם כלב חדש', reason: 'איך מתחילים נכון' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב נלחץ לבד' },
@@ -482,6 +495,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כשהכלב החדש נלחץ כשאתם יוצאים' },
   ],
   'separation-anxiety': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'מה רגיל אצל גור, ומתי לא מחכים' },
     { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'שובר את היום הארוך לבד, 30-75 ש"ח' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'ליווי מקצועי לחרדת נטישה' },
@@ -490,6 +504,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה החוק אומר ומי מטפל בתלונה' },
   ],
   'dog-alone-time': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'איך מתרגלים זמן לבד, מתחילים משניות' },
     { href: '/laws/tied-dog', label: 'כלב קשור בחצר', reason: 'מתי זה מותר ומה חייב להיות לכלב' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'הפתרון הכי נפוץ לשעות העבודה' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מעון יומי ופנסיון, מחירון מלא' },
@@ -532,6 +547,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/breeds', label: 'כל הגזעים', reason: 'אופי, בריאות והתאמה, גזע אחרי גזע' },
   ],
   'puppy-biting': [
+    { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'מה עושים בלילות הראשונים' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה עושים מהיום הראשון' },
     { href: '/guides/house-training', label: 'חינוך גור לצרכים', reason: 'צעד אחר צעד' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'קורס, שיעור פרטי ומה כדאי' },
@@ -904,7 +920,7 @@ const breedToGuides: Record<string, RelatedItem[]> = {
 const cityDefaultGuides: RelatedItem[] = [
   { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'התקציב החודשי המלא, 330-670 ש"ח' },
   { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'אגרה שנתית, כ-44 ש"ח לכלב מעוקר' },
-  { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ובאילו רשויות יש סבסוד עירוני' },
+  { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'ומה לשאול את הווטרינר העירוני' },
   { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי 160-430 ש"ח, ומה מייקר אותו' },
 ]
 

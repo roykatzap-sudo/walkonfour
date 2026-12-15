@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { communities } from '@/lib/communities'
-import { CITY_MIN_VOTES, type Poll, type PollResults } from '@/lib/polls'
+import { cityCompare, type Poll, type PollResults } from '@/lib/polls'
 
 /* אחרי ההצבעה: התמונה של העיר מול כל הארץ (מהנתונים האמיתיים, /og/duel), ושליחה
    בוואטסאפ או בפייסבוק עם הקישור הקצר של העיר. מי שמקבל את הקישור רואה את אותה
@@ -15,15 +15,14 @@ export function PollShare({ poll, results, city }: { poll: Poll; results: PollRe
   const name = communities.find((c) => c.slug === city)?.name
   if (!name) return null
 
-  const n = results?.cities[city]?.n ?? 0
-  const ready = n >= CITY_MIN_VOTES
+  const { n, ready, missing } = cityCompare(results, city)
   const link = (s: 'wa' | 'fb' | 'link') => `${SITE}/p/${poll.slug}/${city}?s=${s}`
   const text = ready
     ? `${poll.q} ככה עונים ב${name} מול כל הארץ. ומה אתם אומרים?`
-    : `${poll.q} חסרות עוד ${CITY_MIN_VOTES - n === 1 ? 'הצבעה אחת' : `${CITY_MIN_VOTES - n} הצבעות`} מ${name} כדי לראות אם אצלנו חושבים אחרת מכל הארץ. לחיצה אחת:`
+    : `${poll.q} אנחנו מצביעים מ${name}, ורוצים לראות אם אצלנו חושבים אחרת מכל הארץ. לחיצה אחת:`
   // הכתובת משתנה כשהמספרים משתנים, כדי שהתמונה בעמוד תתעדכן אחרי כל הצבעה חדשה.
   const img = `/og/duel?s=${poll.slug}&c=${city}&v=${n}-${results?.total ?? 0}`
-  const alt = ready ? `${name} מול כל הארץ: התוצאות של השאלה "${poll.q}"` : `${name} מול כל הארץ: חסרות עוד ${CITY_MIN_VOTES - n} הצבעות מ${name}`
+  const alt = ready ? `${name} מול כל הארץ: התוצאות של השאלה "${poll.q}"` : `${name} מול כל הארץ: ${missing > 0 ? `חסרות עוד ${missing} הצבעות מ${name}` : 'חסרות הצבעות ממקומות אחרים'}`
 
   async function copy() {
     try {

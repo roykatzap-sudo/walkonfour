@@ -12,7 +12,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'קהילה על ארבע - קהילת בעלי הכלבים בישראל',
     short_name: 'על ארבע',
     description:
-      'שיתוף ידע, קבוצות רכישה, אירועים חברתיים, פורום ומפת גינות כלבים - כל מה שבעל כלב צריך, במקום אחד.',
+      'מדריכים לבעלי כלבים, מפת גינות כלבים, סקרים, מחשבונים וקבוצת פייסבוק.',
     start_url: '/',
     scope: '/',
     display: 'standalone',

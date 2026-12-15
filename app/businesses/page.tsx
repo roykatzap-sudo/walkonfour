@@ -84,7 +84,7 @@ export default function BusinessesPage() {
             className="btn btn-primary"
             style={{ marginTop: 20 }}
           >
-            הוסיפו את העסק שלכם - בחינם
+            הוסיפו את העסק שלכם
           </Link>
         </div>
       </section>
@@ -236,7 +236,7 @@ export default function BusinessesPage() {
                 עדיין אין עסקים כאלה במדריך
               </p>
               <Link href="/businesses/apply" className="btn btn-primary">
-                הוסיפו את העסק שלכם - בחינם
+                הוסיפו את העסק שלכם
               </Link>
             </div>
           ) : (
