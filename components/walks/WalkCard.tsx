@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Icon, type IconName } from '@/components/shared/Icon'
 import { PageArt } from '@/components/shared/PageArt'
 import { walkAnchor, walkDate, walkNavUrl, type Walk } from '@/lib/walks'
@@ -72,10 +72,10 @@ function Alternatives({ ids, walks, onPick }: { ids?: string[]; walks: Walk[]; o
   )
 }
 
-export function WalkCard({ walk }: { walk: Walk }) {
+export function WalkCard({ walk, hidden }: { walk: Walk; hidden?: boolean }) {
   const p = walk.policy
   return (
-    <li id={walkAnchor(walk.id)} className="wk-card">
+    <li id={walkAnchor(walk.id)} className="wk-card" hidden={hidden}>
       <h3>{walk.name}</h3>
       <Place walk={walk} />
       <dl className="wk-rules">
@@ -101,9 +101,9 @@ export function WalkCard({ walk }: { walk: Walk }) {
 }
 
 /** מקום אסור או מקום שלא אומת: שאלה, תשובה, מקור וחלופה. בלי כפתור ניווט. */
-function AnswerCard({ walk, walks, kind, onPick }: { walk: Walk; walks: Walk[]; kind: 'no' | 'open'; onPick: (anchor: string) => void }) {
+function AnswerCard({ walk, walks, kind, hidden, onPick }: { walk: Walk; walks: Walk[]; kind: 'no' | 'open'; hidden?: boolean; onPick: (anchor: string) => void }) {
   return (
-    <li id={walkAnchor(walk.id)} className={`wk-card wk-${kind}`}>
+    <li id={walkAnchor(walk.id)} className={`wk-card wk-${kind}`} hidden={hidden}>
       <h3>{kind === 'no' ? `מותר להיכנס עם כלב ל${walk.name}?` : walk.name}</h3>
       <Place walk={walk} />
       {kind === 'open' && (
@@ -130,21 +130,45 @@ const groupOf = (w: Walk): Exclude<ShowKey, 'all'> =>
 
 const norm = (s: string) => s.replace(/["'״׳,()-]/g, ' ').replace(/\s+/g, ' ').trim()
 
+const FIRST = 6
+
 /** לוח המקומות: חיפוש בשם, סינון לפי אזור ולפי מה שאומת. */
 export function WalkBoard({ walks }: { walks: Walk[] }) {
   const [show, setShow] = useState<ShowKey>('all')
   const [region, setRegion] = useState('')
   const [q, setQ] = useState('')
-  const [noMuzzle, setNoMuzzle] = useState(false)
+  const [all, setAll] = useState(false)
 
   // החלופה עלולה להיות מוסתרת על ידי הסינון, אז מנקים אותו לפני הגלילה אליה.
   const pick = (anchor: string) => {
     setShow('all')
     setRegion('')
     setQ('')
-    setNoMuzzle(false)
+    setAll(true)
     window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }), 60)
   }
+
+  // בלי סינון מציגים כמה מקומות מכל סוג. כולם נמצאים ב-HTML, רק מוסתרים עד ללחיצה.
+  const browsing = !all && show === 'all' && !region && !q.trim()
+  const cut = (i: number) => browsing && i >= FIRST
+
+  // כניסה מקישור ישיר למקום (#id): פותחים הכול כדי שהכרטיס לא יישאר מוסתר.
+  useEffect(() => {
+    const open = () => {
+      const anchor = decodeURIComponent(window.location.hash.slice(1))
+      if (walks.some((w) => walkAnchor(w.id) === anchor)) pick(anchor)
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [walks])
+
+  const More = ({ n }: { n: number }) =>
+    browsing && n > FIRST ? (
+      <button type="button" className="wk-more" onClick={() => setAll(true)}>
+        להציג את כל {n} המקומות
+      </button>
+    ) : null
 
   const regions = useMemo(
     () => Array.from(new Set(walks.map((w) => w.region))).sort((a, b) => a.localeCompare(b, 'he')),
@@ -156,11 +180,10 @@ export function WalkBoard({ walks }: { walks: Walk[] }) {
     return walks.filter((w) => {
       if (region && w.region !== region) return false
       if (show !== 'all' && groupOf(w) !== show) return false
-      if (noMuzzle && (w.policy.entry !== 'allowed' || w.policy.muzzle === 'required')) return false
       const hay = norm(`${w.name} ${w.city} ${w.region} ${w.kind} ${w.policy.note ?? ''} ${w.description}`)
       return words.every((x) => hay.includes(x))
     })
-  }, [walks, q, region, show, noMuzzle])
+  }, [walks, q, region, show])
 
   const allowed = found.filter((w) => groupOf(w) === 'allowed')
   const forbidden = found.filter((w) => groupOf(w) === 'forbidden')
@@ -190,9 +213,6 @@ export function WalkBoard({ walks }: { walks: Walk[] }) {
               {s.label}
             </button>
           ))}
-          <button type="button" aria-pressed={noMuzzle} onClick={() => setNoMuzzle((v) => !v)}>
-            בלי דרישת מחסום במקור
-          </button>
         </div>
       </div>
 
@@ -209,10 +229,11 @@ export function WalkBoard({ walks }: { walks: Walk[] }) {
             בכל מקום כאן מצאנו מקור רשמי. ברוב הגנים הלאומיים צריך כרטיס, ולפעמים גם רישום מראש. השלט בכניסה הוא הקובע.
           </p>
           <ul className="wk-grid">
-            {allowed.map((w) => (
-              <WalkCard key={w.id} walk={w} />
+            {allowed.map((w, i) => (
+              <WalkCard key={w.id} walk={w} hidden={cut(i)} />
             ))}
           </ul>
+          <More n={allowed.length} />
         </section>
       )}
 
@@ -224,10 +245,11 @@ export function WalkBoard({ walks }: { walks: Walk[] }) {
           </div>
           <p className="wk-lead">חלק מהמקומות האלה הופיעו כאן בעבר כמתאימים לכלבים. בדקנו שוב ותיקנו.</p>
           <ul className="wk-grid">
-            {forbidden.map((w) => (
-              <AnswerCard key={w.id} walk={w} walks={walks} kind="no" onPick={pick} />
+            {forbidden.map((w, i) => (
+              <AnswerCard key={w.id} walk={w} walks={walks} kind="no" hidden={cut(i)} onPick={pick} />
             ))}
           </ul>
+          <More n={forbidden.length} />
         </section>
       )}
 
@@ -235,13 +257,14 @@ export function WalkBoard({ walks }: { walks: Walk[] }) {
         <section className="wk-sec" aria-labelledby="wk-open">
           <h2 id="wk-open">עוד לא אימתנו את הכללים</h2>
           <p className="wk-lead">
-            זו לא רשימת המלצות. במקומות האלה לא מצאנו כלל ברור על כלבים, או שהמקורות לא מסכימים. לפני שנוסעים שואלים את מי שמנהל את המקום.
+            זו לא רשימת המלצות. במקומות האלה לא מצאנו כלל ברור על כלבים, או שהמקורות סותרים. הרבה מהם הם יערות של קק"ל, שבהם המידע של קק"ל עצמה לא אחיד. לפני שנוסעים שואלים את מי שמנהל את המקום.
           </p>
           <ul className="wk-grid">
-            {open.map((w) => (
-              <AnswerCard key={w.id} walk={w} walks={walks} kind="open" onPick={pick} />
+            {open.map((w, i) => (
+              <AnswerCard key={w.id} walk={w} walks={walks} kind="open" hidden={cut(i)} onPick={pick} />
             ))}
           </ul>
+          <More n={open.length} />
         </section>
       )}
     </div>

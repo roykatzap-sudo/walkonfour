@@ -24,7 +24,7 @@ export default function WalksPage() {
           לאן מותר לטייל עם הכלב?
         </h1>
         <p className="page-sub">
-          בדקנו {allWalks.length} מקומות מול הגוף שמנהל אותם. ב-{demoWalks.length} מהם מצאנו שמותר להיכנס עם כלב. לכל מקום יש קישור למקור, והבדיקה האחרונה הייתה ב-{walkDate(WALKS_CHECKED_AT)}.
+          חיפשנו כלל רשמי ל-{allWalks.length} מקומות. ב-{demoWalks.length} מהם כתוב שמותר להיכנס עם כלב. ליד כל מקום יש קישור למקור. הבדיקה האחרונה: {walkDate(WALKS_CHECKED_AT)}.
         </p>
       </section>
 
