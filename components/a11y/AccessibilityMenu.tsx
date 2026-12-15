@@ -73,6 +73,20 @@ function applyPrefs(prefs: Prefs) {
 
 export function AccessibilityMenu() {
   const [open, setOpen] = useState(false)
+  const [tucked, setTucked] = useState(false)
+
+  // בטלפון: בזמן קריאה למטה הכפתור נצמד לשפת המסך ונשארת ממנו לשונית. גלילה למעלה מחזירה אותו.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 12) return
+      setTucked(y > last && y > 120)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS)
   const panelRef = useRef<HTMLDivElement | null>(null)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
@@ -146,7 +160,7 @@ export function AccessibilityMenu() {
             </span>
             <div className="kv-a11y-stepper">
               <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale - 1)} disabled={prefs.textScale === 0} aria-label="הקטנת טקסט">א−</button>
-              <span className="kv-a11y-level" aria-live="polite" aria-label={`רמה ${prefs.textScale} מתוך ${MAX_SCALE}`}>{prefs.textScale}/{MAX_SCALE}</span>
+              <span className="kv-a11y-level" role="status" aria-label={`רמה ${prefs.textScale} מתוך ${MAX_SCALE}`}>{prefs.textScale}/{MAX_SCALE}</span>
               <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale + 1)} disabled={prefs.textScale === MAX_SCALE} aria-label="הגדלת טקסט">א+</button>
             </div>
           </div>
@@ -177,7 +191,7 @@ export function AccessibilityMenu() {
       <button
         ref={triggerRef}
         type="button"
-        className="kv-a11y-trigger"
+        className={`kv-a11y-trigger${tucked && !open ? ' tucked' : ''}`}
         aria-label="הגדרות נגישות"
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -202,7 +216,9 @@ export function AccessibilityMenu() {
         @media (max-width: 600px) {
           .kv-a11y { bottom: calc(10px + env(safe-area-inset-bottom)); left: 8px; }
           .kv-a11y-trigger { width: 46px; height: 46px; }
+          .kv-a11y-trigger.tucked:not(:focus-visible) { transform: translateX(-30px); }
         }
+        @media (prefers-reduced-motion: reduce) { .kv-a11y-trigger { transition: none; } }
         .kv-a11y-trigger:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .kv-a11y-panel {
           background: #fbf7ef; border: 1.5px solid #c99a5b; border-radius: 16px; padding: 14px;
