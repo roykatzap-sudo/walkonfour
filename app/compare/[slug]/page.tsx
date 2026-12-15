@@ -5,7 +5,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { comparisons, getComparison } from '@/lib/comparisons'
 import { breeds } from '@/lib/breeds'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
+import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 
 export function generateStaticParams() {
@@ -238,6 +238,18 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
         </div>
       </section>
 
+      <section aria-labelledby="cmp-sources" style={{ marginTop: 32 }}>
+        <h2 id="cmp-sources" style={{ fontSize: 18, fontWeight: 800, color: 'var(--ink)', margin: '0 0 6px' }}>מקורות</h2>
+        <p style={{ margin: '0 0 8px', fontSize: 15, color: '#5b4d3c', lineHeight: 1.6 }}>נבדקו ב-16 בדצמבר 2026. תיאורי האופי הם הכללה על הגזע, וכל כלב שונה.</p>
+        <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 2 }}>
+          {c.sources.map((src) => (
+            <li key={src.url} style={{ fontSize: 15, lineHeight: 1.6 }}>
+              <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '8px 0' }}>{src.label}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
       {/* CTA + השוואות נוספות */}
       <section style={{ marginTop: 40, paddingTop: 24, borderTop: '1px solid rgba(42,32,24,.1)' }}>
         <h2 style={{ fontSize: 18, fontWeight: 800, color: 'var(--ink)', margin: '0 0 12px' }}>השוואות נוספות</h2>
@@ -251,7 +263,12 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       </section>
 
       <div className="kv-reveal">
-        <WaitlistCTA variant="compare" />
+        <JoinCommunityCard
+          tone="guides"
+          src={`compare-${c.slug}`.slice(0, 40)}
+          title="עדיין מתלבטים בין השניים? כתבו בקבוצה"
+          sub="ספרו מה גודל הבית, מי גר בו וכמה זמן יש לכם לטיולים, ושאלו את מי שמגדל אחד מהם."
+        />
       </div>
 
       <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>

@@ -18,7 +18,7 @@ export default function ContactPage() {
       <h1 className="page-title display">יש משהו על הלב? בואו לקבוצה</h1>
       <p className="page-sub">
         שאלה, רעיון, באג שמצאתם, או סתם תמונה של הכלב שלכם - הכי קל לשתף בקבוצת הפייסבוק
-        שלנו. שם הקהילה רואה, מגיבה ועונה, ואנחנו קוראים כל פוסט.
+        שלנו.
       </p>
 
       <div className="card" style={{ textAlign: 'center', padding: '28px 22px' }}>
@@ -27,8 +27,7 @@ export default function ContactPage() {
           קבוצת הפייסבוק של קהילה על ארבע
         </h2>
         <p style={{ fontSize: 15.5, color: 'var(--text-muted)', lineHeight: 1.7, margin: '0 auto 20px', maxWidth: 460 }}>
-          המקום לשתף תמונות, לשאול שאלות על גידול, אילוף ובריאות, ולפגוש בעלי כלבים
-          אחרים. כל פוסט ותגובה נקראים - אנחנו שם.
+          המקום לשתף תמונות ולשאול על גידול ואילוף. הקבוצה חדשה, וכל שאלה פותחת בה שיחה.
         </p>
         <GroupLink src="contact" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, padding: '14px 30px' }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -39,8 +38,8 @@ export default function ContactPage() {
       </div>
 
       <p style={{ textAlign: 'center', fontSize: 14.5, color: 'var(--text-muted)', marginTop: 18, lineHeight: 1.7 }}>
-        מעדיפים להמתין להשקה הרשמית?{' '}
-        <a className="link" href="/waitlist">הצטרפו לרשימת ההמתנה</a> ונעדכן אתכם.
+        רוצים לדעת מתי ייפתח אזור הקהילה באתר?{' '}
+        <a className="link" href="/waitlist">השאירו מייל ברשימת ההמתנה</a>.
       </p>
     </main>
   )

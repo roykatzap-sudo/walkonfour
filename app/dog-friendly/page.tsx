@@ -4,7 +4,6 @@ import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { dogFriendlyContent } from '@/lib/dogFriendlyContent'
 import { DOG_PARK_COUNT } from '@/lib/siteStats'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { PageArt, type ArtName } from '@/components/shared/PageArt'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
@@ -451,8 +450,6 @@ export default function DogFriendlyPage() {
           <Link href="/guides/flying-abroad" className="chip3d" style={{ textDecoration: 'none', fontSize: 14.5 }}>טיסה לחו&quot;ל עם כלב →</Link>
         </div>
       </section>
-
-      <WaitlistCTA />
     </main>
   )
 }

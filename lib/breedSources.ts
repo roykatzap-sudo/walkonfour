@@ -84,6 +84,12 @@ const TRAINING: BreedSource[] = [
   { label: 'דפי זהב: מחירון אילוף כלבים', url: 'https://www.d.co.il/priceList-3520/' },
   { label: 'מידרג: מחירי אילוף כלבים (בלי תאריך)', url: 'https://www.midrag.co.il/Content/Price/6895' },
 ]
+const STUDIES: { has: string; src: BreedSource }[] = [
+  { has: '412 דוברמנים', src: { label: 'מחלת לב אצל דוברמנים באירופה, 2010 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/20202106/' } },
+  { has: '19-24%', src: { label: 'מחלת הדיסק אצל דאקסהונדים, 2016', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5097381/' } },
+  { has: 'לפחות אבחנה אחת', src: { label: 'מחלות אצל בולדוג אנגלי: מחקר בריטי, 2022', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9199211/' } },
+  { has: 'לבד עם כלב, מכל גזע', src: { label: 'שירות הבריאות של אירלנד: ילדים וכלבים', url: 'https://www2.hse.ie/babies-children/child-safety/pets/dogs/' } },
+]
 const LIFESPAN: BreedSource = { label: 'מחקר על תוחלת חיים של כלבים לפי גזע, 2024', url: LIFESPAN_STUDY_URL }
 
 export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
@@ -100,6 +106,7 @@ export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
   if (text.includes('430-1,200')) out.push(...DENTAL)
   if (text.includes('1,200-2,500')) out.push(...TRAINING)
   if (BREED_LIFESPAN[slug] && text.includes('לפי מחקר בריטי מ-2024')) out.push(LIFESPAN)
+  for (const st of STUDIES) if (text.includes(st.has)) out.push(st.src)
   if (ii?.legal) out.push(LAW_SRC.dogLaw)
   if (text.includes('אסור לייבא')) out.push(LAW_SRC.dangerRegs)
   const seen = new Set<string>()

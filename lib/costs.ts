@@ -60,8 +60,8 @@ export const FOODS: CostGroup<FoodId> = {
   sub: 'המזון הוא בדרך כלל ההוצאה החודשית הגדולה ביותר.',
   options: [
     { id: 'economy', label: 'מזון בסיסי', hint: 'מותגי סופר נפוצים' },
-    { id: 'standard', label: 'מזון איכותי', hint: 'מותגי חנות חיות מובילים' },
-    { id: 'premium', label: 'פרימיום / טבעי', hint: 'ללא דגנים, מזון רטוב או טרי' },
+    { id: 'standard', label: 'מזון במחיר ביניים', hint: 'מותגים של חנויות חיות' },
+    { id: 'premium', label: 'מזון יקר, רטוב או טרי', hint: 'מחיר גבוה לא אומר שהמזון טוב יותר' },
   ],
 }
 

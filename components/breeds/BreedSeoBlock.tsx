@@ -11,6 +11,7 @@
    רנדור: Server Component טהור - כל התוכן בא מ-breedSeo + breedDetails.
    ════════════════════════════════════════════════════════════ */
 
+import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { Breed } from '@/lib/breeds'
 import type { BreedDetail } from '@/lib/breedDetails'
 import type { BreedSeo, BreedFaq } from '@/lib/breedSeo'
@@ -67,6 +68,13 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
           <p style={{ margin: 0 }}>{seo.quickAnswer}</p>
         </div>
       )}
+
+      {/* הזמנה אחת, מוקדמת, לשאול על הגזע בקבוצה */}
+      <GroupAsk
+        q={breed.slug === 'mixed' ? 'רוצים לשמוע איך נראה יום רגיל עם כלב מעורב? שאלו את מי שמגדל אחד.' : `רוצים לשמוע איך נראה יום רגיל עם ${breed.name}? שאלו את מי שמגדל אותו.`}
+        src="breed-inline"
+        cta="לשאול בקבוצת הפייסבוק"
+      />
 
       {/* 2. Infobox - טבלת עובדות מהירות (snippet candidate) */}
       {detail && (
@@ -150,7 +158,7 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
         <section aria-labelledby="breed-sources" style={{ background: '#fff', border: '1px solid rgba(201,154,91,.22)', borderRadius: 16, padding: '20px 24px' }}>
           <h2 id="breed-sources" style={{ margin: '0 0 6px', fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>מקורות</h2>
           <p className="muted" style={{ margin: '0 0 10px', fontSize: 14.5, lineHeight: 1.6 }}>
-            המקורות למחירים, להוצאות, לתוחלת החיים ולחוק שבדף, כפי שנבדקו בדצמבר 2026.
+            המקורות למחירים, להוצאות, לבריאות, לבטיחות ולחוק שבדף, כפי שנבדקו בדצמבר 2026.
           </p>
           <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6 }}>
             {sources.map((src) => (

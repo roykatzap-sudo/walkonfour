@@ -1,5 +1,6 @@
 'use client'
 
+import { GroupAsk } from '@/components/shared/GroupAsk'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useToast } from '@/components/shared/Toast'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -345,6 +346,8 @@ export function NameGenerator() {
           </button>
         </div>
       </Reveal3D>
+
+      <GroupAsk q="בחרתם שם? ספרו איך קוראים לו ולמה." src="names-result" cta="להציג את הכלב בקבוצת הפייסבוק" />
 
       {/* ── מועדפים ── */}
       <div style={{ marginTop: 32 }}>

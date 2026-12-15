@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { heeboFonts, vis, wrapBalanced } from '@/lib/ogText'
 import { communities } from '@/lib/communities'
-import { CITY_MIN_VOTES, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { COMPARE_MIN_VOTES, cityCompare, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { pollResults } from '@/lib/pollVotes'
 
 /**
@@ -9,8 +9,8 @@ import { pollResults } from '@/lib/pollVotes'
  * כשמישהו שולח את הקישור של הסקר עם עיר.
  *   GET /og/duel?s=beach&c=netanya  -> נתניה מול כל הארץ, ישר ממסד הנתונים
  *   GET /og/duel?s=beach            -> השאלה והתשובות, בלי מספרים
- * אחוזים של עיר מוצגים רק מ-CITY_MIN_VOTES הצבעות ממנה (כמו בעמוד עצמו). פחות מזה:
- * כמה הצבעות חסרות, בלי אחוזים. אם מסד הנתונים לא זמין: השאלה והתשובות, בלי מספרים. כך אף מספר בתמונה לא מגיע מקומץ מצביעים בלי שכתוב כמה הם.
+ * אחוזים של עיר מוצגים רק כש-cityCompare מאשר שיש מספיק הצבעות (כמו בעמוד עצמו). פחות מזה:
+ * כמה הצבעות כבר יש, בלי אחוזים. אם מסד הנתונים לא זמין: השאלה והתשובות, בלי מספרים. כך אף מספר בתמונה לא מגיע מקומץ מצביעים בלי שכתוב כמה הם.
  *
  * satori מתעלם מ-direction: rtl, לכן יישור לימין נעשה במפורש (row-reverse, flex-end).
  */
@@ -111,19 +111,18 @@ function Duel({ poll, r, city, name }: { poll: Poll; r: PollResults; city: strin
   )
 }
 
-function Waiting({ poll, n, city, name }: { poll: Poll; n: number; city: string; name: string }) {
-  const missing = CITY_MIN_VOTES - n
+function Waiting({ poll, n, missing, city, name }: { poll: Poll; n: number; missing: number; city: string; name: string }) {
   const q = question(poll.q, 56, 34)
   return (
     <Frame tag={`${name} מול כל הארץ`} foot="לחיצה אחת, בלי הרשמה" url={`walkonfour.org/p/${poll.slug}/${city}`}>
       <Lines lines={q.lines} size={q.size} weight={900} color="#fff" lh={1.14} />
-      <div style={{ display: 'flex', flexDirection: 'row-reverse', gap: '16px', marginTop: '30px' }}>
-        {Array.from({ length: CITY_MIN_VOTES }, (_, i) => (
-          <div key={i} style={{ display: 'flex', width: '58px', height: '58px', borderRadius: '58px', background: i < n ? GOLD : 'rgba(255,255,255,.08)', border: `4px solid ${i < n ? GOLD : 'rgba(232,200,135,.55)'}` }} />
+      <div style={{ display: 'flex', flexDirection: 'row-reverse', gap: '10px', marginTop: '34px' }}>
+        {Array.from({ length: COMPARE_MIN_VOTES }, (_, i) => (
+          <div key={i} style={{ display: 'flex', width: '34px', height: '34px', borderRadius: '34px', background: i < n ? GOLD : 'rgba(255,255,255,.08)', border: `3px solid ${i < n ? GOLD : 'rgba(232,200,135,.55)'}` }} />
         ))}
       </div>
-      <T size={44} weight={900} color={GOLD} mt={26}>{vis(missing === 1 ? `עוד הצבעה אחת מ${name}` : `עוד ${missing} הצבעות מ${name}`)}</T>
-      <T size={34} weight={700} color="#fff" mt={4}>{vis(`ונראה אם ב${name} חושבים אחרת מכל הארץ`)}</T>
+      <T size={44} weight={900} color={GOLD} mt={26}>{vis(missing === 0 ? `${votesLabel(n)} מ${name}` : missing === 1 ? `עוד הצבעה אחת מ${name}` : `עוד ${missing} הצבעות מ${name}`)}</T>
+      <T size={34} weight={700} color="#fff" mt={4}>{vis(missing === 0 ? 'וחסרות הצבעות ממקומות אחרים בארץ' : `ונראה אם ב${name} חושבים אחרת מכל הארץ`)}</T>
     </Frame>
   )
 }
@@ -158,8 +157,8 @@ export async function GET(req: Request) {
     // מסד הנתונים לא זמין? עדיף תמונה בלי מספרים מאשר תצוגה מקדימה בלי תמונה. לזמן קצר בלבד.
     if (!r) cache = 'public, max-age=0, s-maxage=30'
     else {
-      const mine = r.cities[city.slug]
-      el = mine?.counts ? <Duel poll={poll} r={r} city={city.slug} name={city.name} /> : <Waiting poll={poll} n={mine?.n ?? 0} city={city.slug} name={city.name} />
+      const c = cityCompare(r, city.slug)
+      el = c.ready ? <Duel poll={poll} r={r} city={city.slug} name={city.name} /> : <Waiting poll={poll} n={c.n} missing={c.missing} city={city.slug} name={city.name} />
       cache = 'public, max-age=0, s-maxage=60'
     }
   }

@@ -1,5 +1,7 @@
 import Link from 'next/link'
 import { buildMetadata } from '@/lib/seo'
+import { GroupLink } from '@/components/shared/GroupLink'
+import { Icon, type IconName } from '@/components/shared/Icon'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { WaitlistForm } from '@/components/waitlist/WaitlistForm'
 import { waitlistConfigured, waitlistCount } from '@/lib/waitlist'
@@ -16,11 +18,11 @@ export const dynamic = 'force-dynamic'
 // מתחת לסף הזה לא מציגים מספר - מספר קטן פוגע בהמרה. תואם ל-WaitlistForm.
 const COUNT_DISPLAY_MIN = 25
 
-const INSIDE = [
-  ['🛒', 'קונים יחד, משלמים פחות', 'מתאחדים על שק מזון, ציוד ומיטה - וכשקונים בכמות, המחיר יורד.'],
-  ['📍', 'מוצאים אנשים עם כלבים באזור', 'חברים לטיול בוקר, שכנים עם כלב, וקבוצה שמבינה אתכם.'],
-  ['💬', 'שואלים בלי להרגיש שמגזימים', 'למה הוא לא אוכל? כמה טיולים צריך? כאן עונים אנשים שעברו בדיוק את זה.'],
-  ['⭐', 'המלצות אמיתיות', 'על גינות, חופים, בתי קפה, דוגסיטרים ומסלולים - מאנשים, לא מפרסומות.'],
+// דברים שאנחנו רוצים לבנות. אף אחד מהם עוד לא קיים, והכותרת בעמוד אומרת את זה.
+const INSIDE: [IconName, string, string][] = [
+  ['tag', 'קנייה משותפת', 'הזמנה משותפת של מזון וציוד. עוד לא התחלנו, ונבדוק קודם אם יש מספיק עניין.'],
+  ['calendar', 'מפגשים לפי עיר', 'טיולים ומפגשים שאנשים מהעיר יפתחו בעצמם.'],
+  ['checklist', 'המלצות לפי עיר', 'מה שווה ומה לא, מאנשים שגרים שם.'],
 ]
 
 export default async function WaitlistPage() {
@@ -38,8 +40,8 @@ export default async function WaitlistPage() {
             החיים עם כלב יקרים.<br />ביחד הם קלים יותר.
           </h1>
           <p className="page-sub" style={{ maxWidth: 520, margin: '0 auto', fontSize: 17, color: 'var(--text-muted)', lineHeight: 1.7 }}>
-            אנחנו בונים את הקהילה בזהירות, ושם כל מי שמצטרף עכשיו ייכנס מהראשונים -
-            עם ההטבות של ההתחלה.
+            אזור הקהילה באתר עוד לא פתוח. השאירו מייל, ונעדכן כשייפתח.
+            רוצים לדבר כבר היום? הקבוצה שלנו בפייסבוק פתוחה.
           </p>
         </div>
       </div>
@@ -51,16 +53,15 @@ export default async function WaitlistPage() {
             <div style={{ textAlign: 'center', marginBottom: 14, fontSize: 14.5, fontWeight: 800, color: 'var(--brand)' }}>
               {count >= COUNT_DISPLAY_MIN
                 ? `${count.toLocaleString('he-IL')} בעלי כלבים כבר ברשימה`
-                : 'הראשונים נרשמים עכשיו - הצטרפו אליהם'}
+                : 'הרשימה פתוחה'}
             </div>
             <WaitlistForm initialCount={count} />
           </>
         ) : (
           <div style={{ textAlign: 'center' }}>
-            <div style={{ fontSize: 40, marginBottom: 8 }}>🐾</div>
             <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>רשימת ההמתנה נפתחת ממש בקרוב</div>
             <p style={{ fontSize: 15, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.6 }}>
-              אנחנו מסיימים את ההכנות האחרונות. בינתיים - כל התוכן והכלים פתוחים וחינמיים:
+              בינתיים התוכן והכלים באתר פתוחים:
             </p>
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center', marginTop: 16 }}>
               <Link href="/cities" className="btn btn-primary">מה יש בעיר שלי</Link>
@@ -72,10 +73,10 @@ export default async function WaitlistPage() {
 
       {/* שורת אמון - הבטחות פשוטות, בלי מספרים מומצאים */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', margin: '-14px 0 30px' }}>
-        {[
-          ['🔒', 'הפרטים שלכם נשמרים אצלנו בלבד'],
-          ['✉️', 'עדכון אחד כשנפתחים - בלי הצפה'],
-        ].map(([icon, label]) => (
+        {([
+          ['shield', 'הפרטים שלכם נשמרים אצלנו בלבד'],
+          ['megaphone', 'עדכון כשאזור הקהילה ייפתח'],
+        ] as [IconName, string][]).map(([icon, label]) => (
           <span
             key={label}
             style={{
@@ -86,18 +87,18 @@ export default async function WaitlistPage() {
               boxShadow: '0 4px 14px rgba(42,32,24,.05)',
             }}
           >
-            <span aria-hidden="true" style={{ fontSize: 16 }}>{icon}</span>
+            <Icon name={icon} size={18} />
             {label}
           </span>
         ))}
       </div>
 
       {/* מה קורה בפנים */}
-      <h2 style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', textAlign: 'center', margin: '0 0 18px' }}>מה קורה בפנים?</h2>
+      <h2 style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', textAlign: 'center', margin: '0 0 18px' }}>מה אנחנו רוצים לבנות</h2>
       <div style={{ display: 'grid', gap: 12 }}>
         {INSIDE.map(([icon, title, desc]) => (
           <div key={title} className="kv-lift" style={{ display: 'flex', gap: 14, background: '#fff', border: '1px solid rgba(201,154,91,.18)', borderRadius: 16, padding: '16px 18px' }}>
-            <div style={{ fontSize: 28, flexShrink: 0 }} aria-hidden="true">{icon}</div>
+            <div style={{ flexShrink: 0, color: 'var(--brand-dark)' }} aria-hidden="true"><Icon name={icon} size={28} /></div>
             <div>
               <div style={{ fontWeight: 900, fontSize: 16.5, color: 'var(--ink)' }}>{title}</div>
               <div style={{ fontSize: 14.5, color: 'var(--text-muted)', marginTop: 3, lineHeight: 1.6 }}>{desc}</div>
@@ -106,9 +107,13 @@ export default async function WaitlistPage() {
         ))}
       </div>
 
+      <p style={{ textAlign: 'center', margin: '28px 0 0' }}>
+        <GroupLink src="waitlist-page" className="btn btn-dark kv-press">לקבוצת הפייסבוק</GroupLink>
+      </p>
+
       {/* בינתיים - מה שכבר חי */}
       <section style={{ marginTop: 32, textAlign: 'center' }}>
-        <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 12 }}>בינתיים, כל אלה כבר פתוחים וחינמיים:</p>
+        <p style={{ fontSize: 15, color: 'var(--text-muted)', marginBottom: 12 }}>בינתיים, כל אלה כבר פתוחים:</p>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
           <Link href="/breeds" className="chip3d" style={{ textDecoration: 'none' }}>מדריכי גזעים</Link>
           <Link href="/map" className="chip3d" style={{ textDecoration: 'none' }}>מפת גינות</Link>

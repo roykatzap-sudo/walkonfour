@@ -24,7 +24,7 @@ import {
 import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
-  title: 'איזה כלב מתאים לי? חידון התאמת גזע חינם',
+  title: 'איזה כלב מתאים לי? חידון התאמת גזע',
   description: `עונים על ${QUESTION_COUNT} שאלות על הבית, הילדים, הזמן והקיץ הישראלי, ומקבלים 3 גזעים מתוך ${BREED_COUNT} עם הסבר למה דווקא הם. חינם, בלי הרשמה, התוצאה מופיעה מיד על המסך.`,
   path: '/match',
   image: ogImageUrl({

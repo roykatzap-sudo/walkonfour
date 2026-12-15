@@ -43,6 +43,7 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
   const [trap, setTrap] = useState('')
   const [busy, setBusy] = useState(false)
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null)
+  const [liking, setLiking] = useState<number | null>(null)
   const [confirming, setConfirming] = useState<number | null>(null)
   const shownRef = useRef<PollComment[] | null>(null)
   shownRef.current = shown
@@ -109,19 +110,24 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
   }
 
   async function like(c: PollComment) {
+    // המספר והסימון משתנים רק אחרי שהשרת אישר ששמר.
+    if (liking !== null) return
     const on = !liked.includes(c.id)
-    const set = (likes: number) => setShown((cur) => cur?.map((x) => (x.id === c.id ? { ...x, likes } : x)) ?? null)
-    remember({ ...me, liked: on ? [...liked, c.id] : liked.filter((x) => x !== c.id) })
-    set(Math.max(0, c.likes + (on ? 1 : -1)))
+    setLiking(c.id)
     const d = await call(`${base}/${c.id}`, 'POST', { action: on ? 'like' : 'unlike' }).catch(() => null)
-    if (d?.ok) set(d.likes ?? 0)
-    else { remember({ ...me, liked }); set(c.likes) }
+    setLiking(null)
+    if (!d?.ok) { setNote({ ok: false, text: 'הסימון לא נשמר. נסו שוב.' }); return }
+    remember({ ...me, liked: on ? [...liked, c.id] : liked.filter((x) => x !== c.id) })
+    if (typeof d.likes === 'number') setShown((cur) => cur?.map((x) => (x.id === c.id ? { ...x, likes: d.likes! } : x)) ?? null)
   }
 
   async function report(c: PollComment) {
     setConfirming(null)
     const d = await call(`${base}/${c.id}`, 'POST', { action: 'report' }).catch(() => null)
-    if (!d || (!d.ok && d.error !== 'rate' && d.error !== 'gone')) { setNote({ ok: false, text: 'הדיווח לא נשלח. נסו שוב.' }); return }
+    if (!d || (!d.ok && d.error !== 'gone')) {
+      setNote({ ok: false, text: d?.error === 'rate' ? 'הדיווח לא נשמר. ייתכן שכבר דיווחו על התגובה הזו מהרשת שלכם. אפשר לנסות שוב בעוד שעה.' : 'הדיווח לא נשלח. נסו שוב.' })
+      return
+    }
     remember({ ...me, reported: [...reported, c.id] })
     if (d.hidden || d.error === 'gone') setShown((cur) => cur?.filter((x) => x.id !== c.id) ?? null)
   }
@@ -186,7 +192,7 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
                   {own ? (
                     <span className="plc-likes"><Paw size={20} />{c.likes}</span>
                   ) : (
-                    <button type="button" className={`plc-like${isLiked ? ' plc-on' : ''}`} aria-pressed={isLiked} aria-label={`אהבתי, ${c.likes}`} onClick={() => like(c)}><Paw size={20} filled={isLiked} />{c.likes > 0 ? c.likes : 'אהבתי'}</button>
+                    <button type="button" className={`plc-like${isLiked ? ' plc-on' : ''}`} aria-pressed={isLiked} aria-busy={liking === c.id} aria-label={`אהבתי, ${c.likes}`} onClick={() => like(c)}><Paw size={20} filled={isLiked} />{c.likes > 0 ? c.likes : 'אהבתי'}</button>
                   )}
                   {confirming === c.id ? (
                     <span className="plc-sure">

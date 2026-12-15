@@ -1,5 +1,5 @@
 import type { Breed } from '@/lib/breeds'
-import { breedImg } from '@/lib/breeds'
+import { breedAlt, breedImg } from '@/lib/breeds'
 import { getBreedDetail } from '@/lib/breedDetails'
 import { hasArticle } from '@/lib/articles'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -50,7 +50,7 @@ function fitText(b: Breed): { headline: string; points: string[] } {
   else if (b.size === 'בינוני') points.push('גודל בינוני שמסתדר יפה גם בדירה גדולה וגם בבית פרטי.')
   else points.push('קומפקטי ומתאים מצוין לחיי דירה ולמגורים בעיר.')
 
-  if (b.goodWithKids) points.push('מתאים למשפחות עם ילדים - סבלני וחברותי.')
+  if (b.goodWithKids) points.push('לרוב מתאים למשפחות עם ילדים. לא משאירים ילד קטן לבד איתו.')
   else points.push('פחות מומלץ לבית עם ילדים קטנים מאוד - דורש סוציאליזציה והדרכה.')
 
   const headline =
@@ -193,7 +193,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
               src={breedImg(breed.photo, 1400)}
               srcSet={`${breedImg(breed.photo, 700)} 700w, ${breedImg(breed.photo, 1100)} 1100w, ${breedImg(breed.photo, 1400)} 1400w`}
               sizes="(max-width: 760px) 100vw, 55vw"
-              alt={`כלב מגזע ${breed.name}`}
+              alt={breedAlt(breed)}
               style={{
                 position: 'absolute',
                 inset: 0,
@@ -748,8 +748,8 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 lineHeight: 1.7,
               }}
             >
-              לפני שמחליטים, שווה לדבר עם מי שכבר חי עם {breed.name} בבית. בפורום יש בעלים
-              שיגידו לכם את האמת - גם את החלקים שלא כתובים בשום מדריך.
+              לפני שמחליטים, בדקו אם סדר היום, הבית והתקציב שלכם מתאימים. כל כלב שונה, ולכן כדאי גם
+              לפגוש את הכלב עצמו כמה פעמים.
             </p>
             <div
               style={{
@@ -764,8 +764,8 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   קראו את המדריך המלא על {breed.name}
                 </MagneticButton>
               )}
-              <MagneticButton href="/waitlist" className="btn btn-dark kv-press kv-glow">
-                הצטרפו לקהילה
+              <MagneticButton href="/match" className="btn btn-dark kv-press kv-glow">
+                לשאלון ההתאמה
               </MagneticButton>
               <MagneticButton href="/breeds" className="btn btn-ghost kv-press">
                 ← לכל הגזעים

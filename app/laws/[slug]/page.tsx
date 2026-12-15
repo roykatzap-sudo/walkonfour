@@ -4,7 +4,6 @@ import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { lawSpokes, getLawSpoke } from '@/lib/lawSpokes'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
@@ -93,8 +92,6 @@ export default function LawSpokePage({ params }: { params: { slug: string } }) {
       <div style={{ marginTop: 16 }}>
         <LegalNote />
       </div>
-
-      <WaitlistCTA variant="laws" />
     </main>
   )
 }

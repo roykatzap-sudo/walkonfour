@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
 import { communities } from '@/lib/communities'
-import { pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
+import { PCT_MIN_VOTES, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { PollComments } from './PollComments'
@@ -22,7 +22,7 @@ const cityName = (slug: string | null | undefined) => communities.find((c) => c.
 type Phase = 'vote' | 'results'
 type Problem = null | 'vote' | 'rate'
 
-/** compact: לעמוד הבית. בלי תגובות ובלי קטע הקבוצה (הכפתור לקבוצה כבר מתחת), עם קישור לעמוד המלא. */
+/** compact: לעמוד הבית. בלי תגובות, עם קישור לעמוד המלא. */
 export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: Poll; heading?: 'h1' | 'h2'; compact?: boolean }) {
   const [me, setMe] = useState<MyVote | null>(null)
   const [results, setResults] = useState<PollResults | null>(null)
@@ -33,6 +33,8 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   const [fresh, setFresh] = useState(false)
   const [said, setSaid] = useState('')
   const headRef = useRef<HTMLParagraphElement>(null)
+  const resRef = useRef<HTMLUListElement>(null)
+  const groupRef = useRef<HTMLElement>(null)
 
   // תשובה שנקראה לפני מה שכבר מוצג (עותק שמור בדרך) לא דורסת אותו.
   const accept = useCallback((r: PollResults) => setResults((cur) => (cur && cur.asOf > r.asOf ? cur : r)), [])
@@ -107,7 +109,20 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
     setSaid(`ההצבעה נשמרה: ${poll.options[opt]}`)
     setFresh(true)
     setPhase('results')
-    window.setTimeout(() => headRef.current?.focus({ preventScroll: true }), 0)
+    window.setTimeout(() => { headRef.current?.focus({ preventScroll: true }); showNext() }, 0)
+  }
+
+  /** אחרי ההצבעה גוללים רק כמה שחסר כדי שכפתור הקבוצה ייכנס למסך, ולא יותר
+      מהנקודה שבה כל התוצאות עדיין גלויות מתחת לתפריט. */
+  function showNext() {
+    const res = resRef.current?.getBoundingClientRect()
+    const group = groupRef.current?.getBoundingClientRect()
+    if (!res || !group) return
+    const by = Math.min(group.bottom + 10 - window.innerHeight, res.top - 78)
+    if (by < 8) return
+    const root = document.documentElement
+    const still = root.dataset.reduceMotion === '1' || root.classList.contains('kv-a11y-reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    window.scrollBy({ top: by, behavior: still ? 'auto' : 'smooth' })
   }
 
   async function chooseCity(slug: string | null) {
@@ -120,7 +135,8 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   const voted = me?.opt ?? null
   const name = cityName(me?.city)
   const total = results?.total ?? 0
-  const top = results && total ? Math.max(...results.counts) : 0
+  const few = total < PCT_MIN_VOTES
+  const top = results && total && !few ? Math.max(...results.counts) : 0
   const tone = POLL_TONE[poll.slug] ?? POLL_TONE.beach!
   const shareUrl = useMemo(() => {
     const u = new URL(`https://walkonfour.org/polls/${poll.slug}`)
@@ -137,7 +153,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
         <PollScene slug={poll.slug} happy={fresh && phase === 'results'} />
         <div className="pl-card">
           <p className="pl-live" ref={headRef} tabIndex={-1}>
-            {total > 0 && <span className="pl-lw"><span className="pl-dot" aria-hidden="true" />חי</span>}
+            {total > 0 && !offline && <span className="pl-lw"><span className="pl-dot" aria-hidden="true" />חי</span>}
             <span className="pl-count" key={total}>
               {results ? (total ? votesLabel(total) : 'עוד אין הצבעות, תהיו הראשונים') : offline ? 'מתחבר מחדש' : 'טוען'}
             </span>
@@ -163,23 +179,24 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
             </>
           ) : (
             <>
-              <ul className={`pl-opts pl-res${fresh ? ' pl-grow' : ''}`}>
+              <ul className={`pl-opts pl-res${fresh ? ' pl-grow' : ''}`} ref={resRef}>
                 {poll.options.map((o, i) => {
                   const n = results?.counts[i] ?? 0
                   return (
                     <li key={o} className={`pl-opt pl-row${voted === i ? ' pl-mine' : ''}`}>
-                      <span className={`pl-bar${n && n === top ? ' pl-top' : ''}`} style={{ transform: `scaleX(${total ? n / total : 0})` }} aria-hidden="true" />
-                      <span className="pl-ot">
-                        {o}
+                      <span className={`pl-bar${n && n === top ? ' pl-top' : ''}`} style={{ transform: `scaleX(${total ? n / Math.max(total, PCT_MIN_VOTES) : 0})` }} aria-hidden="true" />
+                      <span className="pl-ot">{o}</span>
+                      <span className="pl-num">
                         {voted === i && <span className="pl-tag">הבחירה שלכם</span>}
+                        {results && !few && <b>{pct(n, total)}%</b>}
+                        {results && (n > 0 || few) && <span>{n > 0 ? votesLabel(n) : 'אין עדיין'}</span>}
                       </span>
-                      <span className="pl-num"><b>{results ? `${pct(n, total)}%` : ''}</b>{n > 0 && <span>{votesLabel(n)}</span>}</span>
                     </li>
                   )
                 })}
               </ul>
               <div className="pl-foot">
-                <span>דעת המשתתפים, לא מדגם מייצג.</span>
+                <span>{results && few ? `אחוזים נציג מ-${PCT_MIN_VOTES} הצבעות.` : 'דעת המשתתפים, לא מדגם מייצג.'}</span>
                 <button type="button" className={voted === null ? 'pl-go pl-go-s' : 'pl-link'} aria-label={voted === null ? undefined : 'לשנות תשובה'} onClick={() => setPhase('vote')}>{voted === null ? 'להצביע' : 'לשנות'}</button>
               </div>
             </>
@@ -197,6 +214,10 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
         <div className={`pl-below${compact ? ' pl-compact' : ''}`}>
           <div className="pl-col">
             {voted !== null && <PollDuel poll={poll} results={results} city={me?.city ?? null} onCity={chooseCity} />}
+            <section className="pl-group" aria-labelledby="pl-group-h" ref={groupRef}>
+              <h2 id="pl-group-h">{poll.groupAsk}</h2>
+              <GroupLink src={`${compact ? 'home-poll' : 'poll'}-${poll.slug}`} className="pl-fb">לספר בקבוצת הפייסבוק</GroupLink>
+            </section>
             {voted !== null && me?.city && <PollShare poll={poll} results={results} city={me.city} />}
             {voted !== null && !me?.city && (
               <ShareResult
@@ -209,16 +230,9 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
           {compact ? (
             <Link href={`/polls/${poll.slug}`} className="pl-full">לתגובות ולעמוד השאלה</Link>
           ) : (
-            <>
-              <div className="pl-talk">
-                {me && <PollComments poll={poll} me={me} remember={remember} onVote={() => setPhase('vote')} />}
-              </div>
-              <section className="pl-group" aria-labelledby="pl-group-h">
-                <h2 id="pl-group-h">הוויכוח ממשיך בקבוצה</h2>
-                <p>קבוצת הפייסבוק של קהילה על ארבע פתוחה לכל מי שיש לו כלב, או דעה על כלבים.</p>
-                <GroupLink src={`poll-${poll.slug}`} className="pl-fb">להצטרף לקבוצת הפייסבוק</GroupLink>
-              </section>
-            </>
+            <div className="pl-talk">
+              {me && <PollComments poll={poll} me={me} remember={remember} onVote={() => setPhase('vote')} />}
+            </div>
           )}
         </div>
       )}
