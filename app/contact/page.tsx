@@ -22,7 +22,6 @@ export default function ContactPage() {
       </p>
 
       <div className="card" style={{ textAlign: 'center', padding: '28px 22px' }}>
-        <div style={{ fontSize: 40, marginBottom: 6 }} aria-hidden="true">🐾</div>
         <h2 style={{ fontSize: 21, fontWeight: 900, color: 'var(--ink)', margin: '0 0 8px' }}>
           קבוצת הפייסבוק של קהילה על ארבע
         </h2>

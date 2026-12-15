@@ -11,6 +11,7 @@
    רנדור: Server Component טהור - כל התוכן בא מ-breedSeo + breedDetails.
    ════════════════════════════════════════════════════════════ */
 
+import { Icon, type IconName } from '@/components/shared/Icon'
 import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { Breed } from '@/lib/breeds'
 import type { BreedDetail } from '@/lib/breedDetails'
@@ -91,7 +92,7 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
               <InfoRow label="קבוצה" value={detail.fciGroup} />
               {breed.origin && <InfoRow label="מוצא" value={breed.origin} />}
               <InfoRow label="גודל" value={breed.size} />
-              <InfoRow label="רמת אנרגיה" value={`${'★'.repeat(breed.energy)}${'☆'.repeat(5 - breed.energy)} (${breed.energy}/5)`} />
+              <InfoRow label="רמת אנרגיה" value={`${breed.energy} מתוך 5`} />
               <InfoRow label="מתאים לילדים" value={breed.goodWithKids ? 'מצוין' : 'בזהירות'} />
             </tbody>
           </table>
@@ -143,13 +144,13 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
             🇮🇱 {breed.name} בישראל
           </h2>
           <div style={{ display: 'grid', gap: 12 }}>
-            <IsraelRow icon="☀️" label="התמודדות עם החום הישראלי" text={seo.inIsrael.climate} />
+            <IsraelRow icon="sun" label="התמודדות עם החום הישראלי" text={seo.inIsrael.climate} />
             {seo.inIsrael.legal && (
-              <IsraelRow icon="⚖️" label="חוקים ורישוי" text={seo.inIsrael.legal} highlight />
+              <IsraelRow icon="scale" label="חוקים ורישוי" text={seo.inIsrael.legal} highlight />
             )}
-            <IsraelRow icon="💰" label="מחירים בישראל" text={seo.inIsrael.pricing} />
-            {seo.inIsrael.vetCost && <IsraelRow icon="🩺" label="עלות חודשית" text={seo.inIsrael.vetCost} />}
-            {seo.inIsrael.popularity && <IsraelRow icon="📊" label="פופולריות בישראל" text={seo.inIsrael.popularity} />}
+            <IsraelRow icon="coin" label="מחירים בישראל" text={seo.inIsrael.pricing} />
+            {seo.inIsrael.vetCost && <IsraelRow icon="health" label="עלות חודשית" text={seo.inIsrael.vetCost} />}
+            {seo.inIsrael.popularity && <IsraelRow icon="chart" label="פופולריות בישראל" text={seo.inIsrael.popularity} />}
           </div>
         </div>
       )}
@@ -195,7 +196,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   )
 }
 
-function IsraelRow({ icon, label, text, highlight }: { icon: string; label: string; text: string; highlight?: boolean }) {
+function IsraelRow({ icon, label, text, highlight }: { icon: IconName; label: string; text: string; highlight?: boolean }) {
   return (
     <div
       style={{
@@ -222,7 +223,7 @@ function IsraelRow({ icon, label, text, highlight }: { icon: string; label: stri
           background: highlight ? 'rgba(180,80,46,.1)' : 'rgba(201,154,91,.12)',
         }}
       >
-        {icon}
+        <Icon name={icon} size={22} />
       </div>
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ fontSize: 14, fontWeight: 800, color: '#5b4d3c', marginBottom: 3 }}>{label}</div>

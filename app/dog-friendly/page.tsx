@@ -1,3 +1,4 @@
+import { Icon, type IconName } from '@/components/shared/Icon'
 import Link from 'next/link'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
@@ -232,6 +233,11 @@ const VERDICT: Record<'yes' | 'depends' | 'no', { bg: string; border: string; co
   no: { bg: '#fdf0ee', border: 'rgba(180,80,46,.38)', color: '#a4432c', dot: '#c25538' },
 }
 
+/** אייקון לכל סוג מקום, לפי ה-id של הסעיף. */
+const PLACE_ICON: Partial<Record<string, IconName>> = {
+  parks: 'tree', walks: 'route', beaches: 'wave', transport: 'bus', car: 'car', business: 'home', 'service-dogs': 'paw', hotels: 'bed', eateries: 'cup',
+}
+
 export default function DogFriendlyPage() {
   const schemas: Record<string, unknown>[] = [
     articleSchema({
@@ -283,21 +289,21 @@ export default function DogFriendlyPage() {
 
       {/* ═══ תשובה מהירה - קומפקטית ═══ */}
       <section className="df-qa kv-reveal">
-        <span className="df-qa-badge">⚡ בקצרה</span>
+        <span className="df-qa-badge">בקצרה</span>
         <p className="df-qa-p">{c.quickAnswer}</p>
       </section>
 
       {/* ═══ מבט מהיר - רשת רמזור סרוקה ═══ */}
       <section style={{ marginTop: 22 }} aria-label="מבט מהיר לפי סוג מקום">
         <div className="df-glance" data-kv-stagger>
-          {[...c.sections.map((s) => ({ id: s.id, icon: s.icon, label: GLANCE[s.id] ?? s.heading, tone: s.verdict?.tone ?? 'depends' })),
-            { id: 'hotels', icon: '🏨', label: 'מלונות', tone: 'depends' as const },
-            { id: 'eateries', icon: '☕', label: 'בתי קפה', tone: 'depends' as const },
+          {[...c.sections.map((s) => ({ id: s.id, label: GLANCE[s.id] ?? s.heading, tone: s.verdict?.tone ?? 'depends' })),
+            { id: 'hotels', label: 'מלונות', tone: 'depends' as const },
+            { id: 'eateries', label: 'בתי קפה', tone: 'depends' as const },
           ].map((g) => {
             const v = VERDICT[g.tone as 'yes' | 'depends' | 'no']
             return (
               <a key={g.id} href={`#${g.id}`} className="df-glance-i kv-reveal" style={{ borderColor: v.border }}>
-                <span className="df-glance-ico" aria-hidden="true">{g.icon}</span>
+                <span className="df-glance-ico" aria-hidden="true"><Icon name={PLACE_ICON[g.id] ?? 'paw'} size={20} /></span>
                 <span className="df-glance-l">{g.label}</span>
                 <span className="df-dot" style={{ background: v.dot }} aria-hidden="true" />
               </a>
@@ -309,14 +315,14 @@ export default function DogFriendlyPage() {
       {/* ═══ נכסים אמיתיים ═══ */}
       <section className="df-assets" data-kv-stagger>
         <Link href="/map" className="df-asset kv-reveal">
-          <span className="df-asset-ico" aria-hidden="true">🗺️</span>
+          <span className="df-asset-ico" aria-hidden="true"><Icon name="pin" size={24} /></span>
           <span>
             <span className="df-asset-t">{DOG_PARK_COUNT} גינות כלבים על המפה</span>
             <span className="df-asset-s">סינון לפי עיר ואיתור הקרובות אליכם</span>
           </span>
         </Link>
         <Link href="/walks" className="df-asset kv-reveal">
-          <span className="df-asset-ico" aria-hidden="true">🥾</span>
+          <span className="df-asset-ico" aria-hidden="true"><Icon name="route" size={24} /></span>
           <span>
             <span className="df-asset-t">38 מסלולי טיול עם כלב</span>
             <span className="df-asset-s">עם סימון צל, מים ומקטעים מגודרים</span>
@@ -326,7 +332,7 @@ export default function DogFriendlyPage() {
 
       {/* ═══ תוכן עניינים ═══ */}
       <nav className="df-toc kv-reveal" aria-label="תוכן עניינים" style={{ marginTop: 28, padding: '19px 24px', background: '#fff', border: '1px solid rgba(201,154,91,.24)', borderRadius: 18 }}>
-        <div style={{ fontWeight: 900, color: 'var(--ink)', fontSize: 15, marginBottom: 10 }}>📑 בעמוד זה</div>
+        <div style={{ fontWeight: 900, color: 'var(--ink)', fontSize: 15, marginBottom: 10 }}>בעמוד זה</div>
         <ol style={{ margin: 0, paddingInlineStart: 22, fontSize: 15.2, color: '#5b4d3c', lineHeight: 2.05 }}>
           {c.sections.map((s) => (
             <li key={s.id}><a href={`#${s.id}`}>{s.heading}</a></li>
@@ -345,7 +351,7 @@ export default function DogFriendlyPage() {
               {DF_ART[s.id] && <PageArt name={DF_ART[s.id]!} size="sm" lazy />}
               <div className="df-head">
                 <h2 className="df-title">
-                  <span className="df-ico" aria-hidden="true">{s.icon}</span>
+                  <span className="df-ico" aria-hidden="true"><Icon name={PLACE_ICON[s.id] ?? 'paw'} size={22} /></span>
                   {s.heading}
                 </h2>
                 {s.verdict && v && (
@@ -364,7 +370,7 @@ export default function DogFriendlyPage() {
         <section id="hotels" className="df-card kv-reveal">
           <div className="df-head">
             <h2 className="df-title">
-              <span className="df-ico" aria-hidden="true">🏨</span>
+              <span className="df-ico" aria-hidden="true"><Icon name="bed" size={22} /></span>
               מלונות עם כלב
             </h2>
             <span className="df-chip" style={{ background: VERDICT.depends.bg, borderColor: VERDICT.depends.border, color: VERDICT.depends.color }}>
@@ -382,13 +388,13 @@ export default function DogFriendlyPage() {
                   {h.name}
                   <span aria-hidden="true" style={{ fontSize: 13, color: 'var(--brand-dark)' }}>↗</span>
                 </span>
-                <span className="df-hotel-w">📍 {h.where}</span>
+                <span className="df-hotel-w">{h.where}</span>
                 <p className="df-hotel-p">{h.policy}</p>
               </a>
             ))}
           </div>
           <div style={{ marginTop: 16, padding: '15px 18px', background: 'linear-gradient(135deg,#fff8ea,#fdf2de)', border: '1.5px solid rgba(201,154,91,.34)', borderRadius: 14 }}>
-            <div style={{ fontWeight: 900, fontSize: 15, color: 'var(--ink)', marginBottom: 5 }}>💡 הדרך הכי מעודכנת לחפש</div>
+            <div style={{ fontWeight: 900, fontSize: 15, color: 'var(--ink)', marginBottom: 5 }}>הדרך הכי מעודכנת לחפש</div>
             <p style={{ margin: '0 0 10px', fontSize: 14.6, color: '#5b4d3c', lineHeight: 1.7 }}>{c.hotelFinder.note}</p>
             <a href={c.hotelFinder.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-dark)', fontWeight: 800, fontSize: 15, textDecoration: 'underline', textUnderlineOffset: 3 }}>
               {c.hotelFinder.label} ↗
@@ -400,7 +406,7 @@ export default function DogFriendlyPage() {
         <section id="eateries" className="df-card kv-reveal">
           <div className="df-head">
             <h2 className="df-title">
-              <span className="df-ico" aria-hidden="true">☕</span>
+              <span className="df-ico" aria-hidden="true"><Icon name="cup" size={22} /></span>
               בתי קפה ומסעדות
             </h2>
             <span className="df-chip" style={{ background: VERDICT.depends.bg, borderColor: VERDICT.depends.border, color: VERDICT.depends.color }}>
@@ -410,7 +416,7 @@ export default function DogFriendlyPage() {
           </div>
           <p className="df-p">{c.eateries.rule}</p>
           <div role="note" style={{ marginTop: 16, padding: '14px 17px', background: '#fdf6f0', border: '1.5px solid #e8c49a', borderRadius: 13, display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-            <span aria-hidden="true" style={{ fontSize: 17, flexShrink: 0 }}>⚠️</span>
+            <Icon name="alert" size={20} />
             <p style={{ margin: 0, fontSize: 14.2, color: '#6b4c2a', lineHeight: 1.68 }}>{c.eateries.warning}</p>
           </div>
         </section>
@@ -434,7 +440,7 @@ export default function DogFriendlyPage() {
 
       {/* ═══ הסתייגות ═══ */}
       <div role="note" style={{ marginTop: 32, padding: '16px 20px', background: '#fdf6f0', border: '1.5px solid #e8c49a', borderRadius: 15, display: 'flex', gap: 11, alignItems: 'flex-start' }}>
-        <span aria-hidden="true" style={{ fontSize: 19, flexShrink: 0 }}>⚖️</span>
+        <Icon name="scale" size={20} />
         <p style={{ margin: 0, fontSize: 14.4, color: '#6b4c2a', lineHeight: 1.7 }}>
           <strong>המידע כאן הוא מידע כללי בלבד ואינו מהווה ייעוץ משפטי.</strong> מדיניות של רשויות מקומיות, חופים, חברות תחבורה ובתי עסק משתנה מעת לעת. השילוט במקום ומדיניות העסק הם הקובעים, וכדאי לוודא מראש לפני שנוסעים.
         </p>

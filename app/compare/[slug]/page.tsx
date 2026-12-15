@@ -152,7 +152,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       {/* ★ תשובה מהירה - Featured Snippet bait (כניסה חתומה + מבטא נצנוץ זהב) */}
       <section className="kv-reveal" style={{ position: 'relative', marginTop: 8, padding: '20px 24px', background: 'linear-gradient(135deg,#fff8ea,#fef0d8)', border: '1px solid rgba(201,154,91,.45)', borderRadius: 18, boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
         <span aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, width: 5, height: '100%', background: 'linear-gradient(180deg,#c99a5b,#e8c887)' }} />
-        <div style={{ fontWeight: 900, color: 'var(--brand-dark)', fontSize: 14, letterSpacing: 0.5, marginBottom: 8 }}>⚡ תשובה מהירה</div>
+        <div style={{ fontWeight: 900, color: 'var(--brand-dark)', fontSize: 14, letterSpacing: 0.5, marginBottom: 8 }}>תשובה מהירה</div>
         <p style={{ margin: 0, fontSize: 16.5, color: 'var(--ink)', lineHeight: 1.75, maxWidth: '68ch' }}>{c.quickAnswer}</p>
         <span className="kv-shimmer-line" aria-hidden="true" style={{ marginTop: 14 }} />
       </section>

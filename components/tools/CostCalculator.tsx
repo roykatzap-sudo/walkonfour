@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -237,7 +238,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           {presetBreedObj ? (
             <div className="cc-field" style={{ marginBottom: 22 }}>
               {selectedWeight && (
-                <span className="cc-breed-info">⚖️ {presetBreedObj.name}: {selectedWeight} ק״ג · גודל {presetBreedObj.size}</span>
+                <span className="cc-breed-info"><Icon name="scale" size={18} /> {presetBreedObj.name}: {selectedWeight} ק״ג · גודל {presetBreedObj.size}</span>
               )}
               <p className="cc-sub" style={{ marginTop: 12 }}>
                 שחקו עם סוג המזון, הווטרינר, הטיפוח והשנים - והתחזית תתעדכן בהתאם.
@@ -261,7 +262,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                     ))}
                   </select>
                   {selectedBreed && selectedWeight && (
-                    <span className="cc-breed-info">⚖️ {selectedBreed.name}: {selectedWeight} ק״ג</span>
+                    <span className="cc-breed-info"><Icon name="scale" size={18} /> {selectedBreed.name}: {selectedWeight} ק״ג</span>
                   )}
                 </div>
               </fieldset>
@@ -311,14 +312,14 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           {/* --- מצב: עוד לא חושב --- */}
           {!snap && (
             <div className="cc-summary card cc-idle">
-              <div className="cc-idle-ico" aria-hidden>📊</div>
+              <div className="cc-idle-ico"><Icon name="chart" size={44} /></div>
               <h3 className="cc-idle-title">מוכנים לתחזית?</h3>
               <p className="cc-idle-body">
                 בחרו גזע או גודל, מזון, וטרינר, טיפוח, אבזור ומספר שנים - ואנחנו נבנה לכם
                 תחזית עלות מותאמת אישית לאורך כל חיי הכלב.
               </p>
               <button type="button" className="btn btn-primary cc-compute-btn kv-press kv-glow" onClick={compute}>
-                ✨ בנו לי תחזית עלות
+                בנו לי תחזית עלות
               </button>
             </div>
           )}
@@ -345,9 +346,9 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                       <span className="cc-big-num">{shekel(animatedTotal)}</span>
                     </div>
                     <div className="cc-proj-meta">
-                      <span>🦴 ציוד ראשוני: <strong>{shekel(snap.projection.oneTimeGear)}</strong></span>
-                      <span>💉 וטרינר שנה ראשונה: <strong>{shekel(snap.projection.firstYearVet)}</strong></span>
-                      <span>🔁 שוטף לשנה: <strong>{shekel(snap.projection.yearly)}</strong></span>
+                      <span>ציוד ראשוני: <strong>{shekel(snap.projection.oneTimeGear)}</strong></span>
+                      <span>וטרינר שנה ראשונה: <strong>{shekel(snap.projection.firstYearVet)}</strong></span>
+                      <span>שוטף לשנה: <strong>{shekel(snap.projection.yearly)}</strong></span>
                     </div>
                     <CostGraph projection={snap.projection} />
                     <p className="cc-note" style={{ marginTop: 14 }}>

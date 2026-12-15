@@ -84,7 +84,7 @@ export function FoodPriceTable() {
 
       {/* מחשבון ₪ לק״ג */}
       <div style={{ marginTop: 26, background: 'linear-gradient(135deg, rgba(201,154,91,.1), rgba(232,200,135,.06))', border: '1px solid var(--brand-light, #e8c887)', borderRadius: 18, padding: '20px 22px' }}>
-        <h3 style={{ fontSize: 18, fontWeight: 900, color: 'var(--ink)', margin: '0 0 4px' }}>🧮 מחשבון מחיר לק״ג</h3>
+        <h3 style={{ fontSize: 18, fontWeight: 900, color: 'var(--ink)', margin: '0 0 4px' }}>מחשבון מחיר לק״ג</h3>
         <p style={{ fontSize: 14, color: '#6a6155', margin: '0 0 14px', lineHeight: 1.6 }}>
           שני שקים נראים באותו מחיר? בדקו מי באמת זול יותר. הזינו מחיר ומשקל:
         </p>

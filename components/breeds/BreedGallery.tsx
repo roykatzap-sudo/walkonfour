@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { memo, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -179,7 +180,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
               color: kidsOnly ? '#fff' : '#6a6155',
             }}
           >
-            <span aria-hidden>👶</span> מתאים לילדים
+            <Icon name="child" size={18} /> מתאים לילדים
           </button>
           <button
             type="button"
@@ -192,7 +193,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
               color: apartmentOnly ? '#fff' : '#6a6155',
             }}
           >
-            <span aria-hidden>🏠</span> מתאים לדירה
+            <Icon name="home" size={18} /> מתאים לדירה
           </button>
         </div>
 
@@ -208,7 +209,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
               color: '#b4502e',
             }}
           >
-            נקה הכל ✕
+            ניקוי הסינון
           </button>
         )}
       </div>
@@ -231,7 +232,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
             margin: '0 auto',
           }}
         >
-          <div style={{ fontSize: 40 }} aria-hidden>🐾</div>
+          <div style={{ color: '#8a5f2e', display: 'grid', placeItems: 'center' }}><Icon name="search" size={40} /></div>
           <p style={{ fontSize: 17, fontWeight: 800, color: '#241a12', margin: '10px 0 6px' }}>
             לא מצאנו גזע שמתאים לסינון
           </p>

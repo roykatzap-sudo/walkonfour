@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { GroupAsk } from '@/components/shared/GroupAsk'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useToast } from '@/components/shared/Toast'
@@ -277,8 +278,8 @@ export function NameGenerator() {
             </div>
           ) : (
             <div aria-live="polite">
-              <div style={{ fontSize: 56, marginBottom: 10 }} aria-hidden>
-                🐶
+              <div style={{ marginBottom: 10, color: '#8a5f2e', display: 'grid', placeItems: 'center' }}>
+                <Icon name="paw" size={56} />
               </div>
               <p style={{ fontSize: 20, fontWeight: 800, color: 'var(--ink)' }}>
                 לחצו על "הגרל שם" ובואו נמצא לו שם

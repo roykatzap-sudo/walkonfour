@@ -112,7 +112,7 @@ export function FoodCalculator() {
 
       {/* תוצאה - כרטיס "פרס" */}
       <div className="fc-prize" aria-live="polite">
-        <span className="fc-prize-tag" aria-hidden="true">🦴 המנה היומית שלכם</span>
+        <span className="fc-prize-tag" aria-hidden="true">המנה היומית שלכם</span>
         <div className="fc-prize-grid">
           <div className="fc-prize-hero">
             {/* key על שלב-החיים: כשמשנים מצב, המספר "מתמקם" בקפיצה עדינה (פרס חדש) */}

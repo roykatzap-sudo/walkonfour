@@ -68,7 +68,6 @@ export function RelatedBreedsBlock({ currentSlug }: { currentSlug: string }) {
           >
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 }}>
               <span className="kv-underline" style={{ fontWeight: 900, fontSize: 16.5, color: 'var(--ink)' }}>
-                <span aria-hidden="true" style={{ marginInlineEnd: 6 }}>🐾</span>
                 {b.name}
               </span>
               <span style={{ color: 'var(--brand-dark)', fontWeight: 800 }} aria-hidden="true">←</span>
