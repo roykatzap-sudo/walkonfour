@@ -23,7 +23,14 @@ export type CityCounts = {
   /** כמה מהגינות מסומנות כמגודרות. */
   fenced: number
   walks: number
+  /** מרפאות פרטיות, בלי שירות עירוני. */
   vets: number
+  /** כמה מהמרפאות נמצאות ביישוב סמוך ולא בעיר עצמה. */
+  vetsOutside: number
+  /** כמה מהמרפאות נבדקו מול האתר שלהן. */
+  vetsChecked: number
+  /** האם מופיע שירות וטרינרי של הרשות המקומית. */
+  municipalVet: boolean
   petShops: number
 }
 
@@ -32,7 +39,16 @@ export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
   const parkWord = c.parks === 1 ? 'גינת כלבים אחת' : `${c.parks} גינות כלבים`
   const around = c.hasNearby ? ' ובסביבה הקרובה' : ''
   const fencedClause = c.fenced > 0 ? `, ${c.fenced === 1 ? 'אחת מהן מסומנת כמגודרת' : `${c.fenced} מהן מסומנות כמגודרות`}` : ''
-  const vetsClause = c.vets > 0 ? ` ${c.vets === 1 ? 'מרפאה וטרינרית אחת' : `${c.vets} מרפאות וטרינריות`} באזור מופיעות בהמשך העמוד.` : ''
+  const clinics = c.vets === 1 ? 'מרפאה וטרינרית אחת' : `${c.vets} מרפאות וטרינריות`
+  const clinicsWhere = c.vets === c.vetsOutside ? `ביישוב סמוך ל${name}` : `ב${name}${c.vetsOutside > 0 ? ' ובסביבה' : ''}`
+  const clinicsSource =
+    c.vetsChecked === c.vets
+      ? 'הפרטים נלקחו מאתרי המרפאות, והרשימה לא מלאה ואינה המלצה.'
+      : c.vetsChecked > 0
+        ? 'חלק מהפרטים נלקחו מאתרי המרפאות וחלקם מ-OpenStreetMap. הרשימה לא מלאה ואינה המלצה.'
+        : 'הפרטים מבוססים על OpenStreetMap ולא נבדקו מול כל מרפאה. הרשימה לא מלאה ואינה המלצה.'
+  const municipalClause = c.municipalVet ? ' בנפרד מופיע גם השירות הווטרינרי של הרשות המקומית, לענייני רישוי וחיסון כלבת.' : ''
+  const vetsClause = c.vets > 0 ? ` ${clinics} באזור ${c.vets === 1 ? 'מופיעה' : 'מופיעות'} בהמשך העמוד.` : ''
   const walksClause = c.walks > 0 ? ` באזור יש גם ${c.walks === 1 ? 'מסלול טיול אחד שמתאים' : `${c.walks} מסלולי טיול שמתאימים`} לכלבים.` : ''
 
   const quickAnswer =
@@ -58,8 +74,8 @@ export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
       q: `איפה יש וטרינר ב${name}?`,
       a:
         c.vets > 0
-          ? `בעמוד הזה מופיעות ${c.vets === 1 ? 'מרפאה וטרינרית אחת' : `${c.vets} מרפאות וטרינריות`} ב${name} ובסביבה, עם כפתור ניווט, ולחלקן גם טלפון ושעות. הרשימה מבוססת על OpenStreetMap, היא לא מלאה ואינה המלצה. כדאי לשמור מראש את הטלפון של מרפאת חירום קרובה, ולא לחפש אותו ברגע האמת.`
-          : `עדיין אין לנו רשימת מרפאות ל${name}. כדאי לשמור מראש את הטלפון של מרפאת חירום קרובה, ולא לחפש אותו ברגע האמת. מכירים מרפאה טובה? אפשר להציע אותה בתחתית העמוד.`,
+          ? `בעמוד הזה ${c.vets === 1 ? 'מופיעה' : 'מופיעות'} ${clinics} ${clinicsWhere}. ${clinicsSource}${municipalClause} מתקשרים לפני שנוסעים, גם כדי לברר מה קורה בלילה ובשבת.`
+          : `עדיין אין לנו מרפאה ב${name} שאפשר להציג כאן. זה לא אומר שאין מרפאה בעיר, אלא שעוד לא אימתנו פרטים של מרפאה כאן.${municipalClause} בעמוד כתוב איך מחפשים מרפאה ומה לשאול בטלפון. כדאי לשמור מראש את הטלפון של מרפאה שעונה גם בלילה.`,
     },
     {
       q: `מה חשוב לדעת על טיולים עם כלב ב${name} בקיץ?`,
