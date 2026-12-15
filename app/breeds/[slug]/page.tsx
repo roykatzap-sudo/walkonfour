@@ -8,7 +8,7 @@ import { ShareResult } from '@/components/shared/ShareResult'
 import { BreedProfile } from '@/components/breeds/BreedProfile'
 import { BreedSeoBlock } from '@/components/breeds/BreedSeoBlock'
 import { RelatedBreedsBlock } from '@/components/breeds/RelatedBreedsBlock'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
+import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { comparisons } from '@/lib/comparisons'
 import Link from 'next/link'
 import {
@@ -155,7 +155,13 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
             label="מכירים מישהו ששוקל את הגזע? שתפו"
           />
         </div>
-        <WaitlistCTA variant="breed" />
+        <JoinCommunityCard
+          tone="guides"
+          src="breed-end"
+          cta="לספר בקבוצת הפייסבוק"
+          title={b.slug === 'mixed' ? 'יש לכם כלב מעורב? ספרו עליו' : `יש לכם ${b.name}? ספרו איך זה באמת`}
+          sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו ירוויח מזה. הקבוצה חדשה, וכל סיפור פותח בה שיחה."
+        />
       </div>
     </>
   )

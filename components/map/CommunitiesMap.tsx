@@ -65,7 +65,7 @@ export function CommunitiesMap() {
           </div>
           <hr class="pp-divider">
           <div class="pp-row"><span>✨</span><span>קהילה חדשה - הצטרפו ראשונים</span></div>
-          <div class="pp-row"><span>🐾</span><span>טיולים, אירועים וקבוצות רכישה ב${district}</span></div>
+          <div class="pp-row"><span>🐾</span><span>מוצאים חברים לטיול ב${district}</span></div>
           <a class="pp-btn" href="/community/${slug}" aria-label="עבור לקהילת ${name}" style="display:block;text-align:center;text-decoration:none;background:${c.accent};color:#fff">לקהילת ${name}</a>
         </div>
       `)

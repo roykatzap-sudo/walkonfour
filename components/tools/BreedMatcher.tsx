@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { breedFace } from '@/lib/breeds'
+import { breedAlt, breedFace } from '@/lib/breeds'
 import { hasArticle } from '@/lib/articles'
 import { QUESTIONS, topMatches, type Answers, type MatchResult } from '@/lib/matcher'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -11,6 +11,7 @@ import { useCountUp } from './useCountUp'
 import { useToast } from '@/components/shared/Toast'
 import { FavButton } from '@/components/shared/FavButton'
 import { ShareResult } from '@/components/shared/ShareResult'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 import { useFavorites } from '@/lib/useFavorites'
 
 // מקור אמת יחיד: משתני ה-CSS מ-globals.css (--brand / --brand-light / --ink / --text).
@@ -402,6 +403,14 @@ export function BreedMatcher() {
             ))}
           </div>
 
+          {results[0] && (
+            <GroupAsk
+              q={`רוצים לשמוע איך נראה יום רגיל עם ${results[0].breed.name}? שאלו את מי שמגדל אותו.`}
+              src="match-result"
+              cta="לשאול בקבוצת הפייסבוק"
+            />
+          )}
+
           {/* פעולות */}
           <div
             style={{
@@ -426,18 +435,10 @@ export function BreedMatcher() {
           {results[0] && (
             <ShareResult
               label="קיבלתם התאמה? שתפו את מי שמתלבט על כלב"
-              text={`עשיתי את מתאם הגזע של "קהילה על ארבע" והתאים לי ${results[0].breed.name} (${results[0].score}% התאמה). שלוש ההתאמות שלי: ${results.map((r) => r.breed.name).join(', ')}. תעשו גם, זה חינם:`}
+              text={`עשיתי את מתאם הגזע של "קהילה על ארבע" והתאים לי ${results[0].breed.name} (${results[0].score}% התאמה). שלוש ההתאמות שלי: ${results.map((r) => r.breed.name).join(', ')}. אפשר לנסות כאן:`}
             />
           )}
 
-          {/* קישור הקשרי לאזור השמורים אחרי שמירה */}
-          {allSaved && (
-            <p style={{ textAlign: 'center', marginTop: 16, fontSize: 15.5 }}>
-              <Link href="/waitlist" style={{ color: PRIMARY, fontWeight: 800, textDecoration: 'none' }}>
-                הצטרפו לרשימה כדי לשמור את ההתאמות ←
-              </Link>
-            </p>
-          )}
         </div>
       )}
     </div>
@@ -486,7 +487,7 @@ function ResultCard({ result, rank }: { result: MatchResult; rank: number }) {
         >
           <img
             src={breedFace(breed.photo, 500)}
-            alt={`${breed.name} (${breed.en})`}
+            alt={breedAlt(breed)}
             loading="lazy"
             decoding="async"
             style={{

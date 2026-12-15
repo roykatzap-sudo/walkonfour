@@ -13,7 +13,7 @@ export function FounderNote() {
       </p>
       <p className="fn-sign">חגי, ולונה (לברדור)</p>
       <p className="fn-fb">
-        בינתיים אנחנו כבר מדברים ב
+        בינתיים אפשר לדבר איתנו ב
         <GroupLink src="founder-note">קבוצת הפייסבוק</GroupLink>.
       </p>
     </aside>
