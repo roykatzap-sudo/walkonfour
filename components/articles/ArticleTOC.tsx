@@ -70,7 +70,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
               background: rgba(201,154,91,.14); color: #2a2018; font-weight: 800;
               border-inline-start-color: #c99a5b;
             }
-            .article-toc-rail a:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .article-toc-rail a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 
             /* ── מובייל: צ'יפים מתקפלים ── */
             .article-toc-mobile {
@@ -92,7 +92,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
               background: #f6efe5; border: 1px solid rgba(201,154,91,.25);
               border-radius: 999px; padding: 7px 13px; text-decoration: none;
             }
-            .article-toc-mobile .chips a:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .article-toc-mobile .chips a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 
             @media (min-width: 1024px) {
               .article-toc-rail { display: block; position: sticky; top: 96px; }

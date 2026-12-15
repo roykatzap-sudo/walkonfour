@@ -104,12 +104,12 @@ const CSS = `
 .fc-controls { background: #fdf6e9; border: 1px solid rgba(201,154,91,.3); border-radius: 16px; padding: 18px 20px; margin-bottom: 14px; }
 .fc-label { display: block; font-size: 16.5px; font-weight: 800; color: #2a2018; margin-bottom: 8px; }
 .fc-input { width: 100%; box-sizing: border-box; font: inherit; font-size: 18px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid #8a6431; background: #fff; color: #2a2018; }
-.fc-input:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+.fc-input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 .fc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .fc-chip { font: inherit; font-size: 15.5px; font-weight: 700; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid #8a6431; background: #fff; color: #2a2018; cursor: pointer; transition: transform 140ms cubic-bezier(.23,1,.32,1); }
 .fc-chip[aria-pressed="true"] { background: #2a2018; border-color: #2a2018; color: #fff; }
 .fc-chip:active { transform: scale(.97); }
-.fc-chip:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+.fc-chip:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 .fc-count { margin: 12px 0 0; font-size: 15px; color: #5a4b3a; }
 .fc-empty { font-size: 16.5px; line-height: 1.8; color: #3a3128; background: #fff; border: 1px solid rgba(201,154,91,.3); border-radius: 14px; padding: 16px 18px; }
 .fc-table { width: 100%; border-collapse: separate; border-spacing: 0; background: #fff; border: 1px solid rgba(201,154,91,.3); border-radius: 14px; overflow: hidden; font-size: 16px; line-height: 1.7; color: #3a3128; }

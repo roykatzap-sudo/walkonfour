@@ -203,7 +203,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             .city-fb { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-top: 16px; background: #eef4ff; border: 1px solid rgba(24,119,242,.3); border-radius: 16px; padding: 16px 20px; }
             .city-fb-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #1877f2; display: grid; place-items: center; }
             .city-fb-text { font-size: 16.5px; line-height: 1.65; color: #1b2a44; }
-            .city-fb-go { color: #0f5fcc; font-weight: 800; white-space: nowrap; }
+            .city-fb-go { color: #0f5fcc; font-weight: 800; }
             .city-faq { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 14px; padding: 14px 18px; }
             .city-faq summary { cursor: pointer; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.5; }
             .city-faq summary:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; border-radius: 6px; }

@@ -68,13 +68,13 @@ export function Checklist({ id, groups }: { id: string; groups: ChecklistGroup[]
         .ckl-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
         .ckl label { display: flex; align-items: flex-start; gap: 12px; min-height: 46px; padding: 9px 8px; border-radius: 10px; cursor: pointer; font-size: 17px; line-height: 1.6; color: #2a2018; }
         .ckl label:hover { background: #fbf7ef; }
-        .ckl label:focus-within { outline: 3px solid #c99a5b; outline-offset: 1px; }
+        .ckl label:focus-within { outline: 3px solid #5c3d17; outline-offset: 1px; }
         .ckl input { width: 22px; height: 22px; flex: none; margin-top: 3px; }
         .ckl .is-done span { color: #5b4d3c; text-decoration: line-through; }
         .ckl-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
         .ckl-b { min-height: 48px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800; background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201,154,91,.55); }
         .ckl-b1 { background: #241a12; color: #fff; border-color: #241a12; }
-        .ckl-b:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+        .ckl-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .ckl-note { margin: 8px 0 0; font-size: 14.5px; color: #5b4d3c; }
         @media print {
           .ckl { border: none; padding: 0; }

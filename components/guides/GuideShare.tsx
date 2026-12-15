@@ -52,7 +52,7 @@ export function GuideShare({ title, quickAnswer, path }: { title: string; quickA
           background: #fff; color: var(--brand-dark); border: 1.5px solid rgba(201, 154, 91, 0.45);
         }
         .gsh-b:hover { background: #fdf6ea; }
-        .gsh-b:focus-visible { outline: 3px solid rgba(201, 154, 91, 0.6); outline-offset: 3px; }
+        .gsh-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .gsh-wa { background: #17804a; color: #fff; border-color: transparent; }
         .gsh-wa:hover { background: #136c3e; }
         @media (max-width: 560px) {

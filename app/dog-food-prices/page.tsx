@@ -1,3 +1,4 @@
+import { Icon } from '@/components/shared/Icon'
 import Link from 'next/link'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
@@ -57,7 +58,7 @@ export default function FoodPricesPage() {
           color: 'var(--text)',
         }}
       >
-        💡 המחירים מקורבים ונאספו ממקורות ישראליים ב<strong>{FOOD_PRICES_UPDATED}</strong>. הם משתנים
+        המחירים מקורבים ונאספו ממקורות ישראליים ב<strong>{FOOD_PRICES_UPDATED}</strong>. הם משתנים
         בין חנויות ובזמן - לכל מוצר יש קישור ל״השוואה חיה״ בזאפ למחיר המעודכן ביותר.
       </div>
 
@@ -65,7 +66,7 @@ export default function FoodPricesPage() {
 
       {/* קבוצת רכישה - רשימת המתנה (טרם פעיל) */}
       <section style={{ marginTop: 30, background: 'linear-gradient(135deg, #fffaf0, #fdf6e9)', border: '1px solid rgba(201,154,91,.45)', borderRadius: 22, padding: '28px 26px', textAlign: 'center', boxShadow: 'var(--shadow-sm)' }}>
-        <div style={{ fontSize: 38, marginBottom: 6 }}>🛒</div>
+        <div style={{ color: '#8a5f2e', marginBottom: 6, display: 'grid', placeItems: 'center' }}><Icon name="cart" size={38} /></div>
         <h2 style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', margin: '0 0 8px' }}>רוצים שנארגן קבוצת רכישה?</h2>
         <p style={{ fontSize: 16, color: '#6a6155', lineHeight: 1.7, maxWidth: 520, margin: '0 auto 16px' }}>
           כשמתאחדים על הזמנה גדולה, המחיר לק״ג יורד. עוד לא הקמנו קבוצת רכישה -
@@ -100,7 +101,7 @@ export default function FoodPricesPage() {
 
       {/* מקורות */}
       <section style={{ marginTop: 40, paddingTop: 20, borderTop: '1px solid rgba(42,32,24,.1)' }}>
-        <h2 style={{ fontSize: 15, fontWeight: 800, color: '#8a7c66', margin: '0 0 8px' }}>מקורות</h2>
+        <h2 style={{ fontSize: 15, fontWeight: 800, color: '#6b5d4c', margin: '0 0 8px' }}>מקורות</h2>
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', gap: 14 }}>
           {FOOD_SOURCES.map((s) => (
             <li key={s.url} style={{ fontSize: 14.5 }}>

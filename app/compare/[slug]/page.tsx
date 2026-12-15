@@ -67,7 +67,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
               transition: transform var(--kv-dur-2, .34s) var(--kv-ease-spring, ease); flex-shrink: 0;
             }
             .cmp-faq[open] summary::after { transform: rotate(-90deg); }
-            .cmp-faq:focus-within { outline: 3px solid rgba(201,154,91,.5); outline-offset: 2px; }
+            .cmp-faq:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .cmp-faq-body { overflow: hidden; }
             .cmp-faq[open] .cmp-faq-body { animation: cmpFaqIn var(--kv-dur-3, .5s) var(--kv-ease-spring, ease); }
             @keyframes cmpFaqIn { from { opacity: 0; transform: translateY(-7px); } to { opacity: 1; transform: translateY(0); } }
@@ -81,7 +81,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
             .cmp-table tbody tr { transition: background .15s ease; }
             .cmp-table tbody tr:hover { background: rgba(201,154,91,.09); }
             .cmp-scroll-hint {
-              display: none; font-size: 13px; color: #a87a3e; font-weight: 700;
+              display: none; font-size: 13px; color: #8a5f2e; font-weight: 700;
               margin-top: 8px; text-align: center;
             }
             @media (max-width: 560px) { .cmp-scroll-hint { display: block; } }
@@ -152,7 +152,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       {/* ★ תשובה מהירה - Featured Snippet bait (כניסה חתומה + מבטא נצנוץ זהב) */}
       <section className="kv-reveal" style={{ position: 'relative', marginTop: 8, padding: '20px 24px', background: 'linear-gradient(135deg,#fff8ea,#fef0d8)', border: '1px solid rgba(201,154,91,.45)', borderRadius: 18, boxShadow: 'var(--shadow-sm)', overflow: 'hidden' }}>
         <span aria-hidden="true" style={{ position: 'absolute', top: 0, insetInlineStart: 0, width: 5, height: '100%', background: 'linear-gradient(180deg,#c99a5b,#e8c887)' }} />
-        <div style={{ fontWeight: 900, color: 'var(--brand-dark)', fontSize: 14, letterSpacing: 0.5, marginBottom: 8 }}>⚡ תשובה מהירה</div>
+        <div style={{ fontWeight: 900, color: 'var(--brand-dark)', fontSize: 14, letterSpacing: 0.5, marginBottom: 8 }}>תשובה מהירה</div>
         <p style={{ margin: 0, fontSize: 16.5, color: 'var(--ink)', lineHeight: 1.75, maxWidth: '68ch' }}>{c.quickAnswer}</p>
         <span className="kv-shimmer-line" aria-hidden="true" style={{ marginTop: 14 }} />
       </section>
@@ -161,7 +161,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       <section className="kv-reveal" style={{ marginTop: 40 }}>
         <h2 className="cmp-section-h" style={{ fontSize: 24, fontWeight: 900, color: 'var(--ink)', margin: '0 0 14px' }}>השוואה צד-בצד</h2>
         <div className="cmp-table-wrap">
-          <div className="cmp-table-scroll">
+          <div className="cmp-table-scroll" tabIndex={0} role="region" aria-label="טבלת ההשוואה">
             <table className="cmp-table">
               <thead>
                 <tr>

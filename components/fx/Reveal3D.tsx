@@ -5,6 +5,7 @@ import { createElement, useEffect, useRef, useState } from 'react'
 /** האם המשתמש ביקש להפחית תנועה (prefers-reduced-motion). בטוח ל-SSR. */
 function prefersReducedMotion(): boolean {
   if (typeof window === 'undefined' || !window.matchMedia) return false
+  if (document.documentElement.classList.contains('kv-a11y-reduce-motion')) return true
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
@@ -14,18 +15,19 @@ interface Props extends React.HTMLAttributes<HTMLElement> {
   as?: 'div' | 'section' | 'span' | 'li'
 }
 
-/** חשיפה בגלילה עם כניסה תלת-ממדית (rotateX). */
+/**
+ * חשיפה בגלילה. התוכן יוצא מהשרת גלוי, ורק מה שנמצא מתחת למסך מוסתר אחרי הטעינה
+ * ונחשף בגלילה. כך תוכן שכבר רואים לא מחכה ל-JavaScript, ובלי JavaScript שום דבר לא נעלם.
+ */
 export function Reveal3D({ children, delay, className = '', as = 'div', ...rest }: Props) {
   const ref = useRef<HTMLElement>(null)
-  const [show, setShow] = useState(false)
+  const [show, setShow] = useState(true)
 
   useEffect(() => {
     const el = ref.current
-    // הפחתת תנועה: מציגים מיד בלי IntersectionObserver כדי לחסוך עבודה ולכבד את ההעדפה.
-    if (!el || prefersReducedMotion()) {
-      setShow(true)
-      return
-    }
+    // הפחתת תנועה, או שהתוכן כבר במסך (או מעליו): נשאר גלוי, בלי אנימציה.
+    if (!el || prefersReducedMotion() || el.getBoundingClientRect().top < window.innerHeight) return
+    setShow(false)
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {

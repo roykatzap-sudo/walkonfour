@@ -12,6 +12,7 @@ import {
 } from '@/components/seo/JsonLd'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { breeds } from '@/lib/breeds'
+import { breedArticles } from '@/lib/articles'
 import { breedSeo } from '@/lib/breedSeo'
 import {
   BREED_COUNT,
@@ -62,6 +63,8 @@ function renderParagraph(text: string) {
   if (last < text.length) parts.push(text.slice(last))
   return parts
 }
+
+const ARTICLE_SLUGS = breedArticles.map((a) => a.slug)
 
 export default function MatchPage() {
   const structuredData = [
@@ -118,7 +121,7 @@ export default function MatchPage() {
               transition: box-shadow var(--kv-dur-2,.34s) var(--kv-ease-warm,ease);
             }
             .match-faq[open] { box-shadow: var(--hover-shadow-sm, 0 6px 20px rgba(42,32,24,.08)); }
-            .match-faq:focus-within { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .match-faq:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .match-faq summary { list-style: none; }
             .match-faq summary::-webkit-details-marker { display: none; }
             .match-breed-grid {
@@ -178,7 +181,7 @@ export default function MatchPage() {
       </section>
 
       {/* ── החידון ── */}
-      <BreedMatcher />
+      <BreedMatcher articleSlugs={ARTICLE_SLUGS} />
 
       {/* ── תוכן, כולו מתחת לחידון ── */}
       <article style={{ marginTop: 44, maxWidth: 760, marginInline: 'auto' }}>

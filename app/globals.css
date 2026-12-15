@@ -151,6 +151,7 @@ html { zoom: var(--kv-z); }
   .kv-skel::after { animation: none; }
 }
 body {
+  font-family: var(--font-heebo), Arial, sans-serif;
   background: var(--cream);
   color: var(--text);
   direction: rtl;
@@ -210,8 +211,9 @@ summary:focus-visible,
 .flip:focus-visible,
 .tilt:focus-visible,
 .magnetic:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;            /* 8:1 על קרם. הזהב הקודם היה 2.4:1 */
   outline-offset: 2px;
+  box-shadow: 0 0 0 2px #fff;            /* טבעת לבנה פנימית: נראית גם על רקע כהה */
   border-radius: 6px;
 }
 /* על רקע כהה - הטבעת בגוון הבהיר כדי שתישאר נראית */
@@ -368,9 +370,10 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   box-shadow: 0 14px 36px rgba(42,32,24,.16);
   display: flex; flex-direction: column;
   opacity: 0; transform: translateY(-6px) scale(.98); transform-origin: top;
-  pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+  visibility: hidden;                    /* סגור = גם המקלדת לא נכנסת אליו */
+  pointer-events: none; transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
 }
-.kv-more-panel.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.kv-more-panel.open { opacity: 1; visibility: visible; transform: translateY(0) scale(1); pointer-events: auto; transition-delay: 0s; }
 .kv-more-panel a {
   display: block; padding: 11px 14px; border-radius: 10px;
   color: #4a4137 !important; font-size: 14px; font-weight: 600;
@@ -383,7 +386,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 
 /* ── FavButton - כפתור לב לשמירה למועדפים (בפינת כרטיס) ── */
 .kv-fav {
-  width: 38px; height: 38px;                 /* קומפקטי אך עדיין לחיץ בנוחות */
+  width: 44px; height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
   padding: 0; border: 1px solid rgba(255,255,255,.55);
   border-radius: 50%; cursor: pointer;
@@ -458,7 +461,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 .kv-burger:focus-visible,
 .kv-drawer-close:focus-visible,
 .kv-drawer-links a:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;
   outline-offset: 2px;
   border-radius: 12px;
 }
@@ -725,13 +728,14 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 .kv-footer { background: radial-gradient(640px 220px at 50% 0%, rgba(232,200,135,.08), transparent 70%), #1c1510; padding: 52px 52px 44px; display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid rgba(232,200,135,.14); gap: 20px; flex-wrap: wrap; }
 .kv-footer-logo { font-size: 18px; font-weight: 900; color: #fff; }
 .kv-footer-logo em { color: var(--brand-light); font-style: normal; }
-.kv-footer-copy { font-size: 13px; color: rgba(255,255,255,.6); }
+.kv-footer-copy { font-size: 15px; color: rgba(255,255,255,.75); }
+.kv-footer-suggest { background: none; border: none; padding: 0; font-family: inherit; text-align: start; cursor: pointer; }
 .kv-footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
-.kv-footer-links a { color: rgba(255,255,255,.72); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; min-height: 44px; display: inline-flex; align-items: center; }
+.kv-footer-links a, .kv-footer-suggest { color: rgba(255,255,255,.82); text-decoration: none; font-size: 16px; font-weight: 500; transition: color .2s; min-height: 44px; display: inline-flex; align-items: center; }
 .kv-footer-links a:hover { color: var(--brand-light); }
 
 /* ── TOAST ── */
-.kv-toast { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%) translateY(80px); background: #241a12; color: #fff; padding: 14px 28px; border-radius: 100px; font-size: 14px; font-weight: 700; z-index: 9000; transition: transform .4s cubic-bezier(.175,.885,.32,1.275); box-shadow: 0 16px 48px rgba(0,0,0,.2); white-space: nowrap; border: 1px solid rgba(255,255,255,.1); pointer-events: none; }
+.kv-toast { position: fixed; bottom: 36px; left: 50%; transform: translateX(-50%) translateY(80px); background: #241a12; color: #fff; padding: 14px 28px; border-radius: 28px; font-size: 16px; font-weight: 700; z-index: 9000; transition: transform .4s cubic-bezier(.175,.885,.32,1.275); box-shadow: 0 16px 48px rgba(0,0,0,.2); width: max-content; max-width: calc(100vw - 32px); text-align: center; border: 1px solid rgba(255,255,255,.1); pointer-events: none; }
 .kv-toast.show { transform: translateX(-50%) translateY(0); }
 
 /* ───────────────────── MAP ───────────────────── */
@@ -927,7 +931,7 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 /* ── טבעת מיקוד אלגנטית לשימוש חוזר (a11y, בגוון המותג) ──
    הוסיפו .kv-focus-ring לכל אלמנט מותאם אישית שאין לו טבעת ברירת מחדל. */
 .kv-focus-ring:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;
   outline-offset: 2px;
   border-radius: 8px;
   box-shadow: 0 0 0 5px rgba(201,154,91,.16);
@@ -1121,3 +1125,14 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 .park-invite-note:not(:empty) { margin-top: 10px; }
 @media (hover: hover) and (pointer: fine) { .park-invite-go:hover, .park-invite-copy:hover { filter: brightness(1.06); } }
 @media (prefers-reduced-motion: reduce) { .park-invite-go, .park-invite-copy { transition: none; } .park-invite-go:active, .park-invite-copy:active { transform: none; } }
+
+/* ═════════════ רצועות שזזות כל הזמן ═════════════
+   מחוץ למסך הדפדפן מדלג על הציור שלהן, וגם האנימציה נעצרת. */
+.mq-wrap, .reel-section { content-visibility: auto; contain-intrinsic-size: auto 320px; }
+.mq-wrap { contain-intrinsic-size: auto 60px; }
+
+/* שאלות נפתחות: כל גובה הכרטיס לחיץ (44px), בלי לשנות איך הוא נראה */
+:is(.guide-faq, .law-faq, .match-faq, .cmp-faq, .df-faq, .city-faq, .breed-faq) > summary { min-height: 44px; margin-block: -9px; align-content: center; }
+.kv-logo { min-height: 44px; align-items: center; }
+.kv-footer-links a { min-width: 44px; }
+

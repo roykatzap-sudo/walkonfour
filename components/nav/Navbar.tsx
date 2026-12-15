@@ -4,6 +4,8 @@ import Link from 'next/link'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { QuietLink } from '@/components/shared/QuietLink'
+import { useDialogFocus } from '@/components/a11y/useDialogFocus'
 
 type NavLink = { href: string; label: string }
 
@@ -69,6 +71,9 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [reduced, setReduced] = useState(false)
   const moreRef = useRef<HTMLDivElement>(null)
+  const moreBtnRef = useRef<HTMLButtonElement>(null)
+  const drawerRef = useRef<HTMLDivElement>(null)
+  const drawerCloseRef = useRef<HTMLButtonElement>(null)
   const navRowRef = useRef<HTMLDivElement>(null)
   const pathname = usePathname()
   const router = useRouter()
@@ -180,17 +185,15 @@ export function Navbar() {
     }
   }, [])
 
-  // סגירת המגירה ב-Escape + נעילת גלילת הרקע כשהיא פתוחה
+  // פוקוס נכנס למגירה, Tab נשאר בה, Escape סוגר ומחזיר לכפתור התפריט
+  useDialogFocus(menuOpen, drawerRef, () => setMenuOpen(false), { initial: drawerCloseRef })
+
+  // נעילת גלילת הרקע כשהמגירה פתוחה
   useEffect(() => {
     if (!menuOpen) return
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMenuOpen(false)
-    }
-    document.addEventListener('keydown', onKey)
     const prev = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     return () => {
-      document.removeEventListener('keydown', onKey)
       document.body.style.overflow = prev
     }
   }, [menuOpen])
@@ -202,7 +205,9 @@ export function Navbar() {
       if (moreRef.current && !moreRef.current.contains(e.target as Node)) setMoreOpen(false)
     }
     function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') setMoreOpen(false)
+      if (e.key !== 'Escape') return
+      setMoreOpen(false)
+      moreBtnRef.current?.focus()
     }
     document.addEventListener('mousedown', onDown)
     document.addEventListener('keydown', onKey)
@@ -272,10 +277,11 @@ export function Navbar() {
           {/* תפריט "עוד" - מקבץ את קישורי הקהילה כדי לפנות מקום בשורה */}
           <div className="kv-more" ref={moreRef}>
             <button
+              ref={moreBtnRef}
               type="button"
               className={moreActive ? 'kv-more-btn is-active' : 'kv-more-btn'}
-              aria-haspopup="true"
               aria-expanded={moreOpen}
+              aria-controls="kv-more-panel"
               onClick={() => setMoreOpen((v) => !v)}
             >
               עוד
@@ -283,18 +289,17 @@ export function Navbar() {
                 <polyline points="6 9 12 15 18 9" />
               </svg>
             </button>
-            <div className={`kv-more-panel${moreOpen ? ' open' : ''}`} role="menu" aria-label="קישורים נוספים">
+            <div id="kv-more-panel" className={`kv-more-panel${moreOpen ? ' open' : ''}`} role="group" aria-label="קישורים נוספים">
               {MORE_LINKS.map((l) => (
-                <Link
+                <QuietLink
                   key={l.href}
                   href={l.href}
-                  role="menuitem"
                   className={isActive(l.href) ? 'is-active' : undefined}
                   aria-current={isActive(l.href) ? 'page' : undefined}
                   onClick={() => setMoreOpen(false)}
                 >
                   {l.label}
-                </Link>
+                </QuietLink>
               ))}
             </div>
           </div>
@@ -329,6 +334,7 @@ export function Navbar() {
       />
       <div
         id="kv-mobile-drawer"
+        ref={drawerRef}
         className={`kv-drawer${menuOpen ? ' open' : ''}`}
         role="dialog"
         aria-modal="true"
@@ -337,10 +343,11 @@ export function Navbar() {
         {...(menuOpen ? {} : ({ inert: '' } as unknown as { inert?: boolean }))}
       >
         <div className="kv-drawer-head">
-          <Link href="/" className="kv-logo" onClick={() => setMenuOpen(false)} aria-label="קהילה על ארבע - לדף הבית">
+          <QuietLink href="/" className="kv-logo" onClick={() => setMenuOpen(false)} aria-label="קהילה על ארבע - לדף הבית">
             קהילה על <em>ארבע</em>
-          </Link>
+          </QuietLink>
           <button
+            ref={drawerCloseRef}
             type="button"
             className="kv-drawer-close kv-press"
             aria-label="סגירת התפריט"
@@ -351,7 +358,7 @@ export function Navbar() {
         </div>
         <div className="kv-drawer-links">
           {ALL_LINKS.map((l) => (
-            <Link
+            <QuietLink
               key={l.href}
               href={l.href}
               className={isActive(l.href) ? 'is-active' : undefined}
@@ -360,7 +367,7 @@ export function Navbar() {
               tabIndex={menuOpen ? 0 : -1}
             >
               {l.label}
-            </Link>
+            </QuietLink>
           ))}
           {/* CTA ראשי - קבוצת הפייסבוק, בולט בתחתית המגירה */}
           <GroupLink
@@ -372,14 +379,14 @@ export function Navbar() {
           >
             הצטרפו לקבוצת הפייסבוק
           </GroupLink>
-          <Link
+          <QuietLink
             href="/waitlist"
             onClick={() => setMenuOpen(false)}
             tabIndex={menuOpen ? 0 : -1}
             aria-current={isActive('/waitlist') ? 'page' : undefined}
           >
             רשימת ההמתנה לאתר
-          </Link>
+          </QuietLink>
         </div>
       </div>
     </>

@@ -5,7 +5,7 @@ import { GroupLink } from '@/components/shared/GroupLink'
    והרכיב תמיד נמצא מתחתיה, כך ששום דבר לא זז. */
 export function GroupAsk({ q, src, cta = 'לקבוצת הפייסבוק' }: { q: string; src: string; cta?: string }) {
   return (
-    <aside className="gask no-print" aria-label="הזמנה לקבוצת הפייסבוק">
+    <aside className="gask no-print" aria-label={q}>
       <p className="gask-q">{q}</p>
       <GroupLink src={src} className="gask-b">{cta}</GroupLink>
       <style dangerouslySetInnerHTML={{ __html: CSS }} />

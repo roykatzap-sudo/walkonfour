@@ -1,13 +1,13 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { GroupAsk } from '@/components/shared/GroupAsk'
-import { breeds, type BreedSize } from '@/lib/breeds'
-import { getBreedDetail } from '@/lib/breedDetails'
+import type { BreedSize } from '@/lib/breeds'
 import {
   SIZES,
   FOODS,
@@ -23,6 +23,9 @@ import {
   type OptionId,
   type Projection,
 } from '@/lib/costs'
+
+/** מה שהמחשבון צריך לדעת על גזע. מגיע מהשרת דרך CostCalculatorBox. */
+export type CostBreed = { slug: string; name: string; size: BreedSize; kg: string | null }
 
 /** מיפוי גודל הגזע (עברית) למזהה הגודל במחשבון. */
 const BREED_SIZE_MAP: Record<BreedSize, 'small' | 'medium' | 'large' | 'giant'> = {
@@ -110,7 +113,7 @@ function CostGraph({ projection }: { projection: Projection }) {
 
   return (
     <figure className="cc-graph" aria-label={`גרף עלות מצטברת לאורך ${projection.years} שנים, סך הכל ${shekel(projection.total)}`}>
-      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" preserveAspectRatio="xMidYMid meet">
+      <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label="גרף: ההוצאה המצטברת לאורך השנים" preserveAspectRatio="xMidYMid meet">
         <defs>
           <linearGradient id="ccArea" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#c99a5b" stopOpacity="0.34" />
@@ -123,7 +126,7 @@ function CostGraph({ projection }: { projection: Projection }) {
           return (
             <g key={f}>
               <line x1={padL} x2={W - padR} y1={gy} y2={gy} stroke="#ece4d4" strokeWidth="1" />
-              <text x={padL - 7} y={gy + 3.5} textAnchor="end" fontSize="9.5" fill="#9a8c74" fontWeight="700">
+              <text x={padL - 7} y={gy + 3.5} textAnchor="end" fontSize="11" fill="#5f5240" fontWeight="700">
                 {compactShekel(maxY * f)}
               </text>
             </g>
@@ -145,7 +148,7 @@ function CostGraph({ projection }: { projection: Projection }) {
         </g>
         {/* תוויות שנים */}
         {labelIdx.map((i) => (
-          <text key={i} x={x(i)} y={H - 9} textAnchor="middle" fontSize="11" fill="#7a6c58" fontWeight="700">
+          <text key={i} x={x(i)} y={H - 9} textAnchor="middle" fontSize="12" fill="#5f5240" fontWeight="700">
             {pts[i].year === 1 ? 'שנה 1' : `שנה ${pts[i].year}`}
           </text>
         ))}
@@ -162,7 +165,7 @@ type Snapshot = {
   breedName: string | null
 }
 
-export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
+export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; breeds: CostBreed[] }) {
   // כשמוטמע בעמוד גזע - נעולים לגזע הזה (בלי בוחר גזע/גודל), ומחושב מראש.
   const presetBreedObj = presetBreed ? breeds.find((b) => b.slug === presetBreed) : null
   const [input, setInput] = useState<CalcInput>(
@@ -180,7 +183,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
   useEffect(() => { if (presetBreed) compute() }, [])
 
   const selectedBreed = breedSlug ? breeds.find((b) => b.slug === breedSlug) : null
-  const selectedWeight = selectedBreed ? getBreedDetail(selectedBreed.slug)?.weightKg : null
+  const selectedWeight = selectedBreed?.kg ?? null
 
   /** מסמן שהבחירות השתנו - התוצאה הקיימת (אם יש) הופכת ל"לא מעודכנת". */
   function markDirty() {
@@ -235,7 +238,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           {presetBreedObj ? (
             <div className="cc-field" style={{ marginBottom: 22 }}>
               {selectedWeight && (
-                <span className="cc-breed-info">⚖️ {presetBreedObj.name}: {selectedWeight} ק״ג · גודל {presetBreedObj.size}</span>
+                <span className="cc-breed-info"><Icon name="scale" size={18} /> {presetBreedObj.name}: {selectedWeight} ק״ג · גודל {presetBreedObj.size}</span>
               )}
               <p className="cc-sub" style={{ marginTop: 12 }}>
                 שחקו עם סוג המזון, הווטרינר, הטיפוח והשנים - והתחזית תתעדכן בהתאם.
@@ -259,7 +262,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
                     ))}
                   </select>
                   {selectedBreed && selectedWeight && (
-                    <span className="cc-breed-info">⚖️ {selectedBreed.name}: {selectedWeight} ק״ג</span>
+                    <span className="cc-breed-info"><Icon name="scale" size={18} /> {selectedBreed.name}: {selectedWeight} ק״ג</span>
                   )}
                 </div>
               </fieldset>
@@ -309,14 +312,14 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           {/* --- מצב: עוד לא חושב --- */}
           {!snap && (
             <div className="cc-summary card cc-idle">
-              <div className="cc-idle-ico" aria-hidden>📊</div>
-              <h3 className="cc-idle-title">מוכנים לתחזית?</h3>
+              <div className="cc-idle-ico"><Icon name="chart" size={44} /></div>
+              <p className="cc-idle-title">מוכנים לתחזית?</p>
               <p className="cc-idle-body">
                 בחרו גזע או גודל, מזון, וטרינר, טיפוח, אבזור ומספר שנים - ואנחנו נבנה לכם
                 תחזית עלות מותאמת אישית לאורך כל חיי הכלב.
               </p>
               <button type="button" className="btn btn-primary cc-compute-btn kv-press kv-glow" onClick={compute}>
-                ✨ בנו לי תחזית עלות
+                בנו לי תחזית עלות
               </button>
             </div>
           )}
@@ -343,9 +346,9 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
                       <span className="cc-big-num">{shekel(animatedTotal)}</span>
                     </div>
                     <div className="cc-proj-meta">
-                      <span>🦴 ציוד ראשוני: <strong>{shekel(snap.projection.oneTimeGear)}</strong></span>
-                      <span>💉 וטרינר שנה ראשונה: <strong>{shekel(snap.projection.firstYearVet)}</strong></span>
-                      <span>🔁 שוטף לשנה: <strong>{shekel(snap.projection.yearly)}</strong></span>
+                      <span>ציוד ראשוני: <strong>{shekel(snap.projection.oneTimeGear)}</strong></span>
+                      <span>וטרינר שנה ראשונה: <strong>{shekel(snap.projection.firstYearVet)}</strong></span>
+                      <span>שוטף לשנה: <strong>{shekel(snap.projection.yearly)}</strong></span>
                     </div>
                     <CostGraph projection={snap.projection} />
                     <p className="cc-note" style={{ marginTop: 14 }}>
@@ -404,7 +407,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
             <div className="cc-save">
               <div className="cc-save-text">
                 <span className="cc-save-tag">טיפ לחיסכון</span>
-                <h3 className="cc-save-title">המזון הוא רוב ההוצאה</h3>
+                <p className="cc-save-title">המזון הוא רוב ההוצאה</p>
                 <p className="cc-save-body">
                   המזון והאבזור הם רוב ההוצאה החודשית. השוו מחירי מזון בין החנויות וראו איפה זול
                   יותר - זה החיסכון הכי קל, ובדיוק על מה שאתם קונים ממילא.
@@ -431,13 +434,13 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
         }
         .cc-grid {
           display: grid;
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
           gap: 28px;
           align-items: start;
         }
         @media (min-width: 920px) {
           .cc-grid {
-            grid-template-columns: 1.05fr 0.95fr;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
             gap: 40px;
           }
           .cc-result {
@@ -451,6 +454,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           border: 0;
           margin: 0 0 26px;
           padding: 0;
+          min-width: 0;
         }
         .cc-legend {
           font-size: 18px;
@@ -466,7 +470,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
         }
         .cc-opts {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
           gap: 10px;
         }
         .cc-opt {
@@ -506,8 +510,8 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           color: #8a5a2b;
         }
         .cc-opt-hint {
-          font-size: 12.5px;
-          color: #7a6c58;
+          font-size: 14px;
+          color: #6b5d4c;
           line-height: 1.45;
         }
 
@@ -524,6 +528,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
         }
         .cc-big {
           display: flex;
+          flex-wrap: wrap;
           align-items: baseline;
           gap: 10px;
           margin-top: 6px;
@@ -580,7 +585,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
         }
         .cc-row-share {
           font-weight: 600;
-          color: #8a7c66;
+          color: #6b5d4c;
         }
         .cc-bar {
           height: 10px;
@@ -672,7 +677,6 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           background: #fdf6e9;
           border-radius: 100px;
           padding: 8px 14px;
-          white-space: nowrap;
         }
 
         /* ---- בקרת שנים ---- */
@@ -683,29 +687,29 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
         }
         .cc-range {
           flex: 1;
+          min-width: 0;
           appearance: none;
           -webkit-appearance: none;
-          height: 8px;
-          border-radius: 100px;
-          background: #efe7d6;
+          height: 44px;                  /* שטח נגיעה מלא, הפס עצמו נשאר דק */
+          background: linear-gradient(#e2d5bb, #e2d5bb) center / 100% 8px no-repeat;
           cursor: pointer;
           direction: ltr;
         }
         .cc-range::-webkit-slider-thumb {
           -webkit-appearance: none;
-          width: 24px;
-          height: 24px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
-          background: var(--brand);
+          background: var(--brand-dark);
           border: 3px solid #fff;
           box-shadow: 0 2px 8px rgba(201, 154, 91, 0.5);
           cursor: pointer;
         }
         .cc-range::-moz-range-thumb {
-          width: 24px;
-          height: 24px;
+          width: 28px;
+          height: 28px;
           border-radius: 50%;
-          background: var(--brand);
+          background: var(--brand-dark);
           border: 3px solid #fff;
           cursor: pointer;
         }
@@ -729,8 +733,9 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           background: #fff;
           border: 1.5px solid #e3dccd;
           border-radius: 100px;
-          padding: 8px 16px;
-          font-size: 13.5px;
+          padding: 8px 18px;
+          min-height: 44px;
+          font-size: 15px;
           font-weight: 700;
           color: #6b5d4c;
           cursor: pointer;
@@ -741,8 +746,8 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           border-color: var(--brand);
         }
         .cc-preset.on {
-          border-color: var(--brand);
-          background: var(--brand);
+          border-color: var(--brand-dark);
+          background: var(--brand-dark);
           color: #fff;
         }
 
@@ -774,7 +779,7 @@ export function CostCalculator({ presetBreed }: { presetBreed?: string } = {}) {
           text-align: center;
           padding: 40px 28px;
         }
-        .cc-idle-ico { font-size: 44px; }
+        .cc-idle-ico { color: var(--brand-dark); }
         .cc-idle-title {
           font-size: 24px;
           font-weight: 900;

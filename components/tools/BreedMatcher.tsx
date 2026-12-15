@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { breedAlt, breedFace } from '@/lib/breeds'
-import { hasArticle } from '@/lib/articles'
 import { QUESTIONS, topMatches, type Answers, type MatchResult } from '@/lib/matcher'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
@@ -33,7 +32,8 @@ function reduceMotion(): boolean {
   return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 }
 
-export function BreedMatcher() {
+/** articleSlugs: הגזעים שיש להם מדריך מלא. מגיע מהשרת, כדי שהדפדפן לא יוריד את כל המאמרים. */
+export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
   const toast = useToast()
   const { toggle, isFav } = useFavorites()
   const [step, setStep] = useState(0) // 0..QUESTIONS.length-1, ואז === length = תוצאות
@@ -207,7 +207,7 @@ export function BreedMatcher() {
           <span style={{ fontWeight: 800, color: TEXT, fontSize: 16 }}>
             {isResults ? 'סיימתם! הנה ההתאמות' : `שאלה ${step + 1} מתוך ${total}`}
           </span>
-          <span style={{ fontWeight: 800, color: PRIMARY, fontSize: 16 }} aria-hidden="true">
+          <span style={{ fontWeight: 800, color: 'var(--brand-dark)', fontSize: 16 }} aria-hidden="true">
             {progress}%
           </span>
         </div>
@@ -336,7 +336,7 @@ export function BreedMatcher() {
                           {opt.label}
                         </span>
                         {opt.hint && (
-                          <span style={{ display: 'block', fontSize: 14, color: '#8a8073', marginTop: 3 }}>
+                          <span style={{ display: 'block', fontSize: 14, color: '#6b5d4c', marginTop: 3 }}>
                             {opt.hint}
                           </span>
                         )}
@@ -350,7 +350,7 @@ export function BreedMatcher() {
                           style={{
                             flex: '0 0 auto',
                             fontSize: 22,
-                            color: PRIMARY,
+                            color: 'var(--brand-dark)',
                             fontWeight: 900,
                           }}
                         >
@@ -398,7 +398,7 @@ export function BreedMatcher() {
           <div style={{ display: 'grid', gap: 22 }}>
             {results.map((r, i) => (
               <Reveal3D key={r.breed.slug} delay={(Math.min(i + 1, 3) as 1 | 2 | 3)}>
-                <ResultCard result={r} rank={i + 1} />
+                <ResultCard result={r} rank={i + 1} showArticle={articleSlugs.includes(r.breed.slug)} />
               </Reveal3D>
             ))}
           </div>
@@ -446,10 +446,9 @@ export function BreedMatcher() {
 }
 
 /** כרטיס תוצאה בודד עם אחוז התאמה, סיבות וקישורים. */
-function ResultCard({ result, rank }: { result: MatchResult; rank: number }) {
+function ResultCard({ result, rank, showArticle }: { result: MatchResult; rank: number; showArticle: boolean }) {
   const { breed, score, reasons } = result
   const topReasons = reasons.slice(0, 3)
-  const showArticle = hasArticle(breed.slug)
 
   // "מילוי" מדורג: המד ועיגול האחוז מתחילים מ-0 וזוחלים ליעד אחרי הרכבה,
   // כדי שהתוצאה תיחת כמו פרס. תחת הפחתת-תנועה - קופצים מיד ליעד.
@@ -541,7 +540,7 @@ function ResultCard({ result, rank }: { result: MatchResult; rank: number }) {
               <h3 style={{ fontSize: 24, fontWeight: 900, color: TEXT, margin: 0 }}>
                 {breed.name}
               </h3>
-              <span style={{ fontSize: 14, color: '#8a8073' }}>{breed.en}</span>
+              <span style={{ fontSize: 14, color: '#6b5d4c' }}>{breed.en}</span>
             </div>
             <MatchBadge score={score} shown={shown} />
           </div>

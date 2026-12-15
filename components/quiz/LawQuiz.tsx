@@ -117,7 +117,7 @@ const styles = `
   .lq-opt { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 56px; padding: 12px 16px; border-radius: 14px; border: 2px solid rgba(90,77,60,.3); cursor: pointer; font-size: 17.5px; line-height: 1.5; color: #2a2018; }
   .lq-opt input { width: 22px; height: 22px; flex: none; }
   .lq-opt.is-picked { border-color: #241a12; background: #fbf7ef; }
-  .lq-opt:focus-within { outline: 3px solid #c99a5b; outline-offset: 2px; }
+  .lq-opt:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
   .lq-opt.is-right { border-color: #1b7a43; background: #eef8f1; }
   .lq-opt.is-wrong { border-color: #b3261e; background: #fdf1ef; }
   .lq-tag { margin-inline-start: auto; font-size: 14.5px; font-weight: 800; }
@@ -127,7 +127,7 @@ const styles = `
   .lq-src { display: block; margin-top: 6px; font-size: 15px; color: #5b4d3c; font-weight: 700; }
   .lq-btn { margin-top: 18px; min-height: 54px; padding: 0 32px; border-radius: 999px; border: none; cursor: pointer; font: inherit; font-size: 17.5px; font-weight: 900; background: #241a12; color: #fff; }
   .lq-btn:disabled { opacity: .5; cursor: default; }
-  .lq-btn:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+  .lq-btn:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .lq-ghost { background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201,154,91,.55); }
   .lq-score { margin: 0; font-size: 30px; font-weight: 900; color: var(--ink); }
   .lq-score:focus { outline: none; }

@@ -68,9 +68,9 @@ export default function CookiesPage() {
 
       <Section title="מה אנחנו לא עושים">
         <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 8 }}>
-          <li>❌ אין עוגיות פרסום או רימרקטינג.</li>
-          <li>❌ אין מכירה או שיתוף של המידע שלכם עם מפרסמים.</li>
-          <li>❌ אין מעקב חוצה-אתרים אחריכם.</li>
+          <li>אין עוגיות פרסום או רימרקטינג.</li>
+          <li>אין מכירה או שיתוף של המידע שלכם עם מפרסמים.</li>
+          <li>אין מעקב חוצה-אתרים אחריכם.</li>
         </ul>
       </Section>
 

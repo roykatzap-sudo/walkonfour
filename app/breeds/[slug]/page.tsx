@@ -89,15 +89,16 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
   schemas.push(faqSchema(faq))
 
   return (
-    <>
+    <main>
       <JsonLd data={schemas} />
       {/* בלוק SEO חדש - מוצג מעל ה-BreedProfile הוויזואלי המלא */}
       {(seo || detail) && (
         <div className="page" style={{ paddingTop: 84, paddingBottom: 0 }}>
+          <h1 style={{ margin: 0, fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 900, lineHeight: 1.15, color: 'var(--ink)' }}>{b.name}</h1>
           <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} sources={getBreedSources(b.slug, seo ?? undefined)} />
         </div>
       )}
-      <BreedProfile breed={b} />
+      <BreedProfile breed={b} titleAs={seo || detail ? 'h2' : 'h1'} />
       <div className="page" style={{ paddingTop: 0, paddingBottom: 60, maxWidth: 860 }}>
         {/* קישור לדף החוק: לגזעים שברשימה לתנאי ההחזקה, ולכל השאר לחובות הכלליות */}
         <section style={{ marginTop: 28, padding: '18px 22px', background: '#fdf6e9', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16 }}>
@@ -163,6 +164,6 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
           sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו ירוויח מזה. הקבוצה חדשה, וכל סיפור פותח בה שיחה."
         />
       </div>
-    </>
+    </main>
   )
 }

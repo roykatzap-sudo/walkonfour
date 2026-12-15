@@ -1,3 +1,4 @@
+import { Icon } from '@/components/shared/Icon'
 import type { Breed } from '@/lib/breeds'
 import { breedAlt, breedImg } from '@/lib/breeds'
 import { getBreedDetail } from '@/lib/breedDetails'
@@ -7,7 +8,7 @@ import { Reveal3D } from '@/components/fx/Reveal3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
-import { CostCalculator } from '@/components/tools/CostCalculator'
+import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 
 const ENERGY_LABEL: Record<number, string> = {
   1: 'רגוע מאוד',
@@ -30,7 +31,7 @@ function aggColor(level: number, n: number): string {
   if (n > level) return '#e5e2da'
   if (level <= 2) return '#c99a5b'
   if (level === 3) return '#cf8a3a'
-  return '#b4502e'
+  return '#a3472a'
 }
 
 /** טקסט "האם מתאים לי" שנגזר חכם מאנרגיה + גודל. */
@@ -67,12 +68,12 @@ function Chip({ children, dark = false }: { children: React.ReactNode; dark?: bo
   return <span className={dark ? 'chip3d-dark' : 'chip3d'}>{children}</span>
 }
 
-export function BreedProfile({ breed }: { breed: Breed }) {
+export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; titleAs?: 'h1' | 'h2' }) {
   const fit = fitText(breed)
   const detail = getBreedDetail(breed.slug)
 
   return (
-    <main className="page" style={{ paddingTop: 0 }}>
+    <div className="page" style={{ paddingTop: 0 }}>
       {/* סגנון משולב-רכיב: hero רספונסיבי שמתקפל לעמודה אחת במובייל */}
       <style
         dangerouslySetInnerHTML={{
@@ -213,9 +214,9 @@ export function BreedProfile({ breed }: { breed: Breed }) {
             <span className="section-tag" style={{ color: '#e8c887' }}>
               מדריך הגזע
             </span>
-            <h1 className="grad-text breed-hero-title">
+            <Title className="grad-text breed-hero-title">
               {breed.name}
-            </h1>
+            </Title>
             <div
               lang="en"
               style={{
@@ -243,17 +244,17 @@ export function BreedProfile({ breed }: { breed: Breed }) {
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
               <Chip dark>
-                <span aria-hidden>📏</span> {breed.size}
+                <Icon name="ruler" size={18} /> {breed.size}
               </Chip>
               <Chip dark>
-                <span aria-hidden>🎯</span> {breed.group}
+                <Icon name="compass" size={18} /> {breed.group}
               </Chip>
               <Chip dark>
-                <span aria-hidden>🕰️</span> {breed.lifespan} שנים
+                <Icon name="clock" size={18} /> {breed.lifespan} שנים
               </Chip>
               {breed.goodWithKids && (
                 <Chip dark>
-                  <span aria-hidden>👶</span> מתאים לילדים
+                  <Icon name="child" size={18} /> מתאים לילדים
                 </Chip>
               )}
             </div>
@@ -267,7 +268,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   color: '#e8c887',
                 }}
               >
-                <span aria-hidden>🇮🇱</span> מוצא: {breed.origin}
+                מוצא: {breed.origin}
               </div>
             )}
           </div>
@@ -288,10 +289,10 @@ export function BreedProfile({ breed }: { breed: Breed }) {
             }}
           >
             {[
-              { icon: '📏', label: 'גובה', value: `${detail.heightCm} ס"מ` },
-              { icon: '⚖️', label: 'משקל', value: `${detail.weightKg} ק"ג` },
-              { icon: '🕒', label: 'תוחלת חיים', value: `${breed.lifespan} שנים` },
-              { icon: '🏷️', label: 'קבוצת FCI', value: detail.fciGroup },
+              { icon: 'ruler' as const, label: 'גובה', value: `${detail.heightCm} ס"מ` },
+              { icon: 'scale' as const, label: 'משקל', value: `${detail.weightKg} ק"ג` },
+              { icon: 'clock' as const, label: 'תוחלת חיים', value: `${breed.lifespan} שנים` },
+              { icon: 'tag' as const, label: 'קבוצת FCI', value: detail.fciGroup },
             ].map((s) => (
               <div
                 key={s.label}
@@ -313,12 +314,12 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                     width: 52,
                     height: 52,
                     borderRadius: 16,
-                    fontSize: 26,
+                    color: '#8a5f2e',
                     background: 'rgba(201,154,91,.12)',
                     marginBottom: 4,
                   }}
                 >
-                  {s.icon}
+                  <Icon name={s.icon} size={28} />
                 </div>
                 <div className="muted" style={{ fontSize: 14, margin: '6px 0 4px' }}>{s.label}</div>
                 <div style={{ fontWeight: 800, fontSize: 17, color: '#241a12', lineHeight: 1.35 }}>{s.value}</div>
@@ -359,11 +360,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 56,
                   height: 56,
                   borderRadius: 18,
-                  fontSize: 30,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                ⚡
+                <Icon name="bolt" size={30} />
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>אנרגיה</h3>
               <div
@@ -371,11 +372,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 style={{ marginBottom: 14, fontSize: 15, display: 'flex', alignItems: 'baseline', gap: 8 }}
               >
                 <span>{ENERGY_LABEL[breed.energy]}</span>
-                <strong style={{ color: '#c99a5b', fontSize: 15 }}>{breed.energy}/5</strong>
+                <strong style={{ color: '#8a5f2e', fontSize: 15 }}>{breed.energy}/5</strong>
               </div>
               {/* .kv-reveal מדליק את המילוי; .kv-meter נותן לכל מקטע scaleX מדורג */}
               <div className="kv-reveal">
-                <div className="kv-meter" aria-label={`${breed.energy} מתוך 5`}>
+                <div className="kv-meter" role="img" aria-label={`${breed.energy} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span
                       key={n}
@@ -405,11 +406,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 56,
                   height: 56,
                   borderRadius: 18,
-                  fontSize: 30,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                🛡️
+                <Icon name="shield" size={30} />
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>נטייה לתוקפנות</h3>
               <div
@@ -417,12 +418,12 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 style={{ marginBottom: 14, fontSize: 15, display: 'flex', alignItems: 'baseline', gap: 8 }}
               >
                 <span>{AGGRESSION_LABEL[breed.aggression]}</span>
-                <strong style={{ color: aggColor(breed.aggression, breed.aggression), fontSize: 15 }}>
+                <strong style={{ color: '#6b4a22', fontSize: 15 }}>
                   {breed.aggression}/5
                 </strong>
               </div>
               <div className="kv-reveal">
-                <div className="kv-meter" aria-label={`${breed.aggression} מתוך 5`}>
+                <div className="kv-meter" role="img" aria-label={`${breed.aggression} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span
                       key={n}
@@ -449,15 +450,15 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 56,
                   height: 56,
                   borderRadius: 18,
-                  fontSize: 30,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                📏
+                <Icon name="ruler" size={30} />
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>גודל</h3>
               <div className="muted" style={{ marginBottom: 14, fontSize: 15 }}>מבנה הגוף</div>
-              <div style={{ fontSize: 28, fontWeight: 900, color: '#c99a5b', lineHeight: 1 }}>
+              <div style={{ fontSize: 28, fontWeight: 900, color: '#8a5f2e', lineHeight: 1 }}>
                 {breed.size}
               </div>
             </div>
@@ -475,11 +476,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 56,
                   height: 56,
                   borderRadius: 18,
-                  fontSize: 30,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                🐶
+                <Icon name="paw" size={30} />
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>אופי</h3>
               <div className="muted" style={{ marginBottom: 14, fontSize: 15 }}>תכונות בולטות</div>
@@ -505,15 +506,15 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 56,
                   height: 56,
                   borderRadius: 18,
-                  fontSize: 30,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                🎯
+                <Icon name="compass" size={30} />
               </div>
               <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>קבוצת ייעוד</h3>
               <div className="muted" style={{ marginBottom: 14, fontSize: 15 }}>למה הגזע נועד</div>
-              <div style={{ fontSize: 24, fontWeight: 900, color: '#c99a5b', lineHeight: 1.1 }}>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#8a5f2e', lineHeight: 1.1 }}>
                 {breed.group}
               </div>
             </div>
@@ -533,7 +534,7 @@ export function BreedProfile({ breed }: { breed: Breed }) {
             padding: '14px 18px',
           }}
         >
-          <strong style={{ color: '#b4502e' }}>חשוב להבין:</strong> מדד התוקפנות הוא הכללה
+          <strong style={{ color: '#a3472a' }}>חשוב להבין:</strong> מדד התוקפנות הוא הכללה
           על הגזע, לא נבואה על כלב מסוים. בפועל סוציאליזציה, אילוף, בריאות ובעיקר היחס שהכלב
           מקבל משפיעים הרבה יותר מהגנטיקה - וכל כלב, מכל גזע, יכול להיות עדין או תוקפני בהתאם
           לאיך שגידלו אותו. המדד נועד לעזור לבחור נכון ולהתכונן, לא לתייג.
@@ -562,17 +563,17 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 54,
                   height: 54,
                   borderRadius: 16,
-                  fontSize: 28,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                💡
+                <Icon name="bulb" size={28} />
               </div>
               <h3 style={{ fontWeight: 900, fontSize: 19, margin: '10px 0 14px' }}>כמה עובדות</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
                 {detail.quickFacts.map((f, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, color: '#3a3128' }}>
-                    <span aria-hidden style={{ color: '#c99a5b', fontWeight: 900 }}>•</span>
+                    <span aria-hidden style={{ color: '#8a5f2e', fontWeight: 900 }}>•</span>
                     <span>{f}</span>
                   </li>
                 ))}
@@ -590,17 +591,17 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 54,
                   height: 54,
                   borderRadius: 16,
-                  fontSize: 28,
+                  color: '#a3472a',
                   background: 'rgba(180,80,46,.1)',
                 }}
               >
-                🩺
+                <Icon name="health" size={28} />
               </div>
               <h3 style={{ fontWeight: 900, fontSize: 19, margin: '10px 0 14px' }}>בריאות - על מה לשים לב</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px', display: 'grid', gap: 10 }}>
                 {detail.health.map((h, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, color: '#3a3128' }}>
-                    <span aria-hidden style={{ color: '#b4502e', fontWeight: 900 }}>‹</span>
+                    <span aria-hidden style={{ color: '#a3472a', fontWeight: 900 }}>‹</span>
                     <span>{h}</span>
                   </li>
                 ))}
@@ -621,11 +622,11 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   width: 54,
                   height: 54,
                   borderRadius: 16,
-                  fontSize: 28,
+                  color: '#8a5f2e',
                   background: 'rgba(201,154,91,.12)',
                 }}
               >
-                🧴
+                <Icon name="brush" size={28} />
               </div>
               <h3 style={{ fontWeight: 900, fontSize: 19, margin: '10px 0 14px' }}>טיפוח</h3>
               <p style={{ fontSize: 15, lineHeight: 1.7, color: '#3a3128', margin: 0 }}>{detail.grooming}</p>
@@ -774,6 +775,6 @@ export function BreedProfile({ breed }: { breed: Breed }) {
           </div>
         </div>
       </Reveal3D>
-    </main>
+    </div>
   )
 }

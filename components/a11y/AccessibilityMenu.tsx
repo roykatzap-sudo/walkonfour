@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Icon, type IconName } from '@/components/shared/Icon'
+import { useDialogFocus } from './useDialogFocus'
 
 /**
  * AccessibilityMenu - תפריט נגישות (פינה שמאלית-תחתונה).
@@ -22,15 +24,15 @@ type Prefs = { textScale: number } & Record<ToggleKey, boolean>
 const STORAGE_KEY = 'kv-a11y'
 const MAX_SCALE = 4
 
-const TOGGLES: { key: ToggleKey; label: string; icon: string }[] = [
-  { key: 'spacing', label: 'ריווח טקסט מוגדל', icon: '↔️' },
-  { key: 'readableFont', label: 'גופן קריא', icon: '🔡' },
-  { key: 'highContrast', label: 'ניגודיות גבוהה', icon: '🌗' },
-  { key: 'grayscale', label: 'גווני אפור', icon: '⬜' },
-  { key: 'invert', label: 'ניגודיות הפוכה', icon: '🌑' },
-  { key: 'highlightLinks', label: 'הדגשת קישורים', icon: '🔗' },
-  { key: 'reduceMotion', label: 'הפחתת תנועה', icon: '🛑' },
-  { key: 'bigCursor', label: 'סמן עכבר גדול', icon: '🖱️' },
+const TOGGLES: { key: ToggleKey; label: string; icon: IconName }[] = [
+  { key: 'spacing', label: 'ריווח טקסט מוגדל', icon: 'spacing' },
+  { key: 'readableFont', label: 'גופן קריא', icon: 'letters' },
+  { key: 'highContrast', label: 'ניגודיות גבוהה', icon: 'contrast' },
+  { key: 'grayscale', label: 'גווני אפור', icon: 'drop' },
+  { key: 'invert', label: 'ניגודיות הפוכה', icon: 'moon' },
+  { key: 'highlightLinks', label: 'הדגשת קישורים', icon: 'link' },
+  { key: 'reduceMotion', label: 'הפחתת תנועה', icon: 'pause' },
+  { key: 'bigCursor', label: 'סמן עכבר גדול', icon: 'cursor' },
 ]
 
 const TOGGLE_CLASS: Record<ToggleKey, string> = {
@@ -71,6 +73,20 @@ function applyPrefs(prefs: Prefs) {
 
 export function AccessibilityMenu() {
   const [open, setOpen] = useState(false)
+  const [tucked, setTucked] = useState(false)
+
+  // בטלפון: בזמן קריאה למטה הכפתור נצמד לשפת המסך ונשארת ממנו לשונית. גלילה למעלה מחזירה אותו.
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 12) return
+      setTucked(y > last && y > 120)
+      last = y
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   const [prefs, setPrefs] = useState<Prefs>(DEFAULTS)
   const panelRef = useRef<HTMLDivElement | null>(null)
   const triggerRef = useRef<HTMLButtonElement | null>(null)
@@ -117,19 +133,12 @@ export function AccessibilityMenu() {
         setOpen(false)
       }
     }
-    function onKey(e: KeyboardEvent) {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        triggerRef.current?.focus()
-      }
-    }
     document.addEventListener('mousedown', onPointer)
-    document.addEventListener('keydown', onKey)
-    return () => {
-      document.removeEventListener('mousedown', onPointer)
-      document.removeEventListener('keydown', onKey)
-    }
+    return () => document.removeEventListener('mousedown', onPointer)
   }, [open])
+
+  // הפוקוס נכנס לחלונית, Escape סוגר ומחזיר לכפתור. החלונית לא חוסמת את העמוד, ולכן Tab יכול לצאת ממנה.
+  useDialogFocus(open, panelRef, () => setOpen(false), { trap: false })
 
   return (
     <div className="kv-a11y">
@@ -147,12 +156,12 @@ export function AccessibilityMenu() {
           {/* גודל טקסט - 4 רמות */}
           <div className="kv-a11y-sizerow">
             <span className="kv-a11y-size-label">
-              <span aria-hidden="true" className="kv-a11y-opt-ico">🔠</span> גודל טקסט
+              <Icon name="letters" size={20} /> גודל טקסט
             </span>
             <div className="kv-a11y-stepper">
-              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale - 1)} disabled={prefs.textScale === 0} aria-label="הקטנת טקסט">A−</button>
-              <span className="kv-a11y-level" aria-live="polite" aria-label={`רמה ${prefs.textScale} מתוך ${MAX_SCALE}`}>{prefs.textScale}/{MAX_SCALE}</span>
-              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale + 1)} disabled={prefs.textScale === MAX_SCALE} aria-label="הגדלת טקסט">A+</button>
+              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale - 1)} disabled={prefs.textScale === 0} aria-label="הקטנת טקסט">א−</button>
+              <span className="kv-a11y-level" role="status" aria-label={`רמה ${prefs.textScale} מתוך ${MAX_SCALE}`}>{prefs.textScale}/{MAX_SCALE}</span>
+              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale + 1)} disabled={prefs.textScale === MAX_SCALE} aria-label="הגדלת טקסט">א+</button>
             </div>
           </div>
 
@@ -167,7 +176,7 @@ export function AccessibilityMenu() {
                 onClick={() => toggle(o.key)}
               >
                 <span className="kv-a11y-opt-label">
-                  <span aria-hidden="true" className="kv-a11y-opt-ico">{o.icon}</span>
+                  <Icon name={o.icon} size={20} />
                   {o.label}
                 </span>
                 <span className="kv-a11y-state" aria-hidden="true">{prefs[o.key] ? 'פעיל' : 'כבוי'}</span>
@@ -182,7 +191,7 @@ export function AccessibilityMenu() {
       <button
         ref={triggerRef}
         type="button"
-        className="kv-a11y-trigger"
+        className={`kv-a11y-trigger${tucked && !open ? ' tucked' : ''}`}
         aria-label="הגדרות נגישות"
         aria-expanded={open}
         aria-haspopup="dialog"
@@ -202,16 +211,23 @@ export function AccessibilityMenu() {
           display: flex; align-items: center; justify-content: center; cursor: pointer;
           box-shadow: 0 8px 24px rgba(40, 28, 12, 0.3); transition: transform 0.18s ease, background 0.18s ease;
         }
-        .kv-a11y-trigger:hover { background: #c99a5b; }
-        .kv-a11y-trigger:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+        @media (hover: hover) { .kv-a11y-trigger:hover { background: #8a5f2e; } }
+        /* בטלפון: קטן יותר וצמוד לפינה, כדי לא לשבת על תשובות וכפתורים */
+        @media (max-width: 600px) {
+          .kv-a11y { bottom: calc(10px + env(safe-area-inset-bottom)); left: 8px; }
+          .kv-a11y-trigger { width: 46px; height: 46px; }
+          .kv-a11y-trigger.tucked:not(:focus-visible) { transform: translateX(-30px); }
+        }
+        @media (prefers-reduced-motion: reduce) { .kv-a11y-trigger { transition: none; } }
+        .kv-a11y-trigger:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .kv-a11y-panel {
           background: #fbf7ef; border: 1.5px solid #c99a5b; border-radius: 16px; padding: 14px;
-          width: 268px; max-height: min(calc(66vh / var(--kv-z, 1)), 560px); overflow-y: auto;
+          width: min(290px, calc(100vw - 16px)); max-height: min(calc(66vh / var(--kv-z, 1)), 560px); overflow-y: auto;
           box-shadow: 0 14px 40px rgba(40, 28, 12, 0.25); display: flex; flex-direction: column; gap: 8px;
         }
         .kv-a11y-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .kv-a11y-title { margin: 0; font-size: 15px; font-weight: 800; color: #241a12; }
-        .kv-a11y-reset { background: none; border: none; color: #8a5a2b; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; padding: 4px 6px; border-radius: 8px; }
+        .kv-a11y-reset { background: none; border: none; color: #8a5a2b; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; min-height: 44px; padding: 4px 8px; border-radius: 8px; }
         .kv-a11y-reset:hover { background: rgba(201, 154, 91, 0.14); }
 
         .kv-a11y-sizerow {
@@ -221,10 +237,10 @@ export function AccessibilityMenu() {
         .kv-a11y-size-label { display: inline-flex; align-items: center; gap: 9px; font-size: 14.5px; font-weight: 700; color: #241a12; }
         .kv-a11y-stepper { display: flex; align-items: center; gap: 6px; }
         .kv-a11y-step {
-          width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid #c99a5b; background: #fdf6e9;
+          width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid #94724a; background: #fdf6e9;
           color: #6b4d24; font-weight: 900; font-size: 14px; cursor: pointer; font-family: inherit;
         }
-        .kv-a11y-step:hover:not(:disabled) { background: #c99a5b; color: #fff; }
+        @media (hover: hover) { .kv-a11y-step:hover:not(:disabled) { background: #e8c887; } }
         .kv-a11y-step:disabled { opacity: 0.4; cursor: default; }
         .kv-a11y-level { min-width: 30px; text-align: center; font-weight: 800; font-size: 13.5px; color: #241a12; }
 
@@ -236,13 +252,13 @@ export function AccessibilityMenu() {
           transition: border-color 0.15s ease, background 0.15s ease;
         }
         .kv-a11y-opt:hover { border-color: #c99a5b; }
-        .kv-a11y-opt:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+        .kv-a11y-opt:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .kv-a11y-opt[aria-checked='true'] { border-color: #c99a5b; background: #f7eed9; }
         .kv-a11y-opt-label { display: inline-flex; align-items: center; gap: 9px; }
-        .kv-a11y-opt-ico { font-size: 16px; }
-        .kv-a11y-state { font-size: 12.5px; font-weight: 700; color: #8a6a3a; min-width: 34px; text-align: center; flex: none; }
+        .kv-a11y-opt-label :global(svg), .kv-a11y-size-label :global(svg) { color: #8a5f2e; }
+        .kv-a11y-state { font-size: 14px; font-weight: 700; color: #6b5432; min-width: 34px; text-align: center; flex: none; }
         .kv-a11y-opt[aria-checked='true'] .kv-a11y-state { color: #6b4d24; }
-        .kv-a11y-statement { display: block; text-align: center; font-size: 13px; font-weight: 800; color: #8a5a2b; text-decoration: none; padding: 8px; }
+        .kv-a11y-statement { display: block; text-align: center; font-size: 15px; font-weight: 800; color: #7a4d20; text-decoration: underline; padding: 11px 8px; }
         .kv-a11y-statement:hover { text-decoration: underline; }
 
         /* ════════ אפקטים גלובליים על <html> ════════ */

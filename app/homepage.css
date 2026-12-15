@@ -8,7 +8,7 @@
   --kv-card-bg: #fff;
   --kv-card-muted: var(--text-soft);   /* מאוחד ל-token הגלובלי - מונע הגדרה כפולה של גוון משני */
   --kv-pill-bg: #f6ecda;               /* רקע תגית סנד רך בטונים קרמיים */
-  --kv-pill-fg: #a97c46;               /* טקסט תגית - חום-לברדור, קונטרסט AA על הסנד */
+  --kv-pill-fg: #7f5626;               /* טקסט תגית - חום-לברדור, קונטרסט AA על הסנד */
   /* דו-שכבתי - תואם לסולם הצללים המשודרג ב-globals.css */
   --kv-card-shadow: 0 3px 8px rgba(42, 32, 24, 0.06), 0 14px 34px rgba(42, 32, 24, 0.1);
   --kv-card-shadow-lg: 0 4px 10px rgba(42, 32, 24, 0.06), 0 18px 40px rgba(42, 32, 24, 0.12);
@@ -49,7 +49,7 @@
 }
 /* פוקוס נראה לניווט מקלדת - נגישות */
 .kv-card-link:focus-visible {
-  outline: 3px solid var(--brand);
+  outline: 3px solid #5c3d17;
   outline-offset: 3px;
 }
 

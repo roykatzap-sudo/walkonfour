@@ -34,25 +34,25 @@
 /* ════════════════════════ 1. חשיפת גלילה חתומה ════════════════════════
    מונע ע"י data-attribute שה-hook (useSignatureMotion) מדליק כשהאלמנט
    נכנס לתצוגה. לא fade גנרי: עלייה עדינה + דעיכה + סקייל זעיר = כוונה.
-   ה-hook מוסיף data-kv-reveal="in". עד אז המצב ההתחלתי מוסתר.
+   התוכן גלוי כברירת מחדל: ה-hook מסמן "out" רק אלמנט שמתחת למסך, ו-"in" כשמגיעים אליו.
    שימוש:  <div className="kv-reveal">…</div>
            <div className="kv-reveal" data-kv-delay="2">…</div>   (מדורג) */
 @media (prefers-reduced-motion: no-preference) {
   .kv-reveal {
-    opacity: 0;
-    transform: translateY(34px) scale(.965);
     transition:
       opacity var(--kv-dur-3) var(--kv-ease-warm),
       transform var(--kv-dur-3) var(--kv-ease-spring);
-    will-change: transform, opacity;
   }
-  /* חשיפה חד-פעמית: אחרי שהאלמנט נחשף הוא לא מונפש שוב, אז משחררים את
-     ה-will-change כדי לא להשאיר עשרות שכבות מקומפזרות בזיכרון לנצח. */
-  .kv-reveal[data-kv-reveal="in"],
-  [data-kv-stagger][data-kv-reveal="in"] > .kv-reveal { will-change: auto; }
+  .kv-reveal[data-kv-reveal="out"],
+  [data-kv-stagger][data-kv-reveal="out"] > .kv-reveal {
+    opacity: 0;
+    transform: translateY(34px) scale(.965);
+  }
   /* וריאנטים כיווניים - נכונים ל-RTL דרך תכונות לוגיות של translate */
-  .kv-reveal.kv-reveal-start { transform: translateX(28px) scale(.99); }  /* נכנס מכיוון ההתחלה (ימין ב-RTL) */
-  .kv-reveal.kv-reveal-end   { transform: translateX(-28px) scale(.99); } /* נכנס מכיוון הסוף (שמאל ב-RTL) */
+  .kv-reveal.kv-reveal-start[data-kv-reveal="out"],
+  [data-kv-stagger][data-kv-reveal="out"] > .kv-reveal.kv-reveal-start { transform: translateX(28px) scale(.99); }  /* נכנס מימין */
+  .kv-reveal.kv-reveal-end[data-kv-reveal="out"],
+  [data-kv-stagger][data-kv-reveal="out"] > .kv-reveal.kv-reveal-end { transform: translateX(-28px) scale(.99); } /* נכנס משמאל */
 
   /* דירוג: data-kv-delay="1..6" נותן עיכוב מדורג עדין */
   .kv-reveal[data-kv-delay="1"] { transition-delay: .06s; }
@@ -61,13 +61,6 @@
   .kv-reveal[data-kv-delay="4"] { transition-delay: .24s; }
   .kv-reveal[data-kv-delay="5"] { transition-delay: .30s; }
   .kv-reveal[data-kv-delay="6"] { transition-delay: .36s; }
-
-  /* מצב חשוף (מודלק ע"י ה-hook) - עצמאי, וגם כילד של קונטיינר stagger שנחשף */
-  .kv-reveal[data-kv-reveal="in"],
-  [data-kv-stagger][data-kv-reveal="in"] > .kv-reveal {
-    opacity: 1;
-    transform: translateY(0) translateX(0) scale(1);
-  }
 
   /* דירוג-אוטומטי לילדים ישירים של קונטיינר (בלי לתייג כל ילד):
      data-kv-stagger על ההורה + .kv-reveal על הילדים. ה-hook מדליק את

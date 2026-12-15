@@ -16,7 +16,7 @@ import { buildMetadata } from '@/lib/seo'
 import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'
 import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
-import { CostCalculator } from '@/components/tools/CostCalculator'
+import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 
 /** טבלת המאכלים נטענת רק במדריך המזון, כדי לא להכביד על שאר המדריכים. */
@@ -56,7 +56,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
         {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
         <table className={table.compact ? 'guide-table guide-table-c' : 'guide-table'} role="table">
           <thead role="rowgroup">
-            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{keepRanges(h)}</th>)}</tr>
+            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{h ? keepRanges(h) : <span className="kv-sr-only">נושא</span>}</th>)}</tr>
           </thead>
           <tbody role="rowgroup">
             {table.rows.map((row, r) => (
@@ -170,7 +170,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
               transition: box-shadow var(--kv-dur-2,.34s) var(--kv-ease-warm,ease);
             }
             .guide-faq[open] { box-shadow: var(--hover-shadow-sm, 0 6px 20px rgba(42,32,24,.08)); }
-            .guide-faq:focus-within { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .guide-faq:focus-within { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .guide-faq summary { list-style: none; }
             .guide-faq summary::-webkit-details-marker { display: none; }
             .guide-table-wrap { overflow-x: auto; border: 1px solid rgba(201,154,91,.3); border-radius: 14px; background: #fff; }
@@ -205,7 +205,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          src={guideImg(guide.photo, 1400)}
+          src={guideImg(guide.photo, 1080)}
+          srcSet={[480, 780, 1080, 1400, 1900].map((w) => `${guideImg(guide.photo, w)} ${w}w`).join(', ')}
+          sizes="100vw"
           alt={guide.title}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
@@ -287,7 +289,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                   )}
                   <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
                     {guide.communityAsk}{' '}
-                    <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>
+                    <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
                   </span>
                 </GroupLink>
               )}

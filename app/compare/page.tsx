@@ -48,7 +48,7 @@ export default function CompareHubPage() {
               border-color: rgba(201,154,91,.45);
             }
             .cmp-hub-card:hover::before { transform: scaleY(1); }
-            .cmp-hub-card:focus-visible { outline: 3px solid rgba(201,154,91,.55); outline-offset: 3px; }
+            .cmp-hub-card:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
             .cmp-hub-arrow { transition: gap .2s ease; }
             .cmp-hub-card:hover .cmp-hub-arrow { gap: 10px; }
             @media (prefers-reduced-motion: reduce) {

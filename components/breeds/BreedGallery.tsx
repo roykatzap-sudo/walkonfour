@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { memo, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -108,13 +109,13 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
                 type="button"
                 onClick={() => setSize(s)}
                 aria-pressed={active}
-                aria-label={s === 'הכל' ? 'הצגת כל הגדלים' : `סינון לפי גודל ${s}`}
+                aria-label={`סינון לפי גודל: ${s}`}
                 className="chip3d"
                 style={{
                   cursor: 'pointer',
                   minHeight: 44,
-                  border: active ? '1px solid #c99a5b' : undefined,
-                  background: active ? '#c99a5b' : undefined,
+                  border: active ? '1px solid #8a5f2e' : undefined,
+                  background: active ? '#8a5f2e' : undefined,
                   color: active ? '#fff' : undefined,
                   transition: 'background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease',
                 }}
@@ -154,8 +155,8 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
                   style={{
                     cursor: 'pointer',
                     minHeight: 44,
-                    border: active ? '1px solid #c99a5b' : undefined,
-                    background: active ? '#c99a5b' : undefined,
+                    border: active ? '1px solid #8a5f2e' : undefined,
+                    background: active ? '#8a5f2e' : undefined,
                     color: active ? '#fff' : undefined,
                     transition: 'background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease',
                   }}
@@ -174,12 +175,12 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
             aria-pressed={kidsOnly}
             className="breed-toggle"
             style={{
-              border: kidsOnly ? '1px solid #c99a5b' : '1px solid rgba(201,154,91,.3)',
-              background: kidsOnly ? '#c99a5b' : '#fff',
+              border: kidsOnly ? '1px solid #8a5f2e' : '1px solid rgba(201,154,91,.3)',
+              background: kidsOnly ? '#8a5f2e' : '#fff',
               color: kidsOnly ? '#fff' : '#6a6155',
             }}
           >
-            <span aria-hidden>👶</span> מתאים לילדים
+            <Icon name="child" size={18} /> מתאים לילדים
           </button>
           <button
             type="button"
@@ -187,12 +188,12 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
             aria-pressed={apartmentOnly}
             className="breed-toggle"
             style={{
-              border: apartmentOnly ? '1px solid #c99a5b' : '1px solid rgba(201,154,91,.3)',
-              background: apartmentOnly ? '#c99a5b' : '#fff',
+              border: apartmentOnly ? '1px solid #8a5f2e' : '1px solid rgba(201,154,91,.3)',
+              background: apartmentOnly ? '#8a5f2e' : '#fff',
               color: apartmentOnly ? '#fff' : '#6a6155',
             }}
           >
-            <span aria-hidden>🏠</span> מתאים לדירה
+            <Icon name="home" size={18} /> מתאים לדירה
           </button>
         </div>
 
@@ -208,7 +209,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
               color: '#b4502e',
             }}
           >
-            נקה הכל ✕
+            ניקוי הסינון
           </button>
         )}
       </div>
@@ -231,7 +232,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
             margin: '0 auto',
           }}
         >
-          <div style={{ fontSize: 40 }} aria-hidden>🐾</div>
+          <div style={{ color: '#8a5f2e', display: 'grid', placeItems: 'center' }}><Icon name="search" size={40} /></div>
           <p style={{ fontSize: 17, fontWeight: 800, color: '#241a12', margin: '10px 0 6px' }}>
             לא מצאנו גזע שמתאים לסינון
           </p>
@@ -248,6 +249,8 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
           </button>
         </div>
       ) : (
+        <>
+        <h2 className="kv-sr-only">רשימת הגזעים</h2>
         <div
           style={{
             display: 'grid',
@@ -261,6 +264,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
             </Reveal3D>
           ))}
         </div>
+        </>
       )}
     </div>
   )
@@ -344,8 +348,8 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
               top: isCanaan ? 58 : 10,
               insetInlineEnd: 10,
               zIndex: 3,
-              width: 40,
-              height: 40,
+              width: 44,
+              height: 44,
               borderRadius: '50%',
               border: '1px solid rgba(255,255,255,.3)',
               background: 'rgba(42,32,24,.72)',
@@ -371,7 +375,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
                 top: 12,
                 insetInlineEnd: 12,
                 background: '#fff',
-                color: '#c99a5b',
+                color: '#7a5a2e',
                 border: '1px solid #e8c887',
                 fontWeight: 800,
                 zIndex: 2,
@@ -439,8 +443,8 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
               aria-label="חזרה לתמונה"
               title="חזרה"
               style={{
-                width: 36,
-                height: 36,
+                width: 44,
+                height: 44,
                 borderRadius: '50%',
                 border: '1px solid rgba(255,255,255,.25)',
                 background: 'rgba(255,255,255,.08)',

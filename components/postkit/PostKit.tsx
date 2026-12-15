@@ -10,7 +10,7 @@ const CSS = `
   .pk-tab { min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1.5px solid rgba(201,154,91,.55); background: #fff; color: #3d3226; font: inherit; font-weight: 800; font-size: 16.5px; cursor: pointer; transition: transform .16s cubic-bezier(0.23, 1, 0.32, 1), background-color .15s ease; }
   .pk-tab[aria-pressed="true"] { background: #2a2018; color: #fff; border-color: #2a2018; }
   .pk-tab:active, .pk-btn:active { transform: scale(.97); }
-  .pk-tab:focus-visible, .pk-btn:focus-visible, .pk-select:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+  .pk-tab:focus-visible, .pk-btn:focus-visible, .pk-select:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
   .pk-hint { font-size: 16.5px; line-height: 1.75; color: #4a3d2e; max-width: 760px; margin: 0 0 18px; }
   .pk-select-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 20px; }
   .pk-select-row label { font-weight: 800; font-size: 17px; }

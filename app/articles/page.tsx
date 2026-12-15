@@ -1,5 +1,6 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { breedArticles } from '@/lib/articles'
+import { breedFace, getBreed } from '@/lib/breeds'
 import { ArticleSearch } from '@/components/articles/ArticleSearch'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 
@@ -8,6 +9,19 @@ export const metadata = buildMetadata({
   description: 'מדריך מלא לכל גזע כלב - אופי, התאמה למשפחה, בריאות, טיפוח ואילוף. עברית, מקיף ומדויק.',
   path: '/articles',
   image: ogImageUrl({ title: 'מדריכי הגזעים', subtitle: 'אופי, בריאות, טיפוח והתאמה למשפחה', tag: 'גזעים' }),
+})
+
+const CARDS = breedArticles.map((a) => {
+  const breed = getBreed(a.slug)
+  return {
+    slug: a.slug,
+    title: a.title,
+    excerpt: a.excerpt,
+    readMinutes: a.readMinutes,
+    name: breed?.name ?? '',
+    en: breed?.en ?? '',
+    face: breed ? breedFace(breed.photo) : '',
+  }
 })
 
 export default function ArticlesPage() {
@@ -38,7 +52,7 @@ export default function ArticlesPage() {
         </div>
       </div>
 
-      <ArticleSearch />
+      <ArticleSearch articles={CARDS} />
     </main>
   )
 }

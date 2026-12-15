@@ -117,7 +117,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
           background: #241a12; color: #fff; box-shadow: 0 10px 26px rgba(36, 26, 18, 0.25);
         }
         .np-go[aria-busy='true'] { opacity: 0.7; cursor: default; }
-        .np-go:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+        .np-go:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .np-note { margin: 10px 0 0; font-size: 15px; color: #5b4d3c; line-height: 1.6; }
         .np-msg { margin: 14px 0 0; font-size: 16.5px; line-height: 1.7; color: #7a2e1e; font-weight: 700; }
         .np-ok { margin: 16px 0 0; font-size: 17px; font-weight: 800; color: var(--ink); }
@@ -132,9 +132,9 @@ export function NearestParks({ count = 6 }: { count?: number }) {
           border-radius: 12px; font-size: 15.5px; font-weight: 800; text-decoration: none;
           color: #7a5a2e; background: #fff; border: 1.5px solid rgba(201, 154, 91, 0.55);
         }
-        .np-btn:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+        .np-btn:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .np-card :global(.np-map) { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: 15.5px; font-weight: 700; color: #7a5a2e; text-underline-offset: 4px; }
-        .np-card :global(.np-map:focus-visible) { outline: 3px solid #c99a5b; outline-offset: 2px; border-radius: 10px; }
+        .np-card :global(.np-map:focus-visible) { outline: 3px solid #5c3d17; outline-offset: 2px; border-radius: 10px; }
         .np-waze { background: #241a12; color: #fff; border-color: #241a12; }
       `}</style>
     </div>

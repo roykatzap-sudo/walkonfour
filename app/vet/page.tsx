@@ -1,3 +1,4 @@
+import { Icon } from '@/components/shared/Icon'
 import Link from 'next/link'
 import { FaqAccordion, type FaqGroup } from '@/components/marketing/FaqAccordion'
 import { JsonLd, faqSchema, type FaqItem } from '@/components/seo/JsonLd'
@@ -23,7 +24,7 @@ const groups: FaqGroup[] = VET_GROUPS.map((g) => ({
         <p>{it.a}</p>
         {it.redFlag && (
           <div className="vet-redflag">
-            <span aria-hidden="true">🚨</span>
+            <Icon name="alert" size={22} />
             <span>
               <strong>דגל אדום: </strong>
               {it.redFlag}
@@ -76,7 +77,7 @@ export default function VetPage() {
 
       {/* באנר אזהרה - חינוכי, לא תחליף לבדיקה */}
       <div className="vet-disclaimer" role="note">
-        <span className="vet-disclaimer-ico" aria-hidden="true">⚕️</span>
+        <span className="vet-disclaimer-ico"><Icon name="alert" size={22} /></span>
         <p>
           המידע כאן חינוכי בלבד ואינו תחליף לבדיקה, אבחנה או טיפול וטרינרי. כל כלב שונה - בכל מצב חירום,
           החמרה או ספק, פנו לווטרינר שלכם או למרפאת חירום מיד.

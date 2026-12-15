@@ -197,9 +197,14 @@ export function nextPoll(slug: string): Poll {
   return polls[(i + 1) % polls.length]!
 }
 
+/** התאריך בישראל, כמו 2026-12-16. */
+export function israelDay(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(now)
+}
+
 /** השאלה של היום: מתחלפת בחצות לפי שעון ישראל, לפי הסדר ברשימה. */
 export function pollOfTheDay(now: Date = new Date()): Poll {
-  const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jerusalem' }).format(now)
+  const day = israelDay(now)
   const days = Math.round((Date.parse(day) - Date.parse('2026-12-15')) / 86_400_000)
   return polls[((days % polls.length) + polls.length) % polls.length]!
 }

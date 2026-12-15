@@ -273,7 +273,7 @@ export function LostDogPoster() {
           border: 1.5px solid rgba(90,77,60,.35); border-radius: 12px; background: #fff; color: #2a2018;
         }
         .ldp-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; }
-        .ldp-f input:focus-visible { outline: 3px solid rgba(201,154,91,.7); outline-offset: 2px; }
+        .ldp-f input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .ldp-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
         .ldp-b {
           min-height: 50px; padding: 0 20px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800;
@@ -281,7 +281,7 @@ export function LostDogPoster() {
         }
         .ldp-b1 { background: #17804a; color: #fff; border-color: transparent; }
         .ldp-b:disabled { opacity: .6; cursor: default; }
-        .ldp-b:focus-visible { outline: 3px solid rgba(201,154,91,.7); outline-offset: 3px; }
+        .ldp-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .ldp-msg { min-height: 22px; margin: 10px 0 0; font-size: 15px; font-weight: 700; color: #1b7a43; }
         .ldp-note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; color: #5f574c; }
 
