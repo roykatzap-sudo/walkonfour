@@ -74,7 +74,7 @@ button.pl-opt:active, .pl-opt.pl-sending { transform: translateY(3px); box-shado
 /* עמוד הבית: בלי תגובות, עמודה אחת */
 .pl-full { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 16px; background: #fffaf1; color: #5a3d1c; font-size: 17.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .pl-full:focus-visible { outline: 3px solid #f0bb4a; outline-offset: 3px; }
-@media (min-width: 900px) { .pl-below.pl-compact { grid-template-columns: 1fr; grid-template-rows: none; } .pl-below.pl-compact .pl-col { grid-column: auto; grid-row: auto; } }
+@media (min-width: 900px) { .pl-below.pl-compact { grid-template-columns: 1fr; } }
 /* לוח הערים: כמה הצביעו מכל עיר */
 .pl-board:not(:empty) { margin-top: 20px; }
 .cb { padding: 22px 18px 16px; border-radius: 26px; background: #fffaf1; border: 1.5px solid rgba(201, 154, 91, .35); }
@@ -100,9 +100,9 @@ button.pl-opt:active, .pl-opt.pl-sending { transform: translateY(3px); box-shado
 .pd-sel { width: 100%; min-height: 58px; margin: 14px 0 10px; padding: 10px 14px; border-radius: 15px; border: 2px solid #e8b84d; background: #fffaf1; color: #2a1d13; font: inherit; font-size: 18px; font-weight: 700; }
 .pd-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: #e9cfa5; font: inherit; font-size: 15.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out); }
 .pd-link:active { transform: scale(.97); }
-.pd-slots { display: flex; gap: 10px; margin: 14px 0 12px; }
-.pd-slots span { flex: 1; max-width: 62px; aspect-ratio: 1; display: grid; place-items: center; border-radius: 18px; border: 2px dashed rgba(255, 243, 223, .36); color: rgba(255, 243, 223, .5); }
-.pd-slots .pd-on { border: 2px solid #e8b84d; background: #e8b84d; color: #2a1d13; }
+.pd-prog { height: 8px; margin: 10px 0 0; border-radius: 8px; background: rgba(255, 243, 223, .18); overflow: hidden; }
+.pd-prog i { display: block; height: 100%; border-radius: 8px; background: #e8b84d; transform-origin: right center; transition: transform 560ms var(--ease-out); }
+.pd .pl-err { margin: 0 0 8px !important; }
 .pd-sides { display: flex; justify-content: space-between; margin: 16px 0 10px; font-size: 16px; font-weight: 800; }
 .pd-sides span { display: inline-flex; align-items: center; gap: 8px; }
 .pd-sides i { width: 14px; height: 14px; border-radius: 4px; }
@@ -162,7 +162,6 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
 
 /* ── קבוצה, רקע, שאלה נוספת ── */
 .pl-group { padding: 22px 18px 18px; border-radius: 26px; background: #f5e6c9; }
-.pl-group p { font-size: 17px; line-height: 1.6; color: #43331f; }
 .pl-ctx { margin: 30px 4px 0; max-width: 640px; }
 .pl-ctx p { font-size: 17.5px; line-height: 1.7; margin: 0 0 4px; color: #2a1d13; }
 .pl-ctx a { display: inline-flex; align-items: center; min-height: 48px; font-size: 17px; font-weight: 700; color: #6b4a1e; text-decoration: underline; text-underline-offset: 4px; }
@@ -206,6 +205,27 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
   .pl-go:hover, .pl-fb:hover { filter: brightness(1.1); }
 }
 
+/* ── טלפון, אחרי ההצבעה: התוצאה, העיר וכפתור הקבוצה נכנסים למסך אחד ── */
+@media (max-width: 899px) {
+  .pl-done .pl-scene { height: 112px; }
+  .pl-done .pl-card { padding: 24px 14px 4px; }
+  .pl-done .pl-q { font-size: clamp(22px, 6vw, 28px); margin: 2px 0 10px !important; }
+  .pl-done .pl-opts { gap: 7px; }
+  .pl-done .pl-opt { min-height: 50px; padding: 6px 12px; border-radius: 14px; }
+  .pl-done .pl-ot { font-size: 17px; line-height: 1.28; }
+  .pl-done .pl-num b { font-size: 21px; }
+  .pl-done .pl-foot { min-height: 46px; margin-top: 2px; font-size: 15px; }
+  .pl-below { margin-top: 10px; gap: 12px; }
+  .pl-col { gap: 10px; }
+  .pd { padding: 13px 16px 4px; border-radius: 22px; }
+  .pd h2 { font-size: 20px; margin-bottom: 2px; }
+  .pd-p { font-size: 16px; line-height: 1.45; }
+  .pd-sel { min-height: 50px; margin: 8px 0 8px; }
+  .pl-group { padding: 13px 16px 14px; border-radius: 22px; }
+  .pl-group h2 { font-size: 19px; margin-bottom: 0; }
+  .pl-group .pl-fb { min-height: 52px; margin-top: 9px; font-size: 18px; }
+}
+
 /* ── מסך רחב: הכרזה והשאלה זה ליד זה ── */
 @media (min-width: 900px) {
   .pl-hero { display: grid; grid-template-columns: 5fr 7fr; padding: 16px; border-radius: 34px; }
@@ -214,11 +234,7 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
   .page.pl-page { padding-top: 96px; }
   .pl-q { font-size: 38px; }
   .pl-opt { min-height: 70px; padding-inline: 18px; }
-  .pl-below { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; gap: 20px; margin-top: 20px; }
-  .pl-below .pl-col { grid-column: 1; grid-row: 1; }
-  .pl-below .pl-group { grid-column: 1; grid-row: 2; align-self: start; }
-  .pl-below .pl-talk { grid-column: 2; grid-row: 1 / span 2; }
-  .pl-below .pl-col:empty { display: none; }
+  .pl-below { grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
   .plh { display: grid; grid-template-columns: 5fr 7fr; padding: 16px; border-radius: 34px; }
   .plh .pl-scene { min-height: 300px; }
   .plh .pl-card { padding: 34px 32px 28px; }
