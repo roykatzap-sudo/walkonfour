@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useState } from 'react'
 import type { DogPark } from '@/types'
 import { ParkInvite } from '@/components/parks/ParkInvite'
@@ -37,6 +38,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
   const [found, setFound] = useState<Found[]>([])
 
   function locate() {
+    if (state === 'locating') return
     if (!('geolocation' in navigator)) {
       setState('unavailable')
       return
@@ -65,14 +67,14 @@ export function NearestParks({ count = 6 }: { count?: number }) {
 
   return (
     <div className="np">
-      <button type="button" className="np-go" onClick={locate} disabled={state === 'locating'}>
+      <button type="button" className="np-go" onClick={locate} aria-busy={state === 'locating'}>
         {state === 'locating' ? 'מאתר את המיקום...' : state === 'done' ? 'חיפוש מחדש' : 'מצאו את הגינה הקרובה אליי'}
       </button>
       <p className="np-note">המיקום נשאר במכשיר שלכם. הוא משמש רק לחישוב המרחק, ולא נשלח לאתר.</p>
 
       <div role="status" aria-live="polite">
         {state === 'denied' && (
-          <p className="np-msg">לא קיבלנו רשות למיקום. אפשר לאשר בהגדרות הדפדפן ולנסות שוב, או לבחור עיר ברשימה שלמטה.</p>
+          <p className="np-msg">לא קיבלנו רשות למיקום. אפשר לאשר בהגדרות הדפדפן ולנסות שוב, או לבחור עיר ברשימה שלמטה. אפשר גם <Link href="/map" className="link">לחפש רחוב במפה</Link>.</p>
         )}
         {state === 'unavailable' && <p className="np-msg">לא הצלחנו לקבל את המיקום. נסו שוב, או בחרו עיר ברשימה שלמטה.</p>}
         {state === 'far' && <p className="np-msg">לא מצאנו גינה ממופה ברדיוס של 60 ק&quot;מ. אם אתם מכירים גינה באזור, ספרו לנו ונוסיף.</p>}
@@ -94,6 +96,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
                   Google Maps
                 </a>
               </div>
+              <Link href={`/map?park=${p.id}`} className="np-map" aria-label={`${title(p)} במפה`}>הצגה במפה</Link>
             </li>
           ))}
         </ol>
@@ -113,7 +116,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
           border-radius: 999px; border: none; cursor: pointer; font: inherit; font-size: 18.5px; font-weight: 900;
           background: #241a12; color: #fff; box-shadow: 0 10px 26px rgba(36, 26, 18, 0.25);
         }
-        .np-go:disabled { opacity: 0.7; cursor: default; }
+        .np-go[aria-busy='true'] { opacity: 0.7; cursor: default; }
         .np-go:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
         .np-note { margin: 10px 0 0; font-size: 15px; color: #5b4d3c; line-height: 1.6; }
         .np-msg { margin: 14px 0 0; font-size: 16.5px; line-height: 1.7; color: #7a2e1e; font-weight: 700; }
@@ -130,6 +133,8 @@ export function NearestParks({ count = 6 }: { count?: number }) {
           color: #7a5a2e; background: #fff; border: 1.5px solid rgba(201, 154, 91, 0.55);
         }
         .np-btn:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+        .np-card :global(.np-map) { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 6px; font-size: 15.5px; font-weight: 700; color: #7a5a2e; text-underline-offset: 4px; }
+        .np-card :global(.np-map:focus-visible) { outline: 3px solid #c99a5b; outline-offset: 2px; border-radius: 10px; }
         .np-waze { background: #241a12; color: #fff; border-color: #241a12; }
       `}</style>
     </div>

@@ -290,7 +290,7 @@ export default function DogFriendlyPage() {
       <section style={{ marginTop: 22 }} aria-label="מבט מהיר לפי סוג מקום">
         <div className="df-glance" data-kv-stagger>
           {[...c.sections.map((s) => ({ id: s.id, icon: s.icon, label: GLANCE[s.id] ?? s.heading, tone: s.verdict?.tone ?? 'depends' })),
-            { id: 'hotels', icon: '🏨', label: 'מלונות', tone: 'yes' as const },
+            { id: 'hotels', icon: '🏨', label: 'מלונות', tone: 'depends' as const },
             { id: 'eateries', icon: '☕', label: 'בתי קפה', tone: 'depends' as const },
           ].map((g) => {
             const v = VERDICT[g.tone as 'yes' | 'depends' | 'no']
@@ -330,7 +330,7 @@ export default function DogFriendlyPage() {
           {c.sections.map((s) => (
             <li key={s.id}><a href={`#${s.id}`}>{s.heading}</a></li>
           ))}
-          <li><a href="#hotels">מלונות שמקבלים כלבים</a></li>
+          <li><a href="#hotels">מלונות עם כלב</a></li>
           <li><a href="#eateries">בתי קפה ומסעדות</a></li>
         </ol>
       </nav>
@@ -364,15 +364,15 @@ export default function DogFriendlyPage() {
           <div className="df-head">
             <h2 className="df-title">
               <span className="df-ico" aria-hidden="true">🏨</span>
-              מלונות שמקבלים כלבים
+              מלונות עם כלב
             </h2>
-            <span className="df-chip" style={{ background: VERDICT.yes.bg, borderColor: VERDICT.yes.border, color: VERDICT.yes.color }}>
-              <span className="df-dot" style={{ background: VERDICT.yes.dot }} aria-hidden="true" />
-              מדיניות מפורסמת
+            <span className="df-chip" style={{ background: VERDICT.depends.bg, borderColor: VERDICT.depends.border, color: VERDICT.depends.color }}>
+              <span className="df-dot" style={{ background: VERDICT.depends.dot }} aria-hidden="true" />
+              מאשרים מול המלון
             </span>
           </div>
           <p className="df-p">
-            רשתות מלונות מפרסמות מדיניות חיות מחמד רשמית, ולכן הן הימור בטוח בהרבה מבית עסק בודד. עדיין: אשרו בהזמנה עצמה, כי המדיניות משתנה בין סניפים ולעיתים כרוכה בתוספת תשלום או בהגבלת משקל.
+            אלה קישורים לאתרי הרשתות. לא הצלחנו לאמת את התנאים של כל מלון, ולכן אשרו אותם לפני ההזמנה. המדיניות משתנה בין מלונות, ולעיתים יש תוספת תשלום או הגבלת משקל.
           </p>
           <div style={{ display: 'grid', gap: 12, marginTop: 16 }} data-kv-stagger>
             {c.hotels.map((h) => (
@@ -404,22 +404,10 @@ export default function DogFriendlyPage() {
             </h2>
             <span className="df-chip" style={{ background: VERDICT.depends.bg, borderColor: VERDICT.depends.border, color: VERDICT.depends.color }}>
               <span className="df-dot" style={{ background: VERDICT.depends.dot }} aria-hidden="true" />
-              תלוי בעסק
+              בפנים אסור, בחוץ שואלים
             </span>
           </div>
           <p className="df-p">{c.eateries.rule}</p>
-          <div style={{ fontWeight: 900, fontSize: 15.5, color: 'var(--ink)', margin: '18px 0 10px' }}>
-            מקומות שמדווחים כידידותיים לכלבים
-          </div>
-          <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))' }} data-kv-stagger>
-            {c.eateries.reported.map((e) => (
-              <div key={e.name} className="df-spot kv-reveal">
-                <div className="df-spot-n">{e.name}</div>
-                <div className="df-spot-c">📍 {e.city}</div>
-                <div className="df-spot-x">{e.note}</div>
-              </div>
-            ))}
-          </div>
           <div role="note" style={{ marginTop: 16, padding: '14px 17px', background: '#fdf6f0', border: '1.5px solid #e8c49a', borderRadius: 13, display: 'flex', gap: 10, alignItems: 'flex-start' }}>
             <span aria-hidden="true" style={{ fontSize: 17, flexShrink: 0 }}>⚠️</span>
             <p style={{ margin: 0, fontSize: 14.2, color: '#6b4c2a', lineHeight: 1.68 }}>{c.eateries.warning}</p>
