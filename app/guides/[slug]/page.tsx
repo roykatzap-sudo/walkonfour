@@ -56,7 +56,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
         {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
         <table className={table.compact ? 'guide-table guide-table-c' : 'guide-table'} role="table">
           <thead role="rowgroup">
-            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{keepRanges(h)}</th>)}</tr>
+            <tr role="row">{table.head.map((h) => <th key={h} scope="col" role="columnheader">{h ? keepRanges(h) : <span className="kv-sr-only">נושא</span>}</th>)}</tr>
           </thead>
           <tbody role="rowgroup">
             {table.rows.map((row, r) => (
@@ -289,7 +289,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                   )}
                   <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
                     {guide.communityAsk}{' '}
-                    <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>
+                    <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
                   </span>
                 </GroupLink>
               )}

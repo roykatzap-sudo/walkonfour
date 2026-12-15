@@ -164,7 +164,7 @@ export function LawCommunityAsk({ text }: { text: string }) {
       </span>
       <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
         {text}{' '}
-        <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>
+        <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
       </span>
     </GroupLink>
   )

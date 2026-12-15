@@ -109,7 +109,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
                 type="button"
                 onClick={() => setSize(s)}
                 aria-pressed={active}
-                aria-label={s === 'הכל' ? 'הצגת כל הגדלים' : `סינון לפי גודל ${s}`}
+                aria-label={`סינון לפי גודל: ${s}`}
                 className="chip3d"
                 style={{
                   cursor: 'pointer',

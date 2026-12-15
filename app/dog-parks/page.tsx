@@ -182,7 +182,7 @@ export default function DogParksPage() {
         </span>
         <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
           איזו גינה חסרה לנו, ואיזו הכי שווה אצלכם בעיר? ספרו בקבוצה ונוסיף לרשימה.{' '}
-          <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>
+          <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
         </span>
       </GroupLink>
 

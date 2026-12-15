@@ -246,7 +246,7 @@ export default async function RabiesMapPage() {
         </span>
         <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
           הרשות שלכם פרסמה הודעה על כלבת? שתפו אותה בקבוצה עם קישור, כדי שבעלי כלבים מהאזור יידעו.{' '}
-          <span style={{ color: '#0f5fcc', fontWeight: 800, whiteSpace: 'nowrap' }}>לקבוצת הפייסבוק ←</span>
+          <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
         </span>
       </GroupLink>
 

@@ -418,7 +418,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
                 style={{ marginBottom: 14, fontSize: 15, display: 'flex', alignItems: 'baseline', gap: 8 }}
               >
                 <span>{AGGRESSION_LABEL[breed.aggression]}</span>
-                <strong style={{ color: aggColor(breed.aggression, breed.aggression), fontSize: 15 }}>
+                <strong style={{ color: '#6b4a22', fontSize: 15 }}>
                   {breed.aggression}/5
                 </strong>
               </div>

@@ -407,7 +407,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
             <div className="cc-save">
               <div className="cc-save-text">
                 <span className="cc-save-tag">טיפ לחיסכון</span>
-                <h3 className="cc-save-title">המזון הוא רוב ההוצאה</h3>
+                <p className="cc-save-title">המזון הוא רוב ההוצאה</p>
                 <p className="cc-save-body">
                   המזון והאבזור הם רוב ההוצאה החודשית. השוו מחירי מזון בין החנויות וראו איפה זול
                   יותר - זה החיסכון הכי קל, ובדיוק על מה שאתם קונים ממילא.
@@ -528,6 +528,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-big {
           display: flex;
+          flex-wrap: wrap;
           align-items: baseline;
           gap: 10px;
           margin-top: 6px;
@@ -584,7 +585,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-row-share {
           font-weight: 600;
-          color: #8a7c66;
+          color: #6b5d4c;
         }
         .cc-bar {
           height: 10px;
@@ -676,7 +677,6 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           background: #fdf6e9;
           border-radius: 100px;
           padding: 8px 14px;
-          white-space: nowrap;
         }
 
         /* ---- בקרת שנים ---- */

@@ -22,7 +22,7 @@ export function ParkInvite({ title, question, src }: { title: string; question: 
   }
 
   return (
-    <aside className="park-invite" aria-label="הזמנה לקבוצת הפייסבוק">
+    <aside className="park-invite" aria-label="הזמנה לקבוצה, לפי הגינה">
       <div className="park-invite-row">
         <div>
           <p className="park-invite-t">{title}</p>
