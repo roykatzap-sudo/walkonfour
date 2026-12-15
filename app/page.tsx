@@ -15,7 +15,7 @@ import { HomeParkSearch } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
-import { breeds, getBreed, breedImg } from '@/lib/breeds'
+import { breeds, getBreed, breedAlt, breedImg } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'
@@ -31,14 +31,14 @@ const MARQUEE = [
 // תמונות אילוסטרציה (Unsplash), לא כלבים של חברי הקהילה. לכן בלי שמות, רק הגזע שרואים בתמונה.
 const PHOTOS = [
   { name: 'ביגל', img: 'photo-1543466835-00a7907e9de1', cls: 'tall', d: 1 as const },
-  { name: 'רועה אוסטרלי', img: 'photo-1587300003388-59208cc962cb', cls: '', d: 2 as const },
+  { name: 'חום לבן', img: 'photo-1587300003388-59208cc962cb', cls: '', d: 2 as const },
   { name: 'קורגי וחבר', img: 'photo-1548199973-03cce0bbc87b', cls: '', d: 3 as const },
   { name: 'בורדר קולי', img: 'photo-1503256207526-0d5d80fa2f47', cls: 'wide', d: 2 as const },
   { name: 'פאג', img: 'photo-1518020382113-a7e8fc38eac9', cls: '', d: 4 as const },
 ]
 
-const REEL = ['photo-1552053831-71594a27632d', 'photo-1587300003388-59208cc962cb', 'photo-1548199973-03cce0bbc87b', 'photo-1518020382113-a7e8fc38eac9', 'photo-1503256207526-0d5d80fa2f47', 'photo-1543466835-00a7907e9de1']
-const REEL_LABELS = ['רטריבר', 'רועה אוסטרלי', 'קורגי', 'פאג', 'בורדר קולי', 'ביגל']
+const REEL = ['photo-1552053831-71594a27632d', 'photo-1548199973-03cce0bbc87b', 'photo-1518020382113-a7e8fc38eac9', 'photo-1503256207526-0d5d80fa2f47', 'photo-1543466835-00a7907e9de1']
+const REEL_LABELS = ['גולדן רטריבר', 'קורגי וחבר', 'פאג', 'בורדר קולי', 'ביגל']
 
 // רק מה שאפשר לעשות היום. פורום, אירועים וקבוצות רכישה עוד לא קיימים, ולכן לא כאן.
 const FEATURES = [
@@ -138,7 +138,7 @@ export default function Home() {
             לכלב שלך<em>מגיעה קהילה</em>
           </h1>
           <p className="hero-sub hero-sub-s">
-            גינות כלבים, מדריכים וכלים, ושאלה אחת ביום שכולם מתווכחים עליה.
+            גינות, מדריכים, ושאלה אחת ביום.
           </p>
           <HomeParkSearch />
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
@@ -171,7 +171,7 @@ export default function Home() {
               width={1122}
               height={1402}
               sizes="(max-width: 700px) 92vw, 1122px"
-              alt="בעל כלב וכלבו בפארק עירוני - קהילה על ארבע"
+              alt="איור להמחשה: אנשים וכלבים בפארק עירוני"
             />
           </div>
         </div>
@@ -310,7 +310,7 @@ export default function Home() {
           {PHOTOS.map((p) => (
             <Reveal3D as="div" delay={p.d} key={p.name} className={`pg-item ${p.cls}`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" className="pg-img" src={u(p.img, p.cls === 'wide' ? 900 : 600)} srcSet={srcSetFor(p.img, p.cls === 'wide' ? [480, 720, 900] : [320, 480, 600])} sizes={p.cls === 'wide' ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} alt={p.name} />
+              <img loading="lazy" decoding="async" className="pg-img" src={u(p.img, p.cls === 'wide' ? 900 : 600)} srcSet={srcSetFor(p.img, p.cls === 'wide' ? [480, 720, 900] : [320, 480, 600])} sizes={p.cls === 'wide' ? '(max-width: 760px) 100vw, 66vw' : '(max-width: 760px) 100vw, 33vw'} alt={`${p.name}, תמונת המחשה`} />
               <div className="pg-info">
                 <div className="pg-name">{p.name}</div>
               </div>
@@ -321,12 +321,12 @@ export default function Home() {
 
       {/* REEL */}
       <div className="reel-section">
-        <div className="reel-lbl">גזעים מהמדריך</div>
+        <div className="reel-lbl">גזעים להכיר</div>
         <div className="reel-track">
           {[...REEL, ...REEL].map((id, i) => (
             <div className="rc" key={i}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img loading="lazy" decoding="async" src={u(id, 400)} srcSet={srcSetFor(id, [240, 320, 400])} sizes="210px" alt={`כלב מגזע ${REEL_LABELS[i % REEL_LABELS.length]}`} />
+              <img loading="lazy" decoding="async" src={u(id, 400)} srcSet={srcSetFor(id, [240, 320, 400])} sizes="210px" alt={`${REEL_LABELS[i % REEL_LABELS.length]}, תמונת המחשה`} />
               <div className="rc-lbl">{REEL_LABELS[i % REEL_LABELS.length]}</div>
             </div>
           ))}
@@ -337,7 +337,7 @@ export default function Home() {
       <section className="split" aria-labelledby="split-heading">
         <div className="split-img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" src={u('photo-1587300003388-59208cc962cb', 900)} srcSet={srcSetFor('photo-1587300003388-59208cc962cb', [480, 720, 900])} sizes="(max-width: 900px) 100vw, 50vw" alt="רועה אוסטרלי בחוץ" />
+          <img loading="lazy" decoding="async" src={u('photo-1587300003388-59208cc962cb', 900)} srcSet={srcSetFor('photo-1587300003388-59208cc962cb', [480, 720, 900])} sizes="(max-width: 900px) 100vw, 50vw" alt="כלב חום לבן בחוץ, תמונת המחשה" />
         </div>
         <div className="split-content">
           <Reveal3D as="span" className="section-tag">בקבוצת הפייסבוק</Reveal3D>
@@ -387,7 +387,7 @@ export default function Home() {
                         loading="lazy"
                         decoding="async"
                         src={breedImg(b.photo, 500)}
-                        alt={`כלב מגזע ${b.name}`}
+                        alt={breedAlt(b)}
                       />
                       <span className="kv-card-size">{b.size}</span>
                     </div>

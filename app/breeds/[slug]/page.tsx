@@ -158,6 +158,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
         <JoinCommunityCard
           tone="guides"
           src="breed-end"
+          cta="לספר בקבוצת הפייסבוק"
           title={b.slug === 'mixed' ? 'יש לכם כלב מעורב? ספרו עליו' : `יש לכם ${b.name}? ספרו איך זה באמת`}
           sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו ירוויח מזה. הקבוצה חדשה, וכל סיפור פותח בה שיחה."
         />

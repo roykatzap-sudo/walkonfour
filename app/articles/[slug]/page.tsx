@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { breedArticles, getArticle, hasArticle } from '@/lib/articles'
-import { getBreed, breedImg, breedFace, breeds, type Breed } from '@/lib/breeds'
+import { getBreed, breedAlt, breedImg, breedFace, breeds, type Breed } from '@/lib/breeds'
 import { getRelatedBreeds } from '@/lib/relatedBreeds'
 import { getGuidesForBreed } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
@@ -221,7 +221,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           fetchPriority="high"
           decoding="async"
           src={breed ? breedImg(breed.photo, 1400) : ''}
-          alt={breed ? `כלב מגזע ${breed.name}` : article.title}
+          alt={breed ? breedAlt(breed) : article.title}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
         />
         <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(42,32,24,.94), rgba(42,32,24,.45) 55%, rgba(42,32,24,.25))' }} />
@@ -334,7 +334,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
                 {showBand && breed && (
                   <figure className="article-photoband">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img loading="lazy" decoding="async" src={breedImg(breed.photo, 1000)} alt={`${breed.name} - תמונת המחשה`} />
+                    <img loading="lazy" decoding="async" src={breedImg(breed.photo, 1000)} alt={breedAlt(breed)} />
                     <figcaption>{breed.name} · {breed.en ?? ''}</figcaption>
                   </figure>
                 )}

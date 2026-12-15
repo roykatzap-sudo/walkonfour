@@ -33,7 +33,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   const [fresh, setFresh] = useState(false)
   const [said, setSaid] = useState('')
   const headRef = useRef<HTMLParagraphElement>(null)
-  const cardRef = useRef<HTMLDivElement>(null)
+  const resRef = useRef<HTMLUListElement>(null)
   const groupRef = useRef<HTMLElement>(null)
 
   // תשובה שנקראה לפני מה שכבר מוצג (עותק שמור בדרך) לא דורסת אותו.
@@ -112,13 +112,13 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
     window.setTimeout(() => { headRef.current?.focus({ preventScroll: true }); showNext() }, 0)
   }
 
-  /** אחרי ההצבעה, בטלפון: גוללים רק כמה שחסר כדי שכפתור הקבוצה ייכנס למסך, ולא יותר
-      מהנקודה שבה השאלה והתוצאות נשארות גלויות מתחת לתפריט. */
+  /** אחרי ההצבעה גוללים רק כמה שחסר כדי שכפתור הקבוצה ייכנס למסך, ולא יותר
+      מהנקודה שבה כל התוצאות עדיין גלויות מתחת לתפריט. */
   function showNext() {
-    const card = cardRef.current?.getBoundingClientRect()
+    const res = resRef.current?.getBoundingClientRect()
     const group = groupRef.current?.getBoundingClientRect()
-    if (!card || !group || window.innerWidth >= 900) return
-    const by = Math.min(group.bottom + 10 - window.innerHeight, card.top - 74)
+    if (!res || !group) return
+    const by = Math.min(group.bottom + 10 - window.innerHeight, res.top - 78)
     if (by < 8) return
     const root = document.documentElement
     const still = root.dataset.reduceMotion === '1' || root.classList.contains('kv-a11y-reduce-motion') || window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -151,7 +151,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
 
       <section className={`pl-hero${phase === 'results' ? ' pl-done' : ''}`}>
         <PollScene slug={poll.slug} happy={fresh && phase === 'results'} />
-        <div className="pl-card" ref={cardRef}>
+        <div className="pl-card">
           <p className="pl-live" ref={headRef} tabIndex={-1}>
             {total > 0 && !offline && <span className="pl-lw"><span className="pl-dot" aria-hidden="true" />חי</span>}
             <span className="pl-count" key={total}>
@@ -179,17 +179,15 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
             </>
           ) : (
             <>
-              <ul className={`pl-opts pl-res${fresh ? ' pl-grow' : ''}`}>
+              <ul className={`pl-opts pl-res${fresh ? ' pl-grow' : ''}`} ref={resRef}>
                 {poll.options.map((o, i) => {
                   const n = results?.counts[i] ?? 0
                   return (
                     <li key={o} className={`pl-opt pl-row${voted === i ? ' pl-mine' : ''}`}>
                       <span className={`pl-bar${n && n === top ? ' pl-top' : ''}`} style={{ transform: `scaleX(${total ? n / Math.max(total, PCT_MIN_VOTES) : 0})` }} aria-hidden="true" />
-                      <span className="pl-ot">
-                        {o}
-                        {voted === i && <span className="pl-tag">הבחירה שלכם</span>}
-                      </span>
+                      <span className="pl-ot">{o}</span>
                       <span className="pl-num">
+                        {voted === i && <span className="pl-tag">הבחירה שלכם</span>}
                         {results && !few && <b>{pct(n, total)}%</b>}
                         {results && (n > 0 || few) && <span>{n > 0 ? votesLabel(n) : 'אין עדיין'}</span>}
                       </span>
@@ -198,7 +196,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
                 })}
               </ul>
               <div className="pl-foot">
-                <span>{results && few ? `מעט הצבעות עד עכשיו. אחוזים נציג מ-${PCT_MIN_VOTES}.` : 'דעת המשתתפים, לא מדגם מייצג.'}</span>
+                <span>{results && few ? `אחוזים נציג מ-${PCT_MIN_VOTES} הצבעות.` : 'דעת המשתתפים, לא מדגם מייצג.'}</span>
                 <button type="button" className={voted === null ? 'pl-go pl-go-s' : 'pl-link'} aria-label={voted === null ? undefined : 'לשנות תשובה'} onClick={() => setPhase('vote')}>{voted === null ? 'להצביע' : 'לשנות'}</button>
               </div>
             </>

@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
-import { breedFace } from '@/lib/breeds'
+import { breedAlt, breedFace } from '@/lib/breeds'
 import { hasArticle } from '@/lib/articles'
 import { QUESTIONS, topMatches, type Answers, type MatchResult } from '@/lib/matcher'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -487,7 +487,7 @@ function ResultCard({ result, rank }: { result: MatchResult; rank: number }) {
         >
           <img
             src={breedFace(breed.photo, 500)}
-            alt={`${breed.name} (${breed.en})`}
+            alt={breedAlt(breed)}
             loading="lazy"
             decoding="async"
             style={{

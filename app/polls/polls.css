@@ -100,7 +100,10 @@ button.pl-opt:active, .pl-opt.pl-sending { transform: translateY(3px); box-shado
 .pd-sel { width: 100%; min-height: 58px; margin: 14px 0 10px; padding: 10px 14px; border-radius: 15px; border: 2px solid #e8b84d; background: #fffaf1; color: #2a1d13; font: inherit; font-size: 18px; font-weight: 700; }
 .pd-link { display: inline-flex; align-items: center; min-height: 48px; padding: 0; border: 0; background: none; color: #e9cfa5; font: inherit; font-size: 15.5px; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out); }
 .pd-link:active { transform: scale(.97); }
-.pd-prog { height: 8px; margin: 10px 0 0; border-radius: 8px; background: rgba(255, 243, 223, .18); overflow: hidden; }
+.pd-top { display: flex; align-items: center; justify-content: space-between; gap: 4px 14px; }
+.pd-top h2 { margin: 0; }
+.pd-top .pd-link { flex: none; }
+.pd-prog { height: 8px; margin: 10px 0; border-radius: 8px; background: rgba(255, 243, 223, .18); overflow: hidden; }
 .pd-prog i { display: block; height: 100%; border-radius: 8px; background: #e8b84d; transform-origin: right center; transition: transform 560ms var(--ease-out); }
 .pd .pl-err { margin: 0 0 8px !important; }
 .pd-sides { display: flex; justify-content: space-between; margin: 16px 0 10px; font-size: 16px; font-weight: 800; }
@@ -214,16 +217,23 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
   .pl-done .pl-opt { min-height: 50px; padding: 6px 12px; border-radius: 14px; }
   .pl-done .pl-ot { font-size: 17px; line-height: 1.28; }
   .pl-done .pl-num b { font-size: 21px; }
-  .pl-done .pl-foot { min-height: 46px; margin-top: 2px; font-size: 15px; }
+  .pl-done .pl-foot { flex-wrap: nowrap; min-height: 46px; margin-top: 0; font-size: 15px; }
   .pl-below { margin-top: 10px; gap: 12px; }
   .pl-col { gap: 10px; }
-  .pd { padding: 13px 16px 4px; border-radius: 22px; }
-  .pd h2 { font-size: 20px; margin-bottom: 2px; }
+  .pd { padding: 6px 16px 6px; border-radius: 22px; }
+  .pd h2 { font-size: 19px; }
   .pd-p { font-size: 16px; line-height: 1.45; }
   .pd-sel { min-height: 50px; margin: 8px 0 8px; }
   .pl-group { padding: 13px 16px 14px; border-radius: 22px; }
   .pl-group h2 { font-size: 19px; margin-bottom: 0; }
   .pl-group .pl-fb { min-height: 52px; margin-top: 9px; font-size: 18px; }
+}
+
+@media (max-width: 345px) {
+  .pl-done .pl-ot { font-size: 16px; }
+  .pl-done .pl-tag { padding: 1px 7px; font-size: 13px; }
+  .pd h2 { font-size: 17px; letter-spacing: -.6px; }
+  .pd-prog { display: none; }
 }
 
 /* ── מסך רחב: הכרזה והשאלה זה ליד זה ── */

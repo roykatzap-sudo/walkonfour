@@ -52,7 +52,10 @@ export function PollDuel({ poll, results, city, onCity }: { poll: Poll; results:
 
   return (
     <section className="pd" aria-labelledby="pd-h">
-      <h2 id="pd-h">{name} מול כל הארץ</h2>
+      <div className="pd-top">
+        <h2 id="pd-h">{name} מול כל הארץ</h2>
+        <button type="button" className="pd-link" aria-label={`לא מ${name}? להחליף עיר`} onClick={() => setPicking(true)}>להחליף עיר</button>
+      </div>
       {counts ? (
         <>
           <p className="pd-p">
@@ -78,13 +81,12 @@ export function PollDuel({ poll, results, city, onCity }: { poll: Poll; results:
         <>
           <p className="pd-p">
             {missing > 0
-              ? <><b>{votesLabel(n)} מ{name}.</b> מ-{COMPARE_MIN_VOTES} הצבעות נציג כאן השוואה לכל הארץ.</>
-              : <><b>{votesLabel(n)} מ{name}.</b> נציג השוואה כשיהיו מספיק הצבעות גם ממקומות אחרים.</>}
+              ? <><b>{votesLabel(n)} מ{name}.</b> נשווה לכל הארץ מ-{COMPARE_MIN_VOTES}.</>
+              : <><b>{votesLabel(n)} מ{name}.</b> נשווה כשיהיו עוד הצבעות ממקומות אחרים.</>}
           </p>
           <div className="pd-prog" aria-hidden="true"><i style={{ transform: `scaleX(${Math.min(1, n / COMPARE_MIN_VOTES)})` }} /></div>
         </>
       )}
-      <button type="button" className="pd-link" onClick={() => setPicking(true)}>לא מ{name}? להחליף עיר</button>
     </section>
   )
 }

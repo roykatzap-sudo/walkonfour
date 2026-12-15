@@ -4,7 +4,7 @@ import { memo, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { FavButton } from '@/components/shared/FavButton'
-import { breedFace, BREED_SIZES, type Breed } from '@/lib/breeds'
+import { breedAlt, breedFace, BREED_SIZES, type Breed } from '@/lib/breeds'
 
 /** "הכל" + מידות הגזעים - שורת צ'יפים לסינון. */
 const SIZE_FILTERS = ['הכל', ...BREED_SIZES] as const
@@ -290,7 +290,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
             loading="lazy"
             decoding="async"
             src={breedFace(breed.photo)}
-            alt={`כלב מגזע ${breed.name}`}
+            alt={breedAlt(breed)}
             style={{
               width: '100%',
               height: '100%',

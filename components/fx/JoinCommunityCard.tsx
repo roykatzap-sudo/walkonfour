@@ -32,8 +32,8 @@ const COPY: Record<Tone, { title: string; sub: string; cta: string }> = {
 }
 
 
-export function JoinCommunityCard({ tone = 'general', src, title, sub }: { tone?: Tone; src?: string; title?: string; sub?: string }) {
-  const c = { ...COPY[tone], ...(title && { title }), ...(sub && { sub }) }
+export function JoinCommunityCard({ tone = 'general', src, title, sub, cta }: { tone?: Tone; src?: string; title?: string; sub?: string; cta?: string }) {
+  const c = { ...COPY[tone], ...(title && { title }), ...(sub && { sub }), ...(cta && { cta }) }
   return (
     <aside
       style={{

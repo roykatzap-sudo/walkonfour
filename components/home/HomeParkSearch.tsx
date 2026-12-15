@@ -21,7 +21,10 @@ export function HomeParkSearch() {
 
   return (
     <form className="hps" onSubmit={go} action="/cities" aria-label="חיפוש גינת כלבים לפי עיר">
-      <label htmlFor="hps-city" className="hps-l">גינות כלבים בעיר שלכם</label>
+      <div className="hps-top">
+        <label htmlFor="hps-city" className="hps-l">גינת כלבים לפי עיר</label>
+        <Link href="/near-me" className="hps-near">הכי קרובה אליי</Link>
+      </div>
       <div className="hps-row">
         <select id="hps-city" value={city} aria-describedby={empty ? 'hps-err' : undefined} onChange={(e) => { setCity(e.target.value); setEmpty(false) }}>
           <option value="">בחרו עיר</option>
@@ -30,7 +33,6 @@ export function HomeParkSearch() {
         <button type="submit">לגינות</button>
       </div>
       {empty && <p className="hps-e" id="hps-err" role="alert">בחרו עיר מהרשימה.</p>}
-      <Link href="/near-me" className="hps-near">או הגינה הקרובה אליכם עכשיו</Link>
     </form>
   )
 }
