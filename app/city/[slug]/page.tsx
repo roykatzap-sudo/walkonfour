@@ -12,7 +12,7 @@ import { CityMiniMap } from '@/components/city/CityMiniMap'
 import { CityWeather } from '@/components/city/CityWeather'
 import { CityParkFeatures } from '@/components/city/CityParkFeatures'
 import { CityQuickAnswer, CityFaqBlock } from '@/components/city/CitySeoBlock'
-import { CityPlacesList } from '@/components/city/CityPlacesList'
+import { CityPlacesList, CityVets } from '@/components/city/CityPlacesList'
 import { CityRabies } from '@/components/city/CityRabies'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { CityLost } from '@/components/city/CityLost'
@@ -107,7 +107,7 @@ const DIFFICULTY_STYLE: Record<string, { bg: string; fg: string; bd: string; ico
 export default function CityPage({ params }: { params: { slug: string } }) {
   const hub = getCityHub(params.slug)
   if (!hub) notFound()
-  const { community, parks, inCityCount, walks, vets, petShops } = hub
+  const { community, parks, inCityCount, walks, vets, municipalVets, petShops } = hub
   const nearbyCount = parks.length - inCityCount
   // ערים שכנות אמיתיות: קודם אותו מחוז, ואז לפי מרחק. המיון הקודם (לפי מספר
   // גינות) גרם לכל 41 העמודים להצביע על אותן שמונה ערים גדולות.
@@ -125,12 +125,24 @@ export default function CityPage({ params }: { params: { slug: string } }) {
     fenced: parks.filter((p) => p.fenced).length,
     walks: walks.length,
     vets: vets.length,
+    vetsOutside: vets.filter((v) => v.outside).length,
+    vetsChecked: vets.filter((v) => v.checkedAt).length,
+    municipalVet: municipalVets.length > 0,
     petShops: petShops.length,
   })
+  // בעיר בלי מרפאה ידועה: הערים הקרובות שיש להן רשימה
+  const citiesWithVets = vets.length > 0
+    ? []
+    : allCityHubs()
+        .filter((h) => h.community.slug !== community.slug && h.vets.length > 0)
+        .map((h) => ({ slug: h.community.slug, name: h.community.name, d: distKm(community.lat, community.lng, h.community.lat, h.community.lng) }))
+        .filter((h) => h.d <= 30)
+        .sort((a, b) => a.d - b.d)
+        .slice(0, 3)
   // קישורי קפיצה בתוך העמוד - רק לחלקים שבאמת קיימים בעיר הזאת
   const jumps = [
     parks.length > 0 ? { href: '#parks', label: 'גינות כלבים' } : null,
-    vets.length > 0 ? { href: '#vets', label: 'וטרינרים' } : null,
+    { href: '#vets', label: 'וטרינרים' },
     petShops.length > 0 ? { href: '#shops', label: 'חנויות' } : null,
     walks.length > 0 ? { href: '#walks', label: 'אטרקציות וטיולים' } : null,
     { href: '#lost', label: 'כלב אבד' },
@@ -156,7 +168,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `גינות כלבים ב${community.name}`,
-      description: `${parks.length} גינות כלבים ממופות ב${community.name}${vets.length > 0 ? `, ${vets.length} מרפאות וטרינריות` : ''}${walks.length > 0 ? ` ו-${walks.length} מסלולי טיול באזור` : ''}.`,
+      description: `${parks.length} גינות כלבים ממופות ב${community.name}${vets.length > 0 ? `, ${vets.length === 1 ? 'מרפאה וטרינרית אחת' : `${vets.length} מרפאות וטרינריות`}` : ''}${walks.length > 0 ? ` ו-${walks.length} מסלולי טיול באזור` : ''}.`,
       url: `${SITE_URL}/city/${community.slug}`,
       inLanguage: 'he-IL',
       about: {
@@ -224,7 +236,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
             {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
-            {vets.length > 0 && <Stat n={vets.length} label="וטרינרים" />}
+            {vets.length > 0 && <Stat n={vets.length} label={vets.length === 1 ? 'מרפאה' : 'מרפאות'} />}
             {petShops.length > 0 && <Stat n={petShops.length} label="חנויות" />}
             {walks.length > 0 && <Stat n={walks.length} label={walks.length === 1 ? 'מסלול טיול' : 'מסלולי טיול'} />}
           </div>
@@ -280,19 +292,8 @@ export default function CityPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
-      {/* וטרינרים */}
-      {vets.length > 0 && (
-        <section id="vets" style={{ marginTop: 48, scrollMarginTop: 96 }}>
-          <h2 style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>
-            מרפאות וטרינריות ב{community.name} ובסביבה
-          </h2>
-          <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 16px' }}>
-            {vets.length === 1 ? 'מרפאה אחת שמופיעה' : `${vets.length} מרפאות שמופיעות`} במפת OpenStreetMap, מהקרובה למרכז העיר. הרשימה לא מלאה,
-            לא בדקנו כל מרפאה בעצמנו, והיא אינה המלצה. כדאי להתקשר לפני שמגיעים.
-          </p>
-          <CityPlacesList places={vets} moreLabel="עוד מרפאות" />
-        </section>
-      )}
+      {/* וטרינרים: מרפאות פרטיות בנפרד מהשירות העירוני */}
+      <CityVets name={community.name} vets={vets} municipal={municipalVets} nearCities={citiesWithVets} />
 
       {/* כלב אבד או נמצא בעיר */}
       <CityLost slug={community.slug} name={community.name} />
