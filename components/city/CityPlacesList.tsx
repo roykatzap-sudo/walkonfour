@@ -9,6 +9,10 @@ import { OSM_DATA_DATE } from '@/lib/cityPlaces'
 const telHref = (phone: string) => `tel:${phone.replace(/[^\d+*]/g, '')}`
 const dateHe = (iso: string) => iso.split('-').map(Number).reverse().join('.')
 
+/** מספר טלפון בתוך משפט: משמאל לימין, בלי להישבר בין שורות. */
+const withNumbers = (t: string) =>
+  t.split(/(\d[\d-]{7,}\d)/).map((s, i) => (i % 2 ? <bdi key={i} dir="ltr" style={{ whiteSpace: 'nowrap' }}>{s}</bdi> : s))
+
 const btn = { flex: '1 1 120px' } as const
 
 function PlaceCard({ p, siteLabel }: { p: HubPlace; siteLabel: string }) {
@@ -19,7 +23,7 @@ function PlaceCard({ p, siteLabel }: { p: HubPlace; siteLabel: string }) {
       {p.outside && <p className="cpl-where"><strong>לא בעיר עצמה, אלא ב{p.outside}</strong></p>}
       {p.phoneNote && <p className="cpl-where">טלפון: {p.phoneNote}</p>}
       {p.hours && <p className="cpl-where">שעות לפי המפה: {p.hours}</p>}
-      {p.emergency && <p className="cpl-where"><strong>חירום:</strong> {p.emergency}</p>}
+      {p.emergency && <p className="cpl-where"><strong>חירום:</strong> {withNumbers(p.emergency)}</p>}
       {p.note && <p className="cpl-where">{p.note}</p>}
       {p.checkedAt && (
         <p className="cpl-where">
