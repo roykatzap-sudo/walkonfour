@@ -19,7 +19,7 @@ export default function MapPage() {
         <span className="section-tag">המפה החיה</span>
         <h1 className="page-title" style={{ marginTop: 12 }}>גינות הכלבים על מפה אחת</h1>
         <p className="page-sub" style={{ marginBottom: 20 }}>
-          {DOG_PARK_COUNT} גינות כלבים בכל הארץ. סננו לפי עיר או לחצו על "גינות לידי" כדי לראות את הקרובות אליכם.
+          {DOG_PARK_COUNT} גינות כלבים בכל הארץ. חפשו לפי עיר או רחוב, או לחצו על "גינות קרובות אליי".
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 28 }}>
           <Link href="/dog-parks" className="btn btn-ghost">רשימה לפי עיר</Link>

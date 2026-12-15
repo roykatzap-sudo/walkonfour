@@ -4,12 +4,14 @@ import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
-import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type * as L from 'leaflet'
 import type { DogPark } from '@/types'
-import { fallbackParks, fetchParksFromOSM, MAP_CITIES, withCities } from '@/lib/dogParks'
-import { bakedParks } from '@/lib/dogParksBaked'
-import { allDogParks, withManual } from '@/lib/dogParksAll'
+import { MAP_CITIES, withCities } from '@/lib/dogParks'
+import { allDogParks } from '@/lib/dogParksAll'
+import { Icon } from '@/components/shared/Icon'
+import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '@/components/map/parkSearch'
 import { trackGroupClick } from '@/components/shared/GroupLink'
 import { FB_GROUP_URL } from '@/lib/social'
 
@@ -32,8 +34,38 @@ function safeUrl(url: string | null | undefined): string | null {
   return /^https?:\/\//i.test(url) ? url : null
 }
 
-const cityNames = (parks: DogPark[]): string[] =>
-  Array.from(new Set(parks.map((p) => p.city?.trim()).filter((c): c is string => !!c))).sort((a, b) => a.localeCompare(b, 'he'))
+const HOME: [number, number] = [32.05, 34.85]
+const HOME_ZOOM = 8
+const NEAREST = 25
+const LIST_STEP = 12
+
+/** ערים בסינון, לפי מזהה אחיד, כדי שאותה עיר לא תופיע פעמיים בכתיבים שונים. */
+const BASE_PARKS = withCities(allDogParks)
+const COMMON_CITIES = MAP_CITIES.filter((c) => c.value !== 'all').map((c) => ({ key: cityKey(c.value), label: c.value }))
+function otherCities(parks: DogPark[]): { key: string; label: string }[] {
+  const seen = new Map<string, string>()
+  parks.forEach((p) => {
+    const key = cityKey(p.city)
+    if (key && !seen.has(key)) seen.set(key, p.city!.trim())
+  })
+  COMMON_CITIES.forEach((c) => seen.delete(c.key))
+  return Array.from(seen, ([key, label]) => ({ key, label })).sort((a, b) => a.label.localeCompare(b.label, 'he'))
+}
+
+/** תנועת מפה, או קפיצה ישירה למי שביקש להפחית תנועה. */
+const motion = () =>
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? { animate: false } : { duration: 0.7 }
+
+const PAW =
+  '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10.500" rx="2" ry="2.600"/><ellipse cx="10" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.500" cy="6.500" rx="2" ry="2.700"/><ellipse cx="18.500" cy="10.500" rx="2" ry="2.600"/><path d="M12.200 11.500c-2.700 0-5.200 3-5.200 5.300 0 1.700 1.300 2.500 2.700 2.500 1 0 1.700-.500 2.500-.500s1.500.500 2.500.500c1.400 0 2.700-.800 2.700-2.500 0-2.300-2.500-5.300-5.200-5.300z"/></svg>'
+
+type Notice = 'denied' | 'unavailable' | 'abroad' | 'badlink'
+const NOTICES: Record<Notice, string> = {
+  denied: 'לא קיבלנו רשות למיקום. אפשר לבחור עיר מהרשימה, או לחפש לפי שם רחוב.',
+  unavailable: 'לא הצלחנו למצוא את המיקום. אפשר לנסות שוב, או לבחור עיר מהרשימה.',
+  abroad: 'המיקום שהתקבל אינו בישראל, ולכן מוצגות כל הגינות. אפשר לבחור עיר מהרשימה.',
+  badlink: 'הגינה שבקישור כבר לא נמצאת במפה. אפשר לחפש אותה לפי עיר או רחוב.',
+}
 
 /** לרוב הגינות במאגר אין שם משלהן, ואז "מי מכיר את גינת כלבים" לא נשמע טבעי. */
 function askAbout(park: DogPark): { title: string; question: string } {
@@ -53,20 +85,24 @@ export function DogParksMap() {
   const LRef = useRef<typeof L | null>(null)
   const clusterRef = useRef<any>(null) // L.MarkerClusterGroup
   const userMarkerRef = useRef<L.Marker | null>(null)
-  const userPosRef = useRef<{ lat: number; lng: number } | null>(null)
-  const allParks = useRef<DogPark[]>([])
-  const approvedMarkersRef = useRef<L.Marker[]>([])
+  const openerRef = useRef<HTMLElement | null>(null)
+  const searchRef = useRef<HTMLInputElement>(null)
+  const cityRef = useRef<HTMLSelectElement>(null)
+  const reportBtnRef = useRef<HTMLButtonElement>(null)
+  const lastFilter = useRef('|all|false')
   const reportModeRef = useRef(false)
   const openPopupRef = useRef<L.Popup | null>(null)
 
   const [search, setSearch] = useState('')
   const [city, setCity] = useState('all')
-  const [nearMe, setNearMe] = useState(false) // האם להציג רק גינות בקרבה
+  const [userPos, setUserPos] = useState<{ lat: number; lng: number } | null>(null) // נשאר בדפדפן בלבד
+  const nearMe = userPos !== null
   const [locating, setLocating] = useState(false)
-  const [locErr, setLocErr] = useState('')
+  const [notice, setNotice] = useState<Notice | null>(null)
+  const [approved, setApproved] = useState<DogPark[]>([])
+  const [shown, setShown] = useState(LIST_STEP)
+  const [spoken, setSpoken] = useState('')
   const [mapReady, setMapReady] = useState(false)
-  const [count, setCount] = useState(0)
-  const [allCities, setAllCities] = useState<string[]>([])
   // דיווח על גינה חסרה
   const [reportMode, setReportMode] = useState(false)
   const [reportPoint, setReportPoint] = useState<{ lat: number; lng: number } | null>(null)
@@ -76,6 +112,24 @@ export function DogParksMap() {
   const [notif, setNotif] = useState('')
   const [notifShow, setNotifShow] = useState(false)
   const notifTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  // הרשימה הקבועה מהקוד, ועליה גינות שאושרו מדיווחים (מזהה שלילי)
+  const parks = useMemo(() => [...BASE_PARKS, ...approved], [approved])
+  const cities = useMemo(() => otherCities(parks), [parks])
+  const cityLabel = [...COMMON_CITIES, ...cities].find((c) => c.key === city)?.label ?? ''
+  const filtering = nearMe || city !== 'all' || search.trim() !== ''
+
+  /** מקור אחד לסמנים, למונה, לרשימה ולהודעה לקורא מסך. */
+  const results = useMemo<{ p: DogPark; d: number | null }[]>(() => {
+    if (userPos) {
+      return parks
+        .map((p) => ({ p, d: distKm(userPos.lat, userPos.lng, p.lat, p.lng) }))
+        .sort((a, b) => a.d - b.d)
+        .slice(0, NEAREST)
+    }
+    const inCity = city === 'all' ? parks : parks.filter((p) => cityKey(p.city) === city)
+    return searchParks(inCity, search).map((p) => ({ p, d: null }))
+  }, [parks, userPos, city, search])
 
   function showNotif(msg: string) {
     setNotif(msg)
@@ -90,10 +144,80 @@ export function DogParksMap() {
     const size = sel ? 38 : 32
     return L.divIcon({
       className: '',
-      html: `<div style="width:${size}px;height:${size}px;background:${bg};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s" aria-hidden="true">🐕</div>`,
+      html: `<div style="width:${size}px;height:${size}px;background:${bg};color:${sel ? '#2a2018' : '#f0d199'};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s" aria-hidden="true">${PAW}</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     })
+  }
+
+  /** כתובת שאפשר לשלוח: הגינה הפתוחה והעיר. טקסט החיפוש והמיקום לא נכנסים אליה. */
+  function syncUrl(change: { park?: number | null; city?: string }) {
+    if (window.location.pathname !== '/map') return
+    const url = new URL(window.location.href)
+    if (change.park !== undefined) {
+      if (change.park !== null && change.park > 0) url.searchParams.set('park', String(change.park))
+      else url.searchParams.delete('park')
+    }
+    if (change.city !== undefined) {
+      if (change.city) url.searchParams.set('city', change.city)
+      else url.searchParams.delete('city')
+    }
+    if (url.href !== window.location.href) window.history.replaceState(window.history.state, '', url)
+  }
+
+  /** פתיחה מסמן, מהרשימה או מקישור. opener מקבל את הפוקוס בחזרה בסגירה. */
+  function open(park: DogPark, opener: HTMLElement | null) {
+    openerRef.current = opener
+    if (park.id < 0) openApproved(park)
+    else openPark(park)
+  }
+
+  /** מה שמשותף לכל חלון גינה: שם לקורא מסך, פוקוס, סגירה ב-Escape וכתובת לשיתוף. */
+  function presentPopup(popup: L.Popup, content: HTMLElement, label: string, parkId: number) {
+    const box = popup.getElement()
+    const wrap = mapEl.current?.parentElement
+    const opener = openerRef.current
+    openPopupRef.current = popup
+    wrap?.classList.add('map-popup-open')
+    syncUrl({ park: parkId })
+    if (box) {
+      box.setAttribute('role', 'dialog')
+      box.setAttribute('aria-label', label)
+      box.querySelector('.leaflet-popup-close-button')?.setAttribute('aria-label', 'סגירת החלון')
+      box.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return
+        e.stopPropagation()
+        popup.remove()
+      })
+    }
+    content.tabIndex = -1
+    content.style.outline = 'none'
+    // בלי opener החלון נפתח מקישור בטעינת העמוד, ולא חוטפים את הפוקוס
+    if (opener) content.focus({ preventScroll: true })
+    popup.on('remove', () => {
+      // מעבר ישיר מגינה לגינה: החלון החדש כבר רשום כפתוח, ולא מחזירים את הסרגלים.
+      if (openPopupRef.current !== popup) return
+      openPopupRef.current = null
+      wrap?.classList.remove('map-popup-open')
+      syncUrl({ park: null })
+      const at = document.activeElement
+      if (at && at !== document.body && !box?.contains(at)) return
+      const back = opener?.isConnected ? opener : mapEl.current
+      back?.focus({ preventScroll: true })
+    })
+  }
+
+  /** גינה שנוספה מדיווח: שם ומקום בלבד. */
+  function openApproved(park: DogPark) {
+    const L = LRef.current!
+    const map = mapRef.current!
+    const content = document.createElement('div')
+    content.innerHTML = `<div class="pp"><div class="pp-top"><div><div class="pp-name">${escapeHtml(park.name)}</div><div class="pp-city">${escapeHtml(park.city || 'ישראל')} · נוסף מדיווח</div></div></div></div>`
+    openPopupRef.current = null
+    const popup = L.popup({ className: 'dp', maxWidth: 280, autoPan: false }).setLatLng([park.lat, park.lng]).setContent(content)
+    popup.openOn(map)
+    map.flyTo([park.lat, park.lng], 15, motion())
+    presentPopup(popup, content, park.name ?? 'גינת כלבים', park.id)
   }
 
   function openPark(park: DogPark) {
@@ -156,7 +280,6 @@ export function DogParksMap() {
     const popup = L.popup({ className: 'dp', closeButton: true, maxWidth: 280, autoPan: false })
       .setLatLng([park.lat, park.lng])
       .setContent(content)
-    openPopupRef.current = popup
     popup.openOn(map)
     // ממרכזים את החלון ולא את הסמן, כדי שכולו ייראה גם במסך של טלפון. סרגלי המפה
     // מוסתרים בטלפון כל עוד החלון פתוח (ראו map-popup-open).
@@ -165,13 +288,8 @@ export function DogParksMap() {
       const target = map.project([park.lat, park.lng], 15).subtract([0, (box?.offsetHeight ?? 0) / 2])
       return map.unproject(target, 15)
     }
-    map.flyTo(center(), 15, { duration: 0.7 })
-    const wrap = mapEl.current?.parentElement
-    wrap?.classList.add('map-popup-open')
-    popup.on('remove', () => {
-      // מעבר ישיר מגינה לגינה: החלון החדש כבר רשום כפתוח, ולא מחזירים את הסרגלים.
-      if (openPopupRef.current === popup) wrap?.classList.remove('map-popup-open')
-    })
+    map.flyTo(center(), 15, motion())
+    presentPopup(popup, content, parkTitle(park), park.id)
     box?.querySelector('.pp-fb')?.addEventListener('click', () => trackGroupClick('map-park'))
     box?.querySelector('.pp-copy')?.addEventListener('click', async () => {
       const out = box.querySelector('.pp-copied')
@@ -219,20 +337,24 @@ export function DogParksMap() {
     } catch {/* silent */}
   }
 
-  function render(parks: DogPark[]) {
+  function render(list: DogPark[]) {
     const L = LRef.current!
     const cluster = clusterRef.current
     if (!cluster) return
     cluster.clearLayers()
     const batch: L.Marker[] = []
-    parks.forEach((p) => {
-      const m = L.marker([p.lat, p.lng], { icon: icon(L, false), title: [p.name || 'גינת כלבים', p.city].filter(Boolean).join(', ') })
+    list.forEach((p) => {
+      const where = parkTitle(p)
+      const m = L.marker([p.lat, p.lng], { icon: icon(L, false), title: p.city && !where.includes(p.city) ? `${where}, ${p.city}` : where })
       ;(m as any).pid = p.id
-      m.on('click', () => openPark(p))
+      m.on('click', () => open(p, m.getElement() ?? null))
+      // Leaflet לא הופך Enter על סמן ללחיצה
+      m.on('keypress', (e: any) => {
+        if (e.originalEvent?.key === 'Enter') open(p, m.getElement() ?? null)
+      })
       batch.push(m)
     })
     cluster.addLayers(batch)
-    setCount(parks.length)
   }
 
   // init map once
@@ -243,10 +365,12 @@ export function DogParksMap() {
         const L = (mod.default ?? mod) as typeof import('leaflet')
         if (cancelled || mapRef.current || !mapEl.current) return
         LRef.current = L
-        const map = L.map(mapEl.current, { center: [32.05, 34.85], zoom: 8, zoomControl: false })
+        const map = L.map(mapEl.current, { center: HOME, zoom: HOME_ZOOM, zoomControl: false })
         mapRef.current = map
         L.tileLayer(OSM_TILES, { attribution: OSM_CREDIT, maxZoom: 19 }).addTo(map)
-        L.control.zoom({ position: 'bottomright' }).addTo(map)
+        // הקרדיט לנתונים נשאר קצר, כדי שייראה שלם גם במסך צר
+        map.attributionControl.setPrefix(false)
+        L.control.zoom({ position: 'bottomright', zoomInTitle: 'הגדלה', zoomOutTitle: 'הקטנה' }).addTo(map)
 
         // קלאסטרינג: גינות מתקבצות לעיגולים זהובים עם מספרים ב-zoom רחב,
         // נפרסות לסמלים בודדים ב-zoom קרוב. פותר את "המפה מפוצצת" עם מאות גינות.
@@ -268,6 +392,12 @@ export function DogParksMap() {
           },
         })
         map.addLayer(clusterRef.current)
+        // קבוצה שנפתחה במקלדת נעלמת מהמפה. הפוקוס עובר למפה ולא הולך לאיבוד.
+        clusterRef.current.on('clusterkeypress', () => {
+          window.setTimeout(() => {
+            if (document.activeElement === document.body) mapEl.current?.focus({ preventScroll: true })
+          }, 600)
+        })
 
         setMapReady(true)
 
@@ -282,24 +412,6 @@ export function DogParksMap() {
           setRState('idle')
         })
 
-        // טוענים מיד את הדאטה הסטטי (מאות גינות, אמין תמיד),
-        // ואז מנסים לרענן מ-Overpass ברקע. לא מחליפים אם Overpass
-        // מחזיר פחות (כדי שכשל/מענה חלקי לא יקטין את המפה).
-        allParks.current = withCities(allDogParks)
-        setAllCities(cityNames(allParks.current))
-        render(allParks.current)
-        showNotif(`${allDogParks.length} גינות כלבים בכל הארץ 🐕`)
-        fetchParksFromOSM()
-          .then((parks) => {
-            if (cancelled || parks.length < bakedParks.length * 0.8) return
-            allParks.current = withCities(withManual(parks))
-            setAllCities(cityNames(allParks.current))
-            render(allParks.current)
-            showNotif(`עודכנו ${parks.length} גינות מ-OpenStreetMap 🐕`)
-          })
-          .catch(() => {
-            /* Overpass לא זמין - נשארים עם הדאטה הסטטי */
-          })
       })
       .catch((error) => {
         if (cancelled) return
@@ -308,106 +420,82 @@ export function DogParksMap() {
       })
     return () => {
       cancelled = true
+      openPopupRef.current = null
       mapRef.current?.remove()
       mapRef.current = null
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  // apply filters
-  useEffect(() => {
-    if (!mapRef.current || !allParks.current.length) return
-    const L = LRef.current!
-    // אם במצב "לידי" - חישוב מרחק וקיצוץ ל-25 הקרובות ביותר
-    let filtered = allParks.current.filter((p) => {
-      const s = !search || p.name?.includes(search) || p.city?.includes(search)
-      // התאמת תת-מחרוזת ולא שוויון מדויק: בדאטה יש "תל אביב-יפו" מול ערך
-      // הסינון "תל אביב", ושוויון מדויק הפיל 85 מתוך 86 הגינות בעיר.
-      const c = city === 'all' || (p.city?.includes(city) ?? false)
-      return s && c
-    })
-    if (nearMe && userPosRef.current) {
-      const u = userPosRef.current
-      const withDist = filtered.map((p) => {
-        const dx = (p.lat - u.lat) * 111
-        const dy = (p.lng - u.lng) * 94
-        return { p, d: Math.hypot(dx, dy) }
-      }).sort((a, b) => a.d - b.d).slice(0, 25)
-      filtered = withDist.map((x) => x.p)
-    }
-    render(filtered)
-    if (filtered.length > 0 && filtered.length < allParks.current.length) {
-      const b = L.latLngBounds(filtered.map((p) => [p.lat, p.lng] as [number, number]))
-      mapRef.current.flyToBounds(b, { padding: [60, 60], duration: 0.7, maxZoom: 14 })
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [search, city, nearMe])
-
-  // "גינות לידי" - מבקש מיקום ומסנן ל-25 הקרובות. במובייל זה הדרך הראשית להשתמש במפה.
-  function findNearMe() {
-    if (!navigator.geolocation) { setLocErr('הדפדפן לא תומך באיתור מיקום'); return }
-    setLocating(true); setLocErr('')
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        const L = LRef.current
-        const map = mapRef.current
-        if (!L || !map) return
-        userPosRef.current = { lat: pos.coords.latitude, lng: pos.coords.longitude }
-        // סמן מיקום המשתמש
-        if (userMarkerRef.current) userMarkerRef.current.remove()
-        userMarkerRef.current = L.marker([pos.coords.latitude, pos.coords.longitude], {
-          icon: L.divIcon({
-            className: '',
-            html: `<div style="width:18px;height:18px;background:#4a90e2;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(74,144,226,.25),0 2px 8px rgba(0,0,0,.3)"></div>`,
-            iconSize: [18, 18],
-            iconAnchor: [9, 9],
-          }),
-        }).addTo(map)
-        setNearMe(true)
-        setLocating(false)
-      },
-      (err) => {
-        setLocErr(err.code === 1 ? 'נא לאשר הרשאת מיקום בדפדפן' : 'לא הצלחתי לאתר אתכם')
-        setLocating(false)
-      },
-      { timeout: 10000, maximumAge: 60000 },
-    )
-  }
-
-
-  // שכבת גינות מאושרות מדיווחי משתמשים
+  // סמנים ותנועת מפה לפי התוצאות
   useEffect(() => {
     const L = LRef.current
     const map = mapRef.current
-    if (!L || !map || !mapReady) return
+    if (!mapReady || !L || !map) return
+    render(results.map((r) => r.p))
+    const key = `${search.trim()}|${city}|${nearMe}`
+    if (lastFilter.current === key) return
+    lastFilter.current = key
+    setShown(LIST_STEP)
+    openPopupRef.current?.remove()
+    syncUrl({ city: cityLabel })
+    if (!filtering) map.flyTo(HOME, HOME_ZOOM, motion())
+    else if (results.length) {
+      const b = L.latLngBounds(results.map((r) => [r.p.lat, r.p.lng] as [number, number]))
+      map.flyToBounds(b, { padding: [60, 60], maxZoom: 14, ...motion() })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [results, mapReady])
+
+  // הודעה אחת לקורא מסך, אחרי שמפסיקים להקליד, עם אותו מספר שבמונה
+  const summary = nearMe
+    ? `${countLabel(results.length)}, מהקרובה לרחוקה`
+    : `${countLabel(results.length)}${cityLabel ? ` ב${cityLabel}` : filtering ? '' : ' בכל הארץ'}`
+  const touched = useRef(false)
+  useEffect(() => {
+    if (filtering) touched.current = true
+    if (!touched.current) return
+    const t = setTimeout(() => setSpoken(results.length ? summary : ''), 700)
+    return () => clearTimeout(t)
+  }, [summary, filtering, results.length, search])
+
+  // קישור ישיר: ‎/map?park=מזהה‎ או ‎/map?city=עיר
+  useEffect(() => {
+    if (!mapReady || window.location.pathname !== '/map') return
+    const params = new URLSearchParams(window.location.search)
+    const wanted = cityKey(params.get('city'))
+    const known = !!wanted && BASE_PARKS.some((p) => cityKey(p.city) === wanted)
+    const parkId = params.get('park')
+    const park = parkId ? BASE_PARKS.find((p) => String(p.id) === parkId) : undefined
+    if (known) {
+      // גינה מסוימת קודמת לעיר: לא מזיזים את המפה פעמיים
+      if (park) lastFilter.current = `|${wanted}|false`
+      setCity(wanted)
+    }
+    if (park) open(park, null)
+    else if (parkId) {
+      setNotice('badlink')
+      syncUrl({ park: null })
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mapReady])
+
+  // גינות שאושרו מדיווחי משתמשים
+  useEffect(() => {
     let cancelled = false
     fetch('/api/park-reports')
       .then((r) => r.json())
       .then((data) => {
         if (cancelled || !Array.isArray(data.parks)) return
-        approvedMarkersRef.current.forEach((m) => m.remove())
-        approvedMarkersRef.current = []
-        data.parks.forEach((p: { name: string; city: string | null; note: string | null; coord: [number, number] }) => {
-          const m = L.marker(p.coord, {
-            icon: L.divIcon({
-              className: '',
-              html: `<div style="width:32px;height:32px;background:#a97c46;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer">🐕</div>`,
-              iconSize: [32, 32],
-              iconAnchor: [16, 16],
-            }),
-          }).addTo(map)
-          m.bindPopup(
-            `<div class="pp"><div class="pp-top"><div class="pp-ico">🐕</div><div><div class="pp-name">${escapeHtml(p.name)}</div><div class="pp-city">📍 ${escapeHtml(p.city ?? 'ישראל')} · נוסף ע״י הקהילה</div></div></div></div>`,
-            { className: 'dp', maxWidth: 240 }
-          )
-          approvedMarkersRef.current.push(m)
-        })
+        setApproved(
+          data.parks.map((p: { name: string; city: string | null; coord: [number, number] }, i: number): DogPark => ({
+            id: -1 - i, name: p.name, city: p.city, lat: p.coord[0], lng: p.coord[1], opening_hours: null, surface: null, website: null,
+          })),
+        )
       })
       .catch(() => {})
-    return () => {
-      cancelled = true
-    }
-  }, [mapReady])
+    return () => { cancelled = true }
+  }, [])
 
   // שליחת דיווח על גינה חסרה
   async function submitReport() {
@@ -429,74 +517,85 @@ export function DogParksMap() {
   }
 
   function startReport() {
-    reportModeRef.current = true
-    setReportMode(true)
+    const on = !reportModeRef.current
+    reportModeRef.current = on
+    setReportMode(on)
     setReportPoint(null)
-    showNotif('לחצו על המפה במקום שבו נמצאת הגינה החסרה 📍')
+    if (on) showNotif('לחצו על המפה במקום שבו נמצאת הגינה החסרה')
+  }
+
+  function closeReport() {
+    setReportPoint(null)
+    reportBtnRef.current?.focus({ preventScroll: true })
+  }
+
+  function leaveNearMe() {
+    userMarkerRef.current?.remove()
+    userMarkerRef.current = null
+    setUserPos(null)
+  }
+
+  function changeSearch(v: string) {
+    setNotice(null)
+    leaveNearMe()
+    setSearch(v)
+  }
+
+  function changeCity(key: string) {
+    setNotice(null)
+    leaveNearMe()
+    setCity(key)
+  }
+
+  function showAll() {
+    setNotice(null)
+    leaveNearMe()
+    setSearch('')
+    setCity('all')
+    mapEl.current?.focus({ preventScroll: true })
   }
 
   function locateMe() {
-    // אם כבר במצב "לידי" - מבטל
-    if (nearMe) {
-      setNearMe(false)
-      userMarkerRef.current?.remove(); userMarkerRef.current = null
-      userPosRef.current = null
-      mapRef.current?.flyTo([32.05, 34.85], 8, { duration: 0.7 })
-      showNotif('מציג את כל הגינות בארץ 🐕')
-      return
-    }
-    if (!navigator.geolocation) {
-      showNotif('הדפדפן לא תומך באיתור מיקום')
-      return
-    }
-    // אזהרה אם לא HTTPS (geolocation דורש secure context)
-    if (typeof window !== 'undefined' && window.location.protocol !== 'https:' && window.location.hostname !== 'localhost') {
-      showNotif('איתור מיקום דורש HTTPS - פתחו את האתר ב-https://')
-      return
-    }
-    showNotif('מאתר מיקום...')
+    if (locating) return
+    if (nearMe) { showAll(); return }
+    if (!navigator.geolocation) { setNotice('unavailable'); return }
+    setNotice(null)
+    setLocating(true)
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        setLocating(false)
+        const L = LRef.current
+        const map = mapRef.current
+        if (!L || !map) return
         const { latitude: lat, longitude: lng } = pos.coords
-        // נשמרים מערך מטורף מ-GPS שגוי: אם המיקום לא בישראל בכלל - מציגים הכל
-        const inIsrael = lat > 29 && lat < 33.5 && lng > 34 && lng < 36
-        const L = LRef.current!
-        const map = mapRef.current!
+        // מחוץ לישראל 25 הקרובות יהיו במרחק אלפי ק"מ
+        if (!(lat > 29 && lat < 33.5 && lng > 34 && lng < 36)) { setNotice('abroad'); return }
         userMarkerRef.current?.remove()
         userMarkerRef.current = L.marker([lat, lng], {
           icon: L.divIcon({ className: '', html: '<div class="user-loc"></div>', iconSize: [20, 20], iconAnchor: [10, 10] }),
+          keyboard: false,
+          interactive: false,
         }).addTo(map)
-        userPosRef.current = { lat, lng }
-        if (!inIsrael) {
-          // לא בארץ → מקרבים לסמן המשתמש אבל לא מסננים (25 הקרובות יהיו במרחק אלפי ק"מ)
-          map.flyTo([lat, lng], 10, { duration: 0.7 })
-          showNotif('המיקום שלכם לא בישראל - מציגים את כל הגינות בארץ 🇮🇱')
-          return
-        }
-        // מצב "near me" - הסינון יקרה אוטומטית ב-effect; הוא גם יזיז את ה-bounds
-        setNearMe(true)
-        const pool = allParks.current.length ? allParks.current : fallbackParks
-        const near = pool.reduce((a, b) =>
-          Math.hypot(a.lat - lat, a.lng - lng) < Math.hypot(b.lat - lat, b.lng - lng) ? a : b
-        )
-        const dist = (Math.hypot(near.lat - lat, near.lng - lng) * 111).toFixed(1)
-        showNotif(`25 גינות הקרובות אליכם · הכי קרובה: ${near.name} (${dist} ק״מ) 🐕`)
+        setSearch('')
+        setCity('all')
+        setUserPos({ lat, lng })
       },
       (err) => {
-        // הודעות שגיאה ספציפיות לפי קוד (1=PERMISSION_DENIED, 2=POSITION_UNAVAILABLE, 3=TIMEOUT)
-        if (err.code === 1) showNotif('הרשאת מיקום נדחתה. אפשרו בדפדפן: 🔒 ליד הכתובת ← מיקום')
-        else if (err.code === 3) showNotif('איתור המיקום ארך יותר מדי. נסו שוב במקום פתוח')
-        else showNotif('לא ניתן לאתר מיקום כרגע. בדקו ש-GPS פעיל ונסו שוב')
+        setLocating(false)
+        setNotice(err.code === err.PERMISSION_DENIED ? 'denied' : 'unavailable')
       },
       { timeout: 12000, maximumAge: 60000, enableHighAccuracy: false },
     )
   }
 
+  const noResults = filtering && results.length === 0
+
   return (
+    <>
     <div className="map-wrap">
       <div
         ref={mapEl}
-        role="application"
+        role="region"
         aria-label="מפת גינות כלבים בישראל"
         style={{ width: '100%', height: '100%' }}
       />
@@ -504,27 +603,34 @@ export function DogParksMap() {
       <div className="map-controls">
         <input
           className="map-search"
+          ref={searchRef}
           type="search"
+          list="map-city-names"
+          autoComplete="off"
+          enterKeyHint="search"
           aria-label="חיפוש גינת כלבים לפי עיר, שם או רחוב"
-          placeholder="🔍 חפש עיר, גינה, רחוב..."
+          placeholder="עיר, רחוב או שם גינה"
           value={search}
-          onChange={(e) => setSearch(e.target.value.trim())}
+          onChange={(e) => changeSearch(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur() }}
         />
+        <datalist id="map-city-names">
+          {[...COMMON_CITIES, ...cities].map((c) => <option key={c.key} value={c.label} />)}
+        </datalist>
         <select
+          ref={cityRef}
           className="map-city-select"
           aria-label="סינון לפי עיר"
           value={city}
-          onChange={(e) => setCity(e.target.value)}
+          onChange={(e) => changeCity(e.target.value)}
         >
           <option value="all">כל הערים</option>
           <optgroup label="ערים נפוצות">
-            {MAP_CITIES.filter((c) => c.value !== 'all').map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
+            {COMMON_CITIES.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
           </optgroup>
-          {allCities.length > 0 && (
-            <optgroup label="כל היישובים במפה">
-              {allCities.filter((c) => !MAP_CITIES.some((m) => m.value === c)).map((c) => <option key={c} value={c}>{c}</option>)}
-            </optgroup>
-          )}
+          <optgroup label="כל היישובים במפה">
+            {cities.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+          </optgroup>
         </select>
       </div>
 
@@ -532,28 +638,57 @@ export function DogParksMap() {
         <button
           type="button"
           className={`locate-me-btn${nearMe ? ' on' : ''}`}
-          aria-label={nearMe ? 'הצג שוב את כל הגינות' : 'מצא גינות קרובות אלי'}
-          aria-pressed={nearMe}
+          aria-busy={locating}
           onClick={locateMe}
         >
-          {nearMe ? '🌍 הראה את כל הארץ' : '📍 גינות קרובות אלי'}
+          <Icon name="pin" size={19} />
+          {locating ? 'מאתר מיקום...' : nearMe ? 'כל הגינות בארץ' : 'גינות קרובות אליי'}
         </button>
         <button
           type="button"
+          ref={reportBtnRef}
           className="report-park-btn"
           onClick={startReport}
           aria-pressed={reportMode}
           style={{ background: reportMode ? '#a97c46' : 'rgba(42,32,24,.82)' }}
         >
-          🚩 {reportMode ? 'לחצו על המפה…' : 'דווח על גינה חסרה'}
+          {reportMode ? 'ביטול הדיווח' : 'דיווח על גינה חסרה'}
         </button>
-        <div className="map-count-chip" aria-live="polite">
-          {nearMe ? '📍 ' : '🐕 '}{count} גינות{nearMe ? ' לידכם' : ''}
-        </div>
+        <div className="map-count-chip">{countLabel(results.length)}{nearMe ? ' לידכם' : ''}</div>
       </div>
 
       <div className={`map-notif${notifShow ? ' show' : ''}`} role="status" aria-live="polite">
         {notif}
+      </div>
+
+      <div className="kv-sr-only" role="status" aria-live="polite">{spoken}</div>
+
+      <div role="status" aria-live="polite">
+        {(noResults || notice) && (
+          <div className="map-panel">
+            <p>
+              {noResults
+                ? `לא מצאנו גינה שמתאימה ל"${search.trim()}"${cityLabel ? ` ב${cityLabel}` : ''}. אולי היא קיימת ועדיין לא מופתה אצלנו.`
+                : NOTICES[notice!]}
+            </p>
+            <div className="map-panel-btns">
+              {noResults ? (
+                <>
+                  {cityLabel && <button type="button" onClick={() => { setCity('all'); searchRef.current?.focus() }}>חיפוש בכל הארץ</button>}
+                  {cityLabel && <button type="button" onClick={() => { setSearch(''); cityRef.current?.focus() }}>כל הגינות ב{cityLabel}</button>}
+                  {!cityLabel && <button type="button" onClick={() => { setSearch(''); searchRef.current?.focus() }}>ניקוי החיפוש</button>}
+                  <Link href="/dog-parks">רשימה לפי עיר</Link>
+                </>
+              ) : (
+                <>
+                  <button type="button" onClick={() => { setNotice(null); cityRef.current?.focus() }}>בחירת עיר</button>
+                  {notice === 'unavailable' && <button type="button" onClick={locateMe}>ניסיון נוסף</button>}
+                  <button type="button" onClick={() => { setNotice(null); mapEl.current?.focus({ preventScroll: true }) }}>סגירה</button>
+                </>
+              )}
+            </div>
+          </div>
+        )}
       </div>
 
       {/* רספונסיביות למובייל: סרגל בקרה ברוחב מלא, מינימלי */}
@@ -602,6 +737,41 @@ export function DogParksMap() {
           font-family: inherit;
           transition: filter .2s, transform .12s;
         }
+        .map-count-chip { font-size: 15px; }
+        .map-wrap .map-notif { white-space: normal; width: max-content; max-width: calc(100% - 24px); box-sizing: border-box; border-radius: 18px; font-size: 15px; line-height: 1.45; text-align: center; }
+        .map-wrap .leaflet-control-attribution { font-size: 12px; padding: 1px 6px; }
+        .map-wrap .leaflet-container:focus-visible { outline: 3px solid var(--brand-light); outline-offset: -3px; }
+
+        .map-panel {
+          position: absolute; z-index: 1001; top: 50%; left: 50%; transform: translate(-50%, -50%);
+          width: min(400px, calc(100% - 24px)); box-sizing: border-box; padding: 16px 18px;
+          background: #fff8e9; color: #2a1d13; border-radius: 18px; box-shadow: 0 18px 48px rgba(0,0,0,.4);
+        }
+        .map-panel p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.55; font-weight: 700; overflow-wrap: anywhere; }
+        .map-panel-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+        .map-panel-btns > * {
+          display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border-radius: 12px;
+          border: 1.5px solid #8a6230; background: #fff; color: #5a3d1c; font: inherit; font-size: 16px; font-weight: 800;
+          text-decoration: none; cursor: pointer;
+        }
+        .map-panel-btns > :first-child { background: #2a1d13; border-color: #2a1d13; color: #fff; }
+        .map-panel-btns > :focus-visible { outline: 3px solid #c98a1e; outline-offset: 2px; }
+
+        .map-list { padding: 22px 12px 30px; color: #fff3df; }
+        .map-list h3 { margin: 0 0 12px; font-size: 20px; font-weight: 900; }
+        .map-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+        .map-list button {
+          width: 100%; min-height: 60px; padding: 11px 16px; text-align: start; font: inherit; color: inherit; cursor: pointer;
+          background: rgba(232,200,135,.08); border: 1px solid rgba(232,200,135,.35); border-radius: 14px;
+          transition: background-color .16s, transform .16s;
+        }
+        .map-list button:active { transform: scale(.97); }
+        .map-list button:focus-visible { outline: 3px solid var(--brand-light); outline-offset: 2px; }
+        .map-list b { display: block; font-size: 17px; line-height: 1.35; }
+        .map-list span { font-size: 15px; line-height: 1.45; color: #e3cfae; }
+        .map-list .map-more { width: auto; min-height: 48px; margin-top: 14px; font-size: 16px; font-weight: 800; }
+        @media (hover: hover) { .map-list button:hover { background: rgba(232,200,135,.18); } }
+
         .report-park-btn:hover { filter: brightness(1.12); }
         .report-park-btn:active { transform: scale(.97); }
         .report-park-btn:focus-visible {
@@ -611,6 +781,8 @@ export function DogParksMap() {
         @media (prefers-reduced-motion: reduce) {
           .report-park-btn { transition: none; }
           .report-park-btn:active { transform: none; }
+          .map-list button { transition: none; }
+          .map-list button:active { transform: none; }
         }
 
         @media (max-width: 720px) {
@@ -637,6 +809,11 @@ export function DogParksMap() {
             min-height: 48px;
           }
           .map-bottom-bar {
+            /* משאירים מתחת לסרגל מקום לקרדיט של OpenStreetMap */
+            bottom: 32px;
+            left: 12px;
+            right: 60px;
+            transform: none;
             gap: 8px;
             flex-wrap: wrap;
           }
@@ -646,14 +823,13 @@ export function DogParksMap() {
             min-height: 48px;
             font-size: 15px;
           }
-          .map-count-chip { font-size: 14px; }
         }
       ` }} />
 
       {/* ── מודאל דיווח על גינה חסרה ── */}
       {reportPoint && (
         <div
-          onClick={() => setReportPoint(null)}
+          onClick={closeReport}
           style={{ position: 'fixed', inset: 0, background: 'rgba(20,14,8,.55)', display: 'grid', placeItems: 'center', zIndex: 1000, padding: 16 }}
         >
           <div
@@ -661,31 +837,40 @@ export function DogParksMap() {
             role="dialog"
             aria-modal="true"
             aria-label="דיווח על גינה חסרה"
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') { closeReport(); return }
+              if (e.key !== 'Tab') return
+              // הפוקוס נשאר בתוך החלון כל עוד הוא פתוח
+              const items = e.currentTarget.querySelectorAll<HTMLElement>('input, textarea, button:not(:disabled)')
+              const first = items[0]
+              const last = items[items.length - 1]
+              if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last?.focus() }
+              else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+            }}
             style={{ background: '#fff', borderRadius: 20, padding: '24px 22px', width: '100%', maxWidth: 380, boxShadow: '0 24px 60px rgba(0,0,0,.3)' }}
           >
             {rState === 'done' ? (
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 40, marginBottom: 8 }}>🐾</div>
                 <div style={{ fontSize: 19, fontWeight: 900, color: '#241a12' }}>תודה על הדיווח!</div>
                 <p style={{ fontSize: 14.5, color: '#6a6155', marginTop: 6, lineHeight: 1.6 }}>
                   נבדוק את הגינה ונוסיף אותה למפה אחרי אימות.
                 </p>
-                <button type="button" className="btn btn-primary" style={{ marginTop: 16 }} onClick={() => setReportPoint(null)}>סגירה</button>
+                <button type="button" className="btn btn-primary" style={{ marginTop: 16 }} autoFocus onClick={closeReport}>סגירה</button>
               </div>
             ) : rState === 'noconfig' ? (
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: 36, marginBottom: 8 }}>🛠️</div>
                 <div style={{ fontSize: 18, fontWeight: 900, color: '#241a12' }}>הדיווחים ייפתחו בקרוב</div>
                 <p style={{ fontSize: 14, color: '#6a6155', marginTop: 6, lineHeight: 1.6 }}>אנחנו מסיימים את ההכנות. תודה על הסבלנות!</p>
-                <button type="button" className="btn btn-ghost" style={{ marginTop: 16 }} onClick={() => setReportPoint(null)}>סגירה</button>
+                <button type="button" className="btn btn-ghost" style={{ marginTop: 16 }} autoFocus onClick={closeReport}>סגירה</button>
               </div>
             ) : (
               <>
                 <div style={{ fontSize: 19, fontWeight: 900, color: '#241a12', marginBottom: 4 }}>דיווח על גינה חסרה</div>
                 <p style={{ fontSize: 13.5, color: '#8a7c66', marginBottom: 16 }}>
-                  📍 סימנתם: {reportPoint.lat.toFixed(4)}, {reportPoint.lng.toFixed(4)}
+                  סימנתם: {reportPoint.lat.toFixed(4)}, {reportPoint.lng.toFixed(4)}
                 </p>
                 <input
+                  autoFocus
                   value={rName}
                   onChange={(e) => setRName(e.target.value)}
                   placeholder="שם הגינה / מיקום (למשל: גינת כלבים רחוב הרצל)"
@@ -705,7 +890,7 @@ export function DogParksMap() {
                   <button type="button" className="btn btn-primary" disabled={rName.trim().length < 2 || rState === 'sending'} onClick={submitReport} style={{ flex: 1 }}>
                     {rState === 'sending' ? 'שולח…' : 'שליחת דיווח'}
                   </button>
-                  <button type="button" className="btn btn-ghost" onClick={() => setReportPoint(null)}>ביטול</button>
+                  <button type="button" className="btn btn-ghost" onClick={closeReport}>ביטול</button>
                 </div>
               </>
             )}
@@ -713,5 +898,36 @@ export function DogParksMap() {
         </div>
       )}
     </div>
+
+    {filtering && results.length > 0 && (
+      <section className="map-list" aria-label="הגינות שנמצאו">
+        <h3>{summary}</h3>
+        <ul>
+          {results.slice(0, shown).map(({ p, d }) => {
+            const where = [d !== null ? distLabel(d) : null, p.address, p.hood, p.city].filter((x, i, all) => x && all.indexOf(x) === i).join(' · ')
+            return (
+              <li key={p.id}>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    open(p, e.currentTarget)
+                    mapEl.current?.scrollIntoView({ block: 'center', behavior: 'animate' in motion() ? 'auto' : 'smooth' })
+                  }}
+                >
+                  <b>{parkTitle(p)}</b>
+                  <span>{where}</span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+        {results.length > shown && (
+          <button type="button" className="map-more" onClick={() => setShown((n) => n + LIST_STEP)}>
+            עוד גינות ({results.length - shown})
+          </button>
+        )}
+      </section>
+    )}
+    </>
   )
 }
