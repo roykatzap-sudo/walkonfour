@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { CSSProperties } from 'react'
 import { GroupLink } from '@/components/shared/GroupLink'
 
