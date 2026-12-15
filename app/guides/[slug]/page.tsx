@@ -21,7 +21,7 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
 const EMERGENCY_SLUGS = new Set([
-  'lost-dog-first-24-hours', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
+  'lost-dog-first-24-hours', 'found-dog-what-to-do', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
   'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
   'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping', 'dog-drinking-a-lot',
 ])
@@ -295,6 +295,14 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.8, color: '#2a2018' }}>
               <strong>צריכים מודעה עכשיו?</strong> המחולל שלנו מכין מודעת &quot;כלב אבד&quot; להדפסה ותמונה לשיתוף בוואטסאפ ובקבוצות פייסבוק.{' '}
               <Link href="/tools/lost-dog-poster" className="link" style={{ fontWeight: 800 }}>להכנת מודעה</Link>
+            </p>
+          </aside>
+        )}
+        {guide.slug === 'found-dog-what-to-do' && (
+          <aside className="no-print" style={{ background: '#fdf6e9', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16, padding: '18px 22px', margin: '0 0 30px' }}>
+            <p style={{ margin: 0, fontSize: 16.5, lineHeight: 1.8, color: '#2a2018' }}>
+              <strong>מחפשים את הבעלים?</strong> המחולל שלנו מכין מודעת &quot;נמצא כלב&quot; להדפסה ותמונה לשיתוף בוואטסאפ ובקבוצות פייסבוק.{' '}
+              <Link href="/tools/lost-dog-poster?mode=found" className="link" style={{ fontWeight: 800 }}>להכנת מודעה</Link>
             </p>
           </aside>
         )}

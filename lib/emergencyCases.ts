@@ -2,6 +2,7 @@
  *  משמש את עמוד /emergency ואת ערכת הפוסטים (/post-kit). */
 export const EMERGENCY_CASES: { q: string; slug: string }[] = [
   { q: 'הכלב אבד. מה עושים עכשיו?', slug: 'lost-dog-first-24-hours' },
+  { q: 'מצאתי כלב ברחוב. מה עושים?', slug: 'found-dog-what-to-do' },
   { q: 'הכלב הוכש מנחש. מה עושים?', slug: 'dog-snake-bite-viper' },
   { q: 'נשיכה או שריטה, ויש חשש לכלבת. מה עושים?', slug: 'rabies-israel-2026' },
   { q: 'הכלב אכל שוקולד. מה עושים?', slug: 'dog-ate-chocolate' },

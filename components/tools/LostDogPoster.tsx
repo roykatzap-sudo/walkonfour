@@ -50,7 +50,9 @@ export function LostDogPoster() {
 
   // הגעתם מעמוד של עיר (?city=)? שם העיר כבר כתוב בשדה "איפה ומתי", ואפשר למחוק או להשלים.
   useEffect(() => {
-    const slug = new URLSearchParams(window.location.search).get('city')
+    const params = new URLSearchParams(window.location.search)
+    if (params.get('mode') === 'found') setMode('found')
+    const slug = params.get('city')
     const city = communities.find((c) => c.slug === slug)
     if (city) setWhere((w) => w || `ב${city.name}, `)
   }, [])

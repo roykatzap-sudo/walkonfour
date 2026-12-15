@@ -22,6 +22,10 @@ export function CityLost({ slug, name }: { slug: string; name: string }) {
           <b>ומה עוד עושים ב-24 השעות הראשונות.</b> למי מתקשרים קודם ואיפה מחפשים.
           <Link href="/guides/lost-dog-first-24-hours" className="city-lost-go city-lost-ln">למדריך המלא</Link>
         </li>
+        <li>
+          <b>מצאתם כלב ולא איבדתם?</b> למי מתקשרים, ולמה לא מעלים אותו ישר הביתה.
+          <Link href="/guides/found-dog-what-to-do" className="city-lost-go city-lost-ln">מצאתי כלב: מה עושים</Link>
+        </li>
       </ol>
     </section>
   )

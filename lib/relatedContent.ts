@@ -395,7 +395,15 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/dog-eats-poop', label: 'כלב אוכל קקי', reason: 'למה זה קורה, ומה באמת עוזר' },
   ],
+  'found-dog-what-to-do': [
+    { href: '/tools/lost-dog-poster?mode=found', label: 'מודעה "מצאתי כלב"', reason: 'להדפסה ולשיתוף, מוכנה בדקה' },
+    { href: '/guides/rabies-israel-2026', label: 'כלבת בישראל', reason: 'מה עושים אחרי נשיכה או שריטה' },
+    { href: '/rabies-map', label: 'מפת הכלבת', reason: 'איפה התגלו מקרים לאחרונה' },
+    { href: '/guides/lost-dog-first-24-hours', label: 'כלב אבד', reason: 'הצד השני: מה הבעלים עושה עכשיו' },
+    { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'אם החלטתם לאמץ אותו' },
+  ],
   'lost-dog-first-24-hours': [
+    { href: '/guides/found-dog-what-to-do', label: 'מצאתי כלב ברחוב', reason: 'למי מתקשרים ואיפה סורקים שבב' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/dog-microchip-cost', label: 'כמה עולה שבב לכלב', reason: 'הדרך לזהות כלב שנמצא' },
     { href: '/guides/thunder-fear', label: 'פחד מרעמים', reason: 'מה עוזר לכלב בסערה' },
@@ -423,6 +431,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'rabies-israel-2026': [
+    { href: '/guides/found-dog-what-to-do', label: 'מצאתי כלב ברחוב', reason: 'למי מתקשרים ואיפה סורקים שבב' },
     { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/rabies-map', label: 'מפת הכלבת לפי יישוב', reason: 'אילו אירועים נרשמו עד 20 ק"מ מהבית' },
     { href: '/laws/dog-bite', label: 'כלב נשך: מה עושים', reason: 'לנפגע ולבעל הכלב, שלב אחר שלב' },

@@ -47,6 +47,8 @@ export default function LostDogPosterPage() {
         <p style={{ fontSize: 16.5, lineHeight: 1.8, color: '#3a3128', maxWidth: 680, margin: '0 0 26px' }}>
           מודעה היא רק חלק מהחיפוש. את הסדר המלא, כולל למי מתקשרים קודם, תמצאו במדריך{' '}
           <Link href="/guides/lost-dog-first-24-hours" className="link">הכלב אבד: מה עושים ב-24 השעות הראשונות</Link>.
+          מצאתם כלב? קראו קודם{' '}
+          <Link href="/guides/found-dog-what-to-do" className="link">מצאתי כלב ברחוב: מה עושים</Link>.
         </p>
       </div>
 
