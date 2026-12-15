@@ -11,6 +11,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
 import { HomePoll } from '@/components/home/HomePoll'
+import { HomeParkSearch } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
@@ -23,7 +24,7 @@ const MARQUEE = [
   'מדריכי גזעים בלי לייפות',
   'גינות כלבים על המפה',
   'מדריך לכל עיר בארץ',
-  'מסלולים אמיתיים, לא רק על המפה',
+  'מסלולי טיול עם כלב',
   'מחירון מזון ומחשבון עלויות',
 ]
 
@@ -39,13 +40,11 @@ const PHOTOS = [
 const REEL = ['photo-1552053831-71594a27632d', 'photo-1587300003388-59208cc962cb', 'photo-1548199973-03cce0bbc87b', 'photo-1518020382113-a7e8fc38eac9', 'photo-1503256207526-0d5d80fa2f47', 'photo-1543466835-00a7907e9de1']
 const REEL_LABELS = ['רטריבר', 'רועה אוסטרלי', 'קורגי', 'פאג', 'בורדר קולי', 'ביגל']
 
+// רק מה שאפשר לעשות היום. פורום, אירועים וקבוצות רכישה עוד לא קיימים, ולכן לא כאן.
 const FEATURES = [
-  { icon: '01', title: 'קונים יחד', sub: 'שק מזון או ציוד בכמות. המחיר יורד, אף אחד לא נשאר עם 30 קילו לבד', d: 1 as const },
-  { icon: '02', title: 'נפגשים', sub: 'בוקר בפארק, ערב אילוף, יריד יד שנייה. מתארגנים בקבוצה, באים בלי לתאם פגישות', d: 2 as const },
-  { icon: '03', title: 'שומרים אחד על הכלב של השני', sub: 'נוסעים לחו"ל? יש מי שכבר עשה את זה ושמח להחזיר טובה', d: 3 as const },
-  { icon: '04', title: 'שואלים בלי בושה', sub: 'את השאלות שלא נעים לשאול את הווטרינר. עונים אנשים שעברו את זה', d: 2 as const },
-  { icon: '05', title: 'יד שנייה', sub: 'רתמה כמעט חדשה במקום לזרוק. כלבים גדלים מהר, ההורים יודעים', d: 3 as const },
-  { icon: '06', title: 'שאלות לווטרינר', sub: 'הכלב הקיא בלילה? שואלים, מקבלים תשובה, מחליטים אם רצים למרפאה', d: 4 as const },
+  { icon: '01', title: 'שואלים', sub: 'על אוכל, אילוף, נביחות או הלילה הראשון של הגור. במצב רפואי פונים לווטרינר', d: 1 as const },
+  { icon: '02', title: 'ממליצים לפי עיר', sub: 'גינה עם צל, וטרינר, מקום שאפשר לשבת בו עם הכלב. ספרו מה עובד אצלכם', d: 2 as const },
+  { icon: '03', title: 'מחפשים חברים לטיול', sub: 'כותבים מאיזו עיר אתם, מתי יוצאים ואיזה כלב יש לכם', d: 3 as const },
 ]
 
 
@@ -55,7 +54,7 @@ const TOOLS: { href: string; icon: IconName; title: string; sub: string; d: 1 | 
   { href: '/match', icon: 'compass', title: 'מתאם הגזע', sub: 'שמונה שאלות, שלוש המלצות. בכנות, כולל הגזעים שלא יסתדרו עם הסלון שלכם', d: 1 as const },
   { href: '/calculator', icon: 'calculator', title: 'מחשבון עלות', sub: 'כמה כלב באמת עולה בחודש, כולל וטרינר פתאומי שאף אחד לא מספר עליו מראש', d: 3 as const },
   { href: '/health', icon: 'health', title: 'מרכז בריאות', sub: 'מתי "נחכה לבוקר" ומתי "עכשיו לווטרינר". וגם לוח חיסונים', d: 4 as const },
-  { href: '/walks', icon: 'route', title: 'מסלולי טיול', sub: 'מסלולים שאנשים באמת הולכים אליהם, לא רק שמופיעים על המפה', d: 1 as const },
+  { href: '/walks', icon: 'route', title: 'מסלולי טיול', sub: 'לאן יוצאים עם הכלב, לפי אזור בארץ', d: 1 as const },
   { href: '/tools', icon: 'checklist', title: 'עוד כלים', sub: 'תזכורת חיסון, מודעת כלב אבד, תעודת זהות לכלב, שמות ועוד', d: 2 as const },
 ]
 
@@ -139,8 +138,9 @@ export default function Home() {
             לכלב שלך<em>מגיעה קהילה</em>
           </h1>
           <p className="hero-sub hero-sub-s">
-            השאלה של היום: לוחצים על תשובה, ורואים מה עונים בעיר שלכם מול כל הארץ.
+            גינות כלבים, מדריכים וכלים, ושאלה אחת ביום שכולם מתווכחים עליה.
           </p>
+          <HomeParkSearch />
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
           <HomePoll />
           <div className="hero-join">
@@ -149,13 +149,13 @@ export default function Home() {
               להצטרף לקבוצת הפייסבוק
             </GroupLink>
             <p className="hero-assure">
-              בעלי כלבים מכל הארץ, בקבוצה אחת.{' '}
+              הקבוצה חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה.{' '}
               <Link href="/facebook" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>למה כדאי להצטרף?</Link>
             </p>
           </div>
           <div className="hp hp-board"><CityBoard /></div>
           <p className="hero-sub hero-sub-after">
-            ומתחת: גינות, מסלולים ומה שאף ווטרינר לא יספיק לכם להגיד. מאנשים שכבר עברו את זה.{' '}
+            ומתחת: גינות, מסלולים, גזעים וכלים.{' '}
             <Link href="/cities" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>מה יש כבר בעיר שלי</Link>
           </p>
         </div>
@@ -274,7 +274,7 @@ export default function Home() {
                         loading="lazy"
                         decoding="async"
                         src={img(c.photo, 500)}
-                        alt={`כלבים ובעליהם בקהילת ${c.name}`}
+                        alt=""
                       />
                       <span className="kv-card-dot" style={{ background: c.accent }} aria-hidden="true" />
                     </div>
@@ -282,7 +282,7 @@ export default function Home() {
                       <div className="kv-card-name">{c.name}</div>
                       <div className="kv-card-meta">{c.district}</div>
                       <div className="kv-pill">
-                        <span aria-hidden="true">📍</span> מדריך עירוני
+                        <Icon name="pin" size={16} /> מדריך עירוני
                       </div>
                     </div>
                   </div>
@@ -321,7 +321,7 @@ export default function Home() {
 
       {/* REEL */}
       <div className="reel-section">
-        <div className="reel-lbl">גזעים בקהילה</div>
+        <div className="reel-lbl">גזעים מהמדריך</div>
         <div className="reel-track">
           {[...REEL, ...REEL].map((id, i) => (
             <div className="rc" key={i}>
@@ -337,13 +337,13 @@ export default function Home() {
       <section className="split" aria-labelledby="split-heading">
         <div className="split-img">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img loading="lazy" decoding="async" src={u('photo-1587300003388-59208cc962cb', 900)} srcSet={srcSetFor('photo-1587300003388-59208cc962cb', [480, 720, 900])} sizes="(max-width: 900px) 100vw, 50vw" alt="גולדן רטריבר משחק בחוץ עם בעליו" />
+          <img loading="lazy" decoding="async" src={u('photo-1587300003388-59208cc962cb', 900)} srcSet={srcSetFor('photo-1587300003388-59208cc962cb', [480, 720, 900])} sizes="(max-width: 900px) 100vw, 50vw" alt="רועה אוסטרלי בחוץ" />
         </div>
         <div className="split-content">
-          <Reveal3D as="span" className="section-tag">מה מחכה בקהילה</Reveal3D>
-          <Reveal3D><h2 id="split-heading" className="split-title display">מה אפשר<br /><em>לעשות כאן</em></h2></Reveal3D>
+          <Reveal3D as="span" className="section-tag">בקבוצת הפייסבוק</Reveal3D>
+          <Reveal3D><h2 id="split-heading" className="split-title display">מה אפשר<br /><em>לעשות שם</em></h2></Reveal3D>
           <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
-          <Reveal3D><p className="split-sub">להוריד את המחיר של שק המזון, למצוא חבר לטיול בוקר, ולשאול בלילה את מי שכבר עבר את זה. זה מה שאנחנו בונים.</p></Reveal3D>
+          <Reveal3D><p className="split-sub">הקבוצה חדשה. אלה הדברים שאפשר לכתוב בה כבר היום.</p></Reveal3D>
           <div className="features-list">
             {FEATURES.map((f) => (
               <Reveal3D as="div" delay={f.d} key={f.title} className="feat-row">
@@ -399,11 +399,11 @@ export default function Home() {
                           <span key={t} className="kv-tag">{t}</span>
                         ))}
                       </div>
-                      <div className="kv-energy" aria-label={`רמת אנרגיה ${b.energy} מתוך 5`}>
-                        <span aria-hidden="true">
-                          {'⚡'.repeat(b.energy)}
-                          <span className="kv-energy-off">{'⚡'.repeat(5 - b.energy)}</span>
+                      <div className="kv-energy" role="img" aria-label={`רמת אנרגיה ${b.energy} מתוך 5`}>
+                        <span aria-hidden="true" className="kv-energy-dots">
+                          {[1, 2, 3, 4, 5].map((n) => <i key={n} className={n <= b.energy ? 'on' : undefined} />)}
                         </span>
+                        <span aria-hidden="true">אנרגיה</span>
                       </div>
                     </div>
                   </div>
@@ -414,13 +414,13 @@ export default function Home() {
         </Carousel>
       </section>
 
-      {/* כלים חינמיים - רצועה כהה לקצב ויזואלי */}
+      {/* כלים - רצועה כהה לקצב ויזואלי */}
       <div className="kv-band-dark">
       <section className="tools-home-section kv-section" aria-labelledby="tools-home-heading">
         <Reveal3D className="ev-head">
           <div>
             <span className="section-tag">בלי הרשמה</span>
-            <h2 id="tools-home-heading" className="section-title display">כלים <em>חינמיים</em></h2>
+            <h2 id="tools-home-heading" className="section-title display">כלים <em>שימושיים</em></h2>
             <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
           </div>
           <Link href="/tools" className="btn btn-ghost kv-press">לכל הכלים →</Link>
@@ -466,24 +466,20 @@ export default function Home() {
       </section>
       </div>
 
-      {/* CTA חוזר - קבוצת הפייסבוק (היעד המרכזי), ורשימת ההמתנה כאפשרות משנית */}
+      {/* CTA חוזר - קבוצת הפייסבוק (היעד המרכזי) */}
       <section className="wl-band" aria-labelledby="wl-band-heading">
         <div className="wl-band-inner">
-          <span className="wl-band-paw" aria-hidden="true">🐾</span>
           <h2 id="wl-band-heading" className="wl-band-title display">
-            הכלב שלכם כבר <em>בפנים?</em>
+            ספרו לנו על <em>הכלב שלכם</em>
           </h2>
           <p className="wl-band-sub">
-            הקהילה כבר חיה בקבוצת הפייסבוק: שואלים, ממליצים, מזהירים ומוצאים חברים לטיול. בואו להגיד שלום.
+            הקבוצה שלנו בפייסבוק חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה. בואו להגיד שלום ולהראות את הכלב.
           </p>
           <Reveal3D as="div">
             <GroupLink src="home-band" className="wl-band-btn kv-press-mag kv-glow">
               הצטרפו לקבוצת הפייסבוק
             </GroupLink>
           </Reveal3D>
-          <p className="wl-band-fb">
-            רוצים גם עדכון כשהקהילה נפתחת בעיר שלכם? <Link href="/waitlist">הצטרפו לרשימת ההמתנה</Link>.
-          </p>
         </div>
       </section>
 
