@@ -49,7 +49,7 @@ export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
         : 'הפרטים מבוססים על OpenStreetMap ולא נבדקו מול כל מרפאה. הרשימה לא מלאה ואינה המלצה.'
   const municipalClause = c.municipalVet ? ' בנפרד מופיע גם השירות הווטרינרי של הרשות המקומית, לענייני רישוי וחיסון כלבת.' : ''
   const vetsClause = c.vets > 0 ? ` ${clinics} באזור ${c.vets === 1 ? 'מופיעה' : 'מופיעות'} בהמשך העמוד.` : ''
-  const walksClause = c.walks > 0 ? ` באזור יש גם ${c.walks === 1 ? 'מסלול טיול אחד שמתאים' : `${c.walks} מסלולי טיול שמתאימים`} לכלבים.` : ''
+  const walksClause = c.walks > 0 ? ` באזור יש גם ${c.walks === 1 ? 'מקום טיול אחד שמותר להיכנס אליו' : `${c.walks} מקומות טיול שמותר להיכנס אליהם`} עם כלב.` : ''
 
   const quickAnswer =
     `ב${name}${around} ממופות ${parkWord}${fencedClause}. לכל גינה יש כפתור ניווט ישיר, ולרבות מהן גם הרחוב הקרוב.` +

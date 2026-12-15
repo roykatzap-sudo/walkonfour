@@ -318,8 +318,8 @@ export default function DogFriendlyPage() {
         <Link href="/walks" className="df-asset kv-reveal">
           <span className="df-asset-ico" aria-hidden="true">🥾</span>
           <span>
-            <span className="df-asset-t">38 מסלולי טיול עם כלב</span>
-            <span className="df-asset-s">עם סימון צל, מים ומקטעים מגודרים</span>
+            <span className="df-asset-t">לאן מותר לטייל עם כלב, ולאן אסור</span>
+            <span className="df-asset-s">לכל מקום: רצועה, מחסום פה וקישור למקור</span>
           </span>
         </Link>
       </section>

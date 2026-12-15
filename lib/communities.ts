@@ -65,9 +65,9 @@ export const communities: Community[] = [
   { slug: 'shoham', name: "שוהם", district: "מרכז", blurb: "יישוב ירוק ומתוכנן במרכז, עם פארקים ושבילים נוחים וגינות בכל שכונה.", accent: '#c99a5b', photo: P.golden, lat: 31.9999, lng: 34.9467 },
   { slug: 'tel-mond', name: "תל מונד", district: "שרון", blurb: "מושבה ירוקה בשרון עם פרדסים, שבילים שקטים ופינת כלבים נינוחה.", accent: '#e8c887', photo: P.beach, lat: 32.2537, lng: 34.9174 },
   { slug: 'omer', name: "עומר", district: "דרום", blurb: "יישוב ירוק ושקט ליד באר שבע, עם מרחבים פתוחים לטיול עם הכלב.", accent: '#c99a5b', photo: P.pup, lat: 31.2654, lng: 34.8482 },
-  { slug: 'katzrin', name: "קצרין", district: "צפון", blurb: "בירת הגולן, מוקפת טבע פתוח ונחלים - גן עדן לכלב שאוהב לטייל.", accent: '#e8c887', photo: P.park, lat: 32.9932, lng: 35.6830 },
+  { slug: 'katzrin', name: "קצרין", district: "צפון", blurb: "בירת הגולן, מוקפת טבע פתוח. בהרבה שמורות באזור אסור להיכנס עם כלב.", accent: '#e8c887', photo: P.park, lat: 32.9932, lng: 35.6830 },
   { slug: 'kadima-tzoran', name: "קדימה-צורן", district: "שרון", blurb: "יישוב ירוק בשרון עם שטחים חקלאיים פתוחים ופינות כלבים שקטות.", accent: '#c99a5b', photo: P.run, lat: 32.2795, lng: 34.9307 },
-  { slug: 'mevaseret', name: "מבשרת ציון", district: "ירושלים", blurb: "יישוב הררי בפאתי ירושלים, מוקף יער וגבעות - שבילים יפים לטיול עם הכלב.", accent: '#e8c887', photo: P.city, lat: 31.8023, lng: 35.1464 },
+  { slug: 'mevaseret', name: "מבשרת ציון", district: "ירושלים", blurb: "יישוב הררי בפאתי ירושלים, ליד עין חמד והקסטל, ששם מותר עם רצועה ומחסום פה.", accent: '#e8c887', photo: P.city, lat: 31.8023, lng: 35.1464 },
   { slug: 'or-yehuda', name: "אור יהודה", district: "גוש דן", blurb: "עיר בגוש דן עם פארקים שכונתיים וגינות כלבים נוחות לבוקר ולערב.", accent: '#c99a5b', photo: P.field, lat: 32.0279, lng: 34.8570 },
   { slug: 'kfar-yona', name: "כפר יונה", district: "שרון", blurb: "עיר צומחת בשרון עם שכונות ירוקות חדשות ושפע גינות כלבים.", accent: '#e8c887', photo: P.golden, lat: 32.3172, lng: 34.9332 },
   // נוספו 2026-12-14: ערים עם 4 גינות ממופות ומעלה שלא היה להן דף. הקואורדינטה = חציון מיקומי הגינות בעיר.

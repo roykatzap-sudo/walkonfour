@@ -7,6 +7,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema, placeListSchema } from '@/components/seo/JsonLd'
 import { getCityHub, cityHubSlugs, allCityHubs } from '@/lib/cityHubs'
 import { buildCitySeo } from '@/lib/citySeo'
+import { walkDate, walkRules } from '@/lib/walks'
 import { CityParksList, isNamedPark, parkTitle, CITY_LIST_CSS } from '@/components/city/CityParksList'
 import { CityMiniMap } from '@/components/city/CityMiniMap'
 import { CityWeather } from '@/components/city/CityWeather'
@@ -45,7 +46,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const title = one
     ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה 2026`
     : `גינות כלבים ב${community.name}: ${parks.length} מיקומים${parks.length > inCityCount ? ' בעיר ובסביבה' : ' עם ניווט'} 2026`
-  const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מסלול טיול' : `${walks.length} מסלולי טיול`} באזור, ` : ''
+  const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מקום לטיול' : `${walks.length} מקומות לטיול`} באזור, ` : ''
   const vetsClause = vets.length > 0 ? `${vets.length === 1 ? 'מרפאה וטרינרית' : `${vets.length} מרפאות וטרינריות`} באזור, ` : ''
   const description = `${one ? 'גינת הכלבים' : `רשימת ${parks.length} גינות הכלבים`} ב${community.name} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
   return buildMetadata({
@@ -69,7 +70,7 @@ function Stat({ n, label }: { n: number; label: string }) {
   )
 }
 
-// באדג' צבעוני קריא למאפייני מסלול (קושי / צל / מים) - גדול ומובחן לבני 40+.
+// באדג' צבעוני קריא לכללים של מקום הטיול (רצועה / מחסום / מים) - גדול ומובחן לבני 40+.
 function WalkBadge({ label, icon, bg, fg, bd }: { label: string; icon: React.ReactNode; bg: string; fg: string; bd: string }) {
   return (
     <span
@@ -91,17 +92,6 @@ function WalkBadge({ label, icon, bg, fg, bd }: { label: string; icon: React.Rea
       {icon} {label}
     </span>
   )
-}
-
-/** נקודת צבע קטנה לרמת קושי - במקום אימוג'י של עיגול צבעוני. */
-function Dot({ color }: { color: string }) {
-  return <span aria-hidden="true" style={{ width: 9, height: 9, borderRadius: '50%', background: color, flexShrink: 0 }} />
-}
-
-const DIFFICULTY_STYLE: Record<string, { bg: string; fg: string; bd: string; icon: string }> = {
-  'קל': { bg: 'rgba(76,145,80,.12)', fg: '#2f6a33', bd: 'rgba(76,145,80,.32)', icon: '#3f8f45' },
-  'בינוני': { bg: 'rgba(201,154,91,.15)', fg: '#8a5a1e', bd: 'rgba(201,154,91,.4)', icon: '#c08a2e' },
-  'מאתגר': { bg: 'rgba(190,80,60,.12)', fg: '#a2402f', bd: 'rgba(190,80,60,.32)', icon: '#c0503c' },
 }
 
 export default function CityPage({ params }: { params: { slug: string } }) {
@@ -168,7 +158,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `גינות כלבים ב${community.name}`,
-      description: `${parks.length} גינות כלבים ממופות ב${community.name}${vets.length > 0 ? `, ${vets.length === 1 ? 'מרפאה וטרינרית אחת' : `${vets.length} מרפאות וטרינריות`}` : ''}${walks.length > 0 ? ` ו-${walks.length} מסלולי טיול באזור` : ''}.`,
+      description: `${parks.length} גינות כלבים ממופות ב${community.name}${vets.length > 0 ? `, ${vets.length === 1 ? 'מרפאה וטרינרית אחת' : `${vets.length} מרפאות וטרינריות`}` : ''}${walks.length > 0 ? ` ו-${walks.length} מקומות לטיול באזור` : ''}.`,
       url: `${SITE_URL}/city/${community.slug}`,
       inLanguage: 'he-IL',
       about: {
@@ -232,13 +222,13 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             גינות כלבים ב{community.name}
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            {parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומסלול טיול אחד באזור' : ` ו-${walks.length} מסלולי טיול באזור`) : ''}, עם ניווט ישיר לכל אחת.
+            {parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומקום אחד לטיול באזור' : ` ו-${walks.length} מקומות לטיול באזור`) : ''}, עם ניווט ישיר לכל אחת.
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
             {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
             {vets.length > 0 && <Stat n={vets.length} label={vets.length === 1 ? 'מרפאה' : 'מרפאות'} />}
             {petShops.length > 0 && <Stat n={petShops.length} label="חנויות" />}
-            {walks.length > 0 && <Stat n={walks.length} label={walks.length === 1 ? 'מסלול טיול' : 'מסלולי טיול'} />}
+            {walks.length > 0 && <Stat n={walks.length} label={walks.length === 1 ? 'מקום לטיול' : 'מקומות לטיול'} />}
           </div>
           <nav aria-label="קפיצה לחלק בעמוד" className="city-jumps">
             {jumps.map((j) => (
@@ -315,27 +305,31 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       {walks.length > 0 && (
         <section id="walks" style={{ marginTop: 48, scrollMarginTop: 96 }}>
           <h2 style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>
-            אטרקציות ומסלולי טיול עם הכלב ליד {community.name}
+            לאן מותר לטייל עם הכלב ליד {community.name}
           </h2>
           <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 4px' }}>
-            מקומות שמתירים כניסה עם כלבים, מהקרוב לרחוק. בשמורות ובגנים לאומיים הכלב ברצועה, וכדאי לבדוק שעות ומדיניות לפני שיוצאים.
+            מקומות שמצאנו להם היתר רשמי לכניסה עם כלב, מהקרוב לרחוק. ברוב הגנים הלאומיים חובה גם רצועה וגם מחסום פה. לפני שיוצאים בודקים שהאתר פתוח ואם צריך להירשם מראש.
           </p>
           <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 12, marginTop: 12 }}>
             {walks.slice(0, 8).map((w) => {
-              const diff = DIFFICULTY_STYLE[w.difficulty] ?? DIFFICULTY_STYLE['בינוני']
               return (
                 <li key={w.id} style={{ background: '#fff', border: '1px solid rgba(201,154,91,.18)', borderRadius: 14, padding: '15px 18px', boxShadow: 'var(--shadow-xs)' }}>
                   <h3 style={{ margin: 0, fontWeight: 800, color: 'var(--ink)', fontSize: 17.5 }}>{w.name}</h3>
                   <div style={{ fontSize: 15, color: '#5b4d3c', marginTop: 4, marginBottom: 10 }}>
-                    {w.city} · {w.lengthKm} ק״מ · {Math.round(distKm(community.lat, community.lng, w.lat, w.lng))} ק״מ ממרכז {community.name}
+                    {w.city}{w.lengthKm !== null && ` · מסלול של ${w.lengthKm} ק״מ`} · {Math.round(distKm(community.lat, community.lng, w.lat, w.lng))} ק״מ ממרכז {community.name}
                   </div>
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
-                    <WalkBadge label={w.difficulty} icon={<Dot color={diff.icon} />} bg={diff.bg} fg={diff.fg} bd={diff.bd} />
-                    {w.shade && <WalkBadge label="צל" icon={<Icon name="tree" size={16} />} bg="rgba(76,145,80,.1)" fg="#2f6a33" bd="rgba(76,145,80,.28)" />}
-                    {w.water && <WalkBadge label="מים" icon={<Icon name="drop" size={16} />} bg="rgba(70,130,190,.12)" fg="#245e88" bd="rgba(70,130,190,.32)" />}
-                    {w.fenced && <WalkBadge label="מקטע מגודר" icon={<Icon name="fence" size={16} />} bg="rgba(201,154,91,.15)" fg="#8a5a1e" bd="rgba(201,154,91,.4)" />}
+                    <WalkBadge label={walkRules(w)} icon={<Icon name="shield" size={16} />} bg="rgba(162,64,47,.08)" fg="#8c2f1f" bd="rgba(162,64,47,.3)" />
+                    {w.policy.water === 'forbidden' && <WalkBadge label="הכלב לא נכנס למים" icon={<Icon name="drop" size={16} />} bg="rgba(70,130,190,.12)" fg="#245e88" bd="rgba(70,130,190,.32)" />}
                   </div>
                   <p style={{ margin: '10px 0 0', fontSize: 16, lineHeight: 1.7, color: '#3d342a' }}>{w.description}</p>
+                  {w.policy.note && <p style={{ margin: '6px 0 0', fontSize: 16, lineHeight: 1.7, color: '#5b4d3c' }}>{w.policy.note}</p>}
+                  <p style={{ margin: '6px 0 0', fontSize: 16, lineHeight: 1.7, color: '#5b4d3c' }}>
+                    נבדק ב-{walkDate(w.policy.checkedAt)}.{' '}
+                    <a href={w.policy.sourceUrl} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '10px 0' }} aria-label={`מקור: ${w.policy.sourceName}, לגבי ${w.name} (נפתח בחלון חדש)`}>
+                      מקור: {w.policy.sourceName}
+                    </a>
+                  </p>
                   <div className="cpl-btns" style={{ maxWidth: 420 }}>
                     <a href={`https://waze.com/ul?ll=${w.lat},${w.lng}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="cpl-btn cpl-waze" aria-label={`ניווט ב-Waze אל ${w.name} (נפתח בחלון חדש)`}>
                       ניווט ב-Waze
@@ -349,7 +343,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             })}
           </ul>
           <Link href="/walks" className="btn btn-ghost" style={{ marginTop: 16, display: 'inline-block' }}>
-            לכל מסלולי הטיול
+            לכל המקומות, כולל איפה אסור
           </Link>
         </section>
       )}
