@@ -4,7 +4,6 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { lawsContent, lawsPublished, lawsSources, lawsUpdated } from '@/lib/lawsContent'
 import { lawSpokes } from '@/lib/lawSpokes'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
@@ -87,11 +86,14 @@ export default function LawsPage() {
         </div>
       </section>
 
-      <article style={{ marginTop: 36 }}>
+      <div style={{ marginTop: 24 }}>
+        <LawCommunityAsk text="נתקלתם בכלל או בקנס שלא ברור לכם? כתבו בקבוצת הפייסבוק באיזו עיר זה קרה ומה נאמר לכם." />
+      </div>
+
+      <article style={{ marginTop: 12 }}>
         {lawsContent.sections.map((s, i) => (
           <div key={i}>
             <LawSectionView section={s} id={`sec-${i}`} />
-            {i === 1 && <LawCommunityAsk text="נתקלתם בכלל או בקנס שלא ברור לכם? שאלו בקבוצת הפייסבוק, בדרך כלל מישהו כבר עבר את זה בעיר שלכם." />}
           </div>
         ))}
       </article>
@@ -117,8 +119,6 @@ export default function LawsPage() {
       <div style={{ marginTop: 16 }}>
         <LegalNote />
       </div>
-
-      <WaitlistCTA variant="laws" />
     </main>
   )
 }

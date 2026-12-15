@@ -748,8 +748,8 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                 lineHeight: 1.7,
               }}
             >
-              לפני שמחליטים, שווה לדבר עם מי שכבר חי עם {breed.name} בבית. בפורום יש בעלים
-              שיגידו לכם את האמת - גם את החלקים שלא כתובים בשום מדריך.
+              לפני שמחליטים, בדקו אם סדר היום, הבית והתקציב שלכם מתאימים. כל כלב שונה, ולכן כדאי גם
+              לפגוש את הכלב עצמו כמה פעמים.
             </p>
             <div
               style={{
@@ -764,8 +764,8 @@ export function BreedProfile({ breed }: { breed: Breed }) {
                   קראו את המדריך המלא על {breed.name}
                 </MagneticButton>
               )}
-              <MagneticButton href="/waitlist" className="btn btn-dark kv-press kv-glow">
-                הצטרפו לקהילה
+              <MagneticButton href="/match" className="btn btn-dark kv-press kv-glow">
+                לשאלון ההתאמה
               </MagneticButton>
               <MagneticButton href="/breeds" className="btn btn-ghost kv-press">
                 ← לכל הגזעים

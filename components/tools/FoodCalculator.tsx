@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { FEED_MODES, calcFood } from '@/lib/foodCalc'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 
 export function FoodCalculator() {
   const [weight, setWeight] = useState(12)
@@ -130,9 +131,11 @@ export function FoodCalculator() {
         <p className="fc-prize-note">{mode.note}</p>
       </div>
 
+      <GroupAsk q="הכלב תמיד רעב, או דווקא בררן? שאלו איך אחרים מחלקים את המנה." src="calc-food" cta="לשאול בקבוצת הפייסבוק" />
+
       <ShareResult
         label="שתפו עם מי שמנחש כמה לתת לכלב"
-        text={`חישבתי בקהילה על ארבע כמה אוכל הכלב שלי צריך: ${result.gramsPerDay} גרם ביום (${result.gramsPerMeal} גרם לארוחה). יש שם מחשבון חינם:`}
+        text={`חישבתי בקהילה על ארבע כמה אוכל הכלב שלי צריך: ${result.gramsPerDay} גרם ביום (${result.gramsPerMeal} גרם לארוחה). המחשבון כאן:`}
       />
 
       <p className="muted" style={{ marginTop: 16, fontSize: 14, lineHeight: 1.6, textAlign: 'center' }}>

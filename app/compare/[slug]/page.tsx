@@ -5,7 +5,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { comparisons, getComparison } from '@/lib/comparisons'
 import { breeds } from '@/lib/breeds'
-import { WaitlistCTA } from '@/components/shared/WaitlistCTA'
+import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 
 export function generateStaticParams() {
@@ -247,7 +247,12 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
       </section>
 
       <div className="kv-reveal">
-        <WaitlistCTA variant="compare" />
+        <JoinCommunityCard
+          tone="guides"
+          src={`compare-${c.slug}`.slice(0, 40)}
+          title="עדיין מתלבטים בין השניים? כתבו בקבוצה"
+          sub="ספרו מה גודל הבית, מי גר בו וכמה זמן יש לכם לטיולים, ושאלו את מי שמגדל אחד מהם."
+        />
       </div>
 
       <div style={{ marginTop: 24, display: 'flex', gap: 12, flexWrap: 'wrap' }}>

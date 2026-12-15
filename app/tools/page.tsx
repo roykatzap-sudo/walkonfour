@@ -1,5 +1,6 @@
 import { Icon, type IconName } from '@/components/shared/Icon'
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -280,17 +281,16 @@ export default function ToolsPage() {
           }}
         >
           <h2 style={{ fontSize: 'clamp(24px, 3.5vw, 34px)', fontWeight: 800, margin: '0 0 10px' }}>
-            הכלים זה רק הקצה
+            חישבתם? ספרו מה יצא
           </h2>
           <p style={{ margin: '0 auto 22px', maxWidth: 560, lineHeight: 1.8, opacity: 0.92 }}>
-            מאחורי הכלים יש אנשים. אנחנו בונים קבוצות רכישה שיוזילו את שק המזון,
-            מישהו שישמור על הכלב כשאתם בחו"ל, ופורום ששואלים בו את מה שלא נעים
-            לשאול את הווטרינר. ההצטרפות בחינם.
+            כמה עולה לכם הכלב בחודש, איזה גזע התאים לכם, איזה שם בחרתם.
+            כתבו בקבוצת הפייסבוק שלנו, ושאלו מה יצא לאחרים. הקבוצה חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link href="/waitlist" className="btn btn-primary">
-              להצטרפות חינם
-            </Link>
+            <GroupLink src="tools-hub" className="btn btn-primary kv-press">
+              לקבוצת הפייסבוק
+            </GroupLink>
             <Link href="/breeds" className="btn btn-ghost" style={{ color: '#fbf7ef', borderColor: 'rgba(251,247,239,.4)' }}>
               לכל הגזעים
             </Link>

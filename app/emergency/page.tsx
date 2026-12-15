@@ -64,6 +64,16 @@ export default function EmergencyPage() {
           <Link href={`/guides/${c.slug}`} className="link" style={{ fontWeight: 800, fontSize: 16 }}>
             למדריך המלא: {c.guide!.title}
           </Link>
+          {(c.slug === 'lost-dog-first-24-hours' || c.slug === 'found-dog-what-to-do') && (
+            <p style={{ margin: '4px 0 0' }}>
+              <GroupLink
+                src={c.slug.startsWith('lost') ? 'emergency-lost' : 'emergency-found'}
+                style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, fontWeight: 800, fontSize: 16, color: '#0f5fcc', textDecoration: 'underline', textUnderlineOffset: 4 }}
+              >
+                לפרסם גם בקבוצת הפייסבוק, עם תמונה, אזור ושעה
+              </GroupLink>
+            </p>
+          )}
         </section>
       ))}
 

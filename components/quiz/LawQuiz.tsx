@@ -3,7 +3,7 @@
 import { useRef, useState } from 'react'
 import type { QuizQuestion } from '@/lib/lawQuiz'
 import { ShareResult } from '@/components/shared/ShareResult'
-import { GroupLink } from '@/components/shared/GroupLink'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 
 /* חידון חוקי הכלבים: שאלה אחת בכל פעם, הסבר ומקור אחרי כל תשובה, וציון לשיתוף בסוף. */
 
@@ -50,15 +50,12 @@ export function LawQuiz({ questions }: { questions: QuizQuestion[] }) {
       <div className="lq">
         <h2 ref={headRef} tabIndex={-1} className="lq-score">עניתם נכון על {score} מתוך {total}</h2>
         <p className="lq-verdict">{verdict(score, total)}</p>
+        <GroupAsk q="איזו תשובה הכי הפתיעה אתכם? ספרו בקבוצה." src="quiz" />
         <ShareResult
           text={`עניתי נכון על ${score} מתוך ${total} שאלות בחידון חוקי הכלבים של קהילה על ארבע. כמה אתם יודעים?`}
           url="https://walkonfour.org/quiz?utm_source=share"
           label="אתגרו חבר עם כלב"
         />
-        <div className="lq-fb">
-          <p>שאלה שהפתיעה אתכם? ספרו בקבוצת הפייסבוק שלנו איזו, ותראו מה אחרים חשבו.</p>
-          <GroupLink src="quiz" className="lq-fb-btn">לקבוצת הפייסבוק</GroupLink>
-        </div>
         <button type="button" className="lq-btn lq-ghost" onClick={restart}>לנסות שוב</button>
         <style dangerouslySetInnerHTML={{ __html: styles }} />
       </div>
@@ -135,7 +132,4 @@ const styles = `
   .lq-score { margin: 0; font-size: 30px; font-weight: 900; color: var(--ink); }
   .lq-score:focus { outline: none; }
   .lq-verdict { margin: 6px 0 0; font-size: 18px; line-height: 1.7; color: #3a3128; }
-  .lq-fb { margin-top: 18px; background: #eef4ff; border: 1px solid rgba(24,119,242,.28); border-radius: 16px; padding: 16px 20px; }
-  .lq-fb p { margin: 0 0 12px; font-size: 16.5px; line-height: 1.7; color: #1b2a44; }
-  .lq .lq-fb-btn { display: inline-flex; align-items: center; min-height: 50px; padding: 12px 26px; border-radius: 999px; background: #1565d8; color: #fff; font-weight: 800; font-size: 16.5px; text-decoration: none; }
 `
