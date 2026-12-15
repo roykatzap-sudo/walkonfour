@@ -17,6 +17,8 @@ import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
    רק כשהעמוד גלוי. העיר מגיעה מהקישור (?city=) או נבחרת אחרי ההצבעה. */
 
 const REFRESH_MS = 5000
+/** בעמוד הבית הסקר הוא חלק מהעמוד ולא כולו: מרעננים לאט יותר. */
+const REFRESH_COMPACT_MS = 15_000
 const cityName = (slug: string | null | undefined) => communities.find((c) => c.slug === slug)?.name ?? null
 
 type Phase = 'vote' | 'results'
@@ -32,6 +34,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   const [problem, setProblem] = useState<Problem>(null)
   const [fresh, setFresh] = useState(false)
   const [said, setSaid] = useState('')
+  const rootRef = useRef<HTMLDivElement>(null)
   const headRef = useRef<HTMLParagraphElement>(null)
   const resRef = useRef<HTMLUListElement>(null)
   const groupRef = useRef<HTMLElement>(null)
@@ -58,22 +61,32 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
     if (mine.opt !== null) setPhase('results')
   }, [poll.slug])
 
+  // המספרים מתרעננים רק כשהלשונית גלויה והסקר עצמו על המסך
   useEffect(() => {
+    const el = rootRef.current
     let timer: number | null = null
+    let seen = false
     const start = () => {
       if (timer !== null) window.clearInterval(timer)
       timer = null
-      if (document.visibilityState !== 'visible') return
+      if (document.visibilityState !== 'visible' || !seen) return
       load()
-      timer = window.setInterval(load, REFRESH_MS)
+      timer = window.setInterval(load, compact ? REFRESH_COMPACT_MS : REFRESH_MS)
     }
-    start()
+    const io = new IntersectionObserver((entries) => {
+      const now = entries[entries.length - 1]!.isIntersecting
+      if (now === seen) return
+      seen = now
+      start()
+    })
+    if (el) io.observe(el)
     document.addEventListener('visibilitychange', start)
     return () => {
+      io.disconnect()
       if (timer !== null) window.clearInterval(timer)
       document.removeEventListener('visibilitychange', start)
     }
-  }, [load])
+  }, [load, compact])
 
   const remember = useCallback((next: MyVote) => {
     setMe(next)
@@ -146,7 +159,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   }, [poll.slug, me?.city])
 
   return (
-    <div className="pl" style={{ '--tone': tone.bg, '--deep': tone.deep } as CSSProperties}>
+    <div className="pl" ref={rootRef} style={{ '--tone': tone.bg, '--deep': tone.deep } as CSSProperties}>
       <p className="kv-sr-only" role="status">{said}</p>
 
       <section className={`pl-hero${phase === 'results' ? ' pl-done' : ''}`}>

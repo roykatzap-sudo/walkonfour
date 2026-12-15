@@ -1,7 +1,4 @@
-'use client'
-
 import Link from 'next/link'
-import { useEffect, useRef, useState } from 'react'
 import { Counter } from '@/components/shared/Counter'
 import { MapSection } from '@/components/map/MapSection'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -11,12 +8,14 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
 import { HomePoll } from '@/components/home/HomePoll'
+import { HeroParallax } from '@/components/home/HeroParallax'
 import { HomeParkSearch } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedAlt, breedImg } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
+import { pollOfTheDay } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'
 
@@ -79,55 +78,17 @@ const u = (id: string, w = 600) =>
 const srcSetFor = (id: string, widths: number[]) =>
   widths.map((w) => `${u(id, w)} ${w}w`).join(', ')
 
+// העמוד נבנה מחדש לכל היותר פעם בחצי שעה, כדי שהשאלה של היום תגיע כבר מוכנה מהשרת.
+export const revalidate = 1800
+
 export default function Home() {
-  const heroParallaxRef = useRef<HTMLDivElement>(null)
-  const heroDepthRef = useRef<HTMLDivElement>(null)
-
-  // ── פרלקס-גלילה חתום להירו: התמונה והשכבה הדקורטיבית נעות בקצב שונה
-  //    כשגוללים מעבר להירו, כדי לתת עומק "חי". transform בלבד (GPU),
-  //    rAF-throttled, כותב ישירות ל-DOM דרך refs (כמו הטיית-העכבר),
-  //    ומכבד גם את מערכת ההפעלה וגם את מתג הנגישות באתר.
-  useEffect(() => {
-    const root = document.documentElement
-    const reduce =
-      root.dataset.reduceMotion === '1' ||
-      root.classList.contains('kv-a11y-reduce-motion') ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) return
-
-    const parallax = heroParallaxRef.current
-    const depth = heroDepthRef.current
-    if (!parallax && !depth) return
-
-    let raf: number | null = null
-    const apply = () => {
-      raf = null
-      // 0 בראש הדף → 1 כשההירו יצא כמעט לגמרי מהמסך.
-      const p = Math.min(Math.max(window.scrollY / window.innerHeight, 0), 1.2)
-      // התמונה נעה מעט כלפי מעלה + סקייל זעיר; השכבה הדקורטיבית נעה
-      // מהר יותר לכיוון ההפוך = הפרדת עומק. transform בלבד.
-      if (parallax) parallax.style.transform = `translate3d(0, ${(-46 * p).toFixed(2)}px, 0) scale(${(1 + 0.03 * p).toFixed(4)})`
-      if (depth) depth.style.transform = `translate3d(0, ${(70 * p).toFixed(2)}px, 0)`
-    }
-    const onScroll = () => {
-      if (raf !== null) return
-      raf = requestAnimationFrame(apply)
-    }
-    apply()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      if (raf !== null) cancelAnimationFrame(raf)
-    }
-  }, [])
-
   return (
     <main>
       {/* HERO v2 - טקסט ענק ממורכז → באנר קולנועי → כרטיסי זכוכית */}
       <section className="hero">
-        <div ref={heroDepthRef} className="hero-depth">
+        <HeroParallax className="hero-depth" y={70}>
           <FloatingShapes dark />
-        </div>
+        </HeroParallax>
         <FloatingPaws />
         <div className="hero-content">
           <div className="hero-eyebrow">
@@ -142,7 +103,7 @@ export default function Home() {
           </p>
           <HomeParkSearch />
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
-          <HomePoll />
+          <HomePoll initial={pollOfTheDay()} />
           <div className="hero-join">
             <p className="hero-join-h">הוויכוח ממשיך בקבוצת הפייסבוק</p>
             <GroupLink src="hero" className="hbm kv-press kv-glow">
@@ -160,20 +121,20 @@ export default function Home() {
           </p>
         </div>
         <div className="hero-banner">
-          <div ref={heroParallaxRef} className="hero-parallax">
+          <HeroParallax className="hero-parallax" y={-46} grow={0.03}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               loading="eager"
               fetchPriority="high"
               decoding="async"
               src="/hero-opener.webp"
-              srcSet="/hero-opener-640.webp 640w, /hero-opener.webp 1122w"
+              srcSet="/hero-opener-640.webp 640w, /hero-opener-780.webp 780w, /hero-opener.webp 1122w"
               width={1122}
               height={1402}
               sizes="(max-width: 700px) 92vw, 1122px"
               alt="איור להמחשה: אנשים וכלבים בפארק עירוני"
             />
-          </div>
+          </HeroParallax>
         </div>
         <div className="hero-stats">
           <div className="hero-stats-lead">כבר עכשיו באתר, בלי הרשמה:</div>
