@@ -14,6 +14,9 @@ import { SITE_NAME, SITE_TAGLINE, SITE_URL, absoluteUrl } from '@/lib/seo'
 
 export type JsonLdObject = Record<string, unknown>
 
+/** מזהה קבוע של הארגון, כדי שכל הסכמות באתר יצביעו על אותה ישות. */
+const ORG_ID = `${SITE_URL}/#organization`
+
 export function JsonLd({ data }: { data: JsonLdObject | JsonLdObject[] }) {
   const payload = Array.isArray(data) ? data : [data]
   return (
@@ -45,9 +48,12 @@ export function organizationSchema(): JsonLdObject {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': ORG_ID,
     name: SITE_NAME,
     url: SITE_URL,
     description: SITE_TAGLINE,
+    // העמוד שמתאר מקורות, סתירות ותיקונים
+    publishingPrinciples: absoluteUrl('/how-we-check'),
     logo: absoluteUrl('/icon.png'),
     // E-E-A-T: זיהוי ישות חזק יותר דרך פרופילים חברתיים ואזור שירות.
     sameAs: [
@@ -66,6 +72,7 @@ export function websiteSchema(): JsonLdObject {
     url: SITE_URL,
     inLanguage: 'he-IL',
     description: SITE_TAGLINE,
+    publisher: { '@id': ORG_ID },
   }
 }
 
@@ -130,9 +137,10 @@ export function articleSchema(input: ArticleSchemaInput): JsonLdObject {
     description,
     inLanguage: 'he-IL',
     mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(path) },
-    author: { '@type': 'Organization', name: author, url: SITE_URL },
+    author: { '@type': 'Organization', name: author, url: absoluteUrl('/how-we-check') },
     publisher: {
       '@type': 'Organization',
+      '@id': ORG_ID,
       name: SITE_NAME,
       logo: { '@type': 'ImageObject', url: absoluteUrl('/icon.png') },
     },

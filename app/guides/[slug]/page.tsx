@@ -12,6 +12,7 @@ import { GuideFeedback } from '@/components/guides/GuideFeedback'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema, howToSchema } from '@/components/seo/JsonLd'
 import { ReadingProgress } from '@/components/articles/ReadingProgress'
 import { buildMetadata } from '@/lib/seo'
+import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'
 import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { CostCalculator } from '@/components/tools/CostCalculator'
@@ -24,7 +25,7 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 const EMERGENCY_SLUGS = new Set([
   'lost-dog-first-24-hours', 'found-dog-what-to-do', 'dog-snake-bite-viper', 'rabies-israel-2026', 'dog-ate-chocolate',
   'dog-vomit-what-to-do', 'summer-heat', 'dog-sirens-safe-room', 'dog-ticks-ehrlichiosis', 'dog-first-aid',
-  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping', 'dog-drinking-a-lot',
+  'dog-ate-grapes', 'dog-diarrhea', 'dog-not-eating', 'dog-fast-breathing', 'dog-coughing', 'dog-limping',
 ])
 
 export function generateStaticParams() {
@@ -395,7 +396,8 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           {guide.sources && guide.sources.length > 0
             ? ' העובדות נבדקו מול המקורות שברשימה למעלה, נכון לתאריך העדכון.'
             : ''}{' '}
-          מצאתם טעות? <Link href="/contact" className="link">כתבו לנו</Link> ונתקן.
+          מצאתם טעות? <Link href="/how-we-check#report" className="link">כתבו לנו</Link> ונתקן.{' '}
+          <HowWeCheckLink />.
         </p>
 
         {/* CTA - קבוצת הפייסבוק (קהילה אמיתית) */}
