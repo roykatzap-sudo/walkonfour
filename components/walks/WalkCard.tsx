@@ -1,330 +1,271 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { Tilt3D } from '@/components/fx/Tilt3D'
-import { Reveal3D } from '@/components/fx/Reveal3D'
-import {
-  WALK_DIFFICULTIES,
-  walkImg,
-  walkNavUrl,
-  type Walk,
-  type WalkDifficulty,
-} from '@/lib/walks'
+import { useEffect, useMemo, useState } from 'react'
+import { Icon, type IconName } from '@/components/shared/Icon'
+import { PageArt } from '@/components/shared/PageArt'
+import { walkAnchor, walkDate, walkNavUrl, type Walk } from '@/lib/walks'
 
-/** עיצוב תג רמת הקושי - בתוך פלטת הקרם-לברדור בלבד. */
-const DIFFICULTY_STYLE: Record<
-  WalkDifficulty,
-  { bg: string; color: string; border: string }
-> = {
-  קל: {
-    bg: 'rgba(232,200,135,.2)',
-    color: '#a97c46',
-    border: '1px solid rgba(201,154,91,.32)',
-  },
-  בינוני: {
-    bg: '#c99a5b',
-    color: '#fff',
-    border: '1px solid #c99a5b',
-  },
-  מאתגר: {
-    bg: '#2a2018',
-    color: '#e8c887',
-    border: '1px solid rgba(232,200,135,.45)',
-  },
+/* כרטיס מקום: קודם הכללים, אחר כך התיאור, ובסוף המקור ותאריך הבדיקה.
+   אין כאן תמונות: לא היו לנו צילומים של המקומות עצמם. */
+
+const MUZZLE: Record<Walk['policy']['muzzle'], string> = {
+  required: 'חובה',
+  'not-mentioned': 'לא מוזכר במקור',
+  unknown: 'לא ידוע',
+  'not-relevant': '',
+}
+const WATER: Record<Walk['policy']['water'], string> = {
+  forbidden: 'אסור',
+  unknown: 'לא ידוע',
+  'not-relevant': '',
 }
 
-/** שורת מאפיין עם סימון כן/לא - צל / מים / מגודר. */
-function FactBadge({ label, active }: { label: string; active: boolean }) {
+function Rule({ icon, label, value, strong }: { icon: IconName; label: string; value: string; strong?: boolean }) {
   return (
-    <span
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: 6,
-        fontSize: 12.5,
-        fontWeight: 700,
-        borderRadius: 100,
-        padding: '5px 12px',
-        background: active ? 'rgba(232,200,135,.16)' : 'rgba(42,32,24,.05)',
-        color: active ? '#a97c46' : '#9a8c7c',
-        border: active ? '1px solid rgba(201,154,91,.24)' : '1px solid rgba(42,32,24,.08)',
-      }}
-    >
-      <span aria-hidden="true" style={{ fontWeight: 800 }}>
-        {active ? '✓' : '-'}
-      </span>
-      {label}
-    </span>
+    <div className={`wk-rule${strong ? ' wk-rule-strong' : ''}`}>
+      <dt>
+        <Icon name={icon} size={18} />
+        {label}
+      </dt>
+      <dd>{value}</dd>
+    </div>
   )
 }
 
-export function WalkCard({ walk }: { walk: Walk }) {
-  const diff = DIFFICULTY_STYLE[walk.difficulty]
-
+function Sources({ walk }: { walk: Walk }) {
+  const p = walk.policy
+  const all = [{ name: p.sourceName, url: p.sourceUrl }, ...(p.moreSources ?? [])]
   return (
-    <Tilt3D max={9} glare>
-      <div
-        className="lift-3d"
-        style={{
-          position: 'relative',
-          background: '#fff',
-          borderRadius: 24,
-          overflow: 'hidden',
-          boxShadow: 'var(--shadow-md)',
-          border: '1px solid rgba(42,32,24,.06)',
-          display: 'flex',
-          flexDirection: 'column',
-          height: '100%',
-        }}
+    <div className="wk-src">
+      <span>נבדק ב-{walkDate(p.checkedAt)}. מקור:</span>
+      {all.map((s) => (
+        <a key={s.url} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${s.name}, לגבי ${walk.name} (נפתח בחלון חדש)`}>
+          {s.name}
+        </a>
+      ))}
+    </div>
+  )
+}
+
+function Place({ walk }: { walk: Walk }) {
+  return (
+    <p className="wk-place">
+      {walk.city} · {walk.kind}
+      {walk.lengthKm !== null && ` · כ-${walk.lengthKm} ק״מ`}
+      {walk.difficulty !== 'לא ידוע' && ` · ${walk.difficulty}`}
+    </p>
+  )
+}
+
+function Alternatives({ ids, walks, onPick }: { ids?: string[]; walks: Walk[]; onPick: (anchor: string) => void }) {
+  const alts = (ids ?? []).map((id) => walks.find((w) => w.id === id)).filter((w): w is Walk => Boolean(w))
+  if (alts.length === 0) return null
+  return (
+    <div className="wk-alt">
+      <span>במקום זה, מותר עם כלב:</span>
+      {alts.map((a) => (
+        <a key={a.id} href={`#${walkAnchor(a.id)}`} onClick={() => onPick(walkAnchor(a.id))}>
+          {a.name}
+        </a>
+      ))}
+    </div>
+  )
+}
+
+export function WalkCard({ walk, hidden }: { walk: Walk; hidden?: boolean }) {
+  const p = walk.policy
+  return (
+    <li id={walkAnchor(walk.id)} className="wk-card" hidden={hidden}>
+      <h3>{walk.name}</h3>
+      <Place walk={walk} />
+      <dl className="wk-rules">
+        <Rule icon="checklist" label="רצועה" value="חובה" strong />
+        <Rule icon="shield" label="מחסום פה" value={MUZZLE[p.muzzle]} strong={p.muzzle === 'required'} />
+        <Rule icon="drop" label="כניסת הכלב למים" value={WATER[p.water]} strong={p.water === 'forbidden'} />
+      </dl>
+      <p className="wk-desc">{walk.description}</p>
+      {p.note && <p className="wk-note">{p.note}</p>}
+      <Sources walk={walk} />
+      <a
+        href={walkNavUrl(walk)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="wk-nav"
+        aria-label={`ניווט לאזור ${walk.name} (נפתח בחלון חדש)`}
       >
-        {/* תמונה + תגים */}
-        <div style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden' }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            loading="lazy"
-            decoding="async"
-            src={walkImg(walk.photo, 480)}
-            alt={`מסלול ${walk.name} ב${walk.city}`}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-          />
-
-          {/* תג רמת קושי */}
-          <span
-            style={{
-              position: 'absolute',
-              top: 12,
-              insetInlineStart: 12,
-              fontSize: 12,
-              fontWeight: 800,
-              borderRadius: 100,
-              padding: '5px 13px',
-              backdropFilter: 'blur(6px)',
-              background: diff.bg,
-              color: diff.color,
-              border: diff.border,
-            }}
-          >
-            {walk.difficulty}
-          </span>
-
-          {/* תג אורך המסלול */}
-          <span
-            className="chip3d-dark"
-            style={{
-              position: 'absolute',
-              top: 12,
-              insetInlineEnd: 12,
-              backdropFilter: 'blur(6px)',
-              background: 'rgba(42,32,24,.55)',
-              color: '#fff',
-              border: '1px solid rgba(255,255,255,.25)',
-            }}
-          >
-            {walk.lengthKm} ק״מ
-          </span>
-
-          {/* שם + מיקום על גרדיאנט */}
-          <div
-            style={{
-              position: 'absolute',
-              insetInlineStart: 0,
-              insetInlineEnd: 0,
-              bottom: 0,
-              padding: '40px 16px 14px',
-              background:
-                'linear-gradient(to top, rgba(42,32,24,.92), rgba(42,32,24,.5) 55%, transparent)',
-            }}
-          >
-            <h3 style={{ margin: 0, color: '#fff', fontSize: 22, fontWeight: 800 }}>{walk.name}</h3>
-            <p style={{ margin: '3px 0 0', color: 'rgba(255,255,255,.85)', fontSize: 14 }}>
-              {walk.city} · {walk.region}
-            </p>
-          </div>
-        </div>
-
-        {/* גוף הכרטיס */}
-        <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 14, flex: 1 }}>
-          {/* תיאור */}
-          <p style={{ color: '#5a4c3e', fontSize: 14.5, lineHeight: 1.65, margin: 0, flex: 1 }}>
-            {walk.description}
-          </p>
-
-          {/* מאפייני המסלול - צל / מים / מגודר */}
-          <div
-            style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
-            role="group"
-            aria-label="מאפייני המסלול"
-          >
-            <FactBadge label="צל" active={walk.shade} />
-            <FactBadge label="מים בדרך" active={walk.water} />
-            <FactBadge label="מקטע מגודר" active={walk.fenced} />
-          </div>
-
-          {/* צ'יפים - מאפיינים נוספים */}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-            {walk.traits.map((t) => (
-              <span
-                key={t}
-                style={{
-                  fontSize: 12,
-                  fontWeight: 600,
-                  color: '#a97c46',
-                  background: 'rgba(232,200,135,.16)',
-                  border: '1px solid rgba(201,154,91,.22)',
-                  borderRadius: 100,
-                  padding: '5px 12px',
-                }}
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-
-          {/* כפתור ניווט ל-Google Maps */}
-          <a
-            href={walkNavUrl(walk)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-primary"
-            style={{
-              width: '100%',
-              justifyContent: 'center',
-              marginTop: 2,
-              textDecoration: 'none',
-            }}
-            aria-label={`ניווט בגוגל מפות אל נקודת ההתחלה של מסלול ${walk.name} ב${walk.city}`}
-          >
-            <span aria-hidden="true" style={{ marginInlineEnd: 8 }}>
-              ⌖
-            </span>
-            נווט לנקודת ההתחלה
-          </a>
-        </div>
-      </div>
-    </Tilt3D>
+        <Icon name="pin" size={20} />
+        ניווט לאזור
+      </a>
+    </li>
   )
 }
 
-/** "הכל" + רמות הקושי - שורת צ'יפים לסינון לפי קושי. */
-const DIFFICULTY_FILTERS = ['הכל', ...WALK_DIFFICULTIES] as const
-
-/**
- * לוח המסלולים האינטראקטיבי - סינון לפי עיר ולפי רמת קושי, עם מונה
- * תוצאות ומצב ריק. מקבל את הרשימה ואת הערים מהעמוד (שרת), כדי שכל
- * נתוני הדמו יישבו במקום אחד ב-lib/walks.ts.
- */
-export function WalkBoard({ walks, cities }: { walks: Walk[]; cities: string[] }) {
-  const [difficulty, setDifficulty] = useState<(typeof DIFFICULTY_FILTERS)[number]>('הכל')
-  const [city, setCity] = useState<string>('כל הערים')
-
-  const filtered = useMemo(
-    () =>
-      walks.filter((w) => {
-        const matchesDifficulty =
-          difficulty === 'הכל' || w.difficulty === (difficulty as WalkDifficulty)
-        const matchesCity = city === 'כל הערים' || w.city === city
-        return matchesDifficulty && matchesCity
-      }),
-    [walks, difficulty, city],
+/** מקום אסור או מקום שלא אומת: שאלה, תשובה, מקור וחלופה. בלי כפתור ניווט. */
+function AnswerCard({ walk, walks, kind, hidden, onPick }: { walk: Walk; walks: Walk[]; kind: 'no' | 'open'; hidden?: boolean; onPick: (anchor: string) => void }) {
+  return (
+    <li id={walkAnchor(walk.id)} className={`wk-card wk-${kind}`} hidden={hidden}>
+      <h3>{kind === 'no' ? `מותר להיכנס עם כלב ל${walk.name}?` : walk.name}</h3>
+      <Place walk={walk} />
+      {kind === 'open' && (
+        <p className="wk-tag">{walk.policy.entry === 'disputed' ? 'המקורות סותרים זה את זה' : 'לא מצאנו כלל רשמי'}</p>
+      )}
+      <p className="wk-desc">{walk.description}</p>
+      {walk.policy.note && <p className="wk-note">{walk.policy.note}</p>}
+      <Sources walk={walk} />
+      <Alternatives ids={walk.alternatives} walks={walks} onPick={onPick} />
+    </li>
   )
+}
+
+const SHOW = [
+  { key: 'all', label: 'הכול' },
+  { key: 'allowed', label: 'מותר' },
+  { key: 'forbidden', label: 'אסור' },
+  { key: 'open', label: 'עוד לא אימתנו' },
+] as const
+type ShowKey = (typeof SHOW)[number]['key']
+
+const groupOf = (w: Walk): Exclude<ShowKey, 'all'> =>
+  w.policy.entry === 'allowed' ? 'allowed' : w.policy.entry === 'forbidden' ? 'forbidden' : 'open'
+
+const norm = (s: string) => s.replace(/["'״׳,()-]/g, ' ').replace(/\s+/g, ' ').trim()
+
+const FIRST = 6
+
+/** לוח המקומות: חיפוש בשם, סינון לפי אזור ולפי מה שאומת. */
+export function WalkBoard({ walks }: { walks: Walk[] }) {
+  const [show, setShow] = useState<ShowKey>('all')
+  const [region, setRegion] = useState('')
+  const [q, setQ] = useState('')
+  const [all, setAll] = useState(false)
+
+  // החלופה עלולה להיות מוסתרת על ידי הסינון, אז מנקים אותו לפני הגלילה אליה.
+  const pick = (anchor: string) => {
+    setShow('all')
+    setRegion('')
+    setQ('')
+    setAll(true)
+    window.setTimeout(() => document.getElementById(anchor)?.scrollIntoView({ block: 'start' }), 60)
+  }
+
+  // בלי סינון מציגים כמה מקומות מכל סוג. כולם נמצאים ב-HTML, רק מוסתרים עד ללחיצה.
+  const browsing = !all && show === 'all' && !region && !q.trim()
+  const cut = (i: number) => browsing && i >= FIRST
+
+  // כניסה מקישור ישיר למקום (#id): פותחים הכול כדי שהכרטיס לא יישאר מוסתר.
+  useEffect(() => {
+    const open = () => {
+      const anchor = decodeURIComponent(window.location.hash.slice(1))
+      if (walks.some((w) => walkAnchor(w.id) === anchor)) pick(anchor)
+    }
+    open()
+    window.addEventListener('hashchange', open)
+    return () => window.removeEventListener('hashchange', open)
+  }, [walks])
+
+  const More = ({ n }: { n: number }) =>
+    browsing && n > FIRST ? (
+      <button type="button" className="wk-more" onClick={() => setAll(true)}>
+        להציג את כל {n} המקומות
+      </button>
+    ) : null
+
+  const regions = useMemo(
+    () => Array.from(new Set(walks.map((w) => w.region))).sort((a, b) => a.localeCompare(b, 'he')),
+    [walks],
+  )
+
+  const found = useMemo(() => {
+    const words = norm(q).split(' ').filter(Boolean)
+    return walks.filter((w) => {
+      if (region && w.region !== region) return false
+      if (show !== 'all' && groupOf(w) !== show) return false
+      const hay = norm(`${w.name} ${w.city} ${w.region} ${w.kind} ${w.policy.note ?? ''} ${w.description}`)
+      return words.every((x) => hay.includes(x))
+    })
+  }, [walks, q, region, show])
+
+  const allowed = found.filter((w) => groupOf(w) === 'allowed')
+  const forbidden = found.filter((w) => groupOf(w) === 'forbidden')
+  const open = found.filter((w) => groupOf(w) === 'open')
 
   return (
     <div>
-      {/* ── שורת סינון ── */}
-      <div
-        className="glass"
-        style={{
-          padding: 18,
-          borderRadius: 20,
-          marginBottom: 26,
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: 16,
-          alignItems: 'center',
-        }}
-      >
-        {/* סינון לפי רמת קושי */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-          <span style={{ fontSize: 13, fontWeight: 700, color: '#7a6a58' }}>רמת קושי</span>
-          <div
-            style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}
-            role="group"
-            aria-label="סינון לפי רמת קושי"
-          >
-            {DIFFICULTY_FILTERS.map((d) => {
-              const active = difficulty === d
-              return (
-                <button
-                  key={d}
-                  type="button"
-                  onClick={() => setDifficulty(d)}
-                  aria-pressed={active}
-                  aria-label={d === 'הכל' ? 'הצגת כל רמות הקושי' : `סינון לפי רמת קושי ${d}`}
-                  className="chip3d"
-                  style={{
-                    cursor: 'pointer',
-                    minHeight: 44,
-                    border: active ? '1px solid #c99a5b' : undefined,
-                    background: active ? '#c99a5b' : undefined,
-                    color: active ? '#fff' : undefined,
-                    transition: 'background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease',
-                  }}
-                >
-                  {d}
-                </button>
-              )
-            })}
-          </div>
+      <div className="wk-filters">
+        <div className="wk-field">
+          <label htmlFor="walk-q">חיפוש מקום</label>
+          <input id="walk-q" type="search" className="input" value={q} onChange={(e) => setQ(e.target.value)} placeholder="למשל: אגמון החולה" />
         </div>
-
-        {/* סינון לפי עיר */}
-        <div
-          style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: '1 1 220px', minWidth: 200 }}
-        >
-          <label htmlFor="walk-city" style={{ fontSize: 13, fontWeight: 700, color: '#7a6a58' }}>
-            עיר
-          </label>
-          <select
-            id="walk-city"
-            className="input"
-            value={city}
-            onChange={(e) => setCity(e.target.value)}
-            aria-label="סינון לפי עיר"
-            style={{ minHeight: 44 }}
-          >
-            {cities.map((c) => (
-              <option key={c} value={c}>
-                {c}
+        <div className="wk-field">
+          <label htmlFor="walk-region">אזור</label>
+          <select id="walk-region" className="input" value={region} onChange={(e) => setRegion(e.target.value)}>
+            <option value="">כל הארץ</option>
+            {regions.map((r) => (
+              <option key={r} value={r}>
+                {r}
               </option>
             ))}
           </select>
         </div>
-      </div>
-
-      {/* ── מונה תוצאות ── */}
-      <p className="muted" style={{ marginBottom: 18, fontWeight: 600 }} aria-live="polite">
-        {filtered.length === 1 ? 'מסלול אחד תואם' : `${filtered.length} מסלולים תואמים`}
-      </p>
-
-      {/* ── גריד / מצב ריק ── */}
-      {filtered.length === 0 ? (
-        <div className="alert alert-info" style={{ textAlign: 'center' }}>
-          לא נמצאו מסלולים מתאימים לסינון הנוכחי. נסו רמת קושי אחרת או בחרו עיר אחרת.
-        </div>
-      ) : (
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
-            gap: 24,
-          }}
-        >
-          {filtered.map((walk, i) => (
-            <Reveal3D key={walk.id} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-              <WalkCard walk={walk} />
-            </Reveal3D>
+        <div className="wk-chips" role="group" aria-label="סינון לפי מה שאימתנו">
+          {SHOW.map((s) => (
+            <button key={s.key} type="button" aria-pressed={show === s.key} onClick={() => setShow(s.key)}>
+              {s.label}
+            </button>
           ))}
         </div>
+      </div>
+
+      <p className="wk-count" aria-live="polite">
+        {found.length === 0
+          ? 'לא מצאנו מקום כזה ברשימה. זה לא אומר שמותר או אסור: בודקים מול מי שמנהל את המקום.'
+          : `נמצאו: ${allowed.length} מותר, ${forbidden.length} אסור, ${open.length} עוד לא אימתנו`}
+      </p>
+
+      {allowed.length > 0 && (
+        <section className="wk-sec" aria-labelledby="wk-allowed">
+          <h2 id="wk-allowed">לאן מותר להיכנס עם כלב</h2>
+          <p className="wk-lead">
+            בכל מקום כאן מצאנו מקור רשמי. ברוב הגנים הלאומיים צריך כרטיס, ולפעמים גם רישום מראש. השלט בכניסה הוא הקובע.
+          </p>
+          <ul className="wk-grid">
+            {allowed.map((w, i) => (
+              <WalkCard key={w.id} walk={w} hidden={cut(i)} />
+            ))}
+          </ul>
+          <More n={allowed.length} />
+        </section>
+      )}
+
+      {forbidden.length > 0 && (
+        <section className="wk-sec" aria-labelledby="wk-forbidden">
+          <div className="wk-head">
+            <h2 id="wk-forbidden">לאן אסור, ומה במקום</h2>
+            <PageArt name="02-park-finder" size="sm" lazy />
+          </div>
+          <p className="wk-lead">חלק מהמקומות האלה הופיעו כאן בעבר כמתאימים לכלבים. בדקנו שוב ותיקנו.</p>
+          <ul className="wk-grid">
+            {forbidden.map((w, i) => (
+              <AnswerCard key={w.id} walk={w} walks={walks} kind="no" hidden={cut(i)} onPick={pick} />
+            ))}
+          </ul>
+          <More n={forbidden.length} />
+        </section>
+      )}
+
+      {open.length > 0 && (
+        <section className="wk-sec" aria-labelledby="wk-open">
+          <h2 id="wk-open">עוד לא אימתנו את הכללים</h2>
+          <p className="wk-lead">
+            זו לא רשימת המלצות. במקומות האלה לא מצאנו כלל ברור על כלבים, או שהמקורות סותרים. הרבה מהם הם יערות של קק"ל, שבהם המידע של קק"ל עצמה לא אחיד. לפני שנוסעים שואלים את מי שמנהל את המקום.
+          </p>
+          <ul className="wk-grid">
+            {open.map((w, i) => (
+              <AnswerCard key={w.id} walk={w} walks={walks} kind="open" hidden={cut(i)} onPick={pick} />
+            ))}
+          </ul>
+          <More n={open.length} />
+        </section>
       )}
     </div>
   )
