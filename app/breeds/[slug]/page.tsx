@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { breeds, getBreed } from '@/lib/breeds'
 import { getBreedDetail } from '@/lib/breedDetails'
 import { getBreedSeo, deriveBreedFaq } from '@/lib/breedSeo'
+import { getBreedSources } from '@/lib/breedSources'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { BreedProfile } from '@/components/breeds/BreedProfile'
 import { BreedSeoBlock } from '@/components/breeds/BreedSeoBlock'
@@ -93,7 +94,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
       {/* בלוק SEO חדש - מוצג מעל ה-BreedProfile הוויזואלי המלא */}
       {(seo || detail) && (
         <div className="page" style={{ paddingTop: 84, paddingBottom: 0 }}>
-          <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} />
+          <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} sources={getBreedSources(b.slug, seo ?? undefined)} />
         </div>
       )}
       <BreedProfile breed={b} />

@@ -14,6 +14,7 @@
 import type { Breed } from '@/lib/breeds'
 import type { BreedDetail } from '@/lib/breedDetails'
 import type { BreedSeo, BreedFaq } from '@/lib/breedSeo'
+import type { BreedSource } from '@/lib/breedSources'
 
 type Props = {
   breed: Breed
@@ -21,9 +22,11 @@ type Props = {
   seo: BreedSeo | null
   /** שאלות נפוצות להצגה. ברירת מחדל: ה-FAQ הידני של הגזע. */
   faq?: BreedFaq[]
+  /** מקורות למחירים, להוצאות ולחוק שבדף. */
+  sources?: BreedSource[]
 }
 
-export function BreedSeoBlock({ breed, detail, seo, faq: faqProp }: Props) {
+export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }: Props) {
   if (!seo && !detail) return null
   const faq = faqProp ?? seo?.faq ?? []
 
@@ -141,6 +144,22 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp }: Props) {
             {seo.inIsrael.popularity && <IsraelRow icon="📊" label="פופולריות בישראל" text={seo.inIsrael.popularity} />}
           </div>
         </div>
+      )}
+
+      {sources.length > 0 && (
+        <section aria-labelledby="breed-sources" style={{ background: '#fff', border: '1px solid rgba(201,154,91,.22)', borderRadius: 16, padding: '20px 24px' }}>
+          <h2 id="breed-sources" style={{ margin: '0 0 6px', fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>מקורות</h2>
+          <p className="muted" style={{ margin: '0 0 10px', fontSize: 14.5, lineHeight: 1.6 }}>
+            המקורות למחירים, להוצאות, לתוחלת החיים ולחוק שבדף, כפי שנבדקו בדצמבר 2026.
+          </p>
+          <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6 }}>
+            {sources.map((src) => (
+              <li key={src.url} style={{ fontSize: 15, lineHeight: 1.6 }}>
+                <a href={src.url} target="_blank" rel="noopener noreferrer" className="link">{src.label}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </div>
   )
