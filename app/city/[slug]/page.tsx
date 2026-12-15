@@ -15,6 +15,7 @@ import { CityPlacesList } from '@/components/city/CityPlacesList'
 import { CityRabies } from '@/components/city/CityRabies'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { CityLost } from '@/components/city/CityLost'
+import { CityPoll } from '@/components/city/CityPoll'
 import { Icon } from '@/components/shared/Icon'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
 import { SuggestMissing } from '@/components/city/SuggestMissing'
@@ -246,6 +247,9 @@ export default function CityPage({ params }: { params: { slug: string } }) {
           <span className="city-fb-go">לקבוצת הפייסבוק ←</span>
         </span>
       </GroupLink>
+
+      {/* השאלה של היום, עם העיר מסומנת מראש */}
+      <CityPoll slug={community.slug} name={community.name} />
 
       {/* הטמפרטורה היום לפי שעה - עוזר להחליט מתי לצאת */}
       <CityWeather slug={community.slug} city={community.name} />
