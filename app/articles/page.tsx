@@ -1,12 +1,14 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { breedArticles } from '@/lib/articles'
 import { ArticleSearch } from '@/components/articles/ArticleSearch'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 
-export const metadata = {
-  alternates: { canonical: '/articles' },
-  title: 'מדריכי הגזעים · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'מדריכי הגזעים',
   description: 'מדריך מלא לכל גזע כלב - אופי, התאמה למשפחה, בריאות, טיפוח ואילוף. עברית, מקיף ומדויק.',
-}
+  path: '/articles',
+  image: ogImageUrl({ title: 'מדריכי הגזעים', subtitle: 'אופי, בריאות, טיפוח והתאמה למשפחה', tag: 'גזעים' }),
+})
 
 export default function ArticlesPage() {
   return (

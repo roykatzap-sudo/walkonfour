@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { FaqAccordion, type FaqGroup } from '@/components/marketing/FaqAccordion'
 import { JsonLd, faqSchema, type FaqItem } from '@/components/seo/JsonLd'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { VET_GROUPS, VET_QA_COUNT } from '@/lib/vetqa'
 
 export const metadata = buildMetadata({
@@ -10,6 +10,7 @@ export const metadata = buildMetadata({
   description:
     'תשובות לשאלות הנפוצות ביותר על בריאות כלבים: הקאות, מאכלים רעילים, חיסונים וכלבת, קרציות ולישמניאזיס, מכת חום, תזונה ועיקור. מתי זה חירום ומתי אפשר להמתין.',
   path: '/vet',
+  image: ogImageUrl({ title: 'שאלות נפוצות לווטרינר', subtitle: 'מה דחוף ומה יכול לחכות', tag: 'בריאות' }),
 })
 
 // קבוצות לאקורדיון - התשובה כוללת פסקה ובמידת הצורך קופסת "דגל אדום".

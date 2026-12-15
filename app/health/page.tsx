@@ -1,3 +1,4 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { VetDisclaimer } from '@/components/health/VetDisclaimer'
@@ -7,12 +8,13 @@ import { SeasonTips } from '@/components/health/SeasonTips'
 import { EmergencyKit } from '@/components/health/EmergencyKit'
 import './health.css'
 
-export const metadata = {
-  alternates: { canonical: '/health' },
-  title: 'מתי לרוץ לווטרינר · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'מתי לרוץ לווטרינר',
   description:
     'מדריך כללי לרגעים שמפחידים: סימני אזהרה לפי דחיפות, ציר חיסונים לגור, וטיפים לקיץ הישראלי. מידע כללי בלבד - לא תחליף לווטרינר שמכיר את הכלב שלכם.',
-}
+  path: '/health',
+  image: ogImageUrl({ title: 'מתי לרוץ לווטרינר?', subtitle: 'סימני אזהרה לפי דחיפות', tag: 'בריאות' }),
+})
 
 export default function HealthPage() {
   return (

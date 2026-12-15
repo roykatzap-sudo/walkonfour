@@ -1,13 +1,15 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { NameGenerator } from '@/components/tools/NameGenerator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata = {
-  alternates: { canonical: '/names' },
-  title: 'שמות לכלב · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'שמות לכלב',
   description:
     'נגמרו הרעיונות אחרי "מקס" ו"לונה"? הגרילו שמות בעברית ובלעז לפי אופי - חמוד, קשוח, מצחיק או קלאסי - ראו מה כל שם אומר ושמרו את האהובים.',
-}
+  path: '/names',
+  image: ogImageUrl({ title: 'איך קוראים לו?', subtitle: 'רעיונות לשמות לכלב, לפי אופי', tag: 'כלי' }),
+})
 
 export default function NamesPage() {
   return (

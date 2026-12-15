@@ -153,7 +153,15 @@ export function GET(req: Request) {
         {/* שורה עליונה: לוגו + תגית */}
         <div style={{ display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between' }}>
           <div style={{ display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', fontSize: '36px', fontWeight: 800, color: '#fff' }}>
-            <span style={{ fontSize: '40px', marginLeft: '12px' }}>🐾</span>
+            <svg width="42" height="38" viewBox="0 0 38 34" style={{ marginLeft: '12px' }}>
+              <g fill={BRAND_LIGHT}>
+                <ellipse cx="18" cy="24" rx="10" ry="8" />
+                <circle cx="5" cy="13" r="4.4" />
+                <circle cx="14" cy="6" r="4.4" />
+                <circle cx="24" cy="6" r="4.4" />
+                <circle cx="32" cy="13" r="4.4" />
+              </g>
+            </svg>
             <span style={{ display: 'flex', flexDirection: 'row-reverse', gap: '9px' }}>
               <span>{vis('קהילה')}</span>
               <span style={{ color: BRAND_LIGHT }}>{vis('על ארבע')}</span>

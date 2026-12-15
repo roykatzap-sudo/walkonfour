@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { MapSection } from '@/components/map/MapSection'
 import { DOG_PARK_COUNT } from '@/lib/siteStats'
 import { PageArt } from '@/components/shared/PageArt'
@@ -9,6 +9,7 @@ export const metadata = buildMetadata({
   description:
     `מפה אינטראקטיבית של גינות כלבים בישראל: ${DOG_PARK_COUNT} גינות, סינון לפי עיר, ולחיצה אחת למצוא את הקרובה אליכם.`,
   path: '/map',
+  image: ogImageUrl({ title: 'מפת גינות כלבים', subtitle: `${DOG_PARK_COUNT} גינות, עם ניווט`, tag: 'מפה' }),
 })
 
 export default function MapPage() {

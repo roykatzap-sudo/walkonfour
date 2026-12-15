@@ -1,14 +1,16 @@
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FoodCalculator } from '@/components/tools/FoodCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
 import { PageArt } from '@/components/shared/PageArt'
 
-export const metadata = {
-  alternates: { canonical: '/food-calculator' },
-  title: 'כמה אוכל למדוד לכלב · קהילה על ארבע',
+export const metadata = buildMetadata({
+  title: 'כמה אוכל למדוד לכלב',
   description:
     'הכמות על השק היא ניחוש גס. המחשבון נותן מנה יומית בגרמים לפי משקל, גיל ורמת פעילות - על בסיס נוסחת RER/MER שווטרינרים עובדים איתה.',
-}
+  path: '/food-calculator',
+  image: ogImageUrl({ title: 'כמה אוכל לתת לכלב?', subtitle: 'מנה יומית לפי משקל, גיל ופעילות', tag: 'מחשבון' }),
+})
 
 export default function FoodCalculatorPage() {
   return (

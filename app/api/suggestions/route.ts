@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { addSuggestion, suggestionsConfigured, SUGGESTION_TYPES } from '@/lib/suggestions'
 import { clientIp, rateLimited } from '@/lib/rateLimit'
+import { sendAdminMail } from '@/lib/adminMail'
 
 export const dynamic = 'force-dynamic'
 
@@ -26,6 +27,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'input' }, { status: 400 })
   }
   const ok = await addSuggestion({ page, city, type, name, details })
+  // פניות זכויות ופרטיות לא יכולות לחכות שמישהו ייכנס לפאנל. בלי תוכן הפנייה במייל.
+  if (ok && (name === 'דחוף, דיווח: זכויות יוצרים' || name === 'דחוף, דיווח: פרטיות')) {
+    await sendAdminMail('suggestions/urgent', name, 'פנייה חדשה מחכה בפאנל הניהול, לשונית ההצעות.')
+  }
   return ok
     ? NextResponse.json({ ok: true })
     : NextResponse.json({ ok: false, error: 'server' }, { status: 500 })

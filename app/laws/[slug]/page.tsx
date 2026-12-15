@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { buildMetadata } from '@/lib/seo'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { lawSpokes, getLawSpoke } from '@/lib/lawSpokes'
@@ -23,6 +23,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     title: s.title,
     description: s.description,
     path: `/laws/${s.slug}`,
+    image: ogImageUrl({ title: s.label, subtitle: 'מה החוק אומר, עם מספרי סעיפים', tag: 'חוק' }),
     type: 'article',
     article: { section: 'חוקים על כלבים', publishedTime: s.published, modifiedTime: s.updated },
   })
