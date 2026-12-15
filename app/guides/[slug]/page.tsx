@@ -205,7 +205,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
           loading="eager"
           fetchPriority="high"
           decoding="async"
-          src={guideImg(guide.photo, 1400)}
+          src={guideImg(guide.photo, 1080)}
+          srcSet={[480, 780, 1080, 1400, 1900].map((w) => `${guideImg(guide.photo, w)} ${w}w`).join(', ')}
+          sizes="100vw"
           alt={guide.title}
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }}
         />
