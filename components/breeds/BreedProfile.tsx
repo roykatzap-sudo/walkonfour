@@ -50,7 +50,7 @@ function fitText(b: Breed): { headline: string; points: string[] } {
   else if (b.size === 'בינוני') points.push('גודל בינוני שמסתדר יפה גם בדירה גדולה וגם בבית פרטי.')
   else points.push('קומפקטי ומתאים מצוין לחיי דירה ולמגורים בעיר.')
 
-  if (b.goodWithKids) points.push('מתאים למשפחות עם ילדים - סבלני וחברותי.')
+  if (b.goodWithKids) points.push('לרוב מתאים למשפחות עם ילדים. לא משאירים ילד קטן לבד איתו.')
   else points.push('פחות מומלץ לבית עם ילדים קטנים מאוד - דורש סוציאליזציה והדרכה.')
 
   const headline =
