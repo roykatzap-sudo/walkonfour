@@ -9,7 +9,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import type * as L from 'leaflet'
 import type { DogPark } from '@/types'
 import { MAP_CITIES, withCities } from '@/lib/dogParks'
-import { allDogParks } from '@/lib/dogParksAll'
+import { allDogParks, currentParkId } from '@/lib/dogParksAll'
 import { Icon } from '@/components/shared/Icon'
 import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '@/components/map/parkSearch'
 import { trackGroupClick } from '@/components/shared/GroupLink'
@@ -471,7 +471,7 @@ export function DogParksMap() {
     const wanted = cityKey(params.get('city'))
     const known = !!wanted && BASE_PARKS.some((p) => cityKey(p.city) === wanted)
     const parkId = params.get('park')
-    const park = parkId ? BASE_PARKS.find((p) => String(p.id) === parkId) : undefined
+    const park = parkId ? BASE_PARKS.find((p) => p.id === currentParkId(Number(parkId))) : undefined
     if (known) {
       // גינה מסוימת קודמת לעיר: לא מזיזים את המפה פעמיים
       if (park) lastFilter.current = `|${wanted}|false`
