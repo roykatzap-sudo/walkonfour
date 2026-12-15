@@ -87,9 +87,9 @@ export function ReportForm() {
           <input id="hwc-rel" value={relation} onChange={(e) => setRelation(e.target.value)} maxLength={60} placeholder="למשל: צילמתי את התמונה, או: אני מופיע בה" />
         </>
       )}
-      <label htmlFor="hwc-contact">איך לחזור אליכם? (לא חובה)</label>
+      <label htmlFor="hwc-contact">מייל לתשובה (לא חובה)</label>
       <input id="hwc-contact" value={contact} onChange={(e) => setContact(e.target.value)} maxLength={80} dir="auto" aria-describedby="hwc-contact-h" />
-      <span id="hwc-contact-h" className="hwc-hint">מייל או טלפון, רק אם אתם רוצים תשובה. הפרטים נשמרים אצלנו, משמשים רק לטיפול בפנייה ולא מתפרסמים. אין צורך לשלוח תעודה מזהה.</span>
+      <span id="hwc-contact-h" className="hwc-hint">מייל, רק אם אתם רוצים תשובה. הפרטים נשמרים אצלנו, משמשים רק לטיפול בפנייה ולא מתפרסמים. אין צורך לשלוח תעודה מזהה.</span>
       <button type="submit" className="btn btn-primary kv-press" disabled={state === 'sending'}>{state === 'sending' ? 'שולח...' : 'שליחת הפנייה'}</button>
       <div role="alert" className="hwc-err">
         {state === 'off' && 'הטופס לא פעיל כרגע והפנייה לא נשמרה. נסו שוב מאוחר יותר.'}
