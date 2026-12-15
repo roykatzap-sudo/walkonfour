@@ -9,7 +9,7 @@
 
 import type { Client } from 'pg'
 import { pollMemory, withPollDb } from './pollDb'
-import { CITY_MIN_VOTES, getPoll, type PollResults } from './polls'
+import { CITY_MIN_VOTES, getPoll, polls, type PollResults } from './polls'
 
 export const QA_POLL = 'qa-check'
 const QA_OPTIONS = 3
@@ -63,12 +63,27 @@ export async function pollResults(slug: string): Promise<PollResults | null> {
   return withPollDb('read', (client) => read(client, slug))
 }
 
-/** סך ההצבעות לכל סקר. null = אי אפשר לקרוא כרגע. */
-export async function pollTotals(): Promise<Record<string, number> | null> {
-  if (pollMemory) return Object.fromEntries(Array.from(memory).map(([slug, votes]) => [slug, votes.size]))
-  return withPollDb('totals', async (client) => {
-    const r = await client.query('select poll, count(*)::int as n from public.poll_votes group by poll')
-    return Object.fromEntries((r.rows as { poll: string; n: number }[]).map((x) => [x.poll, x.n]))
+/** סך ההצבעות לכל סקר, וכמה הצבעות הגיעו מכל עיר בכל הסקרים יחד (בלי סקר הבדיקה).
+    חיבור אחד למסד הנתונים לשתי השאילתות. null = אי אפשר לקרוא כרגע. */
+export async function pollOverview(): Promise<{ totals: Record<string, number>; cities: Record<string, number> } | null> {
+  const live = new Set(polls.map((p) => p.slug))
+  if (pollMemory) {
+    const totals: Record<string, number> = {}
+    const cities: Record<string, number> = {}
+    for (const [slug, votes] of Array.from(memory)) {
+      totals[slug] = votes.size
+      if (!live.has(slug)) continue
+      for (const v of Array.from(votes.values())) if (v.city) cities[v.city] = (cities[v.city] ?? 0) + 1
+    }
+    return { totals, cities }
+  }
+  return withPollDb('overview', async (client) => {
+    const t = await client.query('select poll, count(*)::int as n from public.poll_votes group by poll')
+    const c = await client.query('select city, count(*)::int as n from public.poll_votes where city is not null and poll = any($1) group by city', [Array.from(live)])
+    return {
+      totals: Object.fromEntries((t.rows as { poll: string; n: number }[]).map((x) => [x.poll, x.n])),
+      cities: Object.fromEntries((c.rows as { city: string; n: number }[]).map((x) => [x.city, x.n])),
+    }
   })
 }
 

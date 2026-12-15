@@ -2,6 +2,7 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { PollList } from '@/components/polls/PollList'
 import { PollNote } from '@/components/polls/PollNote'
 import { PollVote } from '@/components/polls/PollVote'
+import { CityBoard } from '@/components/polls/CityBoard'
 import { pollOfTheDay, polls } from '@/lib/polls'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import './polls.css'
@@ -26,6 +27,7 @@ export default function PollsPage() {
       <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'סקרים', path: '/polls' }])]} />
       <h1 className="pl-day">השאלה של היום</h1>
       <PollVote poll={today} key={today.slug} heading="h2" />
+      <div className="pl-board"><CityBoard /></div>
       <section className="pl-more">
         <h2>שאלות נוספות</h2>
         <PollList items={rest} />

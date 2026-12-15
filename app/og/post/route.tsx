@@ -1,7 +1,5 @@
 import { ImageResponse } from 'next/og'
-import { readFileSync } from 'fs'
-import { join } from 'path'
-import bidiFactory from 'bidi-js'
+import { heeboFonts, vis, wrap, wrapBalanced } from '@/lib/ogText'
 import { answerCard, cityCard, quizCard } from '@/lib/postKit'
 import { CARD_MIN_VOTES, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { pollResults } from '@/lib/pollVotes'
@@ -20,10 +18,7 @@ import { pollResults } from '@/lib/pollVotes'
  */
 export const runtime = 'nodejs'
 
-const FONT_DIR = join(process.cwd(), 'assets', 'og-fonts')
-const heeboRegular = readFileSync(join(FONT_DIR, 'Heebo-Regular.ttf'))
-const heeboBold = readFileSync(join(FONT_DIR, 'Heebo-Bold.ttf'))
-const heeboBlack = readFileSync(join(FONT_DIR, 'Heebo-Black.ttf'))
+const FONTS = heeboFonts()
 
 const W = 1080
 const H = 1350
@@ -31,48 +26,6 @@ const GOLD = '#e8c887'
 const BRAND = '#c99a5b'
 const DARK = '#2a2018'
 const LETTERS = ['א', 'ב', 'ג', 'ד']
-
-// satori לא מיישם bidi - מסדרים מראש לסדר ויזואלי (כמו ב-/og)
-const bidi = bidiFactory()
-function vis(text: string): string {
-  if (!text) return text
-  const levels = bidi.getEmbeddingLevels(text, 'rtl')
-  const flips = bidi.getReorderSegments(text, levels)
-  const chars = text.split('')
-  // סוגריים בתוך טקסט מימין לשמאל צריכים להתהפך, אחרת יוצא ")כך("
-  bidi.getMirroredCharactersMap(text, levels.levels).forEach((ch, i) => { chars[i] = ch })
-  for (const [start, end] of flips) {
-    const slice = chars.slice(start, end + 1).reverse()
-    chars.splice(start, slice.length, ...slice)
-  }
-  return chars.join('')
-}
-
-/** שבירת שורות ידנית לפי מספר תווים. לא חותכים טקסט: מי שקורא לפונקציה בוחר גודל גופן שמתאים לאורך. */
-function wrap(text: string, maxChars: number): string[] {
-  const words = text.replace(/\s+/g, ' ').trim().split(' ')
-  const lines: string[] = []
-  let cur = ''
-  for (const w of words) {
-    const candidate = cur ? `${cur} ${w}` : w
-    if (candidate.length > maxChars && cur) {
-      lines.push(cur)
-      cur = w
-    } else {
-      cur = candidate
-    }
-  }
-  if (cur) lines.push(cur)
-  return lines.map(vis)
-}
-
-/** כמו wrap, אבל השורות באורך דומה, כדי שלא תישאר מילה בודדת בשורה האחרונה. */
-function wrapBalanced(text: string, maxChars: number): string[] {
-  const rows = wrap(text, maxChars).length
-  let chars = Math.ceil(text.length / rows)
-  while (chars < maxChars && wrap(text, chars).length > rows) chars++
-  return wrap(text, chars)
-}
 
 function clamp(s: string, max: number): string {
   const t = s.replace(/\s+/g, ' ').trim()
@@ -287,11 +240,7 @@ export async function GET(req: Request) {
   return new ImageResponse(el, {
     width: W,
     height: H,
-    fonts: [
-      { name: 'Heebo', data: heeboRegular, weight: 400, style: 'normal' },
-      { name: 'Heebo', data: heeboBold, weight: 700, style: 'normal' },
-      { name: 'Heebo', data: heeboBlack, weight: 900, style: 'normal' },
-    ],
+    fonts: FONTS,
     headers,
   })
 }

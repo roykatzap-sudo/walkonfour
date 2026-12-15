@@ -1049,3 +1049,18 @@ html { scrollbar-color: #d3c5ab var(--cream); }
   .pf-send:active, .pf-close:active, .fbcta-btn:active, .fbp-bar-btn:active, .city-jumps a:active, .gl-nav a:active, a.chip3d:active,
   .gsug-fab:active, .lq-opt:active, .city-fb:active { transform: none; }
 }
+
+/* כלב אבד או נמצא, בעמוד של עיר */
+.city-lost { margin-top: 48px; scroll-margin-top: 96px; padding: 24px 22px 20px; border-radius: 22px; background: #fff7ef; border: 1.5px solid rgba(180, 80, 46, .28); }
+.city-lost h2 { font-size: 26px; font-weight: 900; color: var(--ink); margin: 0 0 12px; }
+.city-lost ol { margin: 0; padding: 0 22px 0 0; display: grid; gap: 16px; }
+.city-lost li { font-size: 17px; line-height: 1.7; color: #3a3128; }
+.city-lost li b { color: #2a2018; }
+.city-lost-go { display: flex; align-items: center; justify-content: center; width: fit-content; min-height: 50px; margin-top: 8px; padding: 10px 24px; border-radius: 999px; background: #b4502e; color: #fff; font-size: 17px; font-weight: 800; text-decoration: none; transition: transform 160ms var(--ease-out), filter 160ms ease; }
+.city-lost-fb { background: #1565d8; }
+.city-lost-ln { background: #fff; color: #7a3a1f; border: 1.5px solid rgba(180, 80, 46, .45); }
+.city-lost-go:active { transform: scale(.97); }
+.city-lost-go:focus-visible { outline: 3px solid #f0bb4a; outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) { .city-lost-go:hover { filter: brightness(1.07); } }
+@media (max-width: 480px) { .city-lost-go { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .city-lost-go { transition: none; } .city-lost-go:active { transform: none; } }

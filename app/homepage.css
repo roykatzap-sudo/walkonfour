@@ -786,3 +786,16 @@
   .kv-card-link:hover .kv-energy { animation: none; }
   .wl-band-paw { animation: none; }
 }
+
+/* ── ראש עמוד הבית עם מטרה אחת: השאלה של היום, ואז הקבוצה ── */
+.hero-h1.hero-h1-s { font-size: clamp(36px, 5.4vw, 66px); letter-spacing: -1.5px; margin-bottom: 14px; }
+.hero-sub.hero-sub-s { font-size: clamp(18px, 1.6vw, 21px); margin-bottom: 24px; max-width: 34em; }
+.hp { width: 100%; max-width: 640px; display: grid; gap: 16px; text-align: start; }
+.hp-wait { min-height: 470px; border-radius: 28px; background: rgba(232, 200, 135, .12); }
+.hero-join { width: 100%; max-width: 640px; margin-top: 26px; padding: 22px 18px 18px; border-radius: 26px; background: rgba(232, 200, 135, .08); border: 1px solid rgba(232, 200, 135, .3); display: flex; flex-direction: column; align-items: center; }
+.hero-join-h { margin: 0 0 14px; font-size: clamp(21px, 2vw, 25px); font-weight: 900; color: #fff; }
+.hero-join .hbm { width: 100%; max-width: 420px; font-size: 18.5px; }
+.hero-join .hero-assure { font-size: 16.5px; color: rgba(255, 255, 255, .82); }
+.hero-sub.hero-sub-after { margin: 26px auto 0; font-size: 17.5px; color: rgba(255, 255, 255, .8); }
+@media (max-width: 480px) { .hp-wait { min-height: 520px; } }
+.hp-board:not(:empty) { margin-top: 26px; }

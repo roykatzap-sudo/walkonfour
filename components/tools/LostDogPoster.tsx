@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { communities } from '@/lib/communities'
 
 /**
  * מחולל מודעת "כלב אבד" / "נמצא כלב".
@@ -46,6 +47,13 @@ export function LostDogPoster() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const imgRef = useRef<HTMLImageElement | null>(null)
+
+  // הגעתם מעמוד של עיר (?city=)? שם העיר כבר כתוב בשדה "איפה ומתי", ואפשר למחוק או להשלים.
+  useEffect(() => {
+    const slug = new URLSearchParams(window.location.search).get('city')
+    const city = communities.find((c) => c.slug === slug)
+    if (city) setWhere((w) => w || `ב${city.name}, `)
+  }, [])
 
   // משחררים את כתובת התמונה הזמנית כשמחליפים תמונה או עוזבים את העמוד
   useEffect(() => {

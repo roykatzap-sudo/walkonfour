@@ -141,7 +141,7 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   const ogImage = absoluteUrl(imageUrl ?? DEFAULT_OG_IMAGE)
   // מידות התמונה: בלעדיהן פייסבוק לא מציג תמונה בשיתוף הראשון של קישור חדש
   // (הוא מוריד אותה ברקע, והתצוגה המקדימה יוצאת בלי תמונה).
-  const ogDims = /\/og(\?|$)/.test(ogImage) || isUnsplash
+  const ogDims = /\/og(\/duel)?(\?|$)/.test(ogImage) || isUnsplash
     ? { width: 1200, height: 630 }
     : image
       ? {}

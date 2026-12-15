@@ -10,7 +10,8 @@ import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
-import { PollTeaser } from '@/components/home/PollTeaser'
+import { HomePoll } from '@/components/home/HomePoll'
+import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedImg } from '@/lib/breeds'
@@ -132,25 +133,30 @@ export default function Home() {
         <div className="hero-content">
           <div className="hero-eyebrow">
             <span className="ey-dot" />
-            בהקמה · קהילה לבעלי כלבים בישראל
+            קהילה לבעלי כלבים בישראל
           </div>
-          <h1 className="hero-h1 display">
+          <h1 className="hero-h1 hero-h1-s display">
             לכלב שלך<em>מגיעה קהילה</em>
           </h1>
-          <p className="hero-sub">
-            גינות, מסלולים ומה שאף ווטרינר לא יספיק לכם להגיד. מאנשים שכבר עברו את זה.
+          <p className="hero-sub hero-sub-s">
+            השאלה של היום: לוחצים על תשובה, ורואים מה עונים בעיר שלכם מול כל הארץ.
           </p>
-          <div className="hero-btns">
+          {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
+          <HomePoll />
+          <div className="hero-join">
+            <p className="hero-join-h">הוויכוח ממשיך בקבוצת הפייסבוק</p>
             <GroupLink src="hero" className="hbm kv-press kv-glow">
-              הצטרפו לקבוצת הפייסבוק
+              להצטרף לקבוצת הפייסבוק
             </GroupLink>
-            <Link className="hbg-link kv-press" href="/cities">
-              מה יש כבר בעיר שלי ←
-            </Link>
+            <p className="hero-assure">
+              בעלי כלבים מכל הארץ, בקבוצה אחת.{' '}
+              <Link href="/facebook" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>למה כדאי להצטרף?</Link>
+            </p>
           </div>
-          <p className="hero-assure">
-            בעלי כלבים מכל הארץ, בקבוצה אחת.{' '}
-            <Link href="/facebook" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>למה כדאי להצטרף?</Link>
+          <div className="hp hp-board"><CityBoard /></div>
+          <p className="hero-sub hero-sub-after">
+            ומתחת: גינות, מסלולים ומה שאף ווטרינר לא יספיק לכם להגיד. מאנשים שכבר עברו את זה.{' '}
+            <Link href="/cities" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>מה יש כבר בעיר שלי</Link>
           </p>
         </div>
         <div className="hero-banner">
@@ -191,8 +197,6 @@ export default function Home() {
           ))}
         </div>
       </div>
-
-      <PollTeaser />
 
       {/* סרטון תדמית */}
       <script

@@ -8,6 +8,7 @@ import { GroupLink } from '@/components/shared/GroupLink'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { PollComments } from './PollComments'
 import { PollDuel } from './PollDuel'
+import { PollShare } from './PollShare'
 import { POLL_TONE, PollScene } from './PollScene'
 import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
 
@@ -21,7 +22,8 @@ const cityName = (slug: string | null | undefined) => communities.find((c) => c.
 type Phase = 'vote' | 'results'
 type Problem = null | 'vote' | 'rate'
 
-export function PollVote({ poll, heading: H = 'h1' }: { poll: Poll; heading?: 'h1' | 'h2' }) {
+/** compact: לעמוד הבית. בלי תגובות ובלי קטע הקבוצה (הכפתור לקבוצה כבר מתחת), עם קישור לעמוד המלא. */
+export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: Poll; heading?: 'h1' | 'h2'; compact?: boolean }) {
   const [me, setMe] = useState<MyVote | null>(null)
   const [results, setResults] = useState<PollResults | null>(null)
   const [offline, setOffline] = useState(false)
@@ -192,10 +194,11 @@ export function PollVote({ poll, heading: H = 'h1' }: { poll: Poll; heading?: 'h
       </section>
 
       {phase === 'results' && (
-        <div className="pl-below">
+        <div className={`pl-below${compact ? ' pl-compact' : ''}`}>
           <div className="pl-col">
             {voted !== null && <PollDuel poll={poll} results={results} city={me?.city ?? null} onCity={chooseCity} />}
-            {voted !== null && (
+            {voted !== null && me?.city && <PollShare poll={poll} results={results} city={me.city} />}
+            {voted !== null && !me?.city && (
               <ShareResult
                 text={name ? `${poll.q} אנחנו מצביעים מ${name}, תעזרו לנו מול כל הארץ:` : poll.shareText}
                 url={shareUrl}
@@ -203,14 +206,20 @@ export function PollVote({ poll, heading: H = 'h1' }: { poll: Poll; heading?: 'h
               />
             )}
           </div>
-          <div className="pl-talk">
-            {me && <PollComments poll={poll} me={me} remember={remember} onVote={() => setPhase('vote')} />}
-          </div>
-          <section className="pl-group" aria-labelledby="pl-group-h">
-            <h2 id="pl-group-h">הוויכוח ממשיך בקבוצה</h2>
-            <p>קבוצת הפייסבוק של קהילה על ארבע פתוחה לכל מי שיש לו כלב, או דעה על כלבים.</p>
-            <GroupLink src={`poll-${poll.slug}`} className="pl-fb">להצטרף לקבוצת הפייסבוק</GroupLink>
-          </section>
+          {compact ? (
+            <Link href={`/polls/${poll.slug}`} className="pl-full">לתגובות ולעמוד השאלה</Link>
+          ) : (
+            <>
+              <div className="pl-talk">
+                {me && <PollComments poll={poll} me={me} remember={remember} onVote={() => setPhase('vote')} />}
+              </div>
+              <section className="pl-group" aria-labelledby="pl-group-h">
+                <h2 id="pl-group-h">הוויכוח ממשיך בקבוצה</h2>
+                <p>קבוצת הפייסבוק של קהילה על ארבע פתוחה לכל מי שיש לו כלב, או דעה על כלבים.</p>
+                <GroupLink src={`poll-${poll.slug}`} className="pl-fb">להצטרף לקבוצת הפייסבוק</GroupLink>
+              </section>
+            </>
+          )}
         </div>
       )}
     </div>

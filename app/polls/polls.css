@@ -56,6 +56,41 @@ button.pl-opt:active, .pl-opt.pl-sending { transform: translateY(3px); box-shado
 .pl-talk { min-width: 0; }
 .pl .shr { margin-top: 0; }
 .pl .shr-b { white-space: nowrap; }
+/* שיתוף אחרי ההצבעה: התמונה של העיר מול כל הארץ, וכפתורים גדולים */
+.ps { padding: 20px 18px 18px; border-radius: 26px; background: #fffaf1; border: 1.5px solid rgba(201, 154, 91, .35); }
+.ps h2 { font-size: 23px; line-height: 1.25; font-weight: 900; margin: 0 0 4px; color: #2a1d13; text-wrap: balance; }
+.ps-p { font-size: 17px; line-height: 1.55; color: #4a3826; margin: 0 0 12px; }
+.ps-img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 14px; background: #2a2018; }
+.ps-btns { display: grid; gap: 10px; margin-top: 14px; }
+.ps-b { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 10px 18px; border-radius: 16px; border: 0; font: inherit; font-size: 18px; font-weight: 800; text-decoration: none; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease-out), filter 160ms ease; }
+.ps-b:active { transform: scale(.97); }
+.ps-b:focus-visible { outline: 3px solid #f0bb4a; outline-offset: 3px; }
+.ps-wa { background: #17804a; color: #fff; }
+.ps-fb { background: #1565d8; color: #fff; }
+.ps-cp { background: #fff; color: #5a3d1c; border: 1.5px solid rgba(201, 154, 91, .55); }
+@media (hover: hover) and (pointer: fine) { .ps-wa:hover, .ps-fb:hover { filter: brightness(1.07); } .ps-cp:hover { background: #fdf3e3; } }
+@media (min-width: 560px) { .ps-btns { grid-template-columns: 1fr 1fr; } .ps-cp { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .ps-b { transition: none; } .ps-b:active { transform: none; } }
+/* עמוד הבית: בלי תגובות, עמודה אחת */
+.pl-full { display: flex; align-items: center; justify-content: center; min-height: 54px; border-radius: 16px; background: #fffaf1; color: #5a3d1c; font-size: 17.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
+.pl-full:focus-visible { outline: 3px solid #f0bb4a; outline-offset: 3px; }
+@media (min-width: 900px) { .pl-below.pl-compact { grid-template-columns: 1fr; grid-template-rows: none; } .pl-below.pl-compact .pl-col { grid-column: auto; grid-row: auto; } }
+/* לוח הערים: כמה הצביעו מכל עיר */
+.pl-board:not(:empty) { margin-top: 20px; }
+.cb { padding: 22px 18px 16px; border-radius: 26px; background: #fffaf1; border: 1.5px solid rgba(201, 154, 91, .35); }
+.cb h2 { font-size: 25px; line-height: 1.22; font-weight: 900; margin: 0 0 6px; color: #2a1d13; }
+.cb-p { font-size: 17px; line-height: 1.55; color: #4a3826; margin: 0 0 14px; }
+.cb-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.cb-rows li { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr auto; align-items: center; gap: 12px; font-size: 17.5px; }
+.cb-name { font-weight: 800; color: #2a1d13; overflow-wrap: anywhere; }
+.cb-tag { display: block; font-size: 13.5px; font-weight: 700; color: #8a5a1c; }
+.cb-bar { height: 16px; border-radius: 16px; background: rgba(201, 154, 91, .16); overflow: hidden; }
+.cb-bar i { display: block; height: 100%; border-radius: 16px; background: #c99a5b; transform-origin: right center; transition: transform 560ms var(--ease-out); }
+.cb-mine .cb-bar i { background: #e8a93a; }
+.cb-n { font-weight: 800; color: #4a3826; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.cb-s { margin: 14px 0 0; font-size: 15.5px; line-height: 1.5; color: #6a5440; }
+@media (max-width: 420px) { .cb-rows li { grid-template-columns: 1fr auto; } .cb-bar { grid-column: 1 / -1; grid-row: 2; } }
+@media (prefers-reduced-motion: reduce) { .cb-bar i { transition: none; } }
 @media (max-width: 480px) { .pl .shr-b { padding-inline: 10px; font-size: 15.5px; gap: 6px; } }
 
 /* ── העיר מול כל הארץ ── */

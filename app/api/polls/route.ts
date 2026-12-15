@@ -1,13 +1,14 @@
 import { NextResponse } from 'next/server'
-import { polls } from '@/lib/polls'
-import { pollTotals } from '@/lib/pollVotes'
+import { CITY_BOARD_MIN, polls } from '@/lib/polls'
+import { pollOverview } from '@/lib/pollVotes'
 
 export const dynamic = 'force-dynamic'
 
-/** ציבורי: סך ההצבעות בכל סקר. */
+/** ציבורי: סך ההצבעות בכל סקר, וכמה הצביעו מכל עיר (רק ערים מ-CITY_BOARD_MIN הצבעות). */
 export async function GET() {
-  const all = await pollTotals()
+  const all = await pollOverview()
   if (!all) return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } })
-  const totals = Object.fromEntries(polls.map((p) => [p.slug, all[p.slug] ?? 0]))
-  return NextResponse.json({ ok: true, totals }, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=10, stale-while-revalidate=20' } })
+  const totals = Object.fromEntries(polls.map((p) => [p.slug, all.totals[p.slug] ?? 0]))
+  const cities = Object.fromEntries(Object.entries(all.cities).filter(([, n]) => n >= CITY_BOARD_MIN))
+  return NextResponse.json({ ok: true, totals, cities }, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=10, stale-while-revalidate=20' } })
 }
