@@ -55,7 +55,7 @@ export default function NearMePage() {
       <section style={{ marginTop: 34, background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 18, padding: '20px 22px' }}>
         <h2 style={{ fontSize: 21, fontWeight: 900, color: '#1b2a44', margin: '0 0 6px' }}>הגעתם לגינה? ספרו איך היא</h2>
         <p style={{ margin: '0 0 12px', fontSize: 16.5, lineHeight: 1.75, color: '#1b2a44', maxWidth: 640 }}>
-          צל, מים, גדר, ובאיזו שעה יש חברים לכלב. כתבו בקבוצת הפייסבוק שלנו, וזה יעזור למי שמגיע אחריכם.
+          צל, מים, גדר, ומה חסר שם. כתבו בקבוצת הפייסבוק שלנו, וזה יעזור למי שמגיע אחריכם.
         </p>
         <GroupLink
           src="near-me"

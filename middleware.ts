@@ -37,8 +37,13 @@ function normalizePath(raw: string): string | null {
   return p.length > 1 ? p.replace(/\/+$/, '') || '/' : p
 }
 
+/**
+ * משווים רק את החלק הראשון של הכתובת, בלי סיומת. כך גם /forum.rsc, /forum.html
+ * ו-/forum/a.png נחשבים /forum. אין באתר עמוד פתוח ששמו הוא שם חסום עם נקודה.
+ */
 function isGated(pathname: string): boolean {
-  return GATED_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))
+  const first = '/' + pathname.split('/')[1].split('.')[0]
+  return GATED_PREFIXES.includes(first)
 }
 
 function isCommunityProtected(pathname: string): boolean {
@@ -68,8 +73,13 @@ export async function middleware(request: NextRequest) {
   return await updateSession(request)
 }
 
+/**
+ * השער מדלג רק על תיקיות וקבצים ידועים מתוך public, ולא על סיומת קובץ:
+ * סיומת של תמונה בסוף כתובת של עמוד (/events/d1.png) עקפה את השער.
+ * קובץ חדש ב-public שלא מופיע כאן יעבוד כרגיל, הוא רק יעבור דרך השער.
+ */
 export const config = {
   matcher: [
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static/|_next/image$|favicon\\.ico$|icon\\.png$|icon-96\\.png$|badge\\.svg$|hero-opener(?:-640|-780)?\\.(?:png|webp)$|art/|breeds-wc/|film/|wof/).*)',
   ],
 }

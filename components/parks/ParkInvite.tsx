@@ -26,7 +26,7 @@ export function ParkInvite({ title, question, src }: { title: string; question: 
       <div className="park-invite-row">
         <div>
           <p className="park-invite-t">{title}</p>
-          <p className="park-invite-s">שאלו בקבוצה מתי שקט שם ואיפה יש צל.</p>
+          <p className="park-invite-s">שאלו בקבוצה על צל, מים וגדר. מתי אתם יוצאים לא צריך לכתוב.</p>
         </div>
         <PageArt name="01-park-pals" size="sm" lazy />
       </div>

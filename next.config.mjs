@@ -9,10 +9,10 @@ const parkRedirects = JSON.parse(readFileSync(new URL('./lib/parkRedirects.json'
 // ומאפשר את המשאבים שהאתר באמת צריך (סגנונות inline, תמונות unsplash,
 // אריחי מפה, supabase, אנליטיקה). unsafe-inline נדרש בגלל ה-inline styles
 // וה-hydration של Next; img/connect פתוחים ל-https כי המפה/הגיאוקודינג
-// מושכים מכמה דומיינים.
+// מושכים מכמה דומיינים. unsafe-eval רק בפיתוח: next dev צריך אותו, האתר הבנוי לא.
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",

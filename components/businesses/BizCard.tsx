@@ -3,9 +3,9 @@
 import Link from 'next/link'
 import { Stars } from '@/components/shared/Stars'
 import { BIZ_CATEGORY_ICON, type BizCategory } from '@/lib/businesses'
-import type { DirectoryBusiness } from '@/lib/directory/types'
+import type { PublicBusiness } from '@/lib/directory/types'
 
-export function BizCard({ business }: { business: DirectoryBusiness }) {
+export function BizCard({ business }: { business: PublicBusiness }) {
   const icon = BIZ_CATEGORY_ICON[business.category as BizCategory] ?? '🐾'
 
   return (

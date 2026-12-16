@@ -4,19 +4,19 @@ import { FaqAccordion, type FaqGroup } from '@/components/marketing/FaqAccordion
 import { JsonLd, faqSchema, type FaqItem } from '@/components/seo/JsonLd'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
-import { VET_GROUPS, VET_QA_COUNT } from '@/lib/vetqa'
+import { VET_GROUPS, VET_QA_CHECKED, VET_QA_COUNT } from '@/lib/vetqa'
 
 export const metadata = buildMetadata({
-  title: 'שאלות נפוצות לווטרינר - מדריך בריאות הכלב',
+  title: 'שאלות נפוצות על בריאות הכלב',
   description:
-    'תשובות לשאלות הנפוצות ביותר על בריאות כלבים: הקאות, מאכלים רעילים, חיסונים וכלבת, קרציות ולישמניאזיס, מכת חום, תזונה ועיקור. מתי זה חירום ומתי אפשר להמתין.',
+    'תשובות קצרות על בריאות כלבים, עם מקור לכל תשובה: הקאות, מאכלים רעילים, חיסונים וכלבת, קרציות, מכת חום, תזונה ועיקור. מתי זה חירום ומתי אפשר להמתין.',
   path: '/vet',
-  image: ogImageUrl({ title: 'שאלות נפוצות לווטרינר', subtitle: 'מה דחוף ומה יכול לחכות', tag: 'בריאות' }),
+  image: ogImageUrl({ title: 'שאלות על בריאות הכלב', subtitle: 'מה דחוף ומה יכול לחכות', tag: 'בריאות' }),
 })
 
 // קבוצות לאקורדיון - התשובה כוללת פסקה ובמידת הצורך קופסת "דגל אדום".
 const groups: FaqGroup[] = VET_GROUPS.map((g) => ({
-  title: `${g.icon} ${g.title}`,
+  title: g.title,
   items: g.items.map((it) => ({
     q: it.q,
     a: (
@@ -31,6 +31,15 @@ const groups: FaqGroup[] = VET_GROUPS.map((g) => ({
             </span>
           </div>
         )}
+        <p className="vet-src">
+          נבדק מול:{' '}
+          {it.sources.map((s, i) => (
+            <span key={s.url}>
+              {i > 0 && ' · '}
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="link">{s.label}</a>
+            </span>
+          ))}
+        </p>
       </>
     ),
   })),
@@ -64,13 +73,13 @@ export default function VetPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <span className="section-tag">שאלות נפוצות לווטרינר</span>
+          <span className="section-tag">בריאות הכלב</span>
           <h1 className="page-title" style={{ fontSize: 46 }}>
-            בריאות הכלב, <span className="grad-text">בשפה פשוטה</span>
+            שאלות נפוצות על <span className="grad-text">בריאות הכלב</span>
           </h1>
           <p className="page-sub" style={{ maxWidth: 640, fontSize: 17, color: '#6a6155', lineHeight: 1.7 }}>
-            {VET_QA_COUNT} השאלות שבעלי כלבים הכי שואלים - מה דחוף ומה יכול לחכות, עם דגש על מה שרלוונטי
-            דווקא כאן: חום הקיץ, קרציות, לישמניאזיס וחיסון הכלבת שחובה בחוק.
+            {VET_QA_COUNT} שאלות נפוצות של בעלי כלבים: מה דחוף ומה יכול לחכות, ומה חשוב דווקא בישראל,
+            כמו חום הקיץ, קרציות וחיסון הכלבת. ליד כל תשובה כתוב על מה היא מבוססת.
           </p>
         </div>
       </div>
@@ -79,8 +88,9 @@ export default function VetPage() {
       <div className="vet-disclaimer" role="note">
         <span className="vet-disclaimer-ico"><Icon name="alert" size={22} /></span>
         <p>
-          המידע כאן חינוכי בלבד ואינו תחליף לבדיקה, אבחנה או טיפול וטרינרי. כל כלב שונה - בכל מצב חירום,
-          החמרה או ספק, פנו לווטרינר שלכם או למרפאת חירום מיד.
+          מערכת האתר כתבה את התשובות, בעזרת כלי בינה מלאכותית. <strong>וטרינר לא כתב ולא בדק אותן.</strong>{' '}
+          השווינו אותן למקורות שלידן ב-<time dateTime={VET_QA_CHECKED}>{VET_QA_CHECKED.split('-').reverse().join('.')}</time>.
+          הן לא מחליפות בדיקה. בכל מצב חירום, החמרה או ספק, פונים מיד לווטרינר או למרפאת חירום.
         </p>
       </div>
 
@@ -112,6 +122,7 @@ export default function VetPage() {
           font-size: 15px; line-height: 1.6; color: #8a2f2a;
         }
         .vet-redflag strong { color: #7a241f; }
+        .vet-src { margin: 12px 0 0; font-size: 14.5px; line-height: 1.9; color: #6a6155; overflow-wrap: anywhere; }
         .vet-cta {
           text-align: center; margin: 48px auto 0; max-width: 560px;
           background: #fff; border: 1px solid rgba(201,154,91,.18);

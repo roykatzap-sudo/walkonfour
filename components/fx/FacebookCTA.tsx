@@ -2,169 +2,158 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { trackGroupClick, GROUP_CLICKED_KEY } from '@/components/shared/GroupLink'
-import { FB_GROUP_URL } from '@/lib/social'
+import { GroupLink, GROUP_CLICKED_KEY } from '@/components/shared/GroupLink'
 import { cameFromFacebook } from '@/lib/arrival'
 import { cityThreadUrl, citySlugFromPath } from '@/lib/cityThreads'
+import { groupInviteFor, isQuietPath } from '@/lib/groupInvite'
 
 /**
- * הזמנה לקבוצת הפייסבוק - מופיעה אחרי 5 שניות (או גלילה של רבע עמוד), וחוזרת
- * 3 דקות אחרי סגירה. מי שכבר לחץ על קישור לקבוצה לא מקבל אותה במשך שבוע.
- *
- * נגישות ונוחות:
- * - לא גונבת פוקוס: מי שקורא או מקליד לא נזרק לחלונית. אפשר להגיע אליה ב-Tab, ו-Escape סוגר.
- * - יושבת בצד שמנגד לכפתור הנגישות ולכפתור ההצעות, כדי לא לכסות אותם.
- * - בנייד היא פס נמוך ולא כרטיס גבוה, כדי לא להסתיר תוכן.
- * - לא מופיעה בעמודים שבהם היא רק מפריעה (חירום, כלים עם טפסים, חיפוש).
- * - הנוסח מותאם לסוג העמוד.
- * - לא עולה על התפריט (z-index נמוך ממנו), על מפה או על השאלה של היום. בדף הבית מופיעה רק אחרי גלילה.
+ * הזמנה צפה לקבוצת הפייסבוק. הכללים:
+ * - רק אחרי שבאמת קראו: חצי דקה בעמוד (כשהלשונית פתוחה לפניכם) וגם גלילה של 40% ממנו.
+ * - לכל היותר פעם אחת בביקור. עברו לעמוד אחר, היא לא חוזרת.
+ * - סגרו אותה, או לחצו על קישור לקבוצה: לא מופיעה 30 יום.
+ * - הדפדפן חוסם שמירה, ואי אפשר לזכור שסגרו? לא מציגים בכלל, כדי לא להציק בכל עמוד.
+ * - לא בעמודי חירום, רפואה ואובדן, ולא בכלים ובטפסים (lib/groupInvite.ts).
+ * - לא מכסה קישור, כפתור, שדה או מפה. נמדד לפי המקום האמיתי שלה במסך, והיא נעלמת כשמשהו כזה מתחתיה.
+ * - לא גונבת פוקוס. אפשר להגיע אליה ב-Tab, ו-Escape סוגר.
  */
-const RESHOW_MS = 3 * 60_000
-const QUIET_AFTER_CLICK_MS = 7 * 24 * 60 * 60_000
+const CLOSED_KEY = 'kv-cta-closed-at'
+const SHOWN_KEY = 'kv-cta-shown'
+const QUIET_MS = 30 * 24 * 60 * 60_000
+const MIN_SECONDS = 30
+const MIN_DEPTH = 0.4
+/** כמה זמן המקום צריך להישאר פנוי לפני שהיא מופיעה, כדי שלא תהבהב בזמן גלילה. */
+const CLEAR_MS = 700
 
-const HIDE_ON = ['/emergency', '/tools/', '/search', '/quiz', '/polls', '/near-me', '/admin', '/facebook', '/welcome', '/community', '/unsubscribe', '/privacy', '/terms', '/post-kit']
+const CONTROLS = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, label, video, iframe, [role="button"], [role="tab"], [role="slider"], [contenteditable="true"], .leaflet-container'
 
-function copyFor(path: string): { title: string; sub: string } {
-  if (path === '/guides/lost-dog-first-24-hours') {
-    return { title: 'הכלב אבד? פרסמו גם בקבוצה', sub: 'תמונה, אזור ושעה, כדי שבעלי כלבים מהסביבה יידעו לחפש.' }
-  }
-  if (path === '/guides/found-dog-what-to-do') {
-    return { title: 'מצאתם כלב? פרסמו בקבוצה', sub: 'תמונה, עיר, רחוב ושעה.' }
-  }
-  if (path.startsWith('/breeds/') || path.startsWith('/articles/')) {
-    return { title: 'יש לכם שאלה על הגזע?', sub: 'שאלו בקבוצת הפייסבוק שלנו, גם על החלקים הפחות נוחים.' }
-  }
-  if (path.startsWith('/city/')) {
-    return { title: 'איזו גינה הכי שווה אצלכם?', sub: 'ספרו בקבוצת הפייסבוק שלנו איפה יש צל, מים וחברים לכלב.' }
-  }
-  if (['/guides', '/articles', '/breeds', '/vet', '/laws', '/glossary'].some((p) => path.startsWith(p))) {
-    return { title: 'נשארה לכם שאלה?', sub: 'בקבוצת הפייסבוק שלנו שואלים בעלי כלבים אחרים.' }
-  }
-  if (['/walks', '/map', '/cities'].some((p) => path.startsWith(p))) {
-    return { title: 'מחפשים חברים לטיול?', sub: 'כתבו בקבוצת הפייסבוק שלנו מאיפה אתם ומתי יוצאים.' }
-  }
-  return {
-    title: 'בואו להצטרף אלינו',
-    sub: 'קבוצת הפייסבוק של קהילה על ארבע: שאלות, טיפים והמלצות מבעלי כלבים מכל הארץ. הקבוצה בתחילת הדרך, ומי שנכנס עכשיו הוא מהראשונים.',
-  }
+function recent(key: string): boolean {
+  const at = Number(window.localStorage.getItem(key) || 0)
+  return at > 0 && Date.now() - at < QUIET_MS
 }
 
-/** האם המבקר כבר לחץ על קישור לקבוצה בשבוע האחרון (מכל כפתור באתר). */
-function alreadyClicked(): boolean {
+/** מותר להציג? כל תקלה בזיכרון של הדפדפן נחשבת "לא". */
+function mayShow(): boolean {
   try {
-    const at = Number(window.localStorage.getItem(GROUP_CLICKED_KEY) || 0)
-    return at > 0 && Date.now() - at < QUIET_AFTER_CLICK_MS
+    const probe = 'kv-cta-probe'
+    window.localStorage.setItem(probe, '1')
+    window.localStorage.removeItem(probe)
+    window.sessionStorage.setItem(probe, '1')
+    window.sessionStorage.removeItem(probe)
+    return !recent(CLOSED_KEY) && !recent(GROUP_CLICKED_KEY) && !window.sessionStorage.getItem(SHOWN_KEY)
   } catch {
     return false
   }
 }
 
-const onScreen = (el: Element, top: number, bottom: number) => {
-  const r = el.getBoundingClientRect()
-  return r.width > 0 && r.height > 0 && r.bottom > top && r.top < bottom
-}
-
-/** החלונית יושבת בתחתית המסך. לא מציגים אותה כשיש שם מפה, או כשרואים שאלה שעונים עליה. */
-function wouldCover(): boolean {
-  const h = window.innerHeight
-  return Array.from(document.querySelectorAll('.leaflet-container')).some((el) => onScreen(el, h - 260, h))
-    || Array.from(document.querySelectorAll('.pl-hero, .hp-wait')).some((el) => onScreen(el, 70, h))
-}
-
-/** האם כרגע רואים במסך הזמנה אחרת לקבוצה בגוף העמוד. הכפתור הקבוע בתפריט לא נחשב. */
-function inviteInView(): boolean {
+/** האם החלונית יושבת על משהו שלוחצים עליו, או שרואים במסך הזמנה אחרת לקבוצה. */
+function blocked(box: HTMLElement): boolean {
+  const r = box.getBoundingClientRect()
+  const gap = 8
+  const hits = (el: Element) => {
+    if (box.contains(el)) return false
+    const e = el.getBoundingClientRect()
+    return e.width > 0 && e.height > 0
+      && e.left < r.right + gap && e.right > r.left - gap && e.top < r.bottom + gap && e.bottom > r.top - gap
+  }
+  if (Array.from(document.querySelectorAll(CONTROLS)).some(hits)) return true
+  // מקלידים: מחכים, גם אם השדה עצמו לא מכוסה (בנייד המקלדת מזיזה הכול).
+  if (document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')) return true
   return Array.from(document.querySelectorAll<HTMLElement>('a[data-group-src]')).some((a) => {
-    if (a.dataset.groupSrc?.startsWith('nav')) return false
-    return onScreen(a, 70, window.innerHeight)
+    if (box.contains(a) || a.dataset.groupSrc?.startsWith('nav')) return false
+    const e = a.getBoundingClientRect()
+    return e.width > 0 && e.height > 0 && e.bottom > 70 && e.top < window.innerHeight
   })
 }
 
 export function FacebookCTA() {
   const pathname = usePathname() || '/'
-  const hidden = HIDE_ON.some((p) => pathname.startsWith(p))
-  const [show, setShow] = useState(false)
+  const quiet = isQuietPath(pathname)
+  // readyOn: העמוד שבו הגיע הזמן להזמין. החלונית קשורה אליו, ולכן לא עוברת לעמוד הבא.
+  const [readyOn, setReadyOn] = useState<string | null>(null)
+  const [visible, setVisible] = useState(false)
   const [closing, setClosing] = useState(false)
-  const [fromFb, setFromFb] = useState(false)
-  const [covered, setCovered] = useState(true)
-  const reshowRef = useRef<number | null>(null)
-  const armedRef = useRef(true)
-  const onHome = pathname === '/'
+  const boxRef = useRef<HTMLDivElement>(null)
+  const ready = readyOn === pathname && !quiet
 
+  // סופרים זמן קריאה ועומק גלילה, מחדש בכל עמוד.
   useEffect(() => {
-    if (!armedRef.current || alreadyClicked()) return
-    // מי שהגיע מפייסבוק כבר נמצא שם, והקבוצה במרחק לחיצה: מציגים לו את ההזמנה מוקדם יותר.
-    const fb = cameFromFacebook()
-    setFromFb(fb)
-
-    const reveal = () => {
-      if (!armedRef.current || alreadyClicked()) return
-      armedRef.current = false
-      window.removeEventListener('scroll', onScroll)
-      if (timer !== null) window.clearTimeout(timer)
-      setClosing(false)
-      setShow(true)
-    }
+    setReadyOn(null)
+    setVisible(false)
+    setClosing(false)
+    if (quiet || !mayShow()) return
+    let seconds = 0
+    let depth = 0
     const onScroll = () => {
-      const scrolled = window.scrollY / (document.body.scrollHeight - window.innerHeight || 1)
-      if (scrolled > 0.25) reveal()
+      const room = document.documentElement.scrollHeight - window.innerHeight
+      if (room > 0) depth = Math.max(depth, window.scrollY / room)
     }
-    // בדף הבית רק גלילה פותחת, כדי לא לכסות את השאלה של היום למי שרק נכנס.
-    const timer = onHome ? null : window.setTimeout(reveal, fb ? 1800 : 5000)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      if (timer !== null) window.clearTimeout(timer)
+    const timer = window.setInterval(() => {
+      if (document.visibilityState === 'visible') seconds += 1
+      if (seconds < MIN_SECONDS || depth < MIN_DEPTH) return
+      stop()
+      if (mayShow()) setReadyOn(pathname)
+    }, 1000)
+    const stop = () => {
+      window.clearInterval(timer)
       window.removeEventListener('scroll', onScroll)
     }
-  }, [onHome])
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return stop
+  }, [pathname, quiet])
 
-  useEffect(() => () => {
-    if (reshowRef.current) window.clearTimeout(reshowRef.current)
-  }, [])
-
-  // Escape סוגר את החלונית (בלי להעביר אליה פוקוס מראש)
+  // מופיעה רק כשהמקום פנוי, ונעלמת ברגע שמשהו לחיץ מגיע אליו.
   useEffect(() => {
-    if (!show) return
+    if (!ready) return
+    let clearSince = 0
+    const check = () => {
+      const box = boxRef.current
+      if (!box) return
+      if (blocked(box)) {
+        clearSince = 0
+        setVisible(false)
+        return
+      }
+      if (!clearSince) clearSince = Date.now()
+      if (Date.now() - clearSince < CLEAR_MS) return
+      try { window.sessionStorage.setItem(SHOWN_KEY, '1') } catch { /* נבדק כבר ב-mayShow */ }
+      setVisible(true)
+    }
+    check()
+    const timer = window.setInterval(check, 250)
+    window.addEventListener('scroll', check, { passive: true })
+    window.addEventListener('resize', check)
+    document.addEventListener('focusin', check)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('scroll', check)
+      window.removeEventListener('resize', check)
+      document.removeEventListener('focusin', check)
+    }
+  }, [ready])
+
+  function dismiss() {
+    try { window.localStorage.setItem(CLOSED_KEY, String(Date.now())) } catch { /* נבדק כבר ב-mayShow */ }
+    setClosing(true)
+    window.setTimeout(() => setReadyOn(null), 160)
+  }
+
+  useEffect(() => {
+    if (!ready || !visible) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') dismiss()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [show])
+  }, [ready, visible])
 
-  // כשכבר רואים הזמנה בגוף העמוד (או בחלון של גינה במפה), החלונית הצפה נעלמת.
-  useEffect(() => {
-    if (!show || hidden) return
-    const check = () => setCovered(inviteInView() || wouldCover())
-    check()
-    const timer = window.setInterval(check, 500)
-    window.addEventListener('scroll', check, { passive: true })
-    return () => {
-      window.clearInterval(timer)
-      window.removeEventListener('scroll', check)
-    }
-  }, [show, hidden, pathname])
-
-  function dismiss() {
-    setClosing(true)
-    window.setTimeout(() => {
-      setShow(false)
-      setClosing(false)
-    }, 160)
-    if (reshowRef.current) window.clearTimeout(reshowRef.current)
-    reshowRef.current = window.setTimeout(() => {
-      if (!alreadyClicked()) setShow(true)
-    }, RESHOW_MS)
-  }
-
-  if (!show || hidden || covered) return null
-  const base = copyFor(pathname)
+  if (!ready) return null
+  const copy = groupInviteFor(pathname)
   const slug = citySlugFromPath(pathname)
   const threadUrl = slug ? cityThreadUrl(slug) : null
-  const copy = fromFb ? { title: base.title, sub: `הגעתם מפייסבוק, אז זה במרחק לחיצה אחת. ${base.sub}` } : base
 
   return (
-    <div className={`fbcta${closing ? ' closing' : ''}`} role="region" aria-label="הזמנה לקבוצת הפייסבוק">
+    <div ref={boxRef} className={`fbcta${visible ? '' : ' waiting'}${closing ? ' closing' : ''}`} role="region" aria-label="הזמנה לקבוצת הפייסבוק">
       <div className="fbcta-row">
         <div className="fbcta-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.9h2.54V9.85c0-2.51 1.49-3.9 3.78-3.9 1.1 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.79 8.44-4.94 8.44-9.94Z"/></svg>
@@ -174,17 +163,15 @@ export function FacebookCTA() {
           <div className="fbcta-sub">{copy.sub}</div>
         </div>
       </div>
-      <a
-        href={threadUrl ?? FB_GROUP_URL}
-        target="_blank"
-        rel="noopener noreferrer"
+      <GroupLink
+        src={threadUrl ? 'popup-thread' : cameFromFacebook() ? 'popup-fb' : 'popup'}
+        href={threadUrl ?? undefined}
         className="fbcta-btn"
-        onClick={() => { trackGroupClick(threadUrl ? 'popup-thread' : fromFb ? 'popup-fb' : 'popup'); dismiss() }}
+        onClick={dismiss}
       >
-        <span className="fbcta-long">להצטרפות לקבוצה</span>
+        <span className="fbcta-long">לקבוצת הפייסבוק</span>
         <span className="fbcta-short" aria-hidden="true">לקבוצה בפייסבוק</span>
-        <span className="kv-sr-only"> בפייסבוק (נפתח בחלון חדש)</span>
-      </a>
+      </GroupLink>
       <button type="button" className="fbcta-x" aria-label="סגירת ההזמנה לקבוצה" onClick={dismiss}>
         <span aria-hidden="true">✕</span>
       </button>
@@ -203,6 +190,7 @@ export function FacebookCTA() {
           padding: 18px 18px 16px;
           animation: fbcta-in 0.26s cubic-bezier(0.23, 1, 0.32, 1) both;
         }
+        .fbcta.waiting { visibility: hidden; pointer-events: none; animation: none; }
         .fbcta.closing { animation: fbcta-out 0.16s ease-out forwards; }
         @keyframes fbcta-in { from { opacity: 0; transform: translateY(12px) scale(0.97); } to { opacity: 1; transform: none; } }
         @keyframes fbcta-out { to { opacity: 0; transform: translateY(16px); } }
@@ -212,20 +200,20 @@ export function FacebookCTA() {
           color: #5a4d3c; font-size: 17px; cursor: pointer; border-radius: 50%;
           display: grid; place-items: center;
         }
-        .fbcta-x:focus-visible, .fbcta-btn:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
+        .fbcta-x:focus-visible, .fbcta :global(.fbcta-btn:focus-visible) { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .fbcta-row { display: flex; gap: 12px; align-items: flex-start; padding-inline-end: 34px; }
         .fbcta-ico { flex: none; width: 46px; height: 46px; border-radius: 14px; background: #1877f2; display: grid; place-items: center; }
         .fbcta-title { font-weight: 900; font-size: 18px; color: var(--ink); line-height: 1.3; }
         .fbcta-sub { font-size: 15.5px; color: #5b4d3c; margin-top: 4px; line-height: 1.6; }
-        .fbcta-btn {
+        .fbcta :global(.fbcta-btn) {
           display: flex; align-items: center; justify-content: center; min-height: 50px; margin-top: 14px;
           background: #1565d8; color: #fff; font-weight: 800; font-size: 17px;
           padding: 0 16px; border-radius: 14px; text-decoration: none;
           transition: filter 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
         }
-        .fbcta-btn:active, .fbcta-x:active { transform: scale(0.97); }
+        .fbcta :global(.fbcta-btn:active), .fbcta-x:active { transform: scale(0.97); }
         @media (hover: hover) and (pointer: fine) {
-          .fbcta-btn:hover { filter: brightness(1.07); }
+          .fbcta :global(.fbcta-btn:hover) { filter: brightness(1.07); }
           .fbcta-x:hover { background: #f3ece0; }
         }
         .fbcta-short { display: none; }
@@ -243,10 +231,10 @@ export function FacebookCTA() {
           .fbcta-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
           .fbcta-short { display: inline; }
           .fbcta-sub { display: none; }
-          .fbcta-btn { margin-top: 0; min-height: 48px; width: 92px; padding: 4px 8px; font-size: 15.5px; line-height: 1.2; text-align: center; flex: none; position: relative; }
+          .fbcta :global(.fbcta-btn) { margin-top: 0; min-height: 48px; width: 92px; padding: 4px 8px; font-size: 15.5px; line-height: 1.2; text-align: center; flex: none; position: relative; }
           .fbcta-x { position: static; flex: none; width: 44px; height: 44px; }
         }
-        @media (prefers-reduced-motion: reduce) { .fbcta, .fbcta.closing { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .fbcta, .fbcta.closing { animation: none; } .fbcta :global(.fbcta-btn) { transition: none; } .fbcta :global(.fbcta-btn:active), .fbcta-x:active { transform: none; } }
         @media print { .fbcta { display: none; } }
       `}</style>
     </div>

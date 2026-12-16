@@ -374,7 +374,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           tone="guides"
           src="article-end"
           title={breed ? `רוצים לשמוע איך נראה יום רגיל עם ${breed.name}?` : undefined}
-          sub={breed ? 'שאלו בקבוצת הפייסבוק את מי שמגדל אותו, גם על החלקים הפחות נוחים. הקבוצה חדשה, וכל שאלה פותחת בה שיחה.' : undefined}
+          sub={breed ? 'שאלו בקבוצת הפייסבוק את מי שמגדל אותו, גם על החלקים הפחות נוחים.' : undefined}
         />
 
         {breed && (

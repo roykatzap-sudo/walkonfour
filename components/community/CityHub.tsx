@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 import type { Community } from '@/lib/communities'
 import { img } from '@/lib/communities'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -179,12 +180,9 @@ export function CityHub({ community: c }: { community: Community }) {
           </Reveal3D>
 
           <Reveal3D delay={4}>
-            <MagneticButton
-              href="/waitlist"
-              className="btn btn-primary sweep"
-            >
-              בואו לטייל איתנו ב{c.name} 🐾
-            </MagneticButton>
+            <GroupLink src="cityhub-top" className="btn btn-primary sweep">
+              לקבוצת הפייסבוק
+            </GroupLink>
           </Reveal3D>
         </div>
       </section>
@@ -380,9 +378,9 @@ export function CityHub({ community: c }: { community: Community }) {
           </Reveal3D>
 
           <Reveal3D delay={4}>
-            <MagneticButton href="/waitlist" className="btn btn-primary sweep">
-              הצטרפו ראשונים ל{c.name}
-            </MagneticButton>
+            <GroupLink src="cityhub-end" className="btn btn-primary sweep">
+              לקבוצת הפייסבוק
+            </GroupLink>
           </Reveal3D>
         </div>
       </section>

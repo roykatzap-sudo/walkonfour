@@ -1,13 +1,13 @@
 /* ════════════════════════════════════════════════════════════
    OTP login - מייל מ-Resend עם קוד 6 ספרות.
-   - הקוד נשמר רק כ-hash (SHA-256), לא בטקסט גלוי
+   - הקוד נשמר רק כ-HMAC עם מפתח השרת. בלי מפתח אפשר לנסות את כל מיליון הקודים ולפענח אותו
    - תקף 10 דקות (OTP_TTL_MIN)
    - מקסימום 5 ניסיונות (OTP_MAX_ATTEMPTS) - מונע bruteforce
    - rate-limit נפרד על שליחת הקודים (rateLimit.ts)
    - אימות מול waitlist - רק מי שנרשם יכול להיכנס לקהילה הסגורה
    ════════════════════════════════════════════════════════════ */
 
-import { createHash, randomInt } from 'crypto'
+import { createHmac, randomInt, timingSafeEqual } from 'crypto'
 import type { Client } from 'pg'
 import { Resend } from 'resend'
 import { withCommunityDb, logAudit } from './db'
@@ -21,8 +21,18 @@ const RESEND_KEY = process.env.RESEND_API_KEY
 const FROM = process.env.COMMUNITY_EMAIL_FROM || 'קהילה על ארבע <community@ez-suit.org>'
 const REPLY_TO = process.env.COMMUNITY_EMAIL_REPLY_TO || 'community@walkonfour.org'
 
-function hashCode(code: string): string {
-  return createHash('sha256').update(code).digest('hex')
+const CODE_SECRET = process.env.SESSION_SECRET || ''
+const codeSecretSet = (): boolean => CODE_SECRET.length >= 32
+
+/** קשור גם למייל, כדי שאותו קוד אצל שני אנשים לא ייראה אותו דבר בטבלה. */
+function hashCode(email: string, code: string): string {
+  return createHmac('sha256', CODE_SECRET).update(`otp:${email.toLowerCase()}:${code}`).digest('hex')
+}
+
+function sameHash(a: string, b: string): boolean {
+  const x = Buffer.from(a)
+  const y = Buffer.from(b)
+  return x.length === y.length && timingSafeEqual(x, y)
 }
 
 /** מסכה למייל בלוגים - שומר רק אות ראשונה ודומיין. a***@example.com */
@@ -54,7 +64,7 @@ export type RequestOtpResult =
  * הלוגיקה החיצונית קוראת רק 'ok' / 'rate_limited' כדי לא לדלוף.
  */
 export async function requestOtp(email: string, ip: string | null): Promise<RequestOtpResult> {
-  if (!RESEND_KEY) return { ok: false, reason: 'unconfigured' }
+  if (!RESEND_KEY || !codeSecretSet()) return { ok: false, reason: 'unconfigured' }
   const result = await withCommunityDb(async (client) => {
     const onList = await isOnWaitlist(client, email)
     if (!onList) {
@@ -69,7 +79,7 @@ export async function requestOtp(email: string, ip: string | null): Promise<Requ
     await client.query("update community_otp set used_at = now() where lower(email) = lower($1) and used_at is null", [email])
     await client.query(
       'insert into community_otp (email, code_hash, expires_at) values ($1, $2, $3)',
-      [email.toLowerCase(), hashCode(code), expiresAt],
+      [email.toLowerCase(), hashCode(email, code), expiresAt],
     )
     // שליחת המייל
     try {
@@ -113,6 +123,7 @@ export type VerifyOtpResult =
  * אם isNew=true - המשתמש עוד לא קיים, נצטרך onboarding (פרופיל + הסכמה).
  */
 export async function verifyOtp(email: string, code: string, ip: string | null): Promise<VerifyOtpResult> {
+  if (!codeSecretSet()) return { ok: false, reason: 'db_failed' }
   const result = await withCommunityDb(async (client) => {
     // lockout מצטבר לכל מייל: סופרים ניסיונות על פני כל הקודים בחלון הזמן
     // (גם קודים שכבר סומנו used_at). מונע איפוס מונה ע"י בקשת קוד חדש שוב ושוב.
@@ -156,7 +167,7 @@ export async function verifyOtp(email: string, code: string, ip: string | null):
     }
     // העלאת מונה ניסיונות לפני הבדיקה (מונע race)
     await client.query('update community_otp set attempts = attempts + 1 where id = $1', [row.id])
-    if (row.code_hash !== hashCode(code)) {
+    if (!sameHash(String(row.code_hash), hashCode(email, code))) {
       await logAudit(client, null, 'otp.verify.bad_code', ip, { email_lc: email.toLowerCase() })
       return { ok: false as const, reason: 'invalid' as const }
     }

@@ -211,7 +211,7 @@ export default function DogParksPage() {
 
       <section style={{ marginBottom: 32 }}>
         <h2 style={h2}>איך ספרנו</h2>
-        <p style={p}>גינה נכנסת לרשימה רק אם היא מופיעה באחד משני מקורות: מפה פתוחה, או רשימה שעירייה פרסמה. כשאותה גינה מופיעה בשניהם היא נספרת פעם אחת, ובדקנו כל איחוד כזה בנפרד.</p>
+        <p style={p}>גינה נכנסת לרשימה רק אם היא מופיעה באחד משני מקורות: מפה פתוחה, או רשימה שעירייה פרסמה. כשזיהינו שאותה גינה מופיעה בשניהם, ספרנו אותה פעם אחת. כל איחוד נבדק בנפרד. אם נשארה כפילות שלא ראינו, נשמח שתכתבו לנו.</p>
         <ul style={{ margin: '0 0 12px', paddingInlineStart: 24, maxWidth: '66ch' }}>
           <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>
             <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" className="link">OpenStreetMap</a>, מפה פתוחה שמתנדבים מעדכנים. הנתונים נשאבו ב-{hebrewDate(OSM_PARKS_DATE)}.
@@ -219,7 +219,7 @@ export default function DogParksPage() {
           <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>רשימות וקבצים של עיריות. משם לקחנו שם, כתובת ומה שנכתב על הגינה עצמה:{' '}
             {municipal.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener" className="link">{s.city}</a></span>)}. הדפים נקראו ב-16 בדצמבר 2026.</li>
         </ul>
-        <p style={p}>ב-16 בדצמבר 2026 הורדנו מהרשימה גינות שלא מצאנו להן אף אחד משני המקורות, ואיחדנו כפילויות. לכן המספר קטן ממה שהופיע כאן קודם.</p>
+        <p style={p}>ב-16 בדצמבר 2026 הורדנו מהרשימה גינות שלא מצאנו להן אף אחד משני המקורות, ואיחדנו כפילויות. באותו יום בדקנו שוב, ומצאנו עוד 13 גינות שהופיעו פעמיים. לכן המספר קטן ממה שהופיע כאן קודם.</p>
       </section>
 
       <section style={{ marginBottom: 32, padding: '20px 22px', background: '#fff', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16 }}>
@@ -232,7 +232,7 @@ export default function DogParksPage() {
 
       <LawFaq items={FAQ} />
       <LawUnchecked items={UNCHECKED} />
-      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="guides" src="dog-parks" /></div>
+      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="parks" src="dog-parks" /></div>
     </main>
   )
 }

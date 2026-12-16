@@ -51,7 +51,7 @@ export default function WelcomePage() {
       <section style={{ marginTop: 30, background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 18, padding: '22px 24px' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, color: '#1b2a44', margin: '0 0 8px' }}>ועכשיו, תציגו את עצמכם</h2>
         <p style={{ margin: '0 0 14px', fontSize: 16.5, lineHeight: 1.8, color: '#1b2a44' }}>
-          פוסט קצר בקבוצה: שם הכלב, בן כמה הוא, מאיזו עיר אתם, ותמונה אחת. כך מוצאים חברים לטיול מהשכונה.
+          פוסט קצר בקבוצה: שם הכלב, בן כמה הוא, מאיזו עיר אתם, ותמונה אחת. הקבוצה ציבורית, אז לא כותבים כתובת או באילו שעות יוצאים.
         </p>
         <GroupLink
           src="welcome"

@@ -4,19 +4,18 @@ import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { WaitlistForm } from '@/components/waitlist/WaitlistForm'
-import { waitlistConfigured, waitlistCount } from '@/lib/waitlist'
+import { waitlistConfigured, waitlistCount, publicWaitlistCount } from '@/lib/waitlist'
 
 export const metadata = buildMetadata({
-  title: 'הצטרפו לקהילת קהילה על ארבע',
+  title: 'עדכון במייל כשאזור הקהילה ייפתח',
   description:
-    'אזור החברים באתר עוד בהקמה. נרשמים לרשימת ההמתנה ומקבלים עדכון כשהוא נפתח בעיר שלכם. בינתיים שואלים ומתייעצים בקבוצת הפייסבוק.',
+    'אזור החברים באתר עוד בהקמה. אפשר להשאיר מייל ולקבל עדכון כשייפתח. הקהילה עצמה נמצאת היום בקבוצת הפייסבוק.',
   path: '/waitlist',
 })
 
 export const dynamic = 'force-dynamic'
 
 // מתחת לסף הזה לא מציגים מספר - מספר קטן פוגע בהמרה. תואם ל-WaitlistForm.
-const COUNT_DISPLAY_MIN = 25
 
 // דברים שאנחנו רוצים לבנות. אף אחד מהם עוד לא קיים, והכותרת בעמוד אומרת את זה.
 const INSIDE: [IconName, string, string][] = [
@@ -27,7 +26,7 @@ const INSIDE: [IconName, string, string][] = [
 
 export default async function WaitlistPage() {
   const configured = waitlistConfigured()
-  const count = await waitlistCount()
+  const count = publicWaitlistCount(await waitlistCount())
 
   return (
     <main className="page" style={{ maxWidth: 640 }}>
@@ -41,7 +40,10 @@ export default async function WaitlistPage() {
           </h1>
           <p className="page-sub" style={{ maxWidth: 520, margin: '0 auto', fontSize: 17, color: 'var(--text-muted)', lineHeight: 1.7 }}>
             אזור הקהילה באתר עוד לא פתוח. השאירו מייל, ונעדכן כשייפתח.
-            רוצים לדבר כבר היום? הקבוצה שלנו בפייסבוק פתוחה.
+            מחפשים את הקהילה? היא כבר כאן, בקבוצת הפייסבוק.
+          </p>
+          <p style={{ margin: '18px 0 0' }}>
+            <GroupLink src="waitlist-top" className="btn btn-primary kv-press">לקבוצת הפייסבוק</GroupLink>
           </p>
         </div>
       </div>
@@ -51,7 +53,7 @@ export default async function WaitlistPage() {
         {configured ? (
           <>
             <div style={{ textAlign: 'center', marginBottom: 14, fontSize: 14.5, fontWeight: 800, color: 'var(--brand)' }}>
-              {count >= COUNT_DISPLAY_MIN
+              {count !== null
                 ? `${count.toLocaleString('he-IL')} בעלי כלבים כבר ברשימה`
                 : 'הרשימה פתוחה'}
             </div>
@@ -74,7 +76,7 @@ export default async function WaitlistPage() {
       {/* שורת אמון - הבטחות פשוטות, בלי מספרים מומצאים */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', margin: '-14px 0 30px' }}>
         {([
-          ['shield', 'הפרטים שלכם נשמרים אצלנו בלבד'],
+          ['shield', 'הפרטים שלכם לא נמכרים ולא מתפרסמים'],
           ['megaphone', 'עדכון כשאזור הקהילה ייפתח'],
         ] as [IconName, string][]).map(([icon, label]) => (
           <span

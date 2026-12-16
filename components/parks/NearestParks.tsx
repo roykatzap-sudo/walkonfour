@@ -106,7 +106,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
         <ParkInvite
           src="park-invite-near"
           title={`מי מכיר את ${asked(found[0].p)}?`}
-          question={`מי מכיר את ${asked(found[0].p)}? באיזו שעה הכי נעים להגיע לשם עם כלב, ויש שם צל?`}
+          question={`מי מכיר את ${asked(found[0].p)}? יש שם צל ומים, והגדר תקינה?`}
         />
       )}
 

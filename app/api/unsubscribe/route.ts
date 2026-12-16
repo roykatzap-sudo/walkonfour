@@ -13,7 +13,8 @@ const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
  * 1. token חתום (מקליק במייל) - הסרה מיידית בלי טופס
  * 2. email גולמי (טופס באתר) - אימות פורמט, הסרה
  *
- * תמיד מחזיר ok (אנטי-enumeration). מסיר משני מקומות:
+ * אותה תשובה למי שברשימה ולמי שלא (אנטי-enumeration). אם השמירה נכשלה מחזיר שגיאה,
+ * כדי שבקשת הסרה לא תלך לאיבוד. מסיר משני מקומות:
  * - waitlist.marketing_consent → false (הדיוור הציבורי)
  * - community_users.notif_marketing → false (אם המשתמש בקהילה)
  */
@@ -42,13 +43,17 @@ export async function POST(req: Request) {
   }
 
   // הסרה כפולה - גם רשימת המתנה וגם קהילה
-  await waitlistUnsubscribe(email)
-  await withCommunityDb(async (c) => {
+  const waitlist = await waitlistUnsubscribe(email)
+  const community = await withCommunityDb(async (c) => {
     await c.query(
       'update community_users set notif_marketing = false where lower(email) = lower($1)',
       [email],
     )
+    return true
   })
+  if (waitlist === 'err' || !community) {
+    return NextResponse.json({ ok: false, error: 'server' }, { status: 503 })
+  }
   // בטוקן מחזירים גם את המייל (לתצוגה), בלי לחשוף מי לא ברשימה
   return NextResponse.json({ ok: true, ...(body?.token ? { email } : {}) })
 }

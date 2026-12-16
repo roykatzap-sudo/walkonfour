@@ -83,7 +83,7 @@ export default function LawSpokePage({ params }: { params: { slug: string } }) {
 
       <LawFaq items={s.faq} />
 
-      <JoinCommunityCard tone="guides" src={`law-${s.slug}`} />
+      <JoinCommunityCard tone="guides" src={`law-${s.slug}`} title="קרה לכם משהו דומה?" sub="ספרו בקבוצת הפייסבוק מה קרה ואיך זה נגמר, בלי שמות וכתובות. תשובה מחייבת נותנת רק הרשות." />
 
       <RelatedContentBlock heading="עוד בנושא" items={s.related} />
 

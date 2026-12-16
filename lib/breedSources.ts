@@ -171,23 +171,25 @@ const ADOPT: BreedSource[] = [
 const MONTHLY: BreedSource[] = [
   { label: 'מרפאט, סוכנות ביטוח: כמה עולה לגדל כלב, דצמבר 2026', url: 'https://marpet.co.il/magazine/cost-to-raise-dog/' },
   { label: 'אניפט: מחירי מזון יבש, דצמבר 2026', url: 'https://www.anipet.co.il/collections/מזון-יבש-כלב' },
-  { label: 'אניפט: טיפול נגד פרעושים וקרציות', url: 'https://www.anipet.co.il/products/ברבקטו-כלב' },
-  { label: 'דפי זהב: מחירון וטרינרים', url: 'https://www.d.co.il/priceList-14670/' },
+  { label: 'אניפט: טיפול נגד פרעושים וקרציות', url: 'https://www.anipet.co.il/collections/תכשירי-הדברה-לכלב' },
+  { label: 'ד"ר גלעד פקטור, וטרינר בהרצליה: מחירון המרפאה', url: 'https://faktorvet.co.il/services/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/' },
+  { label: 'ד"ר אבישי גרינגרד, ביקורי בית בשרון: מחירון', url: 'https://www.lifepoints.co.il/post/veterinary-acupuncture-prices-home-visits-herzliya' },
 ]
 const INSURANCE: BreedSource[] = [
   { label: 'כמה זה: השוואת ביטוחי חיות מחמד (בלי תאריך)', url: 'https://www.kamaze.co.il/health/compare/68/pet-insurance' },
   { label: 'פיננקה: השוואת ביטוחים, פברואר 2025', url: 'https://financa.co.il/ביטוח-חיות-מחמד/' },
 ]
 const GROOMING: BreedSource[] = [
-  { label: 'דפי זהב: מחירון מספרות כלבים', url: 'https://www.d.co.il/priceList-30490/' },
+  { label: 'כלבטוש, תל אביב: מחירון', url: 'https://klavtush.com/מחירון-תספורות/' },
   { label: 'מספרת כלבים ברחובות: מחירון לפי גזע', url: 'https://pawgrooming.co.il/' },
 ]
 const DENTAL: BreedSource[] = [
-  { label: 'מידרג: ניקוי שיניים לכלב (בלי תאריך)', url: 'https://www.midrag.co.il/Content/Price/11035' },
+  { label: 'ד"ר גלעד פקטור, וטרינר בהרצליה: מחירון המרפאה', url: 'https://faktorvet.co.il/services/%D7%9E%D7%97%D7%99%D7%A8%D7%95%D7%9F/' },
+  { label: 'מרפאט, סוכנות ביטוח: כמה עולה לגדל כלב, דצמבר 2026', url: 'https://marpet.co.il/magazine/cost-to-raise-dog/' },
 ]
 const TRAINING: BreedSource[] = [
-  { label: 'דפי זהב: מחירון אילוף כלבים', url: 'https://www.d.co.il/priceList-3520/' },
-  { label: 'מידרג: מחירי אילוף כלבים (בלי תאריך)', url: 'https://www.midrag.co.il/Content/Price/6895' },
+  { label: 'כל כלב: מחירון, ספטמבר 2026', url: 'https://all-dog.co.il/services/pricing' },
+  { label: 'דוג האוס: מחירון', url: 'https://www.doghouse.co.il/pricing/' },
 ]
 const STUDIES: { has: string; src: BreedSource }[] = [
   { has: '412 דוברמנים', src: { label: 'מחלת לב אצל דוברמנים באירופה, 2010 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/20202106/' } },
@@ -210,9 +212,9 @@ export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
   if (text.includes('700-1,200') || text.includes('1,190')) out.push(...ADOPT)
   if (text.includes('הוצאות בסיס')) out.push(...MONTHLY)
   if (text.includes('60-150')) out.push(...INSURANCE)
-  if (text.includes('150-310')) out.push(...GROOMING)
-  if (text.includes('430-1,200')) out.push(...DENTAL)
-  if (text.includes('1,200-2,500')) out.push(...TRAINING)
+  if (text.includes('280-400')) out.push(...GROOMING)
+  if (text.includes('ניקוי אבנית')) out.push(...DENTAL)
+  if (text.includes('1,800-2,500')) out.push(...TRAINING)
   for (const st of STUDIES) if (text.includes(st.has)) out.push(st.src)
   if (ii?.legal) out.push(LAW_SRC.dogLaw)
   if (text.includes('אסור לייבא')) out.push(LAW_SRC.dangerRegs)

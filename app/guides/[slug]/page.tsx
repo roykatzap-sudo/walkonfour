@@ -24,6 +24,8 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
 const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
+/** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן שם ההזמנה נשארת מוקדם. */
+const ASK_LAST = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
@@ -272,8 +274,8 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                 )}
                 {s.table && <GuideTableView table={s.table} />}
               </div>
-              {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך */}
-              {i === 0 && guide.communityAsk && (
+              {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך. במצבי חירום ובאובדן: רק אחרי כל ההוראות */}
+              {i === (ASK_LAST.has(guide.slug) ? guide.sections.length - 1 : 0) && guide.communityAsk && (
                 <GroupLink
                   src="guide-inline"
                   className="kv-press no-print"
@@ -398,8 +400,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         <p className="muted" style={{ marginTop: 10, fontSize: 14, lineHeight: 1.7 }}>
           <strong>איך נכתב המדריך:</strong> מערכת קהילה על ארבע כתבה אותו בעזרת כלי בינה מלאכותית.
           {guide.sources && guide.sources.length > 0
-            ? ' העובדות נבדקו מול המקורות שברשימה למעלה, נכון לתאריך העדכון.'
-            : ''}{' '}
+            ? ' הוא מבוסס על המקורות שברשימה למעלה. תאריך העדכון הוא היום שבו הטקסט השתנה לאחרונה, ולא בדיקה מחדש של כל מקור.'
+            : ''}
+          {guide.category === 'בריאות' && ' וטרינר לא כתב ולא בדק את המדריך.'}{' '}
           מצאתם טעות? <Link href="/how-we-check#report" className="link">כתבו לנו</Link> ונתקן.{' '}
           <HowWeCheckLink />.
         </p>
