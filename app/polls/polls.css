@@ -230,13 +230,21 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
 }
 
 @media (max-width: 345px) {
-  /* מסך של 320: אחרי ההצבעה האיור יורד, כדי שכפתור הקבוצה ייכנס למסך בלי לגלול */
-  .pl-done .pl-scene { display: none; }
-  .pl-done .pl-card { padding-top: 16px; }
   .pl-done .pl-ot { font-size: 16px; }
   .pl-done .pl-tag { padding: 1px 7px; font-size: 13px; }
   .pd h2 { font-size: 17px; letter-spacing: -.6px; }
   .pd-prog { display: none; }
+  /* 320x568: התוצאות, העיר וכפתור הקבוצה במסך אחד */
+  .pl-done .pl-opts { gap: 5px; }
+  .pl-done .pl-opt { min-height: 46px; padding: 3px 10px; }
+  .pl-done .pl-foot { min-height: 40px; }
+  .pl-below { margin-top: 6px; gap: 8px; }
+  .pl-col { gap: 8px; }
+  .pd { padding: 4px 14px 4px; }
+  .pd-sel { min-height: 46px; margin: 4px 0; }
+  .pl-group { padding: 8px 14px 10px; }
+  .pl-group h2 { font-size: 17px; line-height: 1.25; }
+  .pl-group .pl-fb { margin-top: 6px; }
 }
 
 /* ── מסך רחב: הכרזה והשאלה זה ליד זה ── */
