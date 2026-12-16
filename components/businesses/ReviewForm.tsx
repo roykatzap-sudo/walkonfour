@@ -62,10 +62,10 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
         }}
       >
         <div style={{ fontSize: 18, fontWeight: 800, color: '#8a6a3e', marginBottom: 6 }}>
-          הביקורת נשלחה לבדיקה קצרה
+          הביקורת נשלחה לבדיקה
         </div>
         <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>
-          חלק מהביקורות עוברות בדיקה ידנית לפני פרסום. הביקורת תעלה לעמוד לאחר האישור.
+          כל ביקורת עם טקסט נבדקת לפני פרסום. היא תופיע בעמוד אחרי האישור.
         </p>
       </div>
     )
@@ -84,7 +84,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
         }}
       >
         <div style={{ fontSize: 18, fontWeight: 800, color: '#15803d', marginBottom: 6 }}>
-          תודה! הביקורת פורסמה
+          תודה! הדירוג פורסם
         </div>
       </div>
     )
@@ -180,7 +180,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
       </div>
 
       <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#5b4d3c' }}>
-        השם, הדירוג והטקסט יוצגו לכל מי שנכנס לאתר. אפשר לכתוב כינוי. כדי שכל אחד יכתוב פעם אחת ביום, נשמרת גם טביעה מוצפנת של כתובת הרשת, בלי הכתובת עצמה.
+        ביקורת עם טקסט עולה לאתר אחרי בדיקה, ואז השם, הדירוג והטקסט מוצגים לכולם. דירוג בלי טקסט עולה מיד. אפשר לכתוב כינוי. כדי שכל אחד יכתוב פעם אחת ביום, נשמרת גם טביעה מוצפנת של כתובת הרשת, בלי הכתובת עצמה.
       </p>
 
       <button
@@ -193,7 +193,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
 
       {status === 'dup' && (
         <div role="alert" style={{ fontSize: 14, fontWeight: 700, color: '#a23c2e', textAlign: 'center', lineHeight: 1.5 }}>
-          כבר פרסמת ביקורת על העסק הזה ב-24 השעות האחרונות
+          כבר נשלחה מכאן ביקורת על העסק הזה ב-24 השעות האחרונות
         </div>
       )}
       {status === 'rate' && (

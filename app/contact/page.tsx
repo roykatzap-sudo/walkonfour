@@ -40,6 +40,10 @@ export default function ContactPage() {
         רוצים לדעת מתי ייפתח אזור הקהילה באתר?{' '}
         <a className="link" href="/waitlist">השאירו מייל ברשימת ההמתנה</a>.
       </p>
+      <p style={{ textAlign: 'center', fontSize: 16, color: 'var(--ink)', marginTop: 14, lineHeight: 1.7 }}>
+        פנייה בנושא פרטיות, זכויות או מחיקת פרטים:{' '}
+        <a className="link" href="/how-we-check#rights">לטופס הפנייה</a>. הפנייה לא מתפרסמת.
+      </p>
     </main>
   )
 }

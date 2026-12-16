@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { waitlistConfigured, waitlistCount, waitlistAdd } from '@/lib/waitlist'
+import { waitlistConfigured, waitlistCount, waitlistAdd, publicWaitlistCount } from '@/lib/waitlist'
 import { clientIp, rateLimited } from '@/lib/rateLimit'
 
 export const dynamic = 'force-dynamic'
@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
 
 export async function GET() {
-  return NextResponse.json({ configured: waitlistConfigured(), count: await waitlistCount() })
+  return NextResponse.json({ configured: waitlistConfigured(), count: publicWaitlistCount(await waitlistCount()) })
 }
 
 export async function POST(req: Request) {
@@ -34,5 +34,5 @@ export async function POST(req: Request) {
   const result = await waitlistAdd(email, name, city, consent)
   if (result === 'err') return NextResponse.json({ ok: false, error: 'server' }, { status: 500 })
   // תשובה זהה גם למי שכבר רשום, כדי שאי אפשר יהיה לבדוק אם מייל של אדם אחר נמצא ברשימה
-  return NextResponse.json({ ok: true, configured: true, count: await waitlistCount() })
+  return NextResponse.json({ ok: true, configured: true, count: publicWaitlistCount(await waitlistCount()) })
 }
