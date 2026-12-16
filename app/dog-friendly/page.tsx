@@ -423,7 +423,7 @@ export default function DogFriendlyPage() {
       </div>
 
       {/* ═══ קהילה ═══ */}
-      <JoinCommunityCard tone="parks" />
+      <JoinCommunityCard tone="parks" src="dog-friendly" title="איפה קיבלו יפה את הכלב שלכם?" sub="כתבו בקבוצת הפייסבוק שם של מקום ועיר, ואם ישבתם בחוץ. נבדוק אם אפשר להוסיף אותו לעמוד." />
 
       {/* ═══ FAQ ═══ */}
       <section className="kv-reveal" style={{ marginTop: 38 }}>

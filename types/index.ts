@@ -133,6 +133,8 @@ export type ParkFacts = {
   light?: true
   water?: true
   wheelchair?: true
+  /** הגן הציבורי כולו מונגש לפי העירייה. לא נאמר שהמתחם של הכלבים נגיש. */
+  gardenWheelchair?: true
   sizeSqm?: number
   /** הפרדה בין כלבים קטנים לגדולים. */
   dogSizes?: string

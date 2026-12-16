@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 
 /**
  * באנר תצוגה מקדימה - מוצג בעמודי הקהילה כל עוד הם רצים על נתוני דוגמה
@@ -31,13 +31,13 @@ export function DemoBanner() {
         מה שמוצג כאן הוא תצוגה לדוגמה - כך זה ייראה כשנתחיל. הפעילות האמיתית
         מתחילה עם ההשקה.
       </span>
-      <Link
-        href="/waitlist"
+      <GroupLink
+        src="demo-banner"
         className="btn btn-primary"
-        style={{ marginInlineStart: 'auto', padding: '8px 18px', fontSize: 14 }}
+        style={{ marginInlineStart: 'auto', padding: '8px 18px', minHeight: 44, fontSize: 16 }}
       >
-        הצטרפו לרשימה ותהיו מהראשונים
-      </Link>
+        לקבוצת הפייסבוק
+      </GroupLink>
     </div>
   )
 }

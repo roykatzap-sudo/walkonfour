@@ -96,7 +96,7 @@ export function Unsubscribe() {
         <div role="alert" style={{ fontSize: 14, color: '#a23c2e', textAlign: 'center' }}>כתובת אימייל לא תקינה.</div>
       )}
       {state === 'error' && (
-        <div role="alert" style={{ fontSize: 14, color: '#a23c2e', textAlign: 'center' }}>משהו השתבש. נסו שוב בעוד רגע.</div>
+        <div role="alert" style={{ fontSize: 14, color: '#a23c2e', textAlign: 'center' }}>ההסרה לא נשמרה. כתבו את המייל ונסו שוב בעוד רגע.</div>
       )}
     </form>
   )

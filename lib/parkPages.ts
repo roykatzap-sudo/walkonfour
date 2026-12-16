@@ -133,9 +133,11 @@ export type ParkPage = {
   lamps: TextFact
   shade: TextFact
   tap: TextFact
-  /** "לא" או "חלקית" לפי המפה. לא נספר כעובדה בסף האיכות. */
+  /** "לא" או "חלקית" לפי המפה, או שרק הגן שסביב הגינה מונגש לפי העירייה. לא נספר כעובדה בסף האיכות. */
   wheelchairLimit: TextFact
   notice: Note | null
+  /** הנקודה צמודה לגבול עם העיר הזאת, ולא ברור מי מהשתיים אחראית לגינה. */
+  border: string | null
   /** מה שהעירייה כתבה על כל הגינות שלה. */
   cityStatement: Note | null
   gate: GateReason
@@ -146,6 +148,7 @@ const mains = allDogParks.filter((p) => mainId(p.id) === p.id)
 const labelCount = new Map<string, number>()
 for (const p of mains) labelCount.set(cityKey(p), (labelCount.get(cityKey(p)) ?? 0) + 1)
 
+const GARDEN_ACCESS = 'הגן הציבורי מונגש לפי העירייה. על גינת הכלבים עצמה לא נכתב'
 const TAP_WORDS = 'ברזייה ממופה בתוך הגינה'
 const lampWords = (n: number) => `${n === 1 ? 'עמוד תאורה אחד' : `${n} עמודי תאורה`} בגינה או צמוד לה`
 const treeWords = (n: number) => `${n === 1 ? 'עץ אחד ממופה' : `${n} עצים ממופים`} בשטח הגינה`
@@ -204,8 +207,9 @@ function build(raw: DogPark): ParkPage {
     locationSource: onOsm ? OSM : (list ?? OSM),
     listSource: list,
     ...known,
-    wheelchairLimit: text(null, known.wheelchair.value ? null : osmDetail.wheelchair),
+    wheelchairLimit: known.wheelchair.value ? text(null) : text(m.gardenWheelchair && GARDEN_ACCESS, osmDetail.wheelchair),
     notice: PARK_NOTICES[String(p.id)] ?? null,
+    border: parkOverrides[String(p.id)]?.border ?? null,
     cityStatement: CITY_STATEMENTS[city] ?? null,
     gate: indexGate({
       named: hasProperName(p.name),
@@ -274,11 +278,15 @@ export const parksInTown = (slug: string) =>
 export function expectedRedirects(): { source: string; destination: string }[] {
   const out = communities.filter((c) => hubSlugs.has(c.slug)).map((c) => ({ source: `/dog-parks/${c.slug}`, destination: `/city/${c.slug}` }))
   out.push({ source: `/dog-parks/${NO_CITY_SLUG}`, destination: '/dog-parks' })
+  // היישוב לא מופיע יותר ברשימה: הגינה היחידה בו שייכת לקריית טבעון
+  out.push({ source: '/dog-parks/ramat-hadassah', destination: '/dog-parks/kiryat-tivon' })
   for (const [id, o] of Object.entries(parkOverrides)) {
     if (o.gone) out.push({ source: `/dog-parks/${goneCity(o)}/${o.slug ?? `park-${id}`}`, destination: cityPath(goneCity(o)) ?? '/dog-parks' })
+    const main = byId.get(mainId(Number(id)))
+    // כתובות קודמות של הגינה: אוחדה, קיבלה שם או עברה ליישוב הנכון
+    for (const source of o.from ?? []) out.push({ source, destination: main!.path })
     if (!o.dupOf) continue
-    const main = byId.get(mainId(Number(id)))!
-    out.push({ source: `/dog-parks/${main.citySlug}/park-${id}`, destination: main.path })
+    out.push({ source: `/dog-parks/${main!.citySlug}/park-${id}`, destination: main!.path })
   }
   return out
 }

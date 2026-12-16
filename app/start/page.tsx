@@ -56,8 +56,8 @@ export default function StartPage() {
 
       <CtaBanner
         title="הכלב כבר ליד הדלת"
-        text="ההרשמה בחינם ולוקחת דקה. השאר זה כבר אתם והוא."
-        primary={{ label: 'מצטרפים עכשיו', href: '/waitlist' }}
+        text="הקהילה נמצאת בקבוצת הפייסבוק. לא צריך להירשם לאתר."
+        primary={{ label: 'לקבוצת הפייסבוק', group: 'start' }}
         secondary={{ label: 'לכל הגזעים', href: '/breeds' }}
       />
     </main>

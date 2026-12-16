@@ -83,6 +83,7 @@ export default function ParkPageView({ params }: Props) {
   const title = `${p.label}${p.city && !p.label.includes(p.city) ? `, ${p.city}` : ''}`
   const share = `${title}\nפרטים וניווט: ${url}?utm_source=wa_park`
   const reason = (o: ParkPage) => {
+    if (o.notice) return 'שימו לב, יש הודעת עירייה על הגינה הזאת. הפרטים בעמוד שלה'
     const w = factWords(o).join(', ')
     return [w && `ידוע: ${w}`, o.address ? `כתובת: ${o.address}` : o.hood ? `אזור: ${o.hood}` : ''].filter(Boolean).join('. ') || 'מיקום וניווט. אין לנו עדיין מידע על המתקנים'
   }
@@ -133,6 +134,7 @@ export default function ParkPageView({ params }: Props) {
         {p.trustedLocation
           ? 'הניווט מוביל לנקודה של הגינה על המפה. הכניסה עצמה יכולה להיות מצד אחר.'
           : 'המיקום חושב לפי הכתובת ולא נבדק בשטח, ולכן הגינה יכולה להיות קצת רחוק מהנקודה.'}
+        {p.border && ` הנקודה צמודה לגבול בין ${p.city} ל${p.border}, ולכן ייתכן שהגינה בתחום ${p.border}.`}
       </p>
 
       <section className="pk-sec" aria-labelledby="pk-what">
@@ -179,8 +181,8 @@ export default function ParkPageView({ params }: Props) {
 
       <ParkInvite
         src="park-invite-page"
-        title={`מתי הכי שקט ${inPark(p)}?`}
-        question={`מי מכיר את ${inPark(p).slice(1)}${p.city && !p.label.includes(p.city) ? inCity(p) : ''}? באיזו שעה בדרך כלל שקט שם, ויש צל?`}
+        title={`רוצים לדעת איך ${inPark(p)}?`}
+        question={`מי מכיר את ${inPark(p).slice(1)}${p.city && !p.label.includes(p.city) ? inCity(p) : ''}? יש שם צל ומים, והגדר תקינה?`}
       />
 
       {near.length > 0 && (

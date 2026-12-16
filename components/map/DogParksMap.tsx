@@ -75,8 +75,8 @@ function askAbout(park: DogPark): { title: string; question: string } {
   const inCity = park.city ? ` ב${park.city}` : ''
   const what = generic ? `גינת הכלבים${inCity}` : `${name}${park.city && !name.includes(park.city) ? inCity : ''}`
   return {
-    title: generic ? 'מי עוד מטייל בגינה הזאת?' : `מי עוד מטייל ב${name}?`,
-    question: `מי מכיר את ${what}? באיזו שעה הכי נעים להגיע, ויש שם צל ומים?`,
+    title: generic ? 'מי מכיר את הגינה הזאת?' : `מי מכיר את ${name}?`,
+    question: `מי מכיר את ${what}? יש שם צל ומים, והגדר תקינה?`,
   }
 }
 
@@ -276,7 +276,7 @@ export function DogParksMap() {
             <div class="pp-join-top">
               <div>
                 <div class="pp-join-h">${escapeHtml(ask.title)}</div>
-                <div class="pp-join-p">שאלו בקבוצת הפייסבוק מתי נעים להגיע ואם יש צל.</div>
+                <div class="pp-join-p">שאלו בקבוצת הפייסבוק אם יש צל ומים.</div>
               </div>
               <picture><source media="(prefers-reduced-motion: reduce)" srcset="/art/park-pals-still.svg"><img src="/art/park-pals.svg" width="84" height="70" alt=""></picture>
             </div>

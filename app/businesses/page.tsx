@@ -8,14 +8,14 @@ import {
   BIZ_CATEGORIES,
   BIZ_CATEGORY_ICON,
 } from '@/lib/businesses'
-import type { DirectoryBusiness } from '@/lib/directory/types'
+import type { PublicBusiness } from '@/lib/directory/types'
 
 const CAT_FILTERS = ['הכל', ...BIZ_CATEGORIES] as const
 
 export default function BusinessesPage() {
   const [category, setCategory] = useState<string>('הכל')
   const [city, setCity] = useState<string>('הכל')
-  const [businesses, setBusinesses] = useState<DirectoryBusiness[]>([])
+  const [businesses, setBusinesses] = useState<PublicBusiness[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(false)
 
@@ -77,7 +77,7 @@ export default function BusinessesPage() {
             וטרינר טוב, לפני שצריך אותו דחוף
           </h1>
           <p className="page-sub" style={{ maxWidth: 620, margin: '12px auto 0' }}>
-            וטרינרים, מספרות, מאלפים, פנסיונים וחנויות - הדירוגים מבעלי כלבים אמיתיים, לא מכוכבים שקנו.
+            וטרינרים, מספרות, מאלפים, פנסיונים וחנויות - כל עסק וכל ביקורת עולים לאתר רק אחרי אישור שלנו.
           </p>
           <Link
             href="/businesses/apply"
@@ -109,7 +109,7 @@ export default function BusinessesPage() {
             נותנים שירות טוב לכלבים? תנו לנו לספר עליכם
           </div>
           <div style={{ color: '#d8c7b0', fontSize: 14, marginTop: 4, maxWidth: 460 }}>
-            פרסום חינם, עולה לאתר מיד, ונחשף לכל קהילת בעלי הכלבים שלנו.
+            הפרסום חינם. כל עסק חדש נבדק לפני שהוא עולה לאתר.
           </div>
         </div>
         <Link

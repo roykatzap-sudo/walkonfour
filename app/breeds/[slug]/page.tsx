@@ -162,7 +162,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
           src="breed-end"
           cta="לספר בקבוצת הפייסבוק"
           title={b.slug === 'mixed' ? 'יש לכם כלב מעורב? ספרו עליו' : `יש לכם ${b.name}? ספרו איך זה באמת`}
-          sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו ירוויח מזה. הקבוצה חדשה, וכל סיפור פותח בה שיחה."
+          sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו אם לגדל אחד ירוויח מזה."
         />
         <BreedSources slug={b.slug} name={b.name} market={getBreedSources(b.slug, seo ?? undefined)} />
       </div>

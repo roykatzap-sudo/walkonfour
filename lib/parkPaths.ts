@@ -18,6 +18,10 @@ export type ParkOverride = {
   city?: string | null
   hood?: string | null
   slug?: string | null
+  /** כתובות קודמות של העמוד. כל אחת מפנה לכתובת של היום. */
+  from?: string[]
+  /** היישוב השכן, כשהנקודה במרחק מטרים מהגבול ואין מקור שמכריע. */
+  border?: string
   /** מקום לכלבים שאינו גינה ציבורית (אילוף, פנסיון). לא מופיע באתר ולא נספר. */
   notPark?: boolean
   /** הסימון נמחק מ-OpenStreetMap ואין לגינה מקור אחר. הכתובת הישנה מפנה לדף העיר. */
@@ -40,7 +44,7 @@ const TOWN_SLUGS: Record<string, string> = {
   'מועצה אזורית רמת נגב': 'ramat-negev', 'מעוז ציון': 'maoz-zion', 'מעלות תרשיחא': 'maalot-tarshiha', 'מצפה רמון': 'mitzpe-ramon',
   'סביון': 'savyon', 'סתריה': 'sitria', 'קרית מלאכי': 'kiryat-malakhi', 'קרית שמונה': 'kiryat-shmona', 'ראש פינה': 'rosh-pina',
   'אריאל': 'ariel', 'קיסריה': 'caesarea', 'אלון הגליל': 'alon-hagalil', 'צור יצחק': 'tzur-yitzhak', 'מדרשת בן גוריון': 'midreshet-ben-gurion',
-  'רמת הדסה': 'ramat-hadassah', 'רמת ישי': 'ramat-yishai', 'רשפון': 'rishpon',
+  'רמת ישי': 'ramat-yishai', 'רשפון': 'rishpon',
 }
 
 /** גינות שלא ידוע באיזה יישוב הן. */

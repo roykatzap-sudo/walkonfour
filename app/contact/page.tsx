@@ -26,7 +26,7 @@ export default function ContactPage() {
           קבוצת הפייסבוק של קהילה על ארבע
         </h2>
         <p style={{ fontSize: 15.5, color: 'var(--text-muted)', lineHeight: 1.7, margin: '0 auto 20px', maxWidth: 460 }}>
-          המקום לשתף תמונות ולשאול על גידול ואילוף. הקבוצה חדשה, וכל שאלה פותחת בה שיחה.
+          המקום לשתף תמונות ולשאול על גידול ואילוף. הקבוצה ציבורית, אז בלי טלפון וכתובת.
         </p>
         <GroupLink src="contact" className="btn btn-primary" style={{ display: 'inline-flex', alignItems: 'center', gap: 10, fontSize: 16, padding: '14px 30px' }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -38,7 +38,11 @@ export default function ContactPage() {
 
       <p style={{ textAlign: 'center', fontSize: 14.5, color: 'var(--text-muted)', marginTop: 18, lineHeight: 1.7 }}>
         רוצים לדעת מתי ייפתח אזור הקהילה באתר?{' '}
-        <a className="link" href="/waitlist">השאירו מייל ברשימת ההמתנה</a>.
+        <a className="link" href="/waitlist">השאירו מייל</a>.
+      </p>
+      <p style={{ textAlign: 'center', fontSize: 16, color: 'var(--ink)', marginTop: 14, lineHeight: 1.7 }}>
+        פנייה בנושא פרטיות, זכויות או מחיקת פרטים:{' '}
+        <a className="link" href="/how-we-check#rights">לטופס הפנייה</a>. הפנייה לא מתפרסמת.
       </p>
     </main>
   )

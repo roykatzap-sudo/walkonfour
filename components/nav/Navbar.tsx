@@ -385,7 +385,7 @@ export function Navbar() {
             tabIndex={menuOpen ? 0 : -1}
             aria-current={isActive('/waitlist') ? 'page' : undefined}
           >
-            רשימת ההמתנה לאתר
+            עדכון במייל על אזור הקהילה
           </QuietLink>
         </div>
       </div>

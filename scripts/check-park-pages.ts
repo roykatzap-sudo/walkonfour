@@ -8,7 +8,9 @@ import { writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { allDogParks } from '../lib/dogParksAll'
 import { expectedRedirects, indexGate, mainParkPath, metaDescription, metaTitle, nearbyParks, parkPages, parkSitemap, resolvePark, type GateInput } from '../lib/parkPages'
-import { ownParkPath, parkOverrides } from '../lib/parkPaths'
+import { hasProperName, ownParkPath, parkLabel, parkOverrides } from '../lib/parkPaths'
+import { manualParks } from '../lib/dogParksManual'
+import { DOG_PARK_COUNT } from '../lib/siteStats'
 
 if (process.argv.includes('--write')) writeFileSync(join(__dirname, '../lib/parkRedirects.json'), `${JSON.stringify(expectedRedirects(), null, 1)}\n`)
 
@@ -41,7 +43,39 @@ for (const id of dupIds) {
 }
 assert.equal(new Set(allDogParks.map((p) => p.id)).size, allDogParks.length, 'מזהה כפול')
 redirects.forEach((to, from) => assert.ok(!redirects.has(to), `שרשרת הפניות: ${from}`))
+for (const [id, o] of Object.entries(parkOverrides)) {
+  for (const path of o.from ?? []) assert.equal(redirects.get(path), mainParkPath(Number(id)), `כתובת קודמת בלי הפניה: ${path}`)
+}
 assert.equal(resolvePark('modiin', 'no-such-park'), null)
+
+/* כפילויות: אותה גינה פעם מהמפה ופעם מרשימה של עירייה. נמצאו כאלה ב-16.12.2026, והן ניפחו את המספר.
+   זוג חשוד עוצר את הבדיקה. אם זו אותה גינה: מקשרים ב-osm או ב-dupOf. אם לא: מוסיפים כאן, עם הסיבה. */
+const NOT_SAME: Record<string, string> = {
+  '971382647-971382648': 'שני מתחמים עם 10 מטר ביניהם במפה',
+  '1475273489-1475273490': 'שני מתחמים עם 35 מטר ביניהם במפה',
+  '950278-960004': 'שתי רשומות שונות בשכבה של תל אביב-יפו: גן העצמאות וחוף הילטון',
+}
+const NEAR = 60 // מטרים בין שתי נקודות כלשהן
+const NEAR_LISTED = 250 // כשאחת הנקודות היא מכתובת או מרשימה של עירייה, ולא מהשטח במפה
+const NEAR_NAMESAKE = 1000 // שתי גינות באותה עיר ובאותו שם
+const listedPoint = new Set(manualParks.filter((p) => !p.osm?.length).map((p) => p.id))
+const meters = (a: { lat: number; lng: number }, b: { lat: number; lng: number }) =>
+  Math.hypot((a.lat - b.lat) * 111000, (a.lng - b.lng) * 111320 * Math.cos((a.lat * Math.PI) / 180))
+const suspects: string[] = []
+allDogParks.forEach((a, i) => {
+  for (const b of allDogParks.slice(i + 1)) {
+    const m = meters(a, b)
+    if (m > NEAR_NAMESAKE) continue
+    const namesake = a.city === b.city && hasProperName(a.name) && hasProperName(b.name) && parkLabel(a) === parkLabel(b)
+    const limit = namesake ? NEAR_NAMESAKE : listedPoint.has(a.id) || listedPoint.has(b.id) ? NEAR_LISTED : NEAR
+    const key = [a.id, b.id].sort((x, y) => x - y).join('-')
+    if (m <= limit && !NOT_SAME[key]) suspects.push(`${key}: ${parkLabel(a)} / ${parkLabel(b)} (${a.city}), ${Math.round(m)} מטר`)
+  }
+})
+assert.deepEqual(suspects, [], 'חשד לכפילות')
+const shapes = manualParks.flatMap((p) => p.osm ?? [])
+assert.equal(new Set(shapes).size, shapes.length, 'שטח אחד במפה מקושר לשתי גינות')
+assert.equal(DOG_PARK_COUNT, allDogParks.length, 'DOG_PARK_COUNT ב-lib/siteStats.ts לא מעודכן')
 assert.equal(resolvePark('modiin', 'park-99999999999'), null)
 
 const indexed = parkPages.filter((p) => p.gate === 'ok')

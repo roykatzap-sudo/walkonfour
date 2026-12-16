@@ -267,7 +267,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
           tone="guides"
           src={`compare-${c.slug}`.slice(0, 40)}
           title="עדיין מתלבטים בין השניים? כתבו בקבוצה"
-          sub="ספרו מה גודל הבית, מי גר בו וכמה זמן יש לכם לטיולים, ושאלו את מי שמגדל אחד מהם."
+          sub="כתבו מה חשוב לכם בכלב ומה מדאיג אתכם, ושאלו את מי שמגדל אחד מהם."
         />
       </div>
 
