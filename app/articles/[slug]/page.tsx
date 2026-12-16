@@ -263,9 +263,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 24 }}>
               {/* אנרגיה */}
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>רמת אנרגיה</div>
+                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#8a5f2e', marginBottom: 6 }}>רמת אנרגיה</div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: '#2a2018', marginBottom: 9 }}>{ENERGY_LABEL[breed.energy]}</div>
-                <div style={{ display: 'flex', gap: 6 }} aria-label={`אנרגיה ${breed.energy} מתוך 5`}>
+                <div role="img" style={{ display: 'flex', gap: 6 }} aria-label={`אנרגיה ${breed.energy} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span key={n} aria-hidden="true" style={{ width: 26, height: 8, borderRadius: 5, background: n <= breed.energy ? '#c99a5b' : '#e5e2da' }} />
                   ))}
@@ -273,9 +273,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               </div>
               {/* תוקפנות / שמירה */}
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>זהירות עם זרים (הערכה שלנו)</div>
+                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#8a5f2e', marginBottom: 6 }}>זהירות עם זרים (הערכה שלנו)</div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: '#2a2018', marginBottom: 9 }}>{AGGRESSION_LABEL[breed.aggression]}</div>
-                <div style={{ display: 'flex', gap: 6 }} aria-label={`זהירות עם זרים, הערכה שלנו: ${breed.aggression} מתוך 5`}>
+                <div role="img" style={{ display: 'flex', gap: 6 }} aria-label={`זהירות עם זרים, הערכה שלנו: ${breed.aggression} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span key={n} aria-hidden="true" style={{ width: 26, height: 8, borderRadius: 5, background: aggColor(breed.aggression, n) }} />
                   ))}

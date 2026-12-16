@@ -102,7 +102,7 @@ export default function DogParksPage() {
             .dp-table tbody tr:last-child th, .dp-table tbody tr:last-child td { border-bottom: none; }
             .dp-table tbody th { font-weight: 700; width: 46%; padding: 0; }
             .dp-table tbody th a { display: flex; align-items: center; min-height: 52px; padding: 0 16px; color: #7a5a2e; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(201,154,91,.6); }
-            .dp-table tbody th a:focus-visible { outline: 3px solid #c99a5b; outline-offset: -3px; border-radius: 8px; }
+            .dp-table tbody th a:focus-visible { outline: 3px solid #5c3d17; outline-offset: -3px; border-radius: 8px; }
             .dp-num { display: flex; align-items: center; gap: 12px; }
             .dp-num b { min-width: 2.2em; font-weight: 800; color: #2a2018; font-variant-numeric: tabular-nums; }
             .dp-bar { flex: 1; height: 10px; border-radius: 999px; background: rgba(201,154,91,.14); overflow: hidden; }

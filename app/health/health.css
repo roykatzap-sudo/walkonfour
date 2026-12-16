@@ -6,8 +6,8 @@
 /* ── דרגות דחיפות (סולם חום-ענבר חם, בלי אדום זועק) ── */
 :root {
   --u-emergency: #b4452a;   /* חמרה - דחיפות עליונה, גוון אדמדם-חום חמים */
-  --u-urgent: #c9772f;      /* כתום-ענבר */
-  --u-watch: #b08841;       /* חרדל רגוע */
+  --u-urgent: #9a5518;      /* כתום-ענבר */
+  --u-watch: #7d5f22;       /* חרדל רגוע */
 }
 
 /* ── Hero ── */
@@ -50,7 +50,7 @@
 .vet-disc-badge {
   flex-shrink: 0;
   background: var(--brand);
-  color: #fff;
+  color: #241a12;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
@@ -307,7 +307,7 @@
   transition: background 0.2s, color 0.2s;
 }
 .season-tab:hover { color: #241a12; }
-.season-tab.on { background: var(--brand); color: #fff; }
+.season-tab.on { background: var(--brand); color: #241a12; }
 
 .season-panel {
   background: #fff;

@@ -543,7 +543,7 @@ function FilterChip({
         transition: 'background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s',
         border: active ? '1.5px solid var(--brand)' : '1.5px solid rgba(0,0,0,.12)',
         background: active ? 'var(--brand)' : '#fff',
-        color: active ? '#fff' : 'var(--ink)',
+        color: 'var(--ink)',
         boxShadow: active ? '0 6px 18px rgba(201,154,91,.25)' : 'none',
       }}
     >

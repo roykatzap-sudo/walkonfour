@@ -166,7 +166,7 @@ export default function CanaanDogPage() {
         <ol style={{ listStyle: 'none', margin: 0, padding: 0, position: 'relative' }}>
           {TIMELINE.map((t, i) => (
             <li key={i} style={{ display: 'flex', gap: 16, paddingBottom: i === TIMELINE.length - 1 ? 0 : 22, position: 'relative' }}>
-              <div style={{ flexShrink: 0, width: 92, textAlign: 'end', fontWeight: 900, color: 'var(--brand)', fontSize: 15, paddingTop: 2 }}>{t.year}</div>
+              <div style={{ flexShrink: 0, width: 92, textAlign: 'end', fontWeight: 900, color: 'var(--brand-dark)', fontSize: 15, paddingTop: 2 }}>{t.year}</div>
               <div style={{ flexShrink: 0, width: 14, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'var(--brand)', boxShadow: '0 0 0 4px rgba(201,154,91,.18)' }} />
                 {i !== TIMELINE.length - 1 && <span style={{ flex: 1, width: 2, background: 'rgba(201,154,91,.3)', marginTop: 4 }} />}

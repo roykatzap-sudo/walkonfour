@@ -770,7 +770,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
               <MagneticButton href="/match" className="btn btn-dark kv-press kv-glow">
                 לשאלון ההתאמה
               </MagneticButton>
-              <MagneticButton href="/breeds" className="btn btn-ghost kv-press">
+              <MagneticButton href="/breeds" className="btn btn-ghost btn-on-dark kv-press">
                 ← לכל הגזעים
               </MagneticButton>
             </div>

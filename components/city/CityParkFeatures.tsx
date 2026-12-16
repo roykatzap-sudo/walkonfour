@@ -147,7 +147,7 @@ export function CityParkFeatures({ citySlug }: { citySlug: string }) {
         .pf-send { background: #241a12; color: #fff; border: none; }
         .pf-send:disabled { opacity: 0.5; cursor: default; }
         .pf-close { background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201, 154, 91, 0.55); }
-        .pf-send:focus-visible, .pf-close:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; }
+        .pf-send:focus-visible, .pf-close:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .pf-note { margin: 12px 0 0; font-size: 14.5px; color: #5b4d3c; }
       `}</style>
     </dialog>

@@ -24,18 +24,18 @@ export const CITY_LIST_CSS = `
             .cpl-chips li.cpl-no { color: #7a2e1e; background: rgba(190,80,60,.1); border-color: rgba(190,80,60,.3); }
             .cpl-more-actions { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 8px; }
             .cpl-report { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; background: none; border: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; color: #7a5a2e; text-decoration: underline; text-underline-offset: 3px; text-align: start; }
-            .cpl-report:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; border-radius: 8px; }
+            .cpl-report:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; border-radius: 8px; }
             .cpl-chips li { font-size: 14px; font-weight: 700; color: #2f6a33; background: rgba(76,145,80,.12); border: 1px solid rgba(76,145,80,.3); border-radius: 999px; padding: 3px 11px; }
             .cpl-btns { display: flex; gap: 8px; margin-top: auto; padding-top: 14px; }
             .cpl-btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 12px; border-radius: 12px; font-size: 15.5px; font-weight: 800; text-decoration: none; color: var(--brand-dark, #7a5a2e); background: #fff; border: 1.5px solid rgba(201,154,91,.55); }
             .cpl-btn:hover { background: #fdf6ea; }
-            .cpl-btn:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .cpl-btn:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .cpl-waze { background: #241a12; color: #fff; border-color: #241a12; }
             .cpl-waze:hover { background: #3a2c20; }
             .cpl-more { margin-top: 14px; }
             .cpl-more > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: #fff; border: 1.5px solid var(--brand); color: var(--brand-dark, #7a5a2e); font-weight: 800; font-size: 16px; }
             .cpl-more > summary::-webkit-details-marker { display: none; }
-            .cpl-more > summary:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .cpl-more > summary:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .cpl-more[open] > summary { margin-bottom: 14px; }
             .cpl-more[open] > summary .cpl-closed, .cpl-more:not([open]) > summary .cpl-open { display: none; }
 `

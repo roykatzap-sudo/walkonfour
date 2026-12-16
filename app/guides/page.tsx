@@ -18,12 +18,13 @@ export const metadata = buildMetadata({
 
 /** גוון חם מובחן לכל קטגוריה - נגיעת צבע שקטה שעוזרת לזהות סוג מדריך במבט. */
 const CATEGORY_ACCENT: Record<string, string> = {
-  'אילוף': '#c99a5b',
-  'בטיחות': '#c26b3e',
-  'גור חדש': '#b58a3c',
-  'התנהגות': '#a8763f',
+  // צבעי טקסט על לבן, כולם 4.5:1 ומעלה
+  'אילוף': '#8a5f2e',
+  'בטיחות': '#9a4a24',
+  'גור חדש': '#7d5f22',
+  'התנהגות': '#7a5226',
 }
-const accentFor = (cat: string) => CATEGORY_ACCENT[cat] ?? '#c99a5b'
+const accentFor = (cat: string) => CATEGORY_ACCENT[cat] ?? '#8a5f2e'
 
 /** המדריכים החדשים, אלה שנכתבו עם מקורות, מוצגים ראשונים. הסדר בתוך כל קבוצה נשמר. */
 const ordered = [...guides.filter((g) => g.sources?.length), ...guides.filter((g) => !g.sources?.length)]
@@ -91,7 +92,6 @@ export default function GuidesPage() {
           <Reveal3D key={g.slug} as="li" delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
             <Link
               href={`/guides/${g.slug}`}
-              aria-label={`${g.title} - קריאה של ${g.readMinutes} דקות`}
               style={{ textDecoration: 'none', color: 'inherit', display: 'block', borderRadius: 20 }}
             >
               <Tilt3D className="sweep" max={7} glare>

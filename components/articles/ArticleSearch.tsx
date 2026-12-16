@@ -83,7 +83,7 @@ export function ArticleSearch({ articles }: { articles: ArticleCard[] }) {
                       <div className="lift-3d-sm" style={{ padding: 18 }}>
                         <h2 className="display" style={{ margin: 0, fontSize: 19, fontWeight: 800, lineHeight: 1.35, color: '#2a2018' }}>{a.title}</h2>
                         <p style={{ margin: '8px 0 14px', fontSize: 15.5, color: '#5f574c', lineHeight: 1.65 }}>{a.excerpt}</p>
-                        <span style={{ fontSize: 14, fontWeight: 700, color: '#a06f30' }}>
+                        <span style={{ fontSize: 14, fontWeight: 700, color: '#8a5f2e' }}>
                           קריאה של {a.readMinutes} דקות ←
                         </span>
                       </div>

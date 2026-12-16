@@ -55,7 +55,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
             .article-toc-rail { display: none; }
             .article-toc-rail .toc-title {
               font-size: 13px; font-weight: 800; letter-spacing: .04em;
-              text-transform: none; color: #a06f30; margin: 0 0 12px;
+              text-transform: none; color: #8a5f2e; margin: 0 0 12px;
             }
             .article-toc-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
             .article-toc-rail a {
@@ -84,7 +84,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
               display: flex; align-items: center; justify-content: space-between; gap: 10px;
             }
             .article-toc-mobile > summary::-webkit-details-marker { display: none; }
-            .article-toc-mobile > summary .chev { color: #a06f30; transition: transform .2s; font-size: 13px; }
+            .article-toc-mobile > summary .chev { color: #8a5f2e; transition: transform .2s; font-size: 13px; }
             .article-toc-mobile[open] > summary .chev { transform: rotate(180deg); }
             .article-toc-mobile .chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 12px 14px; }
             .article-toc-mobile .chips a {

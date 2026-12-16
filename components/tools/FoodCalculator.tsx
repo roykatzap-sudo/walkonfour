@@ -240,6 +240,8 @@ export function FoodCalculator() {
           box-shadow: 0 4px 12px rgba(42, 32, 24, 0.28);
         }
         .fc-scale {
+          /* כמו המחוון עצמו: קטן משמאל, גדול מימין */
+          direction: ltr;
           display: flex;
           justify-content: space-between;
           margin-top: 8px;

@@ -115,7 +115,7 @@ a.chip3d:hover { background: rgba(232,200,135,.28); }
 a.chip3d:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 button.chip3d { transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out, opacity .2s ease-out; }
 button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px rgba(216,176,106,.25); background: rgba(232,200,135,.2); }
-.chip3d-dark { background: rgba(20,13,8,.55); color: #f1d9a6; border-color: rgba(232,200,135,.2); }
+.chip3d-dark { display: inline-flex; align-items: center; padding: var(--chip-lg-pad); border-radius: var(--pill-radius); font-size: 13px; font-weight: 800; background: rgba(20,13,8,.55); color: #f1d9a6; border-color: rgba(232,200,135,.2); }
 
 /* ── shiny hover sweep ── */
 .sweep { position: relative; overflow: hidden; }

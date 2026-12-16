@@ -159,9 +159,9 @@ export function AccessibilityMenu() {
               <Icon name="letters" size={20} /> גודל טקסט
             </span>
             <div className="kv-a11y-stepper">
-              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale - 1)} disabled={prefs.textScale === 0} aria-label="הקטנת טקסט">א−</button>
+              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale - 1)} disabled={prefs.textScale === 0} aria-label="א− הקטנת טקסט">א−</button>
               <span className="kv-a11y-level" role="status" aria-label={`רמה ${prefs.textScale} מתוך ${MAX_SCALE}`}>{prefs.textScale}/{MAX_SCALE}</span>
-              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale + 1)} disabled={prefs.textScale === MAX_SCALE} aria-label="הגדלת טקסט">א+</button>
+              <button type="button" className="kv-a11y-step" onClick={() => setScale(prefs.textScale + 1)} disabled={prefs.textScale === MAX_SCALE} aria-label="א+ הגדלת טקסט">א+</button>
             </div>
           </div>
 

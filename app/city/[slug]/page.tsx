@@ -74,7 +74,7 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 function Stat({ n, label }: { n: number; label: string }) {
   return (
     <div style={{ textAlign: 'center', padding: '12px 18px', background: 'rgba(201,154,91,.08)', borderRadius: 16, minWidth: 96 }}>
-      <div style={{ fontSize: 30, fontWeight: 900, color: 'var(--brand)', lineHeight: 1 }}>{n}</div>
+      <div style={{ fontSize: 30, fontWeight: 900, color: 'var(--brand-dark)', lineHeight: 1 }}>{n}</div>
       <div style={{ fontSize: 13.5, color: '#5b4d3c', marginTop: 4 }}>{label}</div>
     </div>
   )
@@ -218,14 +218,14 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             .city-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
             .city-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(201,154,91,.5); color: #5a4d3c; font-weight: 800; font-size: 15px; text-decoration: none; }
             .city-jumps a:hover { background: #fdf6ea; }
-            .city-jumps a:focus-visible, .city-fb:focus-visible { outline: 3px solid #c99a5b; outline-offset: 2px; }
+            .city-jumps a:focus-visible, .city-fb:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .city-fb { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-top: 16px; background: #eef4ff; border: 1px solid rgba(24,119,242,.3); border-radius: 16px; padding: 16px 20px; }
             .city-fb-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #1877f2; display: grid; place-items: center; }
             .city-fb-text { font-size: 16.5px; line-height: 1.65; color: #1b2a44; }
             .city-fb-go { color: #0f5fcc; font-weight: 800; }
             .city-faq { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 14px; padding: 14px 18px; }
             .city-faq summary { cursor: pointer; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.5; }
-            .city-faq summary:focus-visible { outline: 3px solid #c99a5b; outline-offset: 3px; border-radius: 6px; }
+            .city-faq summary:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; border-radius: 6px; }
             .city-faq p { margin: 10px 0 2px; font-size: 16.5px; line-height: 1.8; color: #3d342a; }
           `,
         }}
