@@ -57,7 +57,8 @@ export const PARK_PAGE_CSS = `
 .pk .kv-sr-only { position: absolute; }
 @media (max-width: 560px) {
   .pk-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .pk-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid #e6d8bf; padding: 10px 0; }
+  .pk-table tbody tr { display: grid; grid-template-columns: minmax(84px, auto) minmax(0, 1fr); gap: 0 12px; border-bottom: 1px solid #e6d8bf; padding: 10px 0; }
+  .pk-table tbody td:not(.pk-src) { text-align: end; }
   .pk-table tbody th, .pk-table tbody td { border: 0; padding: 2px 0; }
   .pk-table tbody .pk-src { grid-column: 1 / -1; }
 }
