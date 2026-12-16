@@ -91,8 +91,9 @@ export function LostDogPoster() {
     const top = 220
     const photoH = withPhoto ? Math.max(360, Math.min(540, MIN_H - 1350 + 1140 - 50 - top - textH - 40)) : 0
     let y0 = top + (withPhoto ? photoH + 70 : 30)
-    const bandY = Math.max(1140, y0 + textH + 20)
-    const H = Math.max(MIN_H, bandY + bandH + 90)
+    // בלי תמונה המודעה קצרה יותר, בלי חור לבן באמצע
+    const bandY = withPhoto ? Math.max(1140, y0 + textH + 20) : y0 + textH + 30
+    const H = Math.max(withPhoto ? MIN_H : 0, bandY + bandH + 90)
 
     const canvas = document.createElement('canvas')
     canvas.width = W
