@@ -97,6 +97,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // אינפו
     // כבר מתחת ל-0.6, נשאר כפי שהוא (הנחיית ה-spec היא תקרה, לא העלאה).
     { path: '/how-we-check', priority: 0.5, changeFrequency: 'monthly' },
+    { path: '/credits', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/contact', priority: 0.5, changeFrequency: 'yearly' },
     { path: '/accessibility', priority: 0.3, changeFrequency: 'yearly' },
     { path: '/cookies', priority: 0.3, changeFrequency: 'yearly' },

@@ -225,7 +225,7 @@ export default function DogParksPage() {
       <section style={{ marginBottom: 32, padding: '20px 22px', background: '#fff', border: '1px solid rgba(201,154,91,.3)', borderRadius: 16 }}>
         <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)', margin: '0 0 8px' }}>הורדת הנתונים</h2>
         <p style={{ ...p, marginBottom: 14 }}>
-          קובץ טבלה עם {bakedParks.length} סימונים של גינות מ-OpenStreetMap, כולל כמה סימונים כפולים שאיחדנו באתר: יישוב, רחוב קרוב, שכונה וקואורדינטות. אפשר להשתמש בו בכתבה, במחקר או באפליקציה, לפי <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" className="link">רישיון ODbL</a>, עם קרדיט לתורמי OpenStreetMap. השמות והכתובות מהרשימות של העיריות לא נכללים בקובץ.
+          קובץ טבלה עם {bakedParks.length} סימונים של גינות מ-OpenStreetMap, כולל כמה סימונים כפולים שאיחדנו באתר: יישוב, רחוב קרוב, שכונה וקואורדינטות. אפשר להשתמש בו בכתבה, במחקר או באפליקציה, לפי <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener" className="link">רישיון ODbL</a>, עם קרדיט לתורמי OpenStreetMap. השמות והכתובות מהרשימות של העיריות לא נכללים בקובץ. ליד כל סימון כתוב מה עשינו איתו באתר: מוצג, אוחד או הוסר.
         </p>
         <a href={CSV_PATH} download className="btn btn-ghost kv-press">הורדת הקובץ לאקסל</a>
       </section>

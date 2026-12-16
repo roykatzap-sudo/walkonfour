@@ -44,8 +44,9 @@ export function ogImageUrl(opts: { title?: string; subtitle?: string; tag?: stri
   return `/og?${p.toString()}`
 }
 
-/** תמונת שיתוף ברירת מחדל - קובר המותג הקבוע (1200x628). */
-export const DEFAULT_OG_IMAGE = '/og-cover.jpg'
+/** תמונת שיתוף ברירת מחדל: כרטיס טקסט של האתר (1200x630).
+ *  עד 12.2026 היה כאן קובר עם אנשים שנוצרו בבינה מלאכותית לצד שמות אזורים, כאילו הם חברי קהילה. לא מחזירים. */
+export const DEFAULT_OG_IMAGE = ogImageUrl({ title: SITE_TAGLINE, subtitle: 'מסלולי טיול, מדריכי ערים וחוקים על כלבים' })
 
 /**
  * בונה URL מוחלט ומנורמל מנתיב יחסי.
@@ -126,7 +127,7 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   const fullTitle = rawTitle || title.includes(SITE_NAME) ? title : withSiteName(title)
   const desc = clampDescription(description ?? SITE_TAGLINE)
   const url = absoluteUrl(path)
-  // אם לא סופקה תמונה ספציפית - משתמשים בקובר המותג הקבוע.
+  // אם לא סופקה תמונה ספציפית - משתמשים בכרטיס ברירת המחדל.
   // תמונת Unsplash: חותכים ל-1200x630 ומצהירים על המידות, אחרת פייסבוק מציג את השיתוף
   // הראשון של קישור חדש בלי תמונה (ראינו את זה במדריך האימוץ, 7.12.2026).
   let imageUrl = image
@@ -143,9 +144,7 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   // (הוא מוריד אותה ברקע, והתצוגה המקדימה יוצאת בלי תמונה).
   const ogDims = /\/og(\/duel)?(\?|$)/.test(ogImage) || isUnsplash
     ? { width: 1200, height: 630 }
-    : image
-      ? {}
-      : { width: 1200, height: 628 }
+    : {}
 
   const meta: Metadata = {
     title: fullTitle,

@@ -134,6 +134,7 @@ export default function Home() {
               alt="איור להמחשה: אנשים וכלבים בפארק עירוני"
             />
           </HeroParallax>
+          <span className="hero-ai-note">תמונה להמחשה, נוצרה בבינה מלאכותית</span>
         </div>
         <div className="hero-stats">
           <div className="hero-stats-lead">כבר עכשיו באתר, בלי הרשמה:</div>
