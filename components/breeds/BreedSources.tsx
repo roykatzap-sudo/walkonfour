@@ -2,10 +2,10 @@ import { BREED_CHECKED, getBreedRefs, type BreedSource } from '@/lib/breedSource
 
 function List({ items }: { items: BreedSource[] }) {
   return (
-    <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6 }}>
+    <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 0 }}>
       {items.map((src) => (
         <li key={src.url} style={{ fontSize: 15, lineHeight: 1.6, overflowWrap: 'anywhere' }}>
-          <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '5px 0' }}>
+          <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '10px 0', minHeight: 44, boxSizing: 'border-box' }}>
             {src.label}
           </a>
         </li>
