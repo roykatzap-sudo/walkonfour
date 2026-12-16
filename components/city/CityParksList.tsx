@@ -1,3 +1,4 @@
+import { PARK_NOTICES } from '@/lib/parkNotes'
 import Link from 'next/link'
 import type { DogPark } from '@/types'
 import { KeepPlace } from '@/components/parks/KeepPlace'
@@ -65,6 +66,11 @@ function ParkCard({ p, city }: { p: DogPark; city: string }) {
     <li className="cpl-card" data-park-id={p.id}>
       <h3 className="cpl-name">{title}</h3>
       <p className="cpl-where">{where}</p>
+      {PARK_NOTICES[String(p.id)] && (
+        <p style={{ margin: '6px 0 4px', padding: '9px 12px', background: '#fdf0e6', borderInlineStart: '4px solid #a23c2e', borderRadius: 8, fontSize: 15, lineHeight: 1.6, color: '#3a2e22' }}>
+          <strong>שימו לב:</strong> {PARK_NOTICES[String(p.id)]!.text}
+        </p>
+      )}
       {/* הרשימה תמיד קיימת: מאפיינים שאושרו מדיווחי בעלי כלבים מתווספים אליה בדפדפן (CityParkFeatures) */}
       <ul className="cpl-chips" aria-label="מאפיינים">
         {chips.map((c) => <li key={c}>{c}</li>)}

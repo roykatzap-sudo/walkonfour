@@ -1,5 +1,6 @@
 'use client'
 
+import { BREED_LIFESPAN } from '@/lib/lifespan'
 import { Icon } from '@/components/shared/Icon'
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
@@ -165,6 +166,9 @@ function CostGraph({ projection }: { projection: Projection }) {
   )
 }
 
+/** אורך התחזית לגזע: לפי חציון תוחלת החיים במחקר, ואם אין נתון, 13 כמו ברירת המחדל. */
+const yearsFor = (slug?: string) => Math.round((slug && BREED_LIFESPAN[slug]?.median) || 13)
+
 const YEAR_PRESETS = [1, 5, 10, 13]
 
 type Snapshot = {
@@ -181,7 +185,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
   const [input, setInput] = useState<CalcInput>(
     presetBreedObj ? { ...DEFAULT_INPUT, size: BREED_SIZE_MAP[presetBreedObj.size] } : DEFAULT_INPUT
   )
-  const [years, setYears] = useState(13)
+  const [years, setYears] = useState(() => yearsFor(presetBreed))
   const [start, setStart] = useState<StartId>('adult')
   const [breedSlug, setBreedSlug] = useState(presetBreed ?? '')
 
@@ -210,7 +214,10 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
   function pickBreed(slug: string) {
     setBreedSlug(slug)
     const b = slug ? breeds.find((x) => x.slug === slug) : null
-    if (b) setInput((prev) => ({ ...prev, size: BREED_SIZE_MAP[b.size] }))
+    if (b) {
+      setInput((prev) => ({ ...prev, size: BREED_SIZE_MAP[b.size] }))
+      setYears(yearsFor(slug))
+    }
     markDirty()
   }
 

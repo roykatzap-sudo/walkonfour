@@ -18,6 +18,25 @@ const GATED_PREFIXES = [
 /** /community/* פתוח כפלטפורמה, אבל דורש session - חוץ מ-login/onboarding */
 const COMMUNITY_PUBLIC = ['/community/login', '/community/onboarding']
 
+/**
+ * הכתובת כמו שהנתב של Next מבין אותה. בלי זה, אות אחת מקודדת (%77all) או לוכסן
+ * מקודד בסוף (wall%2F) עקפו את השער. מפענחים שוב ושוב, כי אפשר לקודד פעמיים.
+ */
+function normalizePath(raw: string): string | null {
+  let p = raw
+  try {
+    for (let i = 0; i < 5; i++) {
+      const next = decodeURIComponent(p)
+      if (next === p) break
+      p = next
+    }
+  } catch {
+    return null
+  }
+  p = p.replace(/\\/g, '/').replace(/\/{2,}/g, '/').toLowerCase()
+  return p.length > 1 ? p.replace(/\/+$/, '') || '/' : p
+}
+
 function isGated(pathname: string): boolean {
   return GATED_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))
 }
@@ -28,7 +47,8 @@ function isCommunityProtected(pathname: string): boolean {
 }
 
 export async function middleware(request: NextRequest) {
-  const { pathname } = request.nextUrl
+  const pathname = normalizePath(request.nextUrl.pathname)
+  if (pathname === null) return new NextResponse('Bad Request', { status: 400 })
   if (isGated(pathname)) {
     const url = request.nextUrl.clone()
     url.pathname = '/soon'

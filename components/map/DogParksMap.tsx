@@ -1,5 +1,6 @@
 'use client'
 
+import { PARK_NOTICES } from '@/lib/parkNotes'
 import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
 import 'leaflet/dist/leaflet.css'
 import 'leaflet.markercluster/dist/MarkerCluster.css'
@@ -245,6 +246,8 @@ export function DogParksMap() {
     const surfaceRow = surface
       ? `<div class="pp-row"><span>🌿</span><span>משטח: ${surface}</span></div>`
       : ''
+    const notice = PARK_NOTICES[String(park.id)]
+    const noticeRow = notice ? `<p class="pp-notice" style="margin:8px 0;padding:8px 10px;background:#fdf0e6;color:#3a2e22;border-radius:8px;font-size:14px;line-height:1.5"><strong>שימו לב:</strong> ${escapeHtml(notice.text)}</p>` : ''
     const detailRows = `${hoursRow}${surfaceRow}${websiteRow}`
     const body = detailRows ? `<hr class="pp-divider">${detailRows}` : ''
 
@@ -262,6 +265,7 @@ export function DogParksMap() {
               <div class="pp-city">${cityTxt}</div>
             </div>
           </div>
+          ${noticeRow}
           ${ratingPlaceholder}
           ${body}
           <div class="pp-actions">

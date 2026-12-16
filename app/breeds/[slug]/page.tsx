@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { breeds, getBreed } from '@/lib/breeds'
 import { getBreedDetail } from '@/lib/breedDetails'
 import { getBreedSeo, deriveBreedFaq } from '@/lib/breedSeo'
-import { getBreedSources } from '@/lib/breedSources'
+import { RESTRICTED_BREEDS, getBreedSources } from '@/lib/breedSources'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { BreedProfile } from '@/components/breeds/BreedProfile'
 import { BreedSeoBlock } from '@/components/breeds/BreedSeoBlock'
@@ -22,7 +22,7 @@ import {
 import { absoluteUrl, clampDescription, ogImageUrl } from '@/lib/seo'
 
 /** הגזעים באתר שמופיעים בתוספת לחוק להסדרת הפיקוח על כלבים (שמונה גזעים בסך הכול). */
-const DANGEROUS_SLUGS = new Set(['amstaff', 'rottweiler', 'staffy', 'bull-terrier', 'pitbull'])
+const DANGEROUS_SLUGS = RESTRICTED_BREEDS
 
 export function generateStaticParams() {
   return breeds.map((b) => ({ slug: b.slug }))
@@ -107,7 +107,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.75, color: '#3a2e22' }}>
             {DANGEROUS_SLUGS.has(b.slug) ? (
               <>
-                {b.name} נמצא ברשימת שמונת הגזעים המסוכנים שבחוק. לפני שמביאים אותו הביתה, קראו את{' '}
+                {b.name} נמצא ברשימת שמונת הגזעים המסוכנים שבחוק. אסור למכור או למסור אותו בלי אישור של הווטרינר העירוני, ואסור לייבא אותו. מי שמחזיק בו חייב להיות מעל גיל 18, ונדרשים עיקור או סירוס, זמם ורצועה עד שני מטרים ברחוב וחצר נעולה. לפני שמביאים אותו הביתה, קראו את{' '}
                 <Link href="/laws/dangerous-breeds" className="link" style={{ fontWeight: 800 }}>תנאי ההחזקה של כלב מסוכן</Link>.
               </>
             ) : b.slug === 'mixed' ? (

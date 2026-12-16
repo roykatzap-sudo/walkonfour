@@ -197,8 +197,11 @@ const STUDIES: { has: string; src: BreedSource }[] = [
 ]
 const LIFESPAN: BreedSource = { label: 'מחקר על תוחלת חיים של כלבים לפי גזע, 2024', url: LIFESPAN_STUDY_URL }
 
+/** הגזעים שברשימת החוק: דף הגזע מסביר את החובות, ולכן גם החוק והתקנות מופיעים במקורות. */
+export const RESTRICTED_BREEDS = new Set(['amstaff', 'rottweiler', 'staffy', 'bull-terrier', 'pitbull'])
+
 export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
-  if (!seo) return []
+  if (!seo) return RESTRICTED_BREEDS.has(slug) ? [LAW_SRC.dogLaw, LAW_SRC.dangerRegs] : []
   const ii = seo.inIsrael
   const text = [seo.quickAnswer, ...seo.faq.map((f) => f.a), ii?.pricing, ii?.vetCost, ii?.legal, ii?.popularity]
     .filter(Boolean)
@@ -213,6 +216,7 @@ export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
   for (const st of STUDIES) if (text.includes(st.has)) out.push(st.src)
   if (ii?.legal) out.push(LAW_SRC.dogLaw)
   if (text.includes('אסור לייבא')) out.push(LAW_SRC.dangerRegs)
+  if (RESTRICTED_BREEDS.has(slug)) out.push(LAW_SRC.dogLaw, LAW_SRC.dangerRegs)
   const seen = new Set<string>()
   return out.filter((s) => (seen.has(s.url) ? false : (seen.add(s.url), true)))
 }
