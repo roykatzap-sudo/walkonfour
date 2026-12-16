@@ -13,6 +13,24 @@ const UNSUB_SECRET = process.env.SESSION_SECRET || ''
 
 export type EmailKind = 'operational' | 'marketing'
 
+/** נושא של מייל שיווקי. לפי סעיף 30א המילה "פרסומת" צריכה לפתוח אותו. */
+export function marketingSubject(subject: string): string {
+  return /^פרסומת(?![א-ת])/.test(subject.trim()) ? subject.trim() : `פרסומת: ${subject.trim()}`
+}
+
+/** שם המפרסם, כתובת ודרך לפנות אליו. חובה במייל שיווקי, ונקבעים רק בידי בעל האתר.
+ *  בלי כל השלושה אי אפשר לבנות מייל שיווקי: עדיף שהשליחה תיכשל. */
+function advertiser(): string {
+  const parts = [process.env.MARKETING_ADVERTISER_NAME, process.env.MARKETING_ADVERTISER_ADDRESS, process.env.MARKETING_ADVERTISER_CONTACT].map((v) => v?.trim())
+  if (parts.some((v) => !v) || UNSUB_SECRET.length < 32) {
+    throw new Error('marketing mail blocked: advertiser details or SESSION_SECRET missing')
+  }
+  return parts.join(', ')
+}
+
+const escapeHtml = (s: string): string =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+
 /** יוצר טוקן הסרה חתום שלא צריך session - המייל מצורף לטוקן.
  *  הטוקן תקף לתמיד (אין סיבה להגביל - אם המשתמש רוצה להסיר, שיוכל). */
 export function buildUnsubToken(email: string): string {
@@ -45,7 +63,7 @@ export function emailFooterHtml(opts: { email: string; kind: EmailKind }): strin
   const unsubLink = `<a href="${unsubscribeUrl(email)}" style="color:#8a7c66;text-decoration:underline">להסרה מדיוור שיווקי</a>`
   const kindLine = kind === 'operational'
     ? 'מייל זה הוא <strong>תפעולי</strong> (פעולה הכרחית) ואינו דיוור.'
-    : 'מייל זה הוא <strong>דבר פרסומת</strong> לפי סעיף 30א לחוק התקשורת. ' + unsubLink + '.'
+    : `מייל זה הוא <strong>דבר פרסומת</strong> לפי סעיף 30א לחוק התקשורת. המפרסם: ${escapeHtml(advertiser())}. ${unsubLink}.`
   return `<div style="max-width:480px;margin:18px auto 0;padding:0 8px;font-size:11px;color:#8a7c66;text-align:center;line-height:1.7;direction:rtl">
     <div><strong>קהילה על ארבע</strong> · <a href="${SITE_URL}" style="color:#8a7c66">walkonfour.org</a></div>
     <div style="margin-top:6px">${kindLine}</div>
@@ -58,7 +76,7 @@ export function emailFooterText(opts: { email: string; kind: EmailKind }): strin
   const { email, kind } = opts
   const kindLine = kind === 'operational'
     ? 'מייל זה הוא תפעולי (פעולה הכרחית) ואינו דיוור.'
-    : `מייל זה הוא דבר פרסומת לפי סעיף 30א. להסרה: ${unsubscribeUrl(email)}`
+    : `מייל זה הוא דבר פרסומת לפי סעיף 30א. המפרסם: ${advertiser()}. להסרה: ${unsubscribeUrl(email)}`
   return `---
 קהילה על ארבע · ${SITE_URL}
 ${kindLine}
