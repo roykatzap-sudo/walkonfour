@@ -3,7 +3,7 @@
 export type ParkSource = { name: string; url: string; date: string }
 
 export const PARK_SOURCES: Record<string, ParkSource> = {
-  bs: { name: 'קובץ גינות הכלבים של עיריית באר שבע', url: 'https://data.gov.il/dataset/dog-gardens-br7', date: '2026-12-13' },
+  bs: { name: 'קובץ גינות הכלבים של עיריית באר שבע', url: 'https://data.gov.il/he/datasets/beer-sheva/dog-gardens-br7', date: '2026-12-13' },
   tlv: { name: 'שכבת גינות הכלבים של עיריית תל אביב-יפו', url: 'https://gisn.tel-aviv.gov.il/arcgis/rest/services/IView2/MapServer/586', date: '2026-09-16' },
   mod: { name: 'עיריית מודיעין', url: 'https://www.modiin.muni.il/modiinwebsite/ArticlePage.aspx?PageID=1054_2056', date: '2026-12-16' },
   ris: { name: 'עיריית ראשון לציון', url: 'https://www.rishonlezion.muni.il/RecreationalAndLeisure/Gardensparks/Pages/DogGardens.aspx', date: '2026-12-16' },

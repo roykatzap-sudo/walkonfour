@@ -83,7 +83,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 60-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה חופשה אחת מזיזה את התקציב השנתי' },
-    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'אילוף בפנסיון, 3,500-8,500 ש"ח ל-3-6 שבועות' },
+    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'אילוף בפנסיון, 3,500-7,500 ש"ח ל-3-6 שבועות' },
   ],
   'dog-walker-cost': [
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 95-150 ש"ח ללילה בכלבייה' },
