@@ -57,6 +57,11 @@ function blocked(box: HTMLElement): boolean {
       && e.left < r.right + gap && e.right > r.left - gap && e.top < r.bottom + gap && e.bottom > r.top - gap
   }
   if (Array.from(document.querySelectorAll(CONTROLS)).some(hits)) return true
+  // מסך נמוך (טלפון שוכב, זום גדול): החלונית תתפוס חלק גדול מדי ממנו
+  if (window.innerHeight < 500) return true
+  // הפוטר על המסך, או שהפוקוס בתוכו: לא מסתירים את הקישורים שלו
+  if (document.activeElement?.closest('footer')) return true
+  if (Array.from(document.querySelectorAll('footer')).some((f) => { const e = f.getBoundingClientRect(); return e.top < window.innerHeight && e.bottom > 0 })) return true
   // מקלידים: מחכים, גם אם השדה עצמו לא מכוסה (בנייד המקלדת מזיזה הכול).
   if (document.activeElement?.matches('input, select, textarea, [contenteditable="true"]')) return true
   return Array.from(document.querySelectorAll<HTMLElement>('a[data-group-src]')).some((a) => {
