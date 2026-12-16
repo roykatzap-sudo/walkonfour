@@ -37,7 +37,6 @@ export const metadata: Metadata = {
     icon: [
       // 96x96 = כפולה של 48 - הגודל שגוגל ממליץ עליו רשמית לתוצאות חיפוש
       { url: '/icon-96.png', type: 'image/png', sizes: '96x96' },
-      { url: '/icon.png', type: 'image/png', sizes: '512x512' },
       { url: '/favicon.ico', sizes: 'any' },
     ],
     apple: '/icon.png',

@@ -18,12 +18,13 @@ const DogParksMap = dynamic(
 
 export function MapSection({ showHeader = true }: { showHeader?: boolean } = {}) {
   const ref = useRef<HTMLDivElement>(null)
-  const [inView, setInView] = useState(false)
+  // בעמוד /map המפה היא העמוד עצמו: טוענים מיד, בלי לחכות לגלילה
+  const [inView, setInView] = useState(!showHeader)
 
   // טוענים את המפה (Leaflet ומאות סמנים) רק כשמתקרבים אליה
   useEffect(() => {
     const el = ref.current
-    if (!el) return
+    if (!el || inView) return
     const obs = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -35,10 +36,11 @@ export function MapSection({ showHeader = true }: { showHeader?: boolean } = {})
     )
     obs.observe(el)
     return () => obs.disconnect()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   return (
-    <section className="map-section">
+    <section className="map-section" style={showHeader ? undefined : { paddingTop: 0 }}>
       {/* padding רספונסיבי - במובייל המפה כמעט full-width במקום צרה */}
       <style dangerouslySetInnerHTML={{ __html: `
         .map-canvas-wrap { padding: 0 52px; max-width: 1200px; margin: 0 auto; }

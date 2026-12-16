@@ -15,6 +15,8 @@ export const metadata = buildMetadata({
 export default function MapPage() {
   return (
     <main style={{ paddingTop: 92 }}>
+      {/* האריחים של המפה מגיעים מהשרת הזה. React מעביר את התגית ל-head */}
+      <link rel="preconnect" href="https://tile.openstreetmap.org" />
       <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
         <div className="page-art-center"><PageArt name="02-park-finder" /></div>
         <span className="section-tag">המפה החיה</span>
@@ -23,8 +25,8 @@ export default function MapPage() {
           {DOG_PARK_COUNT} גינות כלבים בכל הארץ. חפשו לפי עיר או רחוב, או לחצו על "גינות קרובות אליי".
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 28 }}>
-          <Link href="/dog-parks" className="btn btn-ghost">רשימה לפי עיר</Link>
-          <Link href="/cities" className="btn btn-ghost">למדריכי הערים</Link>
+          <Link href="/dog-parks" prefetch={false} className="btn btn-ghost">רשימה לפי עיר</Link>
+          <Link href="/cities" prefetch={false} className="btn btn-ghost">למדריכי הערים</Link>
         </div>
       </div>
 
