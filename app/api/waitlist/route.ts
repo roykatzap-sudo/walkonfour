@@ -33,5 +33,6 @@ export async function POST(req: Request) {
   const consent = body?.consent === true
   const result = await waitlistAdd(email, name, city, consent)
   if (result === 'err') return NextResponse.json({ ok: false, error: 'server' }, { status: 500 })
-  return NextResponse.json({ ok: true, configured: true, dup: result === 'dup', count: await waitlistCount() })
+  // תשובה זהה גם למי שכבר רשום, כדי שאי אפשר יהיה לבדוק אם מייל של אדם אחר נמצא ברשימה
+  return NextResponse.json({ ok: true, configured: true, count: await waitlistCount() })
 }

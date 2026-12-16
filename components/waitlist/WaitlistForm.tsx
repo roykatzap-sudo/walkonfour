@@ -18,7 +18,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number }) {
   const [email, setEmail] = useState('')
   const [city, setCity] = useState('')
   const [consent, setConsent] = useState(false)
-  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'dup' | 'error' | 'badEmail' | 'rate'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'done' | 'error' | 'badEmail' | 'rate'>('idle')
   const [count, setCount] = useState(initialCount)
 
   async function submit(e: React.FormEvent) {
@@ -34,7 +34,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number }) {
       const data = await res.json()
       if (data.ok) {
         setCount(data.count ?? count)
-        setState(data.dup ? 'dup' : 'done')
+        setState('done')
       } else if (data.error === 'email') {
         setState('badEmail')
       } else if (data.error === 'rate') {
@@ -47,12 +47,12 @@ export function WaitlistForm({ initialCount }: { initialCount: number }) {
     }
   }
 
-  if (state === 'done' || state === 'dup') {
+  if (state === 'done') {
     return (
       <div style={{ background: 'linear-gradient(135deg, #fffaf0, #fdf6e9)', border: '2px solid var(--brand)', borderRadius: 18, padding: '24px 22px', textAlign: 'center' }}>
         <div style={{ fontSize: 40, marginBottom: 6 }}>🐾</div>
         <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>
-          {state === 'dup' ? 'אתם כבר ברשימה!' : 'נרשמתם לרשימה!'}
+          אתם ברשימה!
         </div>
         <p style={{ fontSize: 15, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.6 }}>
           נעדכן אתכם במייל ברגע שהקהילה נפתחת. בינתיים התוכן והכלים באתר פתוחים.

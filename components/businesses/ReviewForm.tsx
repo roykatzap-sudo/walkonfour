@@ -98,7 +98,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
           htmlFor="review-author"
           style={{ display: 'block', fontSize: 14, fontWeight: 700, color: '#3a3128', marginBottom: 6 }}
         >
-          שם *
+          שם פרטי או כינוי *
         </label>
         <input
           id="review-author"
@@ -108,7 +108,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
           maxLength={LIMITS.authorName}
           value={authorName}
           onChange={(e) => setAuthorName(e.target.value)}
-          placeholder="איך קוראים לכם"
+          placeholder="שם פרטי או כינוי"
           style={{ width: '100%' }}
         />
       </div>
@@ -178,6 +178,10 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
           {text.length}/{LIMITS.reviewText}
         </div>
       </div>
+
+      <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#5b4d3c' }}>
+        השם, הדירוג והטקסט יוצגו לכל מי שנכנס לאתר. אפשר לכתוב כינוי. כדי שכל אחד יכתוב פעם אחת ביום, נשמרת גם טביעה מוצפנת של כתובת הרשת, בלי הכתובת עצמה.
+      </p>
 
       <button
         type="submit"

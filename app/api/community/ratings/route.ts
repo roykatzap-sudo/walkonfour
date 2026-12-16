@@ -21,7 +21,8 @@ export async function GET(req: Request) {
   const session = readCurrentSession()
   const data = await withCommunityDb(async (c) => ({
     summary: await getParkRatingSummary(c, parkKey),
-    ratings: await listParkRatings(c, parkKey),
+    // הטקסט החופשי של הביקורות מיועד לחברי הקהילה. מי שלא מחובר מקבל רק ממוצע וכמות.
+    ratings: session ? await listParkRatings(c, parkKey) : [],
     my: session ? await getMyRating(c, session.userId, parkKey) : null,
   }))
   return NextResponse.json({ ok: true, ...(data ?? { summary: { avg: 0, count: 0, tags: {} }, ratings: [], my: null }) })

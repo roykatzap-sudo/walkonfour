@@ -7,7 +7,8 @@ export const dynamic = 'force-dynamic'
 /** ציבורי: גינות מאושרות בלבד - להצגה על המפה. */
 export async function GET() {
   const approved = await approvedParkReports()
-  return NextResponse.json({ configured: reportsConfigured(), parks: approved })
+  // רק מה שהמפה מציגה. ההערה החופשית של המדווח נשארת בפאנל הניהול.
+  return NextResponse.json({ configured: reportsConfigured(), parks: approved.map(({ name, city, coord }) => ({ name, city, coord })) })
 }
 
 /** ציבורי: שליחת דיווח על גינה חסרה (נשמר כ-pending). */

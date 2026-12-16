@@ -5,6 +5,7 @@
 
 import { Client } from 'pg'
 import { getDbUrl } from '../dbUrl'
+import { lockDown } from '../dbLockdown'
 
 const DB = getDbUrl()
 
@@ -69,6 +70,7 @@ export async function withDirectoryDb<T>(fn: (c: Client) => Promise<T>): Promise
   try {
     await client.connect()
     await ensureSchema(client)
+    await lockDown(client, ['directory_businesses', 'directory_reviews'])
     return await fn(client)
   } catch (e) {
     console.error('[directory/db]', e)

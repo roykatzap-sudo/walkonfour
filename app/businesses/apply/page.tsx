@@ -341,6 +341,10 @@ export default function BusinessApplyPage() {
           </div>
         </div>
 
+        <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#5b4d3c' }}>
+          כל מה שתכתבו בטופס יוצג לכולם בעמוד העסק. כתבו מספרים של העסק, ולא מספר שאתם רוצים להשאיר פרטי.
+        </p>
+
         {/* אתר */}
         <div>
           <label htmlFor="biz-website" style={labelStyle}>

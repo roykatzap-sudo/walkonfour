@@ -58,7 +58,7 @@ export async function requestOtp(email: string, ip: string | null): Promise<Requ
   const result = await withCommunityDb(async (client) => {
     const onList = await isOnWaitlist(client, email)
     if (!onList) {
-      await logAudit(client, null, 'otp.rejected.not_on_waitlist', ip, { email_lc: email.toLowerCase() })
+      await logAudit(client, null, 'otp.rejected.not_on_waitlist', ip) // בלי המייל: זה אדם שלא נרשם אצלנו
       return { ok: false as const, reason: 'not_on_waitlist' as const }
     }
     const code = generateCode()

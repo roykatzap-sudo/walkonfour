@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { withCommunityDb } from '@/lib/community/db'
 import { remindPendingComments } from '@/lib/pollAlerts'
+import { SERVER_TABLES, lockDown } from '@/lib/dbLockdown'
 import { CHAT_TTL_HOURS, AUDIT_TTL_MONTHS } from '@/lib/community/schema'
 
 export const dynamic = 'force-dynamic'
@@ -12,6 +13,7 @@ export const dynamic = 'force-dynamic'
  * - park_messages מעל CHAT_TTL_HOURS → DELETE קשיח
  * - community_otp שעברו expires_at → DELETE קשיח
  * - community_audit_log מעל AUDIT_TTL_MONTHS → DELETE קשיח
+ * - כל טבלה של השרת שעדיין פתוחה ל-API הציבורי נסגרת (RLS, כבוי עד אישור)
  * ובסוף: תזכורת במייל אם תגובות בסקרים עדיין מחכות לאישור.
  *
  * אבטחה: מוגן ע"י CRON_SECRET (Vercel automatic injection ב-cron jobs).
@@ -34,6 +36,7 @@ export async function GET(req: Request) {
       messages_deleted: msgs.rowCount ?? 0,
       otps_deleted: otps.rowCount ?? 0,
       audit_deleted: audit.rowCount ?? 0,
+      tables_closed: await lockDown(c, SERVER_TABLES),
     }
   })
   const pollCommentsWaiting = await remindPendingComments()

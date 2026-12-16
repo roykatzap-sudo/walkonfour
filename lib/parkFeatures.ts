@@ -6,6 +6,7 @@
 
 import { Client } from 'pg'
 import { getDbUrl } from './dbUrl'
+import { lockDown } from './dbLockdown'
 
 const DB = getDbUrl()
 
@@ -52,6 +53,7 @@ export async function addParkFeatureReport(r: { parkId: number; parkName: string
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['park_features'])
     await client.query(
       'insert into park_features (park_id, park_name, city, shade, water, fence) values ($1, $2, $3, $4, $5, $6)',
       [r.parkId, r.parkName, r.city, tri(r.shade), tri(r.water), tri(r.fence)],
@@ -72,6 +74,7 @@ export async function approvedFeaturesForCity(city: string): Promise<Record<stri
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['park_features'])
     const res = await client.query(
       "select park_id, shade, water, fence from park_features where city = $1 and status = 'approved' order by created_at asc",
       [city],
@@ -101,6 +104,7 @@ export async function listParkFeatureReports(status: 'pending' | 'approved' | 'r
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['park_features'])
     const res = await client.query('select * from park_features where status = $1 order by created_at desc limit 300', [status])
     return res.rows
   } catch (e) {

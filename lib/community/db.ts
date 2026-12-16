@@ -6,8 +6,11 @@
 import { Client } from 'pg'
 import { getDbUrl } from '../dbUrl'
 import { CREATE_SQLS } from './schema'
+import { lockDown } from '../dbLockdown'
 
 const DB = getDbUrl()
+
+const COMMUNITY_TABLES = ['community_users', 'community_otp', 'community_audit_log', 'dogs', 'park_plans', 'park_messages', 'park_ratings', 'user_reports', 'user_blocks']
 
 export function communityConfigured(): boolean {
   return Boolean(DB && /^postgres(ql)?:\/\//.test(DB) && !DB.includes('your-') && !DB.includes('placeholder'))
@@ -31,6 +34,7 @@ export async function withCommunityDb<T>(fn: (c: Client) => Promise<T>): Promise
   try {
     await client.connect()
     await ensureCommunitySchema(client)
+    await lockDown(client, COMMUNITY_TABLES)
     return await fn(client)
   } catch (e) {
     console.error('[community/db]', e)
@@ -40,13 +44,19 @@ export async function withCommunityDb<T>(fn: (c: Client) => Promise<T>): Promise
   }
 }
 
-/** רישום audit_log. ip_hash הוא SHA-256 חתוך כדי לא לאחסן IP גולמי. */
-import { createHash } from 'crypto'
+import { createHmac } from 'crypto'
+
+/**
+ * טביעה של כתובת IP במקום הכתובת עצמה. חייבים מפתח סודי: יש רק כ-4 מיליארד כתובות,
+ * ולכן אפשר לפצח hash רגיל בניסוי של כולן. בלי מפתח בשרת לא שומרים כלום.
+ */
 export function hashIp(ip: string | null | undefined): string | null {
-  if (!ip) return null
-  return createHash('sha256').update(ip).digest('hex').slice(0, 32)
+  const secret = process.env.SESSION_SECRET || ''
+  if (!ip || ip === 'unknown' || secret.length < 32) return null
+  return createHmac('sha256', secret).update(`ip:${ip}`).digest('hex').slice(0, 32)
 }
 
+/** רישום audit_log. */
 export async function logAudit(
   client: Client,
   userId: number | null,

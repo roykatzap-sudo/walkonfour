@@ -35,6 +35,17 @@ export function AdminWaitlist() {
 
   useEffect(() => { load() }, [load])
 
+  async function remove(r: Row) {
+    if (!window.confirm(`למחוק לתמיד את ${r.email} מרשימת ההמתנה? אי אפשר לשחזר.`)) return
+    const res = await fetch('/api/admin/waitlist', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: r.id }),
+    }).then((x) => x.json()).catch(() => null)
+    if (!res?.ok) { setErr('המחיקה לא הצליחה. רעננו ונסו שוב.'); return }
+    load()
+  }
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
     if (!q) return rows
@@ -109,6 +120,7 @@ export function AdminWaitlist() {
                 <th style={{ textAlign: 'start', padding: '12px 14px' }}>שם</th>
                 <th style={{ textAlign: 'start', padding: '12px 14px' }}>עיר</th>
                 <th style={{ textAlign: 'center', padding: '12px 14px' }}>דיוור</th>
+                <th style={{ textAlign: 'center', padding: '12px 14px' }}>מחיקה</th>
               </tr>
             </thead>
             <tbody>
@@ -126,6 +138,9 @@ export function AdminWaitlist() {
                     ) : (
                       <span style={{ color: 'var(--text-muted)', fontSize: 12.5 }}>לא</span>
                     )}
+                  </td>
+                  <td style={{ padding: '6px 14px', textAlign: 'center' }}>
+                    <button type="button" onClick={() => remove(r)} aria-label={`מחיקת ${r.email}`} className="btn btn-ghost" style={{ fontSize: 13, padding: '6px 12px', color: '#a23c2e' }}>מחיקה</button>
                   </td>
                 </tr>
               ))}

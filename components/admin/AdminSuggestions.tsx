@@ -62,6 +62,17 @@ export function AdminSuggestions() {
     load(tab)
   }
 
+  async function remove(s: Suggestion) {
+    if (!window.confirm(`למחוק לתמיד את "${s.name}"? אי אפשר לשחזר.`)) return
+    const res = await fetch('/api/admin/suggestions', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: s.id }),
+    }).then((r) => r.json()).catch(() => null)
+    if (!res?.ok) { setErr('המחיקה לא הצליחה. רעננו ונסו שוב.'); return }
+    load(tab)
+  }
+
   if (!configured) {
     return (
       <div style={{ background: '#fff', border: '1px solid rgba(201,154,91,.2)', borderRadius: 16, padding: 24, textAlign: 'center' }}>
@@ -124,6 +135,7 @@ export function AdminSuggestions() {
                             {tab === 'approved' ? 'בטל אישור' : 'אשר בכל זאת'}
                           </button>
                         )}
+                        <button type="button" onClick={() => remove(s)} className="btn btn-ghost" style={{ fontSize: 13, padding: '6px 12px', color: '#a23c2e' }}>מחיקה</button>
                       </div>
                     </div>
                   </div>

@@ -12,6 +12,7 @@ import { SUGGESTION_TYPES, type Suggestion } from './suggestionTypes'
 export * from './suggestionTypes'
 
 import { getDbUrl } from './dbUrl'
+import { lockDown } from './dbLockdown'
 
 // מאתר את ה-DB בכל שם משתנה (Railway / Vercel-Neon / prefix מותאם)
 const DB = getDbUrl()
@@ -56,6 +57,7 @@ export async function addSuggestion(s: {
     await client.connect()
     await client.query(CREATE_SQL)
     for (const a of ALTER_SQL) await client.query(a)
+    await lockDown(client, ['suggestions'])
     await client.query(
       'insert into suggestions (page, city, type, name, details) values ($1, $2, $3, $4, $5)',
       [s.page, s.city, type, s.name, s.details],
@@ -78,6 +80,7 @@ export async function listSuggestions(status?: string, city?: string): Promise<S
     await client.connect()
     await client.query(CREATE_SQL)
     for (const a of ALTER_SQL) await client.query(a)
+    await lockDown(client, ['suggestions'])
     const where: string[] = []
     const vals: string[] = []
     if (safeStatus) { vals.push(safeStatus); where.push(`status = $${vals.length}`) }
@@ -106,6 +109,22 @@ export async function setSuggestionStatus(
     const res = await client.query('update suggestions set status = $1 where id = $2', [status, id])
     return (res.rowCount ?? 0) > 0
   } catch {
+    return false
+  } finally {
+    try { await client.end() } catch {}
+  }
+}
+
+/** אדמין: מחיקה לתמיד. בפניות יכולים להיות מייל ופרטים אישיים, ומי שפנה יכול לבקש למחוק אותם. */
+export async function deleteSuggestion(id: number): Promise<boolean> {
+  if (!suggestionsConfigured()) return false
+  const client = makeClient()
+  try {
+    await client.connect()
+    const res = await client.query('delete from suggestions where id = $1', [id])
+    return (res.rowCount ?? 0) > 0
+  } catch (e) {
+    console.error('[suggestions] delete failed', e)
     return false
   } finally {
     try { await client.end() } catch {}
