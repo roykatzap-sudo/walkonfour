@@ -53,7 +53,7 @@ export function ParkFacilities({ rows, parkId, citySlug, caption }: { rows: Faci
           const visitor = v === true || v === false
           const dispute = visitor && r.value !== null && v === false
           const text = dispute ? 'במחלוקת' : (r.value ?? (visitor ? (v ? 'כן' : 'לא') : null))
-          const tone = dispute ? 'mixed' : text === null ? 'unknown' : text === 'לא' ? 'no' : 'yes'
+          const tone = dispute ? 'mixed' : text === null ? 'unknown' : text === 'לא' ? 'no' : text === 'חלקית' || text.startsWith('כמעט בלי') ? 'mixed' : 'yes'
           return (
             <tr key={r.key}>
               <th scope="row">{r.label}</th>

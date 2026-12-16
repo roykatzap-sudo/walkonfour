@@ -4,6 +4,7 @@ import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { allCityHubs } from '@/lib/cityHubs'
 import { CITY_GUIDE_COUNT } from '@/lib/siteStats'
+import { parkCountText } from '@/lib/cityCounts'
 import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
@@ -119,7 +120,7 @@ export default function CitiesPage() {
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: 15, color: '#5b4d3c' }}>
               {h.parks.length > 0 && (
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, background: 'rgba(201,154,91,.1)', borderRadius: 999, padding: '4px 11px', fontWeight: 700 }}>
-                  {h.parks.length === 1 ? 'גינה אחת' : `${h.parks.length} גינות`}
+                  {parkCountText(h)}
                 </span>
               )}
               {h.vets.length > 0 && (

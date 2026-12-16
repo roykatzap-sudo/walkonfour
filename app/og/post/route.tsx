@@ -104,7 +104,7 @@ function City({ slug }: { slug: string }) {
     <Frame tag="מדריך עירוני" footLabel="כל הרשימה, עם ניווט לכל גינה:" footUrl={`walkonfour.org/city/${c.slug}`}>
       <T size={60} weight={900} color={GOLD} lh={1.1}>{vis('גינות כלבים')}</T>
       <T size={nameSize} weight={900} color="#fff" lh={1.1} ls="-3px">{vis(name)}</T>
-      <T size={42} weight={700} color="rgba(255,255,255,.92)" mt={8}>{vis(`${c.count} גינות בעיר ובסביבה. הנה ${c.parks.length} מהן:`)}</T>
+      <T size={42} weight={700} color="rgba(255,255,255,.92)" mt={8}>{vis(`${c.countText}. הנה ${c.parks.length} מהן:`)}</T>
       <Bar />
       <div style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', alignItems: 'flex-end' }}>
         {c.parks.map((p, i) => (

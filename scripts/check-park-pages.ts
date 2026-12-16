@@ -22,6 +22,10 @@ assert.equal(indexGate({ ...good, trustedLocation: false }), 'location-approxima
 assert.equal(indexGate({ ...good, facts: [] }), 'too-few-facts')
 assert.equal(indexGate({ ...good, facts: ['hours'] }), 'too-few-facts')
 assert.equal(indexGate({ ...good, facts: ['light'] }), 'ok')
+// מדידה שלנו רק משלימה: לבדה, או שתיים כאלה, לא מספיקות
+assert.equal(indexGate({ ...good, facts: ['lamps', 'shade'] }), 'too-few-facts')
+assert.equal(indexGate({ ...good, facts: ['shade'] }), 'too-few-facts')
+assert.equal(indexGate({ ...good, facts: ['hours', 'shade'] }), 'ok')
 
 // כל גינה במאגר מגיעה לעמוד שלה, וכל כפילות לגינה הראשית
 const redirects = new Map(expectedRedirects().map((r) => [r.source, r.destination]))

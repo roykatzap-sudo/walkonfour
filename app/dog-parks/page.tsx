@@ -6,10 +6,9 @@ import { GroupLink } from '@/components/shared/GroupLink'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/LawParts'
 import { dogParkTable, dogParksPublished, dogParksUpdated } from '@/lib/dogParkTable'
-import { bakedParks } from '@/lib/dogParksBaked'
+import { bakedParks, OSM_PARKS_DATE } from '@/lib/dogParksBaked'
 import { manualParks } from '@/lib/dogParksManual'
 import { PARK_SOURCES } from '@/lib/parkSources'
-import { OSM_DATA_DATE } from '@/lib/cityPlaces'
 import { PageArt } from '@/components/shared/PageArt'
 
 const CSV_PATH = '/data/dog-parks-israel.csv'
@@ -56,7 +55,8 @@ const UNCHECKED = [
   'לא בדקנו מול כל עירייה שהרשימה שלה מלאה.',
   'ייתכנו כמה גינות שעדיין מופיעות פעמיים. איחדנו רק רשומות שבדקנו ומצאנו שהן אותה גינה, ובמקרה של ספק השארנו את שתיהן.',
   'חלק מהגינות שמופיעות ברשימות של עיריות עוד לא נמצאות אצלנו, למשל כשלא הצלחנו לקבוע איפה בדיוק הן.',
-  'גדר, תאורה ונגישות מסומנות רק כשמישהו הזין אותן במפה או כשהעירייה כתבה זאת על הגינה עצמה. גינה בלי סימון יכולה להיות מגודרת.',
+  'גדר ונגישות מסומנות רק כשמישהו הזין אותן במפה או כשהעירייה כתבה זאת על הגינה עצמה. גינה בלי סימון יכולה להיות מגודרת.',
+  'בתל אביב-יפו, חיפה, מודיעין ובאר שבע חישבנו צל עצים ועמודי תאורה לפי שכבות של העירייה ושטח הגינה במפה. לא בדקנו בשטח שהתאורה דולקת.',
 ]
 
 const h2 = { fontSize: 23, fontWeight: 900, color: 'var(--ink)', margin: '0 0 12px', borderBottom: '2px solid rgba(201,154,91,.25)', paddingBottom: 8, lineHeight: 1.35 } as const
@@ -76,7 +76,7 @@ export default function DogParksPage() {
       isAccessibleForFree: true,
       datePublished: dogParksPublished,
       dateModified: dogParksUpdated,
-      temporalCoverage: OSM_DATA_DATE,
+      temporalCoverage: OSM_PARKS_DATE,
       spatialCoverage: { '@type': 'Place', name: 'ישראל' },
       creator: { '@type': 'Organization', name: 'קהילה על ארבע', url: SITE_URL },
       isBasedOn: 'https://www.openstreetmap.org/copyright',
@@ -168,7 +168,7 @@ export default function DogParksPage() {
           </tbody>
         </table>
         <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: '10px 0 0', color: '#6b5d4a' }}>
-          הספירה היא של גינות שרשומות בעיר עצמה. בחלק מדפי הערים מופיעות גם גינות סמוכות מחוץ לעיר, ולכן המספר שם יכול להיות מעט גבוה יותר.
+          הספירה היא של גינות שרשומות בעיר עצמה, וזה גם המספר הראשון בדף העיר. גינות סמוכות מחוץ לעיר מופיעות שם בנפרד.
         </p>
       </section>
 
@@ -214,7 +214,7 @@ export default function DogParksPage() {
         <p style={p}>גינה נכנסת לרשימה רק אם היא מופיעה באחד משני מקורות: מפה פתוחה, או רשימה שעירייה פרסמה. כשאותה גינה מופיעה בשניהם היא נספרת פעם אחת, ובדקנו כל איחוד כזה בנפרד.</p>
         <ul style={{ margin: '0 0 12px', paddingInlineStart: 24, maxWidth: '66ch' }}>
           <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>
-            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" className="link">OpenStreetMap</a>, מפה פתוחה שמתנדבים מעדכנים. הנתונים נשאבו ב-{hebrewDate(OSM_DATA_DATE)}.
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" className="link">OpenStreetMap</a>, מפה פתוחה שמתנדבים מעדכנים. הנתונים נשאבו ב-{hebrewDate(OSM_PARKS_DATE)}.
           </li>
           <li style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>רשימות וקבצים של עיריות. משם לקחנו שם, כתובת ומה שנכתב על הגינה עצמה:{' '}
             {municipal.map((s, i) => <span key={s.url}>{i > 0 && ', '}<a href={s.url} target="_blank" rel="noopener" className="link">{s.city}</a></span>)}. הדפים נקראו ב-16 בדצמבר 2026.</li>

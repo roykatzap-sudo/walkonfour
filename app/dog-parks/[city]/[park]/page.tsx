@@ -43,10 +43,10 @@ function rowsOf(p: ParkPage): FacilityRow[] {
     f.value ? [row(key, label, f.value === true ? 'כן' : f.value, f.source)] : []
   return [
     row('fence', 'גדר', p.fence.value && 'כן', p.fence.source),
-    row('shade', 'צל', null, null),
-    row('water', 'ברזייה או מים לכלבים', p.water.value && 'כן', p.water.source),
-    row('light', 'תאורה', p.light.value && 'כן', p.light.source),
-    row('wheelchair', 'גישה לכיסא גלגלים', p.wheelchair.value && 'כן', p.wheelchair.source),
+    row('shade', 'צל', p.shade.value, p.shade.source),
+    p.water.value ? row('water', 'ברזייה או מים לכלבים', 'כן', p.water.source) : row('water', 'ברזייה או מים לכלבים', p.tap.value, p.tap.source),
+    p.light.value ? row('light', 'תאורה', 'כן', p.light.source) : row('light', 'תאורה', p.lamps.value, p.lamps.source),
+    p.wheelchair.value ? row('wheelchair', 'גישה לכיסא גלגלים', 'כן', p.wheelchair.source) : row('wheelchair', 'גישה לכיסא גלגלים', p.wheelchairLimit.value, p.wheelchairLimit.source),
     row('hours', 'שעות פתיחה', p.hours.value === '24/7' ? 'פתוחה כל היום והלילה' : p.hours.value, p.hours.source),
     ...extra('dogSizes', 'כלבים קטנים וגדולים', p.dogSizes),
     ...extra('size', 'שטח', p.size),
@@ -111,6 +111,11 @@ export default function ParkPageView({ params }: Props) {
 
       <h1 className="pk-h1">{title}</h1>
       <p className="pk-lead">{introText(p, near).join(' ')}</p>
+      {p.notice && (
+        <p className="pk-notice" role="note">
+          <b>שימו לב:</b> {p.notice.text} <SourceLink s={p.notice.source} />, נקרא ב-{heDate(p.notice.source.date)}.
+        </p>
+      )}
 
       <div className="pk-btns">
         <a href={`https://waze.com/ul?ll=${p.lat},${p.lng}&navigate=yes`} target="_blank" rel="noopener noreferrer" className="pk-btn pk-btn-main">
@@ -133,6 +138,14 @@ export default function ParkPageView({ params }: Props) {
       <section className="pk-sec" aria-labelledby="pk-what">
         <h2 id="pk-what">מה ידוע על הגינה</h2>
         <ParkFacilities rows={rowsOf(p)} parkId={p.id} citySlug={reportCity} caption={`מתקנים: ${title}`} />
+        {(p.lamps.value || p.shade.value || p.tap.value) && (
+          <p className="pk-how">עמודי תאורה, צל עצים וברזיות חישבנו לפי שטח הגינה על המפה ושכבות מידע רשמיות או פתוחות. זה לא אומר שהתאורה דולקת או שהברזייה עובדת, ועל סככות אין לנו מידע.</p>
+        )}
+        {p.cityStatement && (
+          <p className="pk-how">
+            <b>מה העירייה כותבת על כלל הגינות ב{p.city}:</b> {p.cityStatement.text} זו אמירה כללית, ולא בדיקה של הגינה הזאת. <SourceLink s={p.cityStatement.source} />, {heDate(p.cityStatement.source.date)}.
+          </p>
+        )}
         {p.website && (
           <p style={{ marginTop: 14 }}>
             <a href={p.website} target="_blank" rel="noopener noreferrer" className="link">אתר שמקושר לגינה במפה<span className="kv-sr-only"> (נפתח בחלון חדש)</span></a>
