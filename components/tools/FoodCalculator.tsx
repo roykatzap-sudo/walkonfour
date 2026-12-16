@@ -321,9 +321,9 @@ export function FoodCalculator() {
           text-align: center;
           align-items: baseline;
         }
+        .fc-prize-hero { grid-column: 1 / -1; }
         .fc-prize-hero .fc-prize-num {
-          font-size: clamp(40px, 15vw, 58px);
-          overflow-wrap: anywhere;
+          font-size: 58px;
           font-weight: 900;
           line-height: 1;
           color: #e8c887;
