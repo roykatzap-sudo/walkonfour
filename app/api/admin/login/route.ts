@@ -11,8 +11,10 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'too_many_attempts' }, { status: 429 })
   }
 
-  const { username, password } = await req.json().catch(() => ({}))
-  if (!username || !password) {
+  const body = (await req.json().catch(() => null)) as { username?: unknown; password?: unknown } | null
+  const username = body?.username
+  const password = body?.password
+  if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
     return NextResponse.json({ ok: false, error: 'missing_fields' }, { status: 400 })
   }
   if (!checkAdminCredentials(username, password)) {
