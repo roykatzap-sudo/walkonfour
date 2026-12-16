@@ -1,7 +1,7 @@
 import { Icon } from '@/components/shared/Icon'
 import type { Breed } from '@/lib/breeds'
 import { breedAlt, breedImg } from '@/lib/breeds'
-import { getBreedDetail } from '@/lib/breedDetails'
+import { getBreedDetail, type BreedDetail } from '@/lib/breedDetails'
 import { hasArticle } from '@/lib/articles'
 import { Tilt3D } from '@/components/fx/Tilt3D'
 import { Reveal3D } from '@/components/fx/Reveal3D'
@@ -15,15 +15,15 @@ const ENERGY_LABEL: Record<number, string> = {
   2: 'נינוח',
   3: 'מאוזן',
   4: 'אנרגטי',
-  5: 'בלתי-נלאה',
+  5: 'מלא מרץ',
 }
 
 const AGGRESSION_LABEL: Record<number, string> = {
-  1: 'רגוע ומאוזן',
-  2: 'נינוח עם זרים',
-  3: 'מגן וערני',
-  4: 'דורש יד מנוסה',
-  5: 'לבעלים מנוסים בלבד',
+  1: 'לרוב ידידותי',
+  2: 'לרוב נוח, לפעמים מסתייג',
+  3: 'ערני, לפעמים שומר',
+  4: 'נוטה לשמור, צריך ניסיון',
+  5: 'רק לבעלים מנוסים',
 }
 
 /** צבע מדד התוקפנות - זהב רגוע בנמוך, טרקוטה בגבוה (בלי ירוקים). */
@@ -34,34 +34,35 @@ function aggColor(level: number, n: number): string {
   return '#a3472a'
 }
 
-/** טקסט "האם מתאים לי" שנגזר חכם מאנרגיה + גודל. */
-function fitText(b: Breed): { headline: string; points: string[] } {
+/** הבדיקה לפני שמחליטים: נגזרת מהתנועה, מהגודל, מהפרווה וממה שכתוב על ילדים. */
+function fitText(b: Breed, d: BreedDetail | null): { headline: string; points: string[] } {
   const points: string[] = []
+  const ex = d?.exercise ?? ''
 
-  if (b.energy >= 5)
-    points.push('דורש המון פעילות יומית - ריצות, משחק וגירוי מנטלי. לא לבעלים שקטים.')
-  else if (b.energy === 4)
-    points.push('אוהב טיולים ארוכים ומשחק יומי - מתאים למי שיוצא להתאוורר בכל יום.')
-  else if (b.energy === 3) points.push('רמת אנרגיה מאוזנת - מסתפק בטיול נעים ומשחק קצר.')
-  else points.push('כלב נינוח שמרגיש בבית גם בדירה - לא זקוק לפעילות אינטנסיבית.')
+  if (ex.startsWith('יותר משעתיים'))
+    points.push('יש לכם יותר משעתיים ביום לטיולים ולמשחק, גם ביום עבודה?')
+  else if (ex === 'עד שעה ביום') points.push('יש לכם עד שעה ביום לטיולים, בכל יום ובכל מזג אוויר?')
+  else if (ex) points.push('חצי שעה של תנועה ביום מספיקה לו. יש מי שייצא איתו גם בגשם?')
+  else if (b.slug === 'mixed') points.push('ביקשתם מהעמותה לספר איך הוא ביום רגיל, ולא רק איך הוא נראה?')
+  else points.push('יש לכם זמן לתנועה ולמשחק בכל יום?')
 
-  if (b.size === 'ענק')
-    points.push('ענק שדורש מרחב, חצר נוחה ותקציב מזון נדיב - לא מתאים לדירת סטודיו.')
-  else if (b.size === 'גדול') points.push('כלב גדול שמרגיש מצוין עם חצר או יציאות תכופות.')
-  else if (b.size === 'בינוני') points.push('גודל בינוני שמסתדר יפה גם בדירה גדולה וגם בבית פרטי.')
-  else points.push('קומפקטי ומתאים מצוין לחיי דירה ולמגורים בעיר.')
+  if (b.slug !== 'mixed') {
+    if (b.size === 'ענק') points.push('יש לכם מקום, רכב ותקציב לכלב בגודל הזה? אוכל ותרופות נקנים לפי משקל.')
+    else if (b.size === 'גדול') points.push('מי יחזיק אותו ברצועה כשהוא מושך? גם הילדים וגם הסבים?')
+    else if (b.size === 'קטן') points.push('כולם בבית יודעים שלא מרימים אותו סתם, ושגם כלב קטן צריך אילוף?')
+    else points.push('בדקתם מה הוא ילמד לעשות כשמישהו בדלת וכשהוא נשאר לבד?')
+  }
 
-  if (b.goodWithKids) points.push('לרוב מתאים למשפחות עם ילדים. לא משאירים ילד קטן לבד איתו.')
-  else points.push('פחות מומלץ לבית עם ילדים קטנים מאוד - דורש סוציאליזציה והדרכה.')
+  if (d?.grooming.includes('כל יום') || d?.grooming.includes('סירוק יומי') || d?.grooming.includes('תספורת קבועה'))
+    points.push('מי יסרק אותו, ומה עולה ספר באזור שלכם?')
+  else if (d?.grooming.includes('משיר הרבה')) points.push('שיער על הספה ועל הבגדים מפריע למישהו בבית?')
 
-  const headline =
-    b.energy >= 4
-      ? `${b.name} צריך אנשים שזזים`
-      : b.energy <= 2
-      ? `${b.name} פשוט רוצה להיות אתכם בבית`
-      : `${b.name} מסתדר כמעט עם כל בית`
-
-  return { headline, points }
+  points.push(
+    b.goodWithKids
+      ? 'יש ילדים קטנים? מי המבוגר שנמצא בחדר כשהם עם הכלב?'
+      : 'יש ילדים קטנים? לבית כזה הגזע פחות מומלץ.',
+  )
+  return { headline: b.slug === 'mixed' ? 'לפני שמאמצים: כמה שאלות' : `לפני שמביאים ${b.name}: כמה שאלות`, points }
 }
 
 function Chip({ children, dark = false }: { children: React.ReactNode; dark?: boolean }) {
@@ -69,8 +70,8 @@ function Chip({ children, dark = false }: { children: React.ReactNode; dark?: bo
 }
 
 export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; titleAs?: 'h1' | 'h2' }) {
-  const fit = fitText(breed)
   const detail = getBreedDetail(breed.slug)
+  const fit = fitText(breed, detail)
 
   return (
     <div className="page" style={{ paddingTop: 0 }}>
@@ -252,9 +253,9 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
               <Chip dark>
                 <Icon name="clock" size={18} /> {breed.lifespan} שנים
               </Chip>
-              {breed.goodWithKids && (
+              {detail?.exercise && (
                 <Chip dark>
-                  <Icon name="child" size={18} /> מתאים לילדים
+                  <Icon name="route" size={18} /> תנועה: {detail.exercise}
                 </Chip>
               )}
             </div>
@@ -337,7 +338,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
           <span className="kv-shimmer-line" aria-hidden style={{ margin: '10px 0 14px' }} />
         </div>
         <p className="muted" style={{ marginBottom: 24 }}>
-          הדברים שכדאי לדעת לפני שמתאהבים, לא אחרי.
+          כמה הוא פעיל, כמה הוא גדול ואיך מתארים את האופי שלו.
         </p>
 
         <div
@@ -394,7 +395,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             </div>
           </Tilt3D>
 
-          {/* נטייה לתוקפנות */}
+          {/* זהירות עם זרים (הערכה של האתר) */}
           <Tilt3D max={10}>
             <div className="lift-3d" style={{ padding: 26 }}>
               <div
@@ -412,7 +413,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
               >
                 <Icon name="shield" size={30} />
               </div>
-              <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>נטייה לתוקפנות</h3>
+              <h3 style={{ fontWeight: 800, fontSize: 18, margin: '10px 0 4px' }}>זהירות עם זרים</h3>
               <div
                 className="muted"
                 style={{ marginBottom: 14, fontSize: 15, display: 'flex', alignItems: 'baseline', gap: 8 }}
@@ -534,10 +535,11 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             padding: '14px 18px',
           }}
         >
-          <strong style={{ color: '#a3472a' }}>חשוב להבין:</strong> מדד התוקפנות הוא הכללה
-          על הגזע, לא נבואה על כלב מסוים. בפועל סוציאליזציה, אילוף, בריאות ובעיקר היחס שהכלב
-          מקבל משפיעים הרבה יותר מהגנטיקה - וכל כלב, מכל גזע, יכול להיות עדין או תוקפני בהתאם
-          לאיך שגידלו אותו. המדד נועד לעזור לבחור נכון ולהתכונן, לא לתייג.
+          <strong style={{ color: '#a3472a' }}>חשוב להבין:</strong> המדדים של האנרגיה ושל הזהירות עם זרים
+          הם הערכה שלנו לפי תקן הגזע, ולא מדידה. במחקר אמריקאי מ-2022, על יותר מ-18,000 כלבים, הגזע הסביר
+          רק כ-9% מההבדלים בהתנהגות בין כלב לכלב. לכן פוגשים את הכלב עצמו לפני שמחליטים, וזוכרים שכל כלב
+          יכול לנשוך.{' '}
+          <a href="https://pubmed.ncbi.nlm.nih.gov/35482869/" target="_blank" rel="noopener noreferrer" className="link">למחקר</a>
         </p>
       </Reveal3D>
 
@@ -597,7 +599,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
               >
                 <Icon name="health" size={28} />
               </div>
-              <h3 style={{ fontWeight: 900, fontSize: 19, margin: '10px 0 14px' }}>בריאות - על מה לשים לב</h3>
+              <h3 style={{ fontWeight: 900, fontSize: 19, margin: '10px 0 14px' }}>על מה לשאול בבריאות</h3>
               <ul style={{ listStyle: 'none', padding: 0, margin: '0 0 12px', display: 'grid', gap: 10 }}>
                 {detail.health.map((h, i) => (
                   <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 15, lineHeight: 1.6, color: '#3a3128' }}>
@@ -607,7 +609,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
                 ))}
               </ul>
               <p className="muted" style={{ fontSize: 14, lineHeight: 1.6, margin: 0 }}>
-                נטיות גזעיות נפוצות - לא גזר דין. כדאי לברר מול המגדל ולעשות בדיקות ווטרינר תקופתיות.
+                אלה דברים שמוכרים בגזע, ולא תחזית לכלב שלכם. מבקשים מהמגדל את הבדיקות של ההורים, ובודקים את הכלב אצל הווטרינר פעם בשנה.
               </p>
             </div>
 
@@ -686,7 +688,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
                       marginTop: 2,
                     }}
                   >
-                    ✓
+                    <Icon name="paw" size={15} />
                   </span>
                   <span>{p}</span>
                 </li>
@@ -707,8 +709,8 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             <span className="kv-shimmer-line" aria-hidden style={{ margin: '4px 0 10px' }} />
           </div>
           <p style={{ fontSize: 16, color: '#6a6155', lineHeight: 1.7, marginBottom: 22, maxWidth: 640 }}>
-            מחשבון אישי שמותאם לגודל ולמשקל של {breed.name}. שחקו עם סוג המזון, הווטרינר
-            והשנים - וראו את העלות המצטברת לאורך כל חיי הכלב.
+            המחשבון כבר מכוון לגודל של {breed.name}. משנים את סוג המזון, את הווטרינר ואת מספר השנים,
+            ורואים את הסכום לחודש ולכל השנים.
           </p>
           <CostCalculator presetBreed={breed.slug} />
         </div>

@@ -64,7 +64,7 @@ export const QUESTIONS: Question[] = [
   {
     id: 'kids',
     title: 'יש ילדים בבית?',
-    subtitle: 'חלק מהגזעים סבלניים במיוחד עם ילדים קטנים.',
+    subtitle: 'לא משאירים ילד קטן לבד עם כלב, מכל גזע.',
     icon: '🧒',
     options: [
       { value: 'young', label: 'כן, ילדים קטנים', hint: 'חשובה סבלנות ועדינות' },
@@ -248,11 +248,11 @@ function scoreQuestion(
     case 'kids': {
       if (value === 'young') {
         return b.goodWithKids
-          ? { score: 4, reason: 'סבלני ומתאים לילדים' }
+          ? { score: 4, reason: 'לרוב מסתדר עם ילדים, בהשגחת מבוגר' }
           : { score: -1 }
       }
       if (value === 'older') {
-        return b.goodWithKids ? { score: 3, reason: 'מסתדר יפה עם ילדים' } : { score: 1 }
+        return b.goodWithKids ? { score: 3, reason: 'לרוב מסתדר עם ילדים גדולים' } : { score: 1 }
       }
       // none
       return { score: 2 }
@@ -321,7 +321,7 @@ function scoreQuestion(
 
     case 'purpose': {
       if (value === 'companion') {
-        if (b.aggression <= 2) return { score: 4, reason: 'אופי רך ומתאים לחברה' }
+        if (b.aggression <= 2) return { score: 4, reason: 'לרוב ידידותי עם אנשים' }
         if (b.aggression >= 4) return { score: -1 }
         return { score: 2 }
       }
