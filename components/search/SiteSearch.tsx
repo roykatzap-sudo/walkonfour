@@ -90,7 +90,7 @@ export function SiteSearch() {
               ? 'הקלידו לפחות שתי אותיות.'
               : results.length === 0
                 ? 'לא מצאנו תוצאות. נסו מילה אחרת, או שאלו בקבוצת הפייסבוק שלנו.'
-                : `${results.length} תוצאות`}
+                : results.length === 1 ? 'תוצאה אחת' : `${results.length} תוצאות`}
       </p>
 
       <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 10 }}>

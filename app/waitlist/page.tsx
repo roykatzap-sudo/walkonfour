@@ -37,7 +37,7 @@ export default async function WaitlistPage() {
         <div style={{ position: 'relative', zIndex: 2, textAlign: 'center' }}>
           <span className="section-tag">הקהילה · בהקמה</span>
           <h1 className="page-title" style={{ fontSize: 42 }}>
-            החיים עם כלב יקרים.<br />ביחד הם קלים יותר.
+            רוצים לדעת כשנפתח משהו בעיר שלכם?
           </h1>
           <p className="page-sub" style={{ maxWidth: 520, margin: '0 auto', fontSize: 17, color: 'var(--text-muted)', lineHeight: 1.7 }}>
             אזור הקהילה באתר עוד לא פתוח. השאירו מייל, ונעדכן כשייפתח.

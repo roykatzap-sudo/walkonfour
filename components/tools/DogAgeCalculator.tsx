@@ -24,7 +24,10 @@ export function DogAgeCalculator() {
         {/* גיל */}
         <div>
           <label htmlFor="dog-years" style={{ display: 'block', fontWeight: 700, marginBottom: 10, color: '#3a3128', fontSize: 16 }}>
-            גיל הכלב: <strong style={{ color: '#a87a3e' }}>{years} שנים {months > 0 ? `ו-${months} חודשים` : ''}</strong>
+            גיל הכלב: <strong style={{ color: '#a87a3e' }}>{[
+              years === 0 ? '' : years === 1 ? 'שנה' : years === 2 ? 'שנתיים' : `${years} שנים`,
+              months === 0 ? '' : months === 1 ? 'חודש' : months === 2 ? 'חודשיים' : `${months} חודשים`,
+            ].filter(Boolean).join(' ו') || 'פחות מחודש'}</strong>
           </label>
           <div className="da-slider-wrap">
             <input
