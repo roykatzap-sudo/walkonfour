@@ -13,7 +13,7 @@ const OPEN = [
   { href: '/businesses', label: 'מדריך בעלי מקצוע' },
   { href: '/breeds', label: 'גזעי הכלבים' },
   { href: '/articles', label: 'מדריכי הגזעים' },
-  { href: '/vet', label: 'שאלות לווטרינר' },
+  { href: '/vet', label: 'שאלות על בריאות הכלב' },
   { href: '/tools', label: 'הכלים' },
   { href: '/match', label: 'איזה כלב מתאים לי' },
   { href: '/map', label: 'מפת גינות כלבים' },

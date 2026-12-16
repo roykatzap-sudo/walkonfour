@@ -13,7 +13,7 @@ type NavLink = { href: string; label: string }
 const PRIMARY_LINKS: NavLink[] = [
   { href: '/breeds', label: 'גזעים' },
   { href: '/articles', label: 'מדריכים' },
-  { href: '/vet', label: 'שאלות לווטרינר' },
+  { href: '/vet', label: 'שאלות על בריאות הכלב' },
   { href: '/tools', label: 'כלים' },
   { href: '/search', label: 'חיפוש' },
 ]
