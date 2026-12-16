@@ -99,13 +99,12 @@ export default function Home() {
             קהילה לבעלי כלבים בישראל
           </div>
           <h1 className="hero-h1 hero-h1-s display">
-            לכלב שלך<em>מגיעה קהילה</em>
+            לאן יוצאים<em>עם הכלב היום?</em>
           </h1>
           <p className="hero-sub hero-sub-s">
-            גינות, מדריכים, ושאלה אחת ביום.
+            גינות ליד הבית, מסלולי טיול ועצות מהקהילה.
           </p>
           <HomeParkSearch />
-          {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
           <nav aria-label="עוד כלים לבעלי כלבים" className={woQuick.actions}>
             <Link href="/walks" prefetch={false}><MicroArt name="trail" /><span>לאן מטיילים?</span></Link>
             <Link href="/calculator" prefetch={false}><MicroArt name="budget" /><span>כמה עולה כלב?</span></Link>
