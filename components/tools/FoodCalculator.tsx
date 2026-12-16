@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { FEED_MODES, calcFood } from '@/lib/foodCalc'
+import { FEED_MODES, FOOD_CALC_SOURCES, FOOD_WEIGHT, calcFood, checkKcal } from '@/lib/foodCalc'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { GroupAsk } from '@/components/shared/GroupAsk'
@@ -12,11 +12,11 @@ export function FoodCalculator() {
   const [kcal, setKcal] = useState('360') // נשמר כמחרוזת כדי לאפשר מצב ריק בזמן ההקלדה
   const [meals, setMeals] = useState(2)
 
-  const mode = FEED_MODES.find((m) => m.id === modeId) ?? FEED_MODES[1]
-  // 50 עד 600: מזון רטוב ועד מזון יבש עשיר. מספר אחר הוא כמעט תמיד נתון לק"ג
-  const kcalOk = Number(kcal) >= 50 && Number(kcal) <= 600
-  const kcalNum = kcalOk ? Number(kcal) : 360
+  const mode = FEED_MODES.find((m) => m.id === modeId) ?? FEED_MODES[2]
+  const { ok: kcalOk, value: kcalNum, message: kcalMessage } = checkKcal(kcal)
   const result = useMemo(() => calcFood(weight, mode.factor, kcalNum, meals), [weight, mode, kcalNum, meals])
+  const gramsLow = calcFood(weight, mode.low, kcalNum, meals).gramsPerDay
+  const gramsHigh = calcFood(weight, mode.high, kcalNum, meals).gramsPerDay
 
   // המספרים בכרטיס ה"פרס" מתגלגלים לערך החדש בכל שינוי (מכבד reduced-motion).
   const gramsPerDay = useCountUp(result.gramsPerDay)
@@ -24,7 +24,7 @@ export function FoodCalculator() {
   const dailyKcal = useCountUp(result.dailyKcal)
 
   // מיקום ידית הסליידר באחוזים - לחישוב הבועה הצפה עם הערך.
-  const weightPct = ((weight - 1) / (70 - 1)) * 100
+  const weightPct = ((weight - FOOD_WEIGHT.min) / (FOOD_WEIGHT.max - FOOD_WEIGHT.min)) * 100
 
   return (
     <div className="card fc-card" style={{ padding: 28 }}>
@@ -37,9 +37,9 @@ export function FoodCalculator() {
           <input
             id="fc-weight"
             type="range"
-            min={1}
-            max={70}
-            step={1}
+            min={FOOD_WEIGHT.min}
+            max={FOOD_WEIGHT.max}
+            step={FOOD_WEIGHT.step}
             value={weight}
             onChange={(e) => setWeight(Number(e.target.value))}
             className="fc-range"
@@ -64,7 +64,7 @@ export function FoodCalculator() {
       {/* מצב */}
       <div role="group" aria-label="שלב חיים ומצב" style={{ marginBottom: 24 }}>
         <span style={{ display: 'block', fontWeight: 700, marginBottom: 10, color: '#3a3128', fontSize: 16 }}>שלב חיים / מצב</span>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(170px, 1fr))', gap: 10 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(170px, 100%), 1fr))', gap: 10 }}>
           {FEED_MODES.map((m) => {
             const on = m.id === modeId
             return (
@@ -83,7 +83,7 @@ export function FoodCalculator() {
       </div>
 
       {/* פרמטרים נוספים */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 16, marginBottom: 8 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(190px, 100%), 1fr))', gap: 16, marginBottom: 8 }}>
         <div className="field" style={{ marginBottom: 0 }}>
           <label htmlFor="fc-kcal">אנרגיית המזון (קק״ל ל-100 ג׳)</label>
           <input
@@ -99,11 +99,7 @@ export function FoodCalculator() {
             dir="ltr"
           />
           <span id="fc-kcal-note" role="status" className={kcalOk ? 'muted' : undefined} style={{ fontSize: 14.5, lineHeight: 1.5, color: kcalOk ? undefined : '#a23c2e', fontWeight: kcalOk ? undefined : 700 }}>
-            {kcalOk
-              ? 'מופיע על שק המזון. אם לא מצאתם, השאירו 360.'
-              : Number(kcal) >= 800 && Number(kcal) <= 6000
-                ? `נראה שזה המספר לק״ג. ל-100 גרם כתבו ${Math.round(Number(kcal) / 10)}. בינתיים חישבנו לפי 360.`
-                : 'כתבו מספר בין 50 ל-600. בינתיים חישבנו לפי 360.'}
+            {kcalMessage}
           </span>
         </div>
         <div className="field" style={{ marginBottom: 0 }}>
@@ -112,6 +108,7 @@ export function FoodCalculator() {
             <option value={1}>ארוחה אחת</option>
             <option value={2}>2 ארוחות</option>
             <option value={3}>3 ארוחות</option>
+            <option value={4}>4 ארוחות</option>
           </select>
         </div>
       </div>
@@ -127,29 +124,51 @@ export function FoodCalculator() {
           </div>
           <div className="fc-prize-side">
             <div className="fc-prize-num-sm">{gramsPerMeal}</div>
-            <div className="fc-prize-unit-sm">גרם לארוחה ({result.meals})</div>
+            <div className="fc-prize-unit-sm">{result.meals === 1 ? 'גרם בארוחה אחת' : `גרם לארוחה, ${result.meals} ביום`}</div>
           </div>
           <div className="fc-prize-side">
             <div className="fc-prize-num-sm">{dailyKcal}</div>
             <div className="fc-prize-unit-sm">קק״ל ביום</div>
           </div>
         </div>
+        {gramsLow !== gramsHigh && (
+          <p className="fc-prize-note"><strong>הטווח לפי ההנחיות: {gramsLow}-{gramsHigh} גרם ביום.</strong></p>
+        )}
         <p className="fc-prize-note">{mode.note}</p>
       </div>
 
       <GroupAsk q="הכלב תמיד רעב, או דווקא בררן? שאלו איך אחרים מחלקים את המנה." src="calc-food" cta="לשאול בקבוצת הפייסבוק" />
 
       <ShareResult
-        label="שתפו עם מי שמנחש כמה לתת לכלב"
-        text={`חישבתי בקהילה על ארבע כמה אוכל הכלב שלי צריך: ${result.gramsPerDay} גרם ביום (${result.gramsPerMeal} גרם לארוחה). המחשבון כאן:`}
+        label="לשלוח את החישוב"
+        text={`כמה מזון יבש ביום לכלב של ${weight} ק"ג (${mode.label})? בערך ${result.gramsPerDay} גרם, לפי מזון עם ${kcalNum} קק"ל ל-100 גרם. זה אומדן, ומתאימים לפי המשקל.`}
+        url="https://walkonfour.org/food-calculator"
       />
 
-      <p className="muted" style={{ marginTop: 16, fontSize: 14, lineHeight: 1.6, textAlign: 'center' }}>
-        הערכה כללית המבוססת על נוסחת RER/MER. הכמות בפועל תלויה בגזע, בחילוף החומרים ובמזון הספציפי -
-        עקבו אחר משקל הכלב והתייעצו עם הווטרינר.
-      </p>
+      <section className="fc-how">
+        <h2>איך זה מחושב?</h2>
+        <p>
+          אנרגיה במנוחה היא 70 כפול המשקל בחזקת 0.75. כופלים במקדם לפי שלב החיים, כאן {mode.factor},
+          ומחלקים באנרגיה של המזון, כאן {kcalNum} קק״ל ל-100 גרם.
+        </p>
+        <p>
+          זו נקודת התחלה בלבד. הצורך של כלב מסוים יכול להיות שונה בעד 50% מהחישוב, ולכן עוקבים אחרי המשקל ומתאימים.
+          אם כתובה על השק כמות אחרת, שאלו את הווטרינר. כלב חולה, כלבה בהיריון או כלב שמקבל מזון רפואי: רק לפי הווטרינר.
+        </p>
+        <ul>
+          {FOOD_CALC_SOURCES.map((x) => (
+            <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></li>
+          ))}
+        </ul>
+      </section>
 
       <style jsx>{`
+        .fc-how { margin-top: 22px; font-size: 16px; line-height: 1.7; color: #4d4234; }
+        .fc-how h2 { font-size: 20px; font-weight: 900; color: var(--ink); margin: 0 0 6px; }
+        .fc-how p { margin: 0 0 10px; }
+        .fc-how ul { list-style: none; margin: 0; padding: 0; }
+        .fc-how a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--brand-dark); text-decoration: underline; }
+
         /* ---- סליידר ידידותי וגדול ---- */
         .fc-slider-wrap {
           position: relative;
@@ -244,14 +263,15 @@ export function FoodCalculator() {
           min-height: 52px;
           transition: border-color 0.18s, background 0.18s, transform 0.18s, box-shadow 0.18s;
         }
-        .fc-mode:hover {
-          border-color: var(--brand);
-          transform: translateY(-2px);
+        @media (hover: hover) {
+          .fc-mode:hover {
+            border-color: var(--brand);
+            transform: translateY(-2px);
+          }
         }
         .fc-mode:active {
-          transform: scale(0.975);
-          transition-duration: 0.18s;
-          transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+          transform: scale(0.97);
+          transition-duration: 0.16s;
         }
         .fc-mode.on {
           background: #fdf6e9;
@@ -296,13 +316,14 @@ export function FoodCalculator() {
         }
         .fc-prize-grid {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+          grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
           gap: 18px;
           text-align: center;
           align-items: baseline;
         }
         .fc-prize-hero .fc-prize-num {
-          font-size: 58px;
+          font-size: clamp(40px, 15vw, 58px);
+          overflow-wrap: anywhere;
           font-weight: 900;
           line-height: 1;
           color: #e8c887;
@@ -332,7 +353,7 @@ export function FoodCalculator() {
         }
         .fc-prize-unit-sm {
           font-size: 14px;
-          color: rgba(255, 255, 255, 0.72);
+          color: rgba(255, 255, 255, 0.85);
           margin-top: 6px;
         }
         .fc-prize-note {
