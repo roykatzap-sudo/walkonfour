@@ -230,6 +230,9 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
 }
 
 @media (max-width: 345px) {
+  /* מסך של 320: אחרי ההצבעה האיור יורד, כדי שכפתור הקבוצה ייכנס למסך בלי לגלול */
+  .pl-done .pl-scene { display: none; }
+  .pl-done .pl-card { padding-top: 16px; }
   .pl-done .pl-ot { font-size: 16px; }
   .pl-done .pl-tag { padding: 1px 7px; font-size: 13px; }
   .pd h2 { font-size: 17px; letter-spacing: -.6px; }
