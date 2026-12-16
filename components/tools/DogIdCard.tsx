@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { fitText, wrapAll } from '@/lib/canvasText'
 
 /**
  * תעודת זהות לכלב: כרטיס עם תמונה, מספר שבב, טלפון בעלים ווטרינר.
@@ -24,27 +25,11 @@ const FIELDS: Field[] = [
   { key: 'notes', label: 'חשוב לדעת: אלרגיות, תרופות, התנהגות', placeholder: 'למשל: אלרגית לעוף, מפחדת מרעשים', max: 90 },
 ]
 
-function wrap(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
-  const words = text.trim().split(/\s+/).filter(Boolean)
-  const lines: string[] = []
-  let line = ''
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w
-    if (ctx.measureText(test).width > maxWidth && line) {
-      lines.push(line)
-      line = w
-      if (lines.length === maxLines) return lines
-    } else line = test
-  }
-  if (line && lines.length < maxLines) lines.push(line)
-  return lines
-}
-
 export function DogIdCard() {
   const [v, setV] = useState<Record<string, string>>({})
   const [photoUrl, setPhotoUrl] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState<{ text: string; bad: boolean } | null>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
 
   useEffect(() => () => { if (photoUrl) URL.revokeObjectURL(photoUrl) }, [photoUrl])
@@ -54,8 +39,8 @@ export function DogIdCard() {
   function onPhoto(e: React.ChangeEvent<HTMLInputElement>) {
     const f = e.target.files?.[0]
     if (!f) return
-    if (!f.type.startsWith('image/')) { setMsg('צריך לבחור קובץ תמונה.'); return }
-    setMsg('')
+    if (!f.type.startsWith('image/')) { setMsg({ text: 'צריך לבחור קובץ תמונה.', bad: true }); return }
+    setMsg(null)
     setPhotoUrl(URL.createObjectURL(f))
   }
 
@@ -68,16 +53,35 @@ export function DogIdCard() {
   ].filter((r) => r[1]) as [string, string, boolean][]
 
   async function build(): Promise<Blob | null> {
-    const W = 1080, H = 1350
+    const W = 1080, MIN_H = 1350
+    const family = getComputedStyle(document.body).fontFamily || 'Arial, sans-serif'
+    try { await document.fonts.ready } catch { /* ממשיכים עם הגופן שיש */ }
+
+    // קודם מודדים, אחר כך מציירים: גובה התמונה גדל לפי הטקסט, ושום שורה לא נעלמת.
+    const m = document.createElement('canvas').getContext('2d')
+    if (!m) return null
+    m.direction = 'rtl'
+    const px = 60, py = 190, pw = 420, ph = 420
+    const tx = W - px - pw - 40, tw = tx - 60
+    const name = fitText(m, val('name') || 'שם הכלב', tw, { weight: 900, family, size: 88, min: 44 }, 2)
+    const nameH = name.lines.length * name.size * 1.15
+    const lookFont = `600 40px ${family}`
+    m.font = lookFont
+    const look = wrapAll(m, val('look'), tw)
+    const topEnd = Math.max(py + ph, py + nameH + 40 + look.length * 54)
+    const valueFont = `800 46px ${family}`
+    m.font = valueFont
+    const laid = rows.map(([label, value, isLtr]) => ({ label, isLtr, lines: isLtr ? [value] : wrapAll(m, value, W - 120) }))
+    let y = topEnd + 80
+    for (const r of laid) y += 70 + r.lines.length * 54
+    const H = Math.max(MIN_H, y + 60)
+
     const c = document.createElement('canvas')
     c.width = W; c.height = H
     const ctx = c.getContext('2d')
     if (!ctx) return null
-    const family = getComputedStyle(document.body).fontFamily || 'Arial, sans-serif'
-    try { await document.fonts.ready } catch { /* ממשיכים עם הגופן שיש */ }
     ctx.direction = 'rtl'
     ctx.textBaseline = 'middle'
-
     ctx.fillStyle = '#fffaf1'
     ctx.fillRect(0, 0, W, H)
     ctx.fillStyle = INK
@@ -88,7 +92,6 @@ export function DogIdCard() {
     ctx.fillText('תעודת זהות לכלב', W / 2, 80)
 
     // תמונה
-    const px = 60, py = 190, pw = 420, ph = 420
     const img = imgRef.current
     if (img && img.complete && img.naturalWidth > 0) {
       const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight)
@@ -106,60 +109,59 @@ export function DogIdCard() {
     ctx.strokeRect(W - px - pw, py, pw, ph)
 
     // שם ותיאור, משמאל לתמונה
-    const tx = W - px - pw - 40
     ctx.textAlign = 'right'
     ctx.fillStyle = INK
-    ctx.font = `900 88px ${family}`
-    ctx.fillText(wrap(ctx, val('name') || 'שם הכלב', tx - 60, 1)[0] ?? '', tx, py + 70)
-    ctx.font = `600 40px ${family}`
+    ctx.font = name.font
+    name.lines.forEach((ln, i) => ctx.fillText(ln, tx, py + name.size * 0.6 + i * name.size * 1.15))
+    ctx.font = lookFont
     ctx.fillStyle = '#3a3128'
-    let y = py + 170
-    for (const line of wrap(ctx, val('look'), tx - 60, 4)) { ctx.fillText(line, tx, y); y += 54 }
+    let ly = py + nameH + 60
+    for (const line of look) { ctx.fillText(line, tx, ly); ly += 54 }
 
-    // שורות פרטים
-    y = 690
-    for (const [label, value, ltr] of rows) {
+    // שורות פרטים, כולן, מתחת לחלק העליון
+    y = topEnd + 80
+    for (const r of laid) {
       ctx.fillStyle = '#7a5a2e'
       ctx.font = `800 34px ${family}`
       ctx.textAlign = 'right'
-      ctx.fillText(label, W - 60, y)
+      ctx.fillText(r.label, W - 60, y)
       ctx.fillStyle = INK
-      ctx.font = `800 46px ${family}`
-      if (ltr) {
+      ctx.font = valueFont
+      if (r.isLtr) {
         ctx.direction = 'ltr'
-        ctx.fillText(value, W - 60, y + 54)
+        ctx.fillText(r.lines[0] ?? '', W - 60, y + 54)
         ctx.direction = 'rtl'
-        y += 124
       } else {
-        const lines = wrap(ctx, value, W - 120, 2)
-        lines.forEach((ln, i) => ctx.fillText(ln, W - 60, y + 54 + i * 54))
-        y += 70 + lines.length * 54
+        r.lines.forEach((ln, i) => ctx.fillText(ln, W - 60, y + 54 + i * 54))
       }
-      if (y > 1230) break
+      y += 70 + r.lines.length * 54
     }
 
     ctx.fillStyle = '#6b6156'
     ctx.textAlign = 'center'
     ctx.font = `600 27px ${family}`
-    ctx.fillText(CREDIT, W / 2, 1308)
+    ctx.fillText(CREDIT, W / 2, H - 42)
     return await new Promise<Blob | null>((resolve) => c.toBlob((b) => resolve(b), 'image/jpeg', 0.92))
   }
 
   async function download() {
-    setBusy(true); setMsg('')
+    setBusy(true); setMsg(null)
     try {
       const blob = await build()
-      if (!blob) { setMsg('לא הצלחנו ליצור את התמונה בדפדפן הזה. אפשר להדפיס או לצלם מסך.'); return }
+      if (!blob) { setMsg({ text: 'לא הצלחנו ליצור את התמונה בדפדפן הזה. אפשר להדפיס או לצלם מסך.', bad: true }); return }
       const file = new File([blob], 'dog-id-card.jpg', { type: 'image/jpeg' })
       const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean }
       if (typeof nav.share === 'function' && nav.canShare?.({ files: [file] })) {
-        try { await nav.share({ files: [file], title: 'תעודת זהות לכלב' }); return } catch { /* בוטל - נופלים להורדה */ }
+        try { await nav.share({ files: [file], title: 'תעודת זהות לכלב' }); return } catch (e) {
+          // ביטלו את חלון השיתוף: לא מורידים קובץ שלא ביקשו
+          if ((e as DOMException)?.name === 'AbortError') return
+        }
       }
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url; a.download = 'dog-id-card.jpg'; a.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 4000)
-      setMsg('התמונה ירדה למכשיר. כדאי לשמור אותה באלבום שקל למצוא.')
+      setMsg({ text: 'התמונה ירדה למכשיר. כדאי לשמור אותה באלבום שקל למצוא.', bad: false })
     } finally { setBusy(false) }
   }
 
@@ -188,7 +190,7 @@ export function DogIdCard() {
           <button type="button" className="dic-b dic-b1" onClick={download} disabled={busy}>{busy ? 'מכין תמונה...' : 'שמירה כתמונה'}</button>
           <button type="button" className="dic-b" onClick={() => window.print()}>הדפסה</button>
         </div>
-        <p className="dic-msg" role="status" aria-live="polite">{msg}</p>
+        <p className={`dic-msg${msg?.bad ? ' dic-bad' : ''}`} role="status" aria-live="polite">{msg?.text}</p>
         <p className="dic-note">הפרטים והתמונה נשארים במכשיר שלכם. שום דבר לא נשלח לאתר ולא נשמר אצלנו.</p>
       </form>
 
@@ -233,6 +235,7 @@ export function DogIdCard() {
         .dic-b:disabled { opacity: .6; cursor: default; }
         .dic-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .dic-msg { min-height: 22px; margin: 10px 0 0; font-size: 15px; font-weight: 700; color: #1b7a43; }
+        .dic-bad { color: #a23c2e; }
         .dic-note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; color: #5f574c; }
 
         .dic-card { background: #fffaf1; border: 1px solid rgba(0,0,0,.14); border-radius: 14px; overflow: hidden; box-shadow: 0 14px 40px rgba(42,32,24,.16); padding-bottom: 12px; }
@@ -240,12 +243,13 @@ export function DogIdCard() {
         .dic-top { display: flex; gap: 14px; padding: 16px 16px 6px; align-items: flex-start; }
         .dic-photo { flex: none; width: 150px; height: 150px; border: 4px solid #c99a5b; background: #f1ece3; display: grid; place-items: center; overflow: hidden; color: #5f574c; font-weight: 700; }
         .dic-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .dic-name { font-size: 30px; font-weight: 900; color: #241a12; line-height: 1.2; }
-        .dic-id p { margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3a3128; }
+        .dic-id { min-width: 0; }
+        .dic-name { font-size: 30px; font-weight: 900; color: #241a12; line-height: 1.2; overflow-wrap: anywhere; }
+        .dic-id p { overflow-wrap: anywhere; margin: 6px 0 0; font-size: 16px; line-height: 1.5; color: #3a3128; }
         .dic-rows { margin: 6px 16px 0; }
         .dic-rows div { padding: 8px 0; border-top: 1px solid rgba(201,154,91,.3); }
         .dic-rows dt { font-size: 14px; font-weight: 800; color: #7a5a2e; }
-        .dic-rows dd { margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #241a12; line-height: 1.4; }
+        .dic-rows dd { overflow-wrap: anywhere; margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #241a12; line-height: 1.4; }
         .dic-credit { margin-top: 10px; text-align: center; font-size: 12.5px; color: #6b6156; font-weight: 600; }
 
         @media (max-width: 860px) { .dic { grid-template-columns: 1fr; } }

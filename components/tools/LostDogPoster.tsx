@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { communities } from '@/lib/communities'
+import { fitText, ltr, wrapAll } from '@/lib/canvasText'
 
 /**
  * מחולל מודעת "כלב אבד" / "נמצא כלב".
@@ -18,24 +19,6 @@ const RED = '#c62828'
 const GREEN = '#1b7a43'
 const CREDIT = 'המודעה הוכנה באתר קהילה על ארבע · walkonfour.org'
 
-function wrapLines(ctx: CanvasRenderingContext2D, text: string, maxWidth: number, maxLines: number): string[] {
-  const words = text.trim().split(/\s+/).filter(Boolean)
-  const lines: string[] = []
-  let line = ''
-  for (const w of words) {
-    const test = line ? `${line} ${w}` : w
-    if (ctx.measureText(test).width > maxWidth && line) {
-      lines.push(line)
-      line = w
-      if (lines.length === maxLines) break
-    } else {
-      line = test
-    }
-  }
-  if (lines.length < maxLines && line) lines.push(line)
-  return lines
-}
-
 export function LostDogPoster() {
   const [mode, setMode] = useState<Mode>('lost')
   const [name, setName] = useState('')
@@ -45,8 +28,9 @@ export function LostDogPoster() {
   const [phone, setPhone] = useState('')
   const [photoUrl, setPhotoUrl] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const [msg, setMsg] = useState('')
+  const [msg, setMsg] = useState<{ text: string; bad: boolean } | null>(null)
   const imgRef = useRef<HTMLImageElement | null>(null)
+  const phoneRef = useRef<HTMLInputElement | null>(null)
 
   // הגעתם מעמוד של עיר (?city=)? שם העיר כבר כתוב בשדה "איפה ומתי", ואפשר למחוק או להשלים.
   useEffect(() => {
@@ -68,34 +52,56 @@ export function LostDogPoster() {
     const f = e.target.files?.[0]
     if (!f) return
     if (!f.type.startsWith('image/')) {
-      setMsg('צריך לבחור קובץ תמונה.')
+      setMsg({ text: 'צריך לבחור קובץ תמונה.', bad: true })
       return
     }
-    setMsg('')
+    setMsg(null)
     setPhotoUrl(URL.createObjectURL(f))
   }
 
   const color = mode === 'lost' ? RED : GREEN
   const title = mode === 'lost' ? name.trim() || 'שם הכלב' : name.trim()
+  /** בתמונה עצמה לא כותבים "שם הכלב" במקום שם */
+  const name0 = name.trim()
 
-  async function buildImage(): Promise<Blob | null> {
-    const W = 1080
-    const H = 1350
-    const canvas = document.createElement('canvas')
-    canvas.width = W
-    canvas.height = H
-    const ctx = canvas.getContext('2d')
-    if (!ctx) return null
+  async function buildImage(): Promise<{ blob: Blob | null; withPhoto: boolean }> {
+    const W = 1080, MIN_H = 1350, TW = W - 140
     const family = getComputedStyle(document.body).fontFamily || 'Arial, sans-serif'
     try {
       await document.fonts.ready
     } catch {
       /* ממשיכים עם הגופן שיש */
     }
+    const img = imgRef.current
+    const withPhoto = !!(img && img.complete && img.naturalWidth > 0)
+
+    // מודדים את כל הטקסט לפני שמציירים. אם הוא לא נכנס, קודם מקטינים את התמונה,
+    // ואם גם זה לא מספיק, המודעה מתארכת. שום שורה לא נחתכת.
+    const m = document.createElement('canvas').getContext('2d')
+    if (!m) return { blob: null, withPhoto }
+    m.direction = 'rtl'
+    const name = name0 ? fitText(m, name0, TW, { weight: 900, family, size: 78, min: 52 }, 1) : null
+    const bodyFont = `600 40px ${family}`
+    m.font = bodyFont
+    const lines = [look, where, signs].map((t) => t.trim()).filter(Boolean).flatMap((t) => wrapAll(m, t, TW))
+    const phoneText = `התקשרו: ${ltr(phone.trim())}`
+    const phoneFit = fitText(m, phoneText, W - 180, { weight: 900, family, size: 62, min: 36 }, 1)
+    const textH = (name ? name.lines.length * name.size * 0.95 + 16 : 0) + lines.length * 52
+    const bandH = phoneFit.lines.length * phoneFit.size * 1.15 + 52
+    const top = 220
+    const photoH = withPhoto ? Math.max(360, Math.min(540, MIN_H - 1350 + 1140 - 50 - top - textH - 40)) : 0
+    let y0 = top + (withPhoto ? photoH + 70 : 30)
+    const bandY = Math.max(1140, y0 + textH + 20)
+    const H = Math.max(MIN_H, bandY + bandH + 90)
+
+    const canvas = document.createElement('canvas')
+    canvas.width = W
+    canvas.height = H
+    const ctx = canvas.getContext('2d')
+    if (!ctx) return { blob: null, withPhoto }
     ctx.direction = 'rtl'
     ctx.textAlign = 'center'
     ctx.textBaseline = 'middle'
-
     ctx.fillStyle = '#ffffff'
     ctx.fillRect(0, 0, W, H)
 
@@ -106,79 +112,71 @@ export function LostDogPoster() {
     ctx.font = `900 124px ${family}`
     ctx.fillText(HEAD[mode], W / 2, 100)
 
-    // תמונה (חיתוך cover)
-    const px = 60, py = 220, pw = W - 120, ph = 540
-    const img = imgRef.current
-    if (img && img.complete && img.naturalWidth > 0) {
-      const scale = Math.max(pw / img.naturalWidth, ph / img.naturalHeight)
+    // תמונה (חיתוך cover). בלי תמונה אין מלבן ריק עם "כאן תופיע התמונה".
+    if (withPhoto && img) {
+      const px = 60, pw = W - 120
+      const scale = Math.max(pw / img.naturalWidth, photoH / img.naturalHeight)
       const sw = pw / scale
-      const sh = ph / scale
-      const sx = (img.naturalWidth - sw) / 2
-      const sy = (img.naturalHeight - sh) / 2
-      ctx.drawImage(img, sx, sy, sw, sh, px, py, pw, ph)
-    } else {
-      ctx.fillStyle = '#f1ece3'
-      ctx.fillRect(px, py, pw, ph)
-      ctx.fillStyle = '#8a7f70'
-      ctx.font = `700 44px ${family}`
-      ctx.fillText('כאן תופיע התמונה', W / 2, py + ph / 2)
+      const sh = photoH / scale
+      ctx.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, px, top, pw, photoH)
+      ctx.strokeStyle = color
+      ctx.lineWidth = 8
+      ctx.strokeRect(px, top, pw, photoH)
     }
-    ctx.strokeStyle = color
-    ctx.lineWidth = 8
-    ctx.strokeRect(px, py, pw, ph)
 
-    // פרטים
-    let y = 830
+    // פרטים: כל השורות
     ctx.fillStyle = '#1f1a14'
-    if (title) {
-      ctx.font = `900 78px ${family}`
-      ctx.fillText(wrapLines(ctx, title, W - 140, 1)[0] ?? title, W / 2, y)
-      y += 74
+    if (name) {
+      ctx.font = name.font
+      for (const ln of name.lines) { ctx.fillText(ln, W / 2, y0); y0 += name.size * 0.95 }
+      y0 += 16
     }
-    ctx.font = `600 40px ${family}`
+    ctx.font = bodyFont
     ctx.fillStyle = '#3a3128'
-    const blocks = [look, where, signs].map((t) => t.trim()).filter(Boolean)
-    for (const b of blocks) {
-      for (const line of wrapLines(ctx, b, W - 140, 2)) {
-        if (y > 1100) break
-        ctx.fillText(line, W / 2, y)
-        y += 52
-      }
-    }
+    for (const line of lines) { ctx.fillText(line, W / 2, y0); y0 += 52 }
 
     // טלפון
-    const bandY = 1140
     ctx.fillStyle = '#1f1a14'
-    ctx.fillRect(60, bandY, W - 120, 124)
+    ctx.fillRect(60, bandY, W - 120, bandH)
     ctx.fillStyle = '#ffffff'
-    ctx.font = `900 62px ${family}`
-    ctx.fillText(phone.trim() ? `התקשרו: ${phone.trim()}` : 'התקשרו: מספר הטלפון', W / 2, bandY + 64)
+    ctx.font = phoneFit.font
+    phoneFit.lines.forEach((ln, i) => ctx.fillText(ln, W / 2, bandY + 26 + phoneFit.size * 0.6 + i * phoneFit.size * 1.15))
 
     // קרדיט
     ctx.fillStyle = '#6b6156'
     ctx.font = `600 27px ${family}`
-    ctx.fillText(CREDIT, W / 2, 1308)
+    ctx.fillText(CREDIT, W / 2, H - 42)
 
-    return await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.92))
+    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob((b) => resolve(b), 'image/jpeg', 0.92))
+    return { blob, withPhoto }
   }
 
   async function download() {
+    // מודעה בלי טלפון לא עוזרת למצוא את הכלב
+    if (!phone.trim()) {
+      setMsg({ text: 'חסר מספר טלפון. בלעדיו אי אפשר ליצור איתכם קשר.', bad: true })
+      phoneRef.current?.focus()
+      return
+    }
     setBusy(true)
-    setMsg('')
+    setMsg(null)
     try {
-      const blob = await buildImage()
+      const { blob, withPhoto } = await buildImage()
       if (!blob) {
-        setMsg('לא הצלחנו ליצור את התמונה בדפדפן הזה. אפשר להדפיס או לצלם מסך.')
+        setMsg({ text: 'לא הצלחנו ליצור את התמונה בדפדפן הזה. אפשר להדפיס או לצלם מסך.', bad: true })
         return
       }
+      const noPhoto = withPhoto ? '' : ' אין בה תמונה. עם תמונה ברורה מזהים כלב הרבה יותר מהר.'
       const file = new File([blob], 'lost-dog-poster.jpg', { type: 'image/jpeg' })
       const nav = navigator as Navigator & { canShare?: (d: { files: File[] }) => boolean }
       if (typeof nav.share === 'function' && nav.canShare?.({ files: [file] })) {
         try {
           await nav.share({ files: [file], title: HEAD[mode] })
+          if (noPhoto) setMsg({ text: `המודעה נשלחה.${noPhoto}`, bad: true })
           return
-        } catch {
-          /* המשתמש ביטל את השיתוף - נופלים להורדה רגילה */
+        } catch (e) {
+          // ביטלו את חלון השיתוף: לא מורידים קובץ שלא ביקשו
+          if ((e as DOMException)?.name === 'AbortError') return
         }
       }
       const url = URL.createObjectURL(blob)
@@ -187,7 +185,7 @@ export function LostDogPoster() {
       a.download = 'lost-dog-poster.jpg'
       a.click()
       window.setTimeout(() => URL.revokeObjectURL(url), 4000)
-      setMsg('התמונה ירדה למכשיר. אפשר לשלוח אותה בוואטסאפ ולהעלות לקבוצות.')
+      setMsg({ text: `התמונה ירדה למכשיר. אפשר לשלוח אותה בוואטסאפ ולהעלות לקבוצות.${noPhoto}`, bad: !!noPhoto })
     } finally {
       setBusy(false)
     }
@@ -224,7 +222,7 @@ export function LostDogPoster() {
         </label>
         <label className="ldp-f">
           <span>טלפון ליצירת קשר</span>
-          <input type="tel" inputMode="tel" dir="ltr" value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value)} />
+          <input ref={phoneRef} type="tel" inputMode="tel" dir="ltr" value={phone} maxLength={20} onChange={(e) => setPhone(e.target.value)} />
         </label>
 
         <div className="ldp-actions">
@@ -233,7 +231,7 @@ export function LostDogPoster() {
           </button>
           <button type="button" className="ldp-b" onClick={() => window.print()}>הדפסת המודעה</button>
         </div>
-        <p className="ldp-msg" role="status" aria-live="polite">{msg}</p>
+        <p className={`ldp-msg${msg?.bad ? ' ldp-bad' : ''}`} role="status" aria-live="polite">{msg?.text}</p>
         <p className="ldp-note">
           הפרטים והתמונה נשארים במכשיר שלכם. שום דבר לא נשלח לאתר ולא נשמר אצלנו.
           מספר הטלפון יופיע על המודעה, אז כתבו מספר שנוח לכם לפרסם.
@@ -283,6 +281,7 @@ export function LostDogPoster() {
         .ldp-b:disabled { opacity: .6; cursor: default; }
         .ldp-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
         .ldp-msg { min-height: 22px; margin: 10px 0 0; font-size: 15px; font-weight: 700; color: #1b7a43; }
+        .ldp-bad { color: #a23c2e; }
         .ldp-note { margin: 6px 0 0; font-size: 14.5px; line-height: 1.7; color: #5f574c; }
 
         .ldp-poster {
@@ -295,9 +294,9 @@ export function LostDogPoster() {
           display: grid; place-items: center; overflow: hidden; color: #5f574c; font-weight: 700;
         }
         .ldp-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .ldp-name { font-size: 34px; font-weight: 900; color: #1f1a14; margin: 6px 14px 4px; }
-        .ldp-line { font-size: 17.5px; font-weight: 600; color: #3a3128; margin: 3px 18px; line-height: 1.5; }
-        .ldp-phone { margin: 14px 18px 10px; background: #1f1a14; color: #fff; font-weight: 900; font-size: 26px; padding: 14px 10px; }
+        .ldp-name { overflow-wrap: anywhere; font-size: 34px; font-weight: 900; color: #1f1a14; margin: 6px 14px 4px; }
+        .ldp-line { overflow-wrap: anywhere; font-size: 17.5px; font-weight: 600; color: #3a3128; margin: 3px 18px; line-height: 1.5; }
+        .ldp-phone { overflow-wrap: anywhere; margin: 14px 18px 10px; background: #1f1a14; color: #fff; font-weight: 900; font-size: 26px; padding: 14px 10px; }
         .ldp-credit { font-size: 12.5px; color: #6b6156; font-weight: 600; }
 
         @media (max-width: 860px) { .ldp { grid-template-columns: 1fr; } }
