@@ -15,6 +15,7 @@ import { LazyFx } from '@/components/fx/LazyFx'
 import { RouteProgress } from '@/components/fx/RouteProgress'
 import { SignatureMotion } from '@/components/fx/useSignatureMotion'
 import { JsonLd, organizationSchema, websiteSchema } from '@/components/seo/JsonLd'
+import { StyledJsxRegistry } from '@/components/shared/StyledJsxRegistry'
 import { SafeAnalytics } from '@/components/fx/SafeAnalytics'
 import { PostVisitBeacon } from '@/components/fx/PostVisitBeacon'
 import {
@@ -82,6 +83,7 @@ export default function RootLayout({
       </head>
       <body>
         <JsonLd data={[organizationSchema(), websiteSchema()]} />
+        <StyledJsxRegistry>
         <ToastProvider>
           <RouteProgress />
           <SignatureMotion />
@@ -95,6 +97,7 @@ export default function RootLayout({
           <LazyFx />
           <PostVisitBeacon />
         </ToastProvider>
+        </StyledJsxRegistry>
         <SafeAnalytics />
       </body>
     </html>
