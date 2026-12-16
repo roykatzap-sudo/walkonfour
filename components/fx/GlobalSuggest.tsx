@@ -20,6 +20,8 @@ function typeForPath(path: string): string {
 // בעמוד עיר (/city/...) יש טופס "מה חסר" ייעודי, ובכלים האינטראקטיביים הכפתור מכסה את הטופס בנייד.
 const HIDE_ON = ['/admin', '/unsubscribe', '/privacy', '/terms', '/map', '/community', '/city/', '/tools/', '/near-me', '/search', '/quiz', '/polls', '/post-kit', '/how-we-check']
 
+const FAB_AVOID = 'a[href], button, input:not([type="hidden"]), select, textarea, summary, label, [role="button"], .pl-opt'
+
 export function GlobalSuggest() {
   const pathname = usePathname() || '/'
   const [open, setOpen] = useState(false)
@@ -37,6 +39,39 @@ export function GlobalSuggest() {
   }, [])
 
   const floating = !HIDE_ON.some((p) => pathname.startsWith(p))
+
+  // הכפתור הצף לא יושב על תשובה של סקר, כפתור או שדה: כשמשהו כזה מגיע מתחתיו, הוא מתחבא עד שהמקום מתפנה.
+  const fabRef = useRef<HTMLButtonElement>(null)
+  const [away, setAway] = useState(false)
+  useEffect(() => {
+    if (!floating) return
+    let frame = 0
+    const check = () => {
+      frame = 0
+      const fab = fabRef.current
+      if (!fab) return
+      const r = fab.getBoundingClientRect()
+      if (!r.width) return
+      const gap = 6
+      const hit = Array.from(document.querySelectorAll(FAB_AVOID)).some((el) => {
+        if (fab.contains(el)) return false
+        const e = el.getBoundingClientRect()
+        return e.width > 0 && e.left < r.right + gap && e.right > r.left - gap && e.top < r.bottom + gap && e.bottom > r.top - gap
+      })
+      setAway(hit)
+    }
+    const queue = () => { if (!frame) frame = window.requestAnimationFrame(check) }
+    queue()
+    const timer = window.setInterval(queue, 1000)
+    window.addEventListener('scroll', queue, { passive: true })
+    window.addEventListener('resize', queue)
+    return () => {
+      window.cancelAnimationFrame(frame)
+      window.clearInterval(timer)
+      window.removeEventListener('scroll', queue)
+      window.removeEventListener('resize', queue)
+    }
+  }, [floating, pathname])
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -65,7 +100,7 @@ export function GlobalSuggest() {
   return (
     <>
       {floating && (
-        <button type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className="gsug-fab">
+        <button ref={fabRef} type="button" onClick={() => setOpen(true)} aria-haspopup="dialog" className={`gsug-fab${away ? ' gsug-away' : ''}`}>
           <Icon name="bulb" size={22} /> יש לכם הצעה?
         </button>
       )}
@@ -81,6 +116,7 @@ export function GlobalSuggest() {
             .gsug-field { display: grid; gap: 6px; font-size: 16px; font-weight: 800; color: var(--ink); }
             .gsug-field input, .gsug-field textarea { padding: 13px 16px; border-radius: 14px; border: 1.5px solid #94724a; font-size: 16px; font-weight: 400; font-family: inherit; color: inherit; }
             .gsug-field textarea { resize: vertical; }
+            .gsug-fab.gsug-away:not(:focus-visible) { visibility: hidden; }
             @media (max-width: 760px) { .gsug-fab { display: none; } }
             @media print { .gsug-fab { display: none; } }
           `,
