@@ -111,6 +111,7 @@ export function DogParksMap() {
   // דיווח על גינה חסרה
   const [reportMode, setReportMode] = useState(false)
   const [reportPoint, setReportPoint] = useState<{ lat: number; lng: number } | null>(null)
+  const [reportCenter, setReportCenter] = useState(false)
   const [rName, setRName] = useState('')
   const [rNote, setRNote] = useState('')
   const [rState, setRState] = useState<'idle' | 'sending' | 'done' | 'err' | 'rate' | 'noconfig'>('idle')
@@ -389,10 +390,10 @@ export function DogParksMap() {
           showCoverageOnHover: false,
           spiderfyOnMaxZoom: true,
           disableClusteringAtZoom: 15,
-          maxClusterRadius: 55,
+          maxClusterRadius: 80,
           iconCreateFunction: (cluster: any) => {
             const n = cluster.getChildCount()
-            const size = n < 10 ? 38 : n < 50 ? 46 : 56
+            const size = n < 50 ? 46 : 56
             return L.divIcon({
               className: '',
               html: `<div style="width:${size}px;height:${size}px;background:radial-gradient(circle at 30% 30%,#f0d199,#c99a5b);border:3px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2018;font-weight:900;font-size:${n<10?15:n<100?14:13}px;box-shadow:0 6px 18px rgba(201,154,91,.55);cursor:pointer">${n}<span style="font-size:9px;font-weight:600;opacity:.75;line-height:1">גינות</span></div>`,
@@ -527,7 +528,19 @@ export function DogParksMap() {
     }
   }
 
-  function startReport() {
+  function startReport(e: React.MouseEvent) {
+    // מקלדת (לחיצה בלי עכבר): אי אפשר ללחוץ על נקודה במפה, ולכן מדווחים על מרכז המפה כפי שהיא מוצגת עכשיו
+    const map = mapRef.current
+    if (e.detail === 0 && map && !reportModeRef.current) {
+      const c = map.getCenter()
+      setReportCenter(true)
+      setReportPoint({ lat: c.lat, lng: c.lng })
+      setRName('')
+      setRNote('')
+      setRState('idle')
+      return
+    }
+    setReportCenter(false)
     const on = !reportModeRef.current
     reportModeRef.current = on
     setReportMode(on)
@@ -883,7 +896,9 @@ export function DogParksMap() {
               <>
                 <div style={{ fontSize: 19, fontWeight: 900, color: '#241a12', marginBottom: 4 }}>דיווח על גינה חסרה</div>
                 <p style={{ fontSize: 13.5, color: '#8a7c66', marginBottom: 16 }}>
-                  סימנתם: {reportPoint.lat.toFixed(4)}, {reportPoint.lng.toFixed(4)}
+                  {reportCenter
+                    ? `המיקום: מרכז המפה כרגע (${reportPoint.lat.toFixed(4)}, ${reportPoint.lng.toFixed(4)}). אפשר לסגור, להזיז את המפה ולפתוח שוב.`
+                    : `סימנתם: ${reportPoint.lat.toFixed(4)}, ${reportPoint.lng.toFixed(4)}`}
                 </p>
                 <input
                   autoFocus
