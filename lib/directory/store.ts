@@ -184,10 +184,9 @@ export async function addReview(
   if (!slug || !authorName) return 'err'
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return 'err'
 
-  // ביקורת עם טקסט תמיד מחכה לאישור. דירוג בלי טקסט עולה, אלא אם השם נתפס בסינון.
+  // כל ביקורת מחכה לאישור, גם דירוג בלי טקסט: השם הוא שדה חופשי ומוצג לכולם.
   const screen = screenReview({ author_name: authorName, text })
-  const waits = screen.flagged || text !== null
-  const status = waits ? 'pending' : 'live'
+  const status = 'pending'
   const flagReason = screen.flagged ? screen.reasons.join(', ') : null
 
   const result = await withDirectoryDb(async (c) => {
@@ -216,7 +215,7 @@ export async function addReview(
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [businessId, rating, authorName, text, status, flagReason, ipHash],
     )
-    return waits ? ('pending' as const) : ('ok' as const)
+    return 'pending' as const
   })
 
   if (result === 'pending') {
