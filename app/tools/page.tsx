@@ -287,7 +287,7 @@ export default function ToolsPage() {
           </h2>
           <p style={{ margin: '0 auto 22px', maxWidth: 560, lineHeight: 1.8, opacity: 0.92 }}>
             כמה עולה לכם הכלב בחודש, איזה גזע התאים לכם, איזה שם בחרתם.
-            כתבו בקבוצת הפייסבוק שלנו, ושאלו מה יצא לאחרים. הקבוצה חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה.
+            כתבו בקבוצת הפייסבוק שלנו, ושאלו מה יצא לאחרים.
           </p>
           <div style={{ display: 'flex', gap: 14, justifyContent: 'center', flexWrap: 'wrap' }}>
             <GroupLink src="tools-hub" className="btn btn-primary kv-press">

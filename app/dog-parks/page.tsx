@@ -232,7 +232,7 @@ export default function DogParksPage() {
 
       <LawFaq items={FAQ} />
       <LawUnchecked items={UNCHECKED} />
-      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="guides" src="dog-parks" /></div>
+      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="parks" src="dog-parks" /></div>
     </main>
   )
 }

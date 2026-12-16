@@ -6,6 +6,7 @@ import { allCityHubs } from '@/lib/cityHubs'
 import { CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { parkCountText } from '@/lib/cityCounts'
 import { PageArt } from '@/components/shared/PageArt'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 
 export const metadata = buildMetadata({
   title: 'מדריכי ערים לבעלי כלבים',
@@ -137,6 +138,7 @@ export default function CitiesPage() {
           </Link>
         ))}
       </div>
+      <GroupAsk q="מה חסר לכלבים בעיר שלכם? צל, ברזייה, גינה?" src="cities" cta="לכתוב בקבוצת הפייסבוק" />
     </main>
   )
 }

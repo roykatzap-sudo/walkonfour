@@ -179,8 +179,8 @@ export default function ParkPageView({ params }: Props) {
 
       <ParkInvite
         src="park-invite-page"
-        title={`מתי הכי שקט ${inPark(p)}?`}
-        question={`מי מכיר את ${inPark(p).slice(1)}${p.city && !p.label.includes(p.city) ? inCity(p) : ''}? באיזו שעה בדרך כלל שקט שם, ויש צל?`}
+        title={`רוצים לדעת איך ${inPark(p)}?`}
+        question={`מי מכיר את ${inPark(p).slice(1)}${p.city && !p.label.includes(p.city) ? inCity(p) : ''}? יש שם צל ומים, והגדר תקינה?`}
       />
 
       {near.length > 0 && (

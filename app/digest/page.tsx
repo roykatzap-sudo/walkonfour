@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 import { buildMetadata } from '@/lib/seo'
 import { DigestHero } from '@/components/digest/DigestHero'
 import { DiscussionsSection } from '@/components/digest/DiscussionsSection'
@@ -59,12 +60,10 @@ export default function DigestPage() {
           }}
         >
           הדייג׳סט הזה הוא תצוגה לדוגמה. כשהקהילה תתחיל, כאן יופיעו הדיונים,
-          המפגשים והחברים האמיתיים. הצטרפו לרשימה ותהיו חלק מהגיליון הראשון.
+          המפגשים והחברים האמיתיים. בינתיים מדברים בקבוצת הפייסבוק.
         </p>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Link href="/waitlist" className="btn btn-primary">
-            הצטרפו לרשימה
-          </Link>
+          <GroupLink src="digest" className="btn btn-primary">לקבוצת הפייסבוק</GroupLink>
           <Link href="/adopt" className="btn btn-ghost">
             לכלבים לאימוץ
           </Link>

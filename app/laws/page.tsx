@@ -103,7 +103,7 @@ export default function LawsPage() {
 
       <LawFaq items={lawsContent.faq} />
 
-      <JoinCommunityCard tone="guides" src="laws" />
+      <JoinCommunityCard tone="guides" src="laws" title="קיבלתם קנס, או הסתבכתם עם רישיון?" sub="ספרו בקבוצת הפייסבוק מה קרה ואיך זה נגמר, בלי שמות וכתובות. תשובה מחייבת נותנת רק הרשות." />
 
       <RelatedContentBlock
         heading="עוד בנושא"

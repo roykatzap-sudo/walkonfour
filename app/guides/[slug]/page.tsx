@@ -24,6 +24,8 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
 const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
+/** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן שם ההזמנה נשארת מוקדם. */
+const ASK_LAST = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
 
 export function generateStaticParams() {
   return guides.map((g) => ({ slug: g.slug }))
@@ -272,8 +274,8 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                 )}
                 {s.table && <GuideTableView table={s.table} />}
               </div>
-              {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך */}
-              {i === 0 && guide.communityAsk && (
+              {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך. במצבי חירום ובאובדן: רק אחרי כל ההוראות */}
+              {i === (ASK_LAST.has(guide.slug) ? guide.sections.length - 1 : 0) && guide.communityAsk && (
                 <GroupLink
                   src="guide-inline"
                   className="kv-press no-print"

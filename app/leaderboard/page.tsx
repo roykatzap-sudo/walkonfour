@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -217,12 +218,10 @@ function JoinCallout() {
       </h2>
       <p style={{ margin: '0 auto 20px', maxWidth: 520, fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,.85)' }}>
         כשהקהילה תתחיל, מי שעוזר בפורום, מארגן מפגשים ומשתתף - יוביל את הלוח.
-        הצטרפו לרשימה ותהיו מהראשונים שצוברים נקודות.
+        בינתיים מדברים בקבוצת הפייסבוק.
       </p>
       <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-        <Link href="/waitlist" className="btn btn-primary">
-          הצטרפו לרשימה
-        </Link>
+        <GroupLink src="leaderboard" className="btn btn-primary">לקבוצת הפייסבוק</GroupLink>
         <Link href="/forum" className="btn btn-ghost" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.35)' }}>
           הציצו בפורום
         </Link>

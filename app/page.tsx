@@ -43,7 +43,7 @@ const REEL_LABELS = ['גולדן רטריבר', 'קורגי וחבר', 'פאג',
 const FEATURES = [
   { icon: '01', title: 'שואלים', sub: 'על אוכל, אילוף, נביחות או הלילה הראשון של הגור. במצב רפואי פונים לווטרינר', d: 1 as const },
   { icon: '02', title: 'ממליצים לפי עיר', sub: 'גינה עם צל, וטרינר, מקום שאפשר לשבת בו עם הכלב. ספרו מה עובד אצלכם', d: 2 as const },
-  { icon: '03', title: 'מחפשים חברים לטיול', sub: 'כותבים מאיזו עיר אתם, מתי יוצאים ואיזה כלב יש לכם', d: 3 as const },
+  { icon: '03', title: 'מחפשים חברים לטיול', sub: 'כותבים עיר, גודל הכלב ואיך הוא עם כלבים אחרים. שעה ומקום סוגרים בהודעה פרטית', d: 3 as const },
 ]
 
 
@@ -105,12 +105,12 @@ export default function Home() {
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
           <HomePoll initial={pollOfTheDay()} />
           <div className="hero-join">
-            <p className="hero-join-h">הוויכוח ממשיך בקבוצת הפייסבוק</p>
+            <p className="hero-join-h">עניתם? עכשיו ספרו למה</p>
             <GroupLink src="hero" className="hbm kv-press kv-glow">
-              להצטרף לקבוצת הפייסבוק
+              לכתוב בקבוצת הפייסבוק
             </GroupLink>
             <p className="hero-assure">
-              הקבוצה חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה.{' '}
+              הקבוצה עוד קטנה. שואלים בה, ממליצים, ומבקשים מה שחסר באתר.{' '}
               <Link href="/facebook" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>למה כדאי להצטרף?</Link>
             </p>
           </div>
@@ -219,7 +219,7 @@ export default function Home() {
           </div>
           <Link href="/cities" className="btn btn-ghost kv-press">לכל מדריכי הערים →</Link>
         </Reveal3D>
-        <Carousel ariaLabel="קהילות לפי עיר" itemMinWidth={230}>
+        <Carousel ariaLabel="מדריכים לפי עיר" itemMinWidth={230}>
           {CITY_CARDS.map((c, i) => (
             <Reveal3D as="div" key={c.slug} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
               <Tilt3D max={9} className="kv-fill-h">
@@ -303,7 +303,7 @@ export default function Home() {
           <Reveal3D as="span" className="section-tag">בקבוצת הפייסבוק</Reveal3D>
           <Reveal3D><h2 id="split-heading" className="split-title display">מה אפשר<br /><em>לעשות שם</em></h2></Reveal3D>
           <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
-          <Reveal3D><p className="split-sub">הקבוצה חדשה. אלה הדברים שאפשר לכתוב בה כבר היום.</p></Reveal3D>
+          <Reveal3D><p className="split-sub">הקבוצה עוד קטנה, והיא ציבורית. אלה הדברים שאפשר לכתוב בה.</p></Reveal3D>
           <div className="features-list">
             {FEATURES.map((f) => (
               <Reveal3D as="div" delay={f.d} key={f.title} className="feat-row">
@@ -431,7 +431,7 @@ export default function Home() {
             ספרו לנו על <em>הכלב שלכם</em>
           </h2>
           <p className="wl-band-sub">
-            הקבוצה שלנו בפייסבוק חדשה, ומי שנכנס עכשיו קובע על מה מדברים בה. בואו להגיד שלום ולהראות את הכלב.
+            איך קוראים לו, בן כמה הוא, ומה הייתם רוצים לשאול בעלי כלבים אחרים? כותבים את זה בקבוצת הפייסבוק שלנו.
           </p>
           <Reveal3D as="div">
             <GroupLink src="home-band" className="wl-band-btn kv-press-mag kv-glow">

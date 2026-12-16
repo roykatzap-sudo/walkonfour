@@ -1,9 +1,11 @@
 import Link from 'next/link'
+import { GroupLink } from '@/components/shared/GroupLink'
 
 export type CtaBannerProps = {
   title: string
   text: string
-  primary: { label: string; href: string }
+  /** group: הכפתור מוביל לקבוצת הפייסבוק, וזה המזהה שלו בספירת ההקלקות. */
+  primary: { label: string; href: string } | { label: string; group: string }
   secondary?: { label: string; href: string }
 }
 
@@ -20,9 +22,13 @@ export function CtaBanner({ title, text, primary, secondary }: CtaBannerProps) {
         </h2>
         <p className="mkt-cta-text">{text}</p>
         <div className="mkt-cta-actions">
-          <Link className="btn btn-primary mkt-cta-btn" href={primary.href}>
-            {primary.label}
-          </Link>
+          {'group' in primary ? (
+            <GroupLink src={primary.group} className="btn btn-primary mkt-cta-btn">{primary.label}</GroupLink>
+          ) : (
+            <Link className="btn btn-primary mkt-cta-btn" href={primary.href}>
+              {primary.label}
+            </Link>
+          )}
           {secondary && (
             <Link className="btn mkt-cta-ghost" href={secondary.href}>
               {secondary.label}

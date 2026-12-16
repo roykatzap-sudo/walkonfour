@@ -7,9 +7,9 @@ import { WaitlistForm } from '@/components/waitlist/WaitlistForm'
 import { waitlistConfigured, waitlistCount, publicWaitlistCount } from '@/lib/waitlist'
 
 export const metadata = buildMetadata({
-  title: 'הצטרפו לקהילת קהילה על ארבע',
+  title: 'עדכון במייל כשאזור הקהילה ייפתח',
   description:
-    'אזור החברים באתר עוד בהקמה. נרשמים לרשימת ההמתנה ומקבלים עדכון כשהוא נפתח בעיר שלכם. בינתיים שואלים ומתייעצים בקבוצת הפייסבוק.',
+    'אזור החברים באתר עוד בהקמה. אפשר להשאיר מייל ולקבל עדכון כשייפתח. הקהילה עצמה נמצאת היום בקבוצת הפייסבוק.',
   path: '/waitlist',
 })
 
@@ -40,7 +40,10 @@ export default async function WaitlistPage() {
           </h1>
           <p className="page-sub" style={{ maxWidth: 520, margin: '0 auto', fontSize: 17, color: 'var(--text-muted)', lineHeight: 1.7 }}>
             אזור הקהילה באתר עוד לא פתוח. השאירו מייל, ונעדכן כשייפתח.
-            רוצים לדבר כבר היום? הקבוצה שלנו בפייסבוק פתוחה.
+            מחפשים את הקהילה? היא כבר כאן, בקבוצת הפייסבוק.
+          </p>
+          <p style={{ margin: '18px 0 0' }}>
+            <GroupLink src="waitlist-top" className="btn btn-primary kv-press">לקבוצת הפייסבוק</GroupLink>
           </p>
         </div>
       </div>
