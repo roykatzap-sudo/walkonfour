@@ -65,7 +65,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
           הביקורת נשלחה לבדיקה
         </div>
         <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, lineHeight: 1.6 }}>
-          כל ביקורת עם טקסט נבדקת לפני פרסום. היא תופיע בעמוד אחרי האישור.
+          כל ביקורת נבדקת לפני פרסום, גם דירוג בלי טקסט. היא תופיע בעמוד אחרי האישור.
         </p>
       </div>
     )
@@ -84,7 +84,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
         }}
       >
         <div style={{ fontSize: 18, fontWeight: 800, color: '#15803d', marginBottom: 6 }}>
-          תודה! הדירוג פורסם
+          תודה! הביקורת נשלחה לבדיקה
         </div>
       </div>
     )
@@ -180,7 +180,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
       </div>
 
       <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#5b4d3c' }}>
-        ביקורת עם טקסט עולה לאתר אחרי בדיקה, ואז השם, הדירוג והטקסט מוצגים לכולם. דירוג בלי טקסט עולה מיד. אפשר לכתוב כינוי. כדי שכל אחד יכתוב פעם אחת ביום, נשמרת גם טביעה מוצפנת של כתובת הרשת, בלי הכתובת עצמה.
+        כל ביקורת עולה לאתר רק אחרי בדיקה, גם דירוג בלי טקסט. אחרי האישור השם, הדירוג והטקסט מוצגים לכולם. אפשר לכתוב כינוי. כדי שכל אחד יכתוב פעם אחת ביום, נשמרת גם טביעה מוצפנת של כתובת הרשת, בלי הכתובת עצמה.
       </p>
 
       <button

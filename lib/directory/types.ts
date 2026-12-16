@@ -97,7 +97,7 @@ GET  /api/directory/businesses/[slug]
 POST /api/directory/reviews      body: NewReviewInput
   -> { ok: true, pending: boolean } | { ok: false, error: 'rate'|'invalid'|'dup'|'server' }
      חסימה: ביקורת אחת לעסק לאותו ip_hash ב-24 שעות ('dup') + rateLimited כללי 5/דקה
-     pending=true כשיש טקסט או כשהסינון האוטומטי תפס את השם. דירוג בלי טקסט עולה מיד.
+     pending תמיד true: כל ביקורת מחכה לאישור אדמין, גם דירוג בלי טקסט.
 
 POST /api/directory/report       body: { type: 'business'|'review', id: number }
   -> { ok: true } | { ok: false, error: 'rate'|'invalid'|'server' }
