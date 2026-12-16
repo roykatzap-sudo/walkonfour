@@ -24,11 +24,11 @@ const ENERGY_LABEL: Record<number, string> = {
   5: 'בלתי-נלאה',
 }
 const AGGRESSION_LABEL: Record<number, string> = {
-  1: 'רגוע ומאוזן',
-  2: 'נינוח עם זרים',
-  3: 'מגן וערני',
-  4: 'דורש יד מנוסה',
-  5: 'לבעלים מנוסים בלבד',
+  1: 'לרוב ידידותי',
+  2: 'לרוב נוח, לפעמים מסתייג',
+  3: 'ערני, לפעמים שומר',
+  4: 'נוטה לשמור, צריך ניסיון',
+  5: 'רק לבעלים מנוסים',
 }
 /** צבע מדד התוקפנות - זהב רגוע בנמוך, טרקוטה בגבוה (בלי ירוקים). */
 function aggColor(level: number, n: number): string {
@@ -273,9 +273,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               </div>
               {/* תוקפנות / שמירה */}
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>נטייה להגנה</div>
+                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>זהירות עם זרים (הערכה שלנו)</div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: '#2a2018', marginBottom: 9 }}>{AGGRESSION_LABEL[breed.aggression]}</div>
-                <div style={{ display: 'flex', gap: 6 }} aria-label={`נטייה להגנה ${breed.aggression} מתוך 5`}>
+                <div style={{ display: 'flex', gap: 6 }} aria-label={`זהירות עם זרים, הערכה שלנו: ${breed.aggression} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span key={n} aria-hidden="true" style={{ width: 26, height: 8, borderRadius: 5, background: aggColor(breed.aggression, n) }} />
                   ))}
