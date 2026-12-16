@@ -7,6 +7,7 @@ import { getBreedSources } from '@/lib/breedSources'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { BreedProfile } from '@/components/breeds/BreedProfile'
 import { BreedSeoBlock } from '@/components/breeds/BreedSeoBlock'
+import { BreedSources } from '@/components/breeds/BreedSources'
 import { RelatedBreedsBlock } from '@/components/breeds/RelatedBreedsBlock'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { comparisons } from '@/lib/comparisons'
@@ -33,11 +34,11 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 
   // כותרת+תיאור עם מילות החיפוש הנפוצות: "[גזע]", "אופי", "מתאים לדירה/לילדים", "מחיר", "טיפוח", "אילוף".
   const apt = b.size === 'קטן' ? 'מתאים לדירה' : b.size === 'ענק' ? 'דורש מרחב' : 'מתאים לבית ולדירה'
-  const kids = b.goodWithKids ? 'מתאים לילדים' : 'פחות מתאים לילדים קטנים'
+  const kids = b.goodWithKids ? 'איך הוא עם ילדים' : 'פחות מתאים לילדים קטנים'
   const title = `${b.name} - אופי, התאמה ומדריך הגזע | קהילה על ארבע`
   const description = clampDescription(
     `כל המידע על ${b.name} (${b.en}): אופי ומזג, ${apt}, ${kids}, גודל ${b.size}, ` +
-      `נטייה לתוקפנות, בריאות, טיפוח ואילוף. תוחלת חיים ${b.lifespan} שנים.`,
+      `בריאות, טיפוח, מחיר ומקורות. תוחלת חיים ${b.lifespan} שנים.`,
   )
   const url = absoluteUrl(`/breeds/${b.slug}`)
   const ogImage = absoluteUrl(ogImageUrl({ title: b.name, subtitle: `${b.en} · אופי, התאמה ומדריך הגזע`, tag: 'גזע' }))
@@ -95,7 +96,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
       {(seo || detail) && (
         <div className="page" style={{ paddingTop: 84, paddingBottom: 0 }}>
           <h1 style={{ margin: 0, fontSize: 'clamp(30px, 5vw, 46px)', fontWeight: 900, lineHeight: 1.15, color: 'var(--ink)' }}>{b.name}</h1>
-          <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} sources={getBreedSources(b.slug, seo ?? undefined)} />
+          <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} />
         </div>
       )}
       <BreedProfile breed={b} titleAs={seo || detail ? 'h2' : 'h1'} />
@@ -163,6 +164,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
           title={b.slug === 'mixed' ? 'יש לכם כלב מעורב? ספרו עליו' : `יש לכם ${b.name}? ספרו איך זה באמת`}
           sub="גם על החלקים הפחות נוחים. מי שמתלבט עכשיו ירוויח מזה. הקבוצה חדשה, וכל סיפור פותח בה שיחה."
         />
+        <BreedSources slug={b.slug} name={b.name} market={getBreedSources(b.slug, seo ?? undefined)} />
       </div>
     </main>
   )

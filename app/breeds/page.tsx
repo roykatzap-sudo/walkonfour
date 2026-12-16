@@ -19,7 +19,7 @@ export const metadata = {
   twitter: { card: 'summary_large_image', images: [BREEDS_OG] },
   title: 'גזעי כלבים - כל הגזעים הנפוצים בישראל | קהילה על ארבע',
   description:
-    `מדריך גזעי כלבים מלא: סוגי כלבים, איזה כלב מתאים לכם, כלב לדירה, כלב לילדים - אופי, גודל, נטייה לתוקפנות, טיפוח ואילוף ל-${breeds.length} הגזעים הנפוצים בישראל.`,
+    `מדריך גזעי כלבים מלא: סוגי כלבים, איזה כלב מתאים לכם, כלב לדירה, כלב לילדים - אופי, גודל, תנועה, טיפוח ובריאות של ${breeds.length} גזעים, עם מקורות.`,
   keywords: ['גזעי כלבים', 'סוגי כלבים', 'איזה כלב מתאים לי', 'כלב לדירה', 'כלב לילדים', 'מדריך גזעי כלבים'],
 }
 
@@ -29,7 +29,7 @@ export default function BreedsPage() {
       <JsonLd
         data={breedListSchema({
           name: 'גזעי כלבים נפוצים בישראל',
-          description: `${breeds.length} גזעי כלבים עם פרופיל מלא: אופי, גודל, התאמה למשפחה, בריאות ועלות גידול.`,
+          description: `${breeds.length} גזעי כלבים עם פרופיל מלא: אופי, גודל, תנועה, טיפוח ובריאות.`,
           breeds: breeds.map((b) => ({ slug: b.slug, name: b.name, en: b.en, wikidataId: getBreedSeo(b.slug)?.wikidataId })),
         })}
       />
@@ -59,7 +59,7 @@ export default function BreedsPage() {
           <p className="page-sub" style={{ maxWidth: 640, margin: '12px auto 0' }}>
             {breeds.length} גזעים, מהכנעני שגדל פה ועד הסנט ברנרד הענק. כתבנו על כל אחד בכנות -
             כולל הנחירות, מי לא ישרוד את אוגוסט בלי מיזוג, ומי יפרק לכם את הסלון מרוב שעמום.
-            סננו לפי גודל, אנרגיה והתאמה לילדים.
+            סננו לפי גודל, אנרגיה וחיים עם ילדים.
           </p>
           {/* עקבות כף רגל - רגע ממותג, חי, שנחשף בזו אחר זו כשההירו נכנס */}
           <div className="kv-paw-trail" aria-hidden style={{ marginTop: 26 }}>

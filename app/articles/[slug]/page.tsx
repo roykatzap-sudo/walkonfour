@@ -24,11 +24,11 @@ const ENERGY_LABEL: Record<number, string> = {
   5: 'בלתי-נלאה',
 }
 const AGGRESSION_LABEL: Record<number, string> = {
-  1: 'רגוע ומאוזן',
-  2: 'נינוח עם זרים',
-  3: 'מגן וערני',
-  4: 'דורש יד מנוסה',
-  5: 'לבעלים מנוסים בלבד',
+  1: 'לרוב ידידותי',
+  2: 'לרוב נוח, לפעמים מסתייג',
+  3: 'ערני, לפעמים שומר',
+  4: 'נוטה לשמור, צריך ניסיון',
+  5: 'רק לבעלים מנוסים',
 }
 /** צבע מדד התוקפנות - זהב רגוע בנמוך, טרקוטה בגבוה (בלי ירוקים). */
 function aggColor(level: number, n: number): string {
@@ -52,7 +52,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     ? clampDescription(
         `מדריך ${breed.name} 2026: תוחלת חיים ${breed.lifespan} שנים, כלב ${breed.size}, ` +
           `${ENERGY_LABEL[breed.energy]}. אופי ומזג, ` +
-          `${breed.goodWithKids ? 'התאמה לילדים ולדירה' : 'למי הוא מתאים'}, בריאות, טיפוח ואילוף.`,
+          `${breed.goodWithKids ? 'איך הוא עם ילדים ובדירה' : 'למי הוא מתאים'}, בריאות, טיפוח ואילוף.`,
       )
     : clampDescription(a.excerpt)
   const url = absoluteUrl(`/articles/${a.slug}`)
@@ -96,8 +96,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
       // של הגזעים הן 408px, לכן משתמשים בתמונת ה-OG הדינמית 1200x630 (זהה ל-og:image).
       image: absoluteUrl(ogImageUrl({ title: article.title, subtitle: breed ? `מדריך הגזע ${breed.name}` : article.excerpt, tag: 'מדריך' })),
       section: 'מדריכי גזעים',
-      // תאריך עריכה אמיתי של המדריכים (לא מומצא לכל מאמר בנפרד).
-      dateModified: '2026-06-01',
     }),
     ...(article.faq.length > 0 ? [faqSchema(article.faq)] : []),
   ]
@@ -247,8 +245,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <p style={{ marginTop: 14, fontSize: 14.5, color: 'rgba(255,255,255,.82)', fontWeight: 600, display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 }}>
             <span>צוות קהילה על ארבע</span>
             <span aria-hidden="true" style={{ opacity: .6 }}>·</span>
-            <span>עודכן ביוני 2026</span>
-            <span aria-hidden="true" style={{ opacity: .6 }}>·</span>
             <span>זמן קריאה {article.readMinutes} דקות</span>
           </p>
         </div>
@@ -277,9 +273,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
               </div>
               {/* תוקפנות / שמירה */}
               <div>
-                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>נטייה להגנה</div>
+                <div style={{ fontSize: 13.5, fontWeight: 800, color: '#a06f30', marginBottom: 6 }}>זהירות עם זרים (הערכה שלנו)</div>
                 <div style={{ fontSize: 16, fontWeight: 800, color: '#2a2018', marginBottom: 9 }}>{AGGRESSION_LABEL[breed.aggression]}</div>
-                <div style={{ display: 'flex', gap: 6 }} aria-label={`נטייה להגנה ${breed.aggression} מתוך 5`}>
+                <div style={{ display: 'flex', gap: 6 }} aria-label={`זהירות עם זרים, הערכה שלנו: ${breed.aggression} מתוך 5`}>
                   {[1, 2, 3, 4, 5].map((n) => (
                     <span key={n} aria-hidden="true" style={{ width: 26, height: 8, borderRadius: 5, background: aggColor(breed.aggression, n) }} />
                   ))}
@@ -289,7 +285,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             {/* רצועת עובדות נוספות (בלי גודל/תוחלת חיים - כבר בכותרת) */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 18, paddingTop: 18, borderTop: '1px solid rgba(42,32,24,.08)' }}>
               <span style={{ fontSize: 14, fontWeight: 700, color: '#3a3128', background: '#f6efe5', borderRadius: 999, padding: '6px 13px' }}>
-                {breed.goodWithKids ? '👨‍👩‍👧 מתאים למשפחה עם ילדים' : '⚠️ מתאים יותר לבית בוגר'}
+                {breed.goodWithKids ? 'עם ילדים: תמיד עם מבוגר בחדר' : 'פחות מומלץ עם ילדים קטנים'}
               </span>
               <span style={{ fontSize: 14, fontWeight: 700, color: '#3a3128', background: '#f6efe5', borderRadius: 999, padding: '6px 13px' }}>
                 קבוצה: {breed.group}

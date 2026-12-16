@@ -570,7 +570,7 @@ function ResultCard({ result, rank, showArticle }: { result: MatchResult; rank: 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             <span className="chip3d" style={CHIP_DATA}>{breed.size}</span>
             <span className="chip3d" style={CHIP_DATA}>אנרגיה {breed.energy}/5</span>
-            {breed.goodWithKids && <span className="chip3d" style={CHIP_DATA}>ידידותי לילדים</span>}
+            {breed.goodWithKids && <span className="chip3d" style={CHIP_DATA}>לרוב מסתדר עם ילדים</span>}
           </div>
 
           {/* סיבות ההתאמה */}

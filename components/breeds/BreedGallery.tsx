@@ -180,7 +180,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
               color: kidsOnly ? '#fff' : '#6a6155',
             }}
           >
-            <Icon name="child" size={18} /> מתאים לילדים
+            <Icon name="child" size={18} /> לרוב מסתדרים עם ילדים
           </button>
           <button
             type="button"

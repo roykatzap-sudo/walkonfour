@@ -64,7 +64,7 @@ export const QUESTIONS: Question[] = [
   {
     id: 'kids',
     title: 'יש ילדים בבית?',
-    subtitle: 'חלק מהגזעים סבלניים במיוחד עם ילדים קטנים.',
+    subtitle: 'לא משאירים ילד קטן לבד עם כלב, מכל גזע.',
     icon: '🧒',
     options: [
       { value: 'young', label: 'כן, ילדים קטנים', hint: 'חשובה סבלנות ועדינות' },
@@ -151,8 +151,6 @@ export const DEMANDING_FOR_BEGINNERS: readonly string[] = [
 
 /**
  * גזעים ידידותיים לבעלים מתחילים.
- * שימו לב: 'cavalier' ו-'pug' אינם קיימים במאגר הגזעים, ולכן אין להם
- * השפעה על החישוב. מי שסופר גזעים לצורך טקסט חייב לסנן מול breeds.
  */
 export const EASY_FOR_BEGINNERS: readonly string[] = [
   'labrador', 'golden', 'cavalier', 'poodle', 'beagle', 'cocker',
@@ -162,7 +160,10 @@ export const EASY_FOR_BEGINNERS: readonly string[] = [
 /** גזעים שכמעט אינם נושרים. המקור: lib/shedding.ts. */
 const LOW_SHEDDING = new Set<string>(LOW_SHEDDING_SLUGS)
 
-/** גזעים שסובלים בחום הישראלי - פרווה כבדה/כפולה או אף שטוח (ברכיצפלי). */
+/**
+ * גזעים שהקיץ קשה להם במיוחד: פנים שטוחות, פרווה כבדה, גוף גדול, או סיכון
+ * גבוה יותר במחקר הבריטי על מכות חום (Hall 2020, nature.com/articles/s41598-020-66015-8).
+ */
 export const HEAT_SENSITIVE_LIST: readonly string[] = [
   'husky',
   'saint-bernard',
@@ -173,15 +174,25 @@ export const HEAT_SENSITIVE_LIST: readonly string[] = [
   'shih-tzu',
   'pomeranian',
   'australian-shepherd',
+  'golden',
+  'pug',
+  'cavalier',
+  'pekingese',
+  'boston-terrier',
+  'chow-chow',
+  'malamute',
+  'samoyed',
+  'bernese',
+  'newfoundland',
+  'greyhound',
 ] as const
 const HEAT_SENSITIVE: ReadonlySet<string> = new Set(HEAT_SENSITIVE_LIST)
 
-/** גזעים עמידים יחסית לחום - פרווה קצרה/דלילה או הסתגלות מקומית. */
+/** גזעים בלי פנים שטוחות ובלי פרווה כבדה. זה לא אומר שהם חסינים לחום. */
 export const HEAT_TOLERANT_LIST: readonly string[] = [
   'canaan',
   'beagle',
   'dachshund',
-  'chihuahua',
   'doberman',
   'amstaff',
   'malinois',
@@ -213,7 +224,7 @@ function scoreQuestion(
     case 'home': {
       const rank = SIZE_RANK[b.size]
       if (value === 'apartment') {
-        if (rank <= 1) return { score: 4, reason: 'מתאים מצוין לחיי דירה' }
+        if (rank <= 1) return { score: 4, reason: 'הגודל נוח לדירה' }
         if (rank === 2) return { score: 2 }
         if (rank === 3) return { score: 0 }
         return { score: -2 }
@@ -224,7 +235,7 @@ function scoreQuestion(
         return { score: 0 }
       }
       // house
-      if (rank >= 3) return { score: 4, reason: 'פורח בבית עם חצר' }
+      if (rank >= 3) return { score: 4, reason: 'יש לו מקום בבית עם חצר' }
       return { score: 2 }
     }
 
@@ -248,11 +259,11 @@ function scoreQuestion(
     case 'kids': {
       if (value === 'young') {
         return b.goodWithKids
-          ? { score: 4, reason: 'סבלני ומתאים לילדים' }
+          ? { score: 4, reason: 'לרוב מסתדר עם ילדים, בהשגחת מבוגר' }
           : { score: -1 }
       }
       if (value === 'older') {
-        return b.goodWithKids ? { score: 3, reason: 'מסתדר יפה עם ילדים' } : { score: 1 }
+        return b.goodWithKids ? { score: 3, reason: 'לרוב מסתדר עם ילדים גדולים' } : { score: 1 }
       }
       // none
       return { score: 2 }
@@ -270,13 +281,13 @@ function scoreQuestion(
         return { score: 3 }
       }
       // expert
-      if (demanding.includes(b.slug)) return { score: 4, reason: 'מתגמל לבעלים מנוסה' }
+      if (demanding.includes(b.slug)) return { score: 4, reason: 'מתאים למי שכבר גידל כלב' }
       return { score: 2 }
     }
 
     case 'time': {
       if (value === 'little') {
-        if (b.energy <= 2) return { score: 4, reason: 'עצמאי ולא תובעני בזמן' }
+        if (b.energy <= 2) return { score: 4, reason: 'צריך פחות תנועה ביום' }
         if (b.energy === 3) return { score: 2 }
         return { score: -1 }
       }
@@ -285,7 +296,7 @@ function scoreQuestion(
         return { score: 1 }
       }
       // plenty
-      if (b.energy >= 4) return { score: 4, reason: 'ישמח לכל רגע יחד אתכם' }
+      if (b.energy >= 4) return { score: 4, reason: 'צריך הרבה זמן ביחד, ויש לכם' }
       return { score: 3 }
     }
 
@@ -306,22 +317,22 @@ function scoreQuestion(
     case 'climate': {
       if (value === 'hot') {
         if (HEAT_SENSITIVE.has(b.slug)) return { score: -2 }
-        if (HEAT_TOLERANT.has(b.slug)) return { score: 4, reason: 'עמיד היטב בחום הישראלי' }
+        if (HEAT_TOLERANT.has(b.slug)) return { score: 4, reason: 'לא מהגזעים הרגישים במיוחד לחום' }
         return { score: 2 }
       }
       if (value === 'ac') {
         // עם מיזוג גם הרגישים מסתדרים, אך עדיין יתרון קל לעמידים
-        if (HEAT_SENSITIVE.has(b.slug)) return { score: 2, reason: 'יסתדר בזכות המיזוג' }
+        if (HEAT_SENSITIVE.has(b.slug)) return { score: 2, reason: 'רגיש לחום, והמזגן עוזר' }
         return { score: 3 }
       }
       // mild - כמעט כל גזע נוח
-      if (HEAT_SENSITIVE.has(b.slug)) return { score: 3, reason: 'נהנה מהאקלים הנוח' }
+      if (HEAT_SENSITIVE.has(b.slug)) return { score: 3, reason: 'רגיש לחום, ואצלכם קריר יותר' }
       return { score: 3 }
     }
 
     case 'purpose': {
       if (value === 'companion') {
-        if (b.aggression <= 2) return { score: 4, reason: 'אופי רך ומתאים לחברה' }
+        if (b.aggression <= 2) return { score: 4, reason: 'לרוב ידידותי עם אנשים' }
         if (b.aggression >= 4) return { score: -1 }
         return { score: 2 }
       }

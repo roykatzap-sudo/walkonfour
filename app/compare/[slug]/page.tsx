@@ -244,7 +244,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
         <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 2 }}>
           {c.sources.map((src) => (
             <li key={src.url} style={{ fontSize: 15, lineHeight: 1.6 }}>
-              <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '8px 0' }}>{src.label}</a>
+              <a href={src.url} target="_blank" rel="noopener noreferrer" className="link" style={{ display: 'inline-block', padding: '10px 0', minHeight: 44, boxSizing: 'border-box' }}>{src.label}</a>
             </li>
           ))}
         </ul>

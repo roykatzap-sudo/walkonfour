@@ -11,6 +11,111 @@ import { BREED_LIFESPAN, LIFESPAN_STUDY_URL } from '@/lib/lifespan'
 
 export type BreedSource = { label: string; url: string }
 
+/** התאריך שבו נפתחו מקורות הגזע (תקנים, דפי גזע ומחקרים) ונבדק מולם הטקסט. */
+export const BREED_CHECKED = '16.12.2026'
+
+/* מקורות הגזע עצמו. כל קישור נפתח ונקרא בתאריך שלמעלה.
+   rkc: מועדון הכלבים הבריטי (דף הגזע ותקן הגזע), fci: קובץ התקן הבין-לאומי,
+   akc: מועדון הכלבים האמריקאי, studies: מחקרים ב-PubMed Central,
+   heat: הדף מזכיר את מחקר מכות החום.
+   גזע שאין לו כאן שורה (כלאיים, מעורב) הוא גזע בלי תקן. */
+type BreedRef = { rkc?: string; fci?: string; akc?: string; ukc?: string; studies?: string[]; heat?: boolean }
+const REF: Record<string, BreedRef> = {
+  canaan: { rkc: 'utility/canaan-dog', fci: '273g05', akc: 'canaan-dog' },
+  labrador: { rkc: 'gundog/retriever-labrador', fci: '122g08', akc: 'labrador-retriever', studies: ['PMC8280121'] },
+  golden: { rkc: 'gundog/retriever-golden', fci: '111g08', akc: 'golden-retriever', studies: ['PMC5800597'], heat: true },
+  'german-shepherd': { rkc: 'pastoral/german-shepherd-dog', fci: '166g01', akc: 'german-shepherd-dog', studies: ['PMC5532765'] },
+  malinois: { rkc: 'pastoral/belgian-shepherd-dog-malinois', fci: '015g01', akc: 'belgian-malinois' },
+  poodle: { rkc: 'utility/poodle-standard', fci: '172g09', akc: 'poodle-standard' },
+  'border-collie': { rkc: 'pastoral/border-collie', fci: '297g01', akc: 'border-collie' },
+  husky: { rkc: 'working/siberian-husky', fci: '270g05', akc: 'siberian-husky' },
+  rottweiler: { rkc: 'working/rottweiler', fci: '147g02', akc: 'rottweiler', studies: ['PMC5698930'] },
+  beagle: { rkc: 'hound/beagle', fci: '161g06', akc: 'beagle', studies: ['PMC11827713'] },
+  vizsla: { rkc: 'gundog/hungarian-vizsla', fci: '057g07', akc: 'vizsla' },
+  'french-bulldog': { rkc: 'utility/french-bulldog', fci: '101g09', akc: 'french-bulldog', studies: ['PMC8675495'], heat: true },
+  bulldog: { rkc: 'utility/bulldog', fci: '149g02', akc: 'bulldog', studies: ['PMC9199211'], heat: true },
+  chihuahua: { rkc: 'toy/chihuahua-smooth-coat', fci: '218g09', akc: 'chihuahua', studies: ['PMC7014602'] },
+  pomeranian: { rkc: 'toy/pomeranian', fci: '097g05', akc: 'pomeranian' },
+  yorkshire: { rkc: 'toy/yorkshire-terrier', akc: 'yorkshire-terrier', studies: ['PMC12344897'] },
+  'shih-tzu': { rkc: 'utility/shih-tzu', fci: '208g09', akc: 'shih-tzu', studies: ['PMC10807147'] },
+  maltese: { rkc: 'toy/maltese', fci: '065g09', akc: 'maltese' },
+  cocker: { rkc: 'gundog/spaniel-cocker', fci: '005g08', akc: 'english-cocker-spaniel', studies: ['PMC10197368', 'PMC10795400'] },
+  doberman: { rkc: 'working/dobermann', fci: '143g02', akc: 'doberman-pinscher' },
+  boxer: { rkc: 'working/boxer', fci: '144g02', akc: 'boxer', studies: ['PMC10234096'] },
+  amstaff: { fci: '286g03', akc: 'american-staffordshire-terrier' },
+  dachshund: { rkc: 'hound/dachshund-smooth-haired', fci: '148g04', akc: 'dachshund' },
+  'cane-corso': { fci: '343g02', akc: 'cane-corso' },
+  'saint-bernard': { rkc: 'working/st-bernard', fci: '061g02', akc: 'st-bernard', heat: true },
+  corgi: { rkc: 'pastoral/welsh-corgi-pembroke', fci: '039g01', akc: 'pembroke-welsh-corgi' },
+  'australian-shepherd': { rkc: 'pastoral/australian-shepherd', fci: '342g01', akc: 'australian-shepherd' },
+  'jack-russell': { rkc: 'terrier/jack-russell-terrier', fci: '345g03', akc: 'russell-terrier' },
+  pug: { rkc: 'toy/pug', fci: '253g09', akc: 'pug', studies: ['PMC9115981'], heat: true },
+  shiba: { rkc: 'utility/japanese-shiba-inu', fci: '257g05', akc: 'shiba-inu' },
+  cavalier: { rkc: 'toy/cavalier-king-charles-spaniel', fci: '136g09', akc: 'cavalier-king-charles-spaniel', studies: ['PMC4579365'], heat: true },
+  bichon: { rkc: 'toy/bichon-frise', fci: '215g09', akc: 'bichon-frise' },
+  'schnauzer-mini': { rkc: 'utility/miniature-schnauzer', fci: '183g02', akc: 'miniature-schnauzer', studies: ['PMC6376765'] },
+  minpin: { rkc: 'toy/miniature-pinscher', fci: '185g02', akc: 'miniature-pinscher' },
+  'great-dane': { rkc: 'working/great-dane', fci: '235g02', akc: 'great-dane' },
+  bernese: { rkc: 'working/bernese-mountain-dog', fci: '045g02', akc: 'bernese-mountain-dog' },
+  newfoundland: { rkc: 'working/newfoundland', fci: '050g02', akc: 'newfoundland', heat: true },
+  akita: { rkc: 'utility/japanese-akita-inu', fci: '255g05', akc: 'japanese-akitainu' },
+  malamute: { rkc: 'working/alaskan-malamute', fci: '243g05', akc: 'alaskan-malamute' },
+  samoyed: { rkc: 'pastoral/samoyed', fci: '212g05', akc: 'samoyed' },
+  'chow-chow': { rkc: 'utility/chow-chow', fci: '205g05', akc: 'chow-chow', heat: true },
+  dalmatian: { rkc: 'utility/dalmatian', fci: '153g06', akc: 'dalmatian' },
+  basset: { rkc: 'hound/basset-hound', fci: '163g06', akc: 'basset-hound' },
+  whippet: { rkc: 'hound/whippet', fci: '162g10', akc: 'whippet' },
+  greyhound: { rkc: 'hound/greyhound', fci: '158g10', akc: 'greyhound', studies: ['PMC6547581'], heat: true },
+  saluki: { rkc: 'hound/saluki', fci: '269g10', akc: 'saluki' },
+  pekingese: { rkc: 'toy/pekingese', fci: '207g09', akc: 'pekingese' },
+  papillon: { rkc: 'toy/papillon', fci: '077g09', akc: 'papillon' },
+  'boston-terrier': { rkc: 'utility/boston-terrier', fci: '140g09', akc: 'boston-terrier' },
+  staffy: { rkc: 'terrier/staffordshire-bull-terrier', fci: '076g03', akc: 'staffordshire-bull-terrier' },
+  'bull-terrier': { rkc: 'terrier/bull-terrier', fci: '011g03', akc: 'bull-terrier' },
+  kurzhaar: { rkc: 'gundog/german-shorthaired-pointer', fci: '119g07', akc: 'german-shorthaired-pointer' },
+  weimaraner: { rkc: 'gundog/weimaraner', fci: '099g07', akc: 'weimaraner' },
+  ridgeback: { rkc: 'hound/rhodesian-ridgeback', fci: '146g06', akc: 'rhodesian-ridgeback' },
+  'shar-pei': { rkc: 'utility/shar-pei', fci: '309g02', akc: 'chinese-shar-pei', studies: ['PMC10720141'] },
+  basenji: { rkc: 'hound/basenji', fci: '043g05', akc: 'basenji' },
+  westie: { rkc: 'terrier/west-highland-white-terrier', fci: '085g03', akc: 'west-highland-white-terrier', studies: ['PMC6720841'] },
+  'cattle-dog': { rkc: 'pastoral/australian-cattle-dog', fci: '287g01', akc: 'australian-cattle-dog' },
+  sheltie: { rkc: 'pastoral/shetland-sheepdog', fci: '088g01', akc: 'shetland-sheepdog' },
+  collie: { rkc: 'pastoral/collie-rough', fci: '156g01', akc: 'collie' },
+  'old-english-sheepdog': { rkc: 'pastoral/old-english-sheepdog', akc: 'old-english-sheepdog' },
+  bullmastiff: { rkc: 'working/bullmastiff', fci: '157g02', akc: 'bullmastiff' },
+  pyrenees: { rkc: 'pastoral/pyrenean-mountain-dog', fci: '137g02', akc: 'great-pyrenees' },
+  kangal: { rkc: 'pastoral/turkish-kangal-dog', fci: '331g02' },
+  pitbull: { ukc: 'american-pit-bull-terrier' },
+}
+
+const DOODLE: BreedSource = { label: 'מחקר בריטי על בריאות של כלאיים עם פודל, 2024', url: 'https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0306350' }
+const ALLERGY: BreedSource = { label: 'מחקר הולנדי על אלרגנים בפרווה של פודל ולברדודל, 2012 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/22728082/' }
+const REF_EXTRA: Record<string, BreedSource[]> = {
+  goldendoodle: [DOODLE, ALLERGY],
+  labradoodle: [DOODLE, ALLERGY],
+  maltipoo: [DOODLE],
+  poodle: [ALLERGY],
+}
+
+/** מקורות למידות, לאופי, לתנועה, לטיפוח ולבריאות של הגזע. */
+export function getBreedRefs(slug: string): BreedSource[] {
+  const r = REF[slug]
+  const out: BreedSource[] = []
+  if (r?.rkc) {
+    out.push({ label: 'מועדון הכלבים הבריטי: דף הגזע', url: `https://www.royalkennelclub.com/search/breeds-a-to-z/breeds/${r.rkc}/` })
+    out.push({ label: 'מועדון הכלבים הבריטי: תקן הגזע', url: `https://www.royalkennelclub.com/breed-standards/${r.rkc}/` })
+  }
+  if (r?.fci) out.push({ label: 'האיגוד הקינולוגי הבין-לאומי: תקן הגזע (קובץ)', url: `https://www.fci.be/Nomenclature/Standards/${r.fci}-en.pdf` })
+  if (r?.akc) out.push({ label: 'מועדון הכלבים האמריקאי: דף הגזע', url: `https://www.akc.org/dog-breeds/${r.akc}/` })
+  if (r?.ukc) out.push({ label: 'מועדון הכלבים המאוחד בארצות הברית: תקן הגזע', url: `https://www.ukcdogs.com/${r.ukc}` })
+  for (const id of r?.studies ?? [])
+    out.push({ label: slug === 'golden' ? 'מחקר על סיבות מוות אצל גולדן רטריבר' : `מחקר בריטי על בריאות הגזע${(r?.studies?.length ?? 0) > 1 ? ` (${id === r?.studies?.[0] ? 'כללי' : 'אוזניים ועיניים'})` : ''}`, url: `https://pmc.ncbi.nlm.nih.gov/articles/${id}/` })
+  if (r?.heat) out.push({ label: 'מחקר בריטי על מכות חום אצל כלבים, 2020', url: 'https://www.nature.com/articles/s41598-020-66015-8' })
+  out.push(...(REF_EXTRA[slug] ?? []))
+  if (BREED_LIFESPAN[slug]) out.push(LIFESPAN)
+  return out
+}
+
 const PF = (name: string, path: string, note = ''): BreedSource => ({
   label: `פטפיינדר: מודעות ${name} עם תעודות יוחסין${note}`,
   url: `https://www.petfinder.co.il/breed/${path}/`,
@@ -105,7 +210,6 @@ export function getBreedSources(slug: string, seo?: BreedSeo): BreedSource[] {
   if (text.includes('150-310')) out.push(...GROOMING)
   if (text.includes('430-1,200')) out.push(...DENTAL)
   if (text.includes('1,200-2,500')) out.push(...TRAINING)
-  if (BREED_LIFESPAN[slug] && text.includes('לפי מחקר בריטי מ-2024')) out.push(LIFESPAN)
   for (const st of STUDIES) if (text.includes(st.has)) out.push(st.src)
   if (ii?.legal) out.push(LAW_SRC.dogLaw)
   if (text.includes('אסור לייבא')) out.push(LAW_SRC.dangerRegs)

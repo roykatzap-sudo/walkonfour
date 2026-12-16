@@ -3,10 +3,9 @@
    1. quickAnswer (Featured Snippet bait, 40-60 מילים)
    2. Infobox table (snippet candidate - גוגל אוהב טבלאות)
    3. FAQ block (FAQPage schema candidate)
-   4. "X בישראל" (הפער של המתחרים - אקלים/חוקים/מחירים)
+   4. "X בישראל" (אקלים/חוקים/מחירים)
 
-   המבנה מבוסס על מחקר 3 סוכני SEO שחקרו את המתחרים הישראליים
-   (chayuta, barking, wisedog) + Google Search guidelines 2026.
+   המקורות מוצגים בתחתית הדף: components/breeds/BreedSources.tsx.
 
    רנדור: Server Component טהור - כל התוכן בא מ-breedSeo + breedDetails.
    ════════════════════════════════════════════════════════════ */
@@ -16,7 +15,6 @@ import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { Breed } from '@/lib/breeds'
 import type { BreedDetail } from '@/lib/breedDetails'
 import type { BreedSeo, BreedFaq } from '@/lib/breedSeo'
-import type { BreedSource } from '@/lib/breedSources'
 
 type Props = {
   breed: Breed
@@ -24,11 +22,9 @@ type Props = {
   seo: BreedSeo | null
   /** שאלות נפוצות להצגה. ברירת מחדל: ה-FAQ הידני של הגזע. */
   faq?: BreedFaq[]
-  /** מקורות למחירים, להוצאות ולחוק שבדף. */
-  sources?: BreedSource[]
 }
 
-export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }: Props) {
+export function BreedSeoBlock({ breed, detail, seo, faq: faqProp }: Props) {
   if (!seo && !detail) return null
   const faq = faqProp ?? seo?.faq ?? []
 
@@ -92,8 +88,9 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
               <InfoRow label="קבוצה" value={detail.fciGroup} />
               {breed.origin && <InfoRow label="מוצא" value={breed.origin} />}
               <InfoRow label="גודל" value={breed.size} />
-              <InfoRow label="רמת אנרגיה" value={`${breed.energy} מתוך 5`} />
-              <InfoRow label="מתאים לילדים" value={breed.goodWithKids ? 'מצוין' : 'בזהירות'} />
+              <InfoRow label="רמת אנרגיה" value={`${breed.energy} מתוך 5 (הערכה שלנו)`} />
+              {detail.exercise && <InfoRow label="תנועה" value={detail.exercise} />}
+              <InfoRow label="עם ילדים" value={breed.goodWithKids ? 'לרוב מסתדר, תמיד עם מבוגר בחדר' : 'פחות מומלץ עם ילדים קטנים'} />
             </tbody>
           </table>
         </div>
@@ -138,11 +135,11 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
         </div>
       )}
 
-      {/* 4. "X בישראל" - הפער של המתחרים (אף אחד לא עושה!) */}
+      {/* 4. "X בישראל" */}
       {seo?.inIsrael && (
         <div style={{ background: '#fff', border: '1px solid rgba(201,154,91,.22)', borderRadius: 16, padding: '22px 24px', boxShadow: 'var(--shadow-sm)' }}>
           <h2 style={{ margin: '0 0 14px', fontSize: 22, fontWeight: 900, color: 'var(--ink)', letterSpacing: '-.3px' }}>
-            🇮🇱 {breed.name} בישראל
+            {breed.name} בישראל
           </h2>
           <div style={{ display: 'grid', gap: 12 }}>
             <IsraelRow icon="sun" label="התמודדות עם החום הישראלי" text={seo.inIsrael.climate} />
@@ -151,25 +148,9 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp, sources = [] }
             )}
             <IsraelRow icon="coin" label="מחירים בישראל" text={seo.inIsrael.pricing} />
             {seo.inIsrael.vetCost && <IsraelRow icon="health" label="עלות חודשית" text={seo.inIsrael.vetCost} />}
-            {seo.inIsrael.popularity && <IsraelRow icon="chart" label="פופולריות בישראל" text={seo.inIsrael.popularity} />}
+            {seo.inIsrael.popularity && <IsraelRow icon="bulb" label="כדאי לדעת" text={seo.inIsrael.popularity} />}
           </div>
         </div>
-      )}
-
-      {sources.length > 0 && (
-        <section aria-labelledby="breed-sources" style={{ background: '#fff', border: '1px solid rgba(201,154,91,.22)', borderRadius: 16, padding: '20px 24px' }}>
-          <h2 id="breed-sources" style={{ margin: '0 0 6px', fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>מקורות</h2>
-          <p className="muted" style={{ margin: '0 0 10px', fontSize: 14.5, lineHeight: 1.6 }}>
-            המקורות למחירים, להוצאות, לבריאות, לבטיחות ולחוק שבדף, כפי שנבדקו בדצמבר 2026.
-          </p>
-          <ul style={{ margin: 0, paddingInlineStart: 20, display: 'grid', gap: 6 }}>
-            {sources.map((src) => (
-              <li key={src.url} style={{ fontSize: 15, lineHeight: 1.6 }}>
-                <a href={src.url} target="_blank" rel="noopener noreferrer" className="link">{src.label}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
     </div>
   )
