@@ -16,6 +16,8 @@ import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedAlt, breedFace } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
 import { pollOfTheDay } from '@/lib/polls'
+import { CompactQuestion } from '@/components/home/CompactQuestion'
+import woQuick from '@/components/home/CompactQuestion.module.css'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'
 
@@ -103,16 +105,23 @@ export default function Home() {
           </p>
           <HomeParkSearch />
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
-          <HomePoll initial={pollOfTheDay()} />
+          <nav aria-label="עוד כלים לבעלי כלבים" className={woQuick.actions}>
+            <Link href="/walks" prefetch={false}>לאן מטיילים?</Link>
+            <Link href="/calculator" prefetch={false}>כמה עולה כלב?</Link>
+            <Link href="/vet" prefetch={false}>בריאות הכלב</Link>
+          </nav>
           <div className="hero-join">
-            <p className="hero-join-h">עניתם? עכשיו ספרו למה</p>
+            <p className="hero-join-h">מי מכיר גינה עם צל באזור שלכם?</p>
             <GroupLink src="hero" className="hbm kv-press kv-glow">
-              לכתוב בקבוצת הפייסבוק
+              לשיחה בקבוצת הפייסבוק
             </GroupLink>
             <p className="hero-assure">
-              הקבוצה עוד קטנה. שואלים בה, ממליצים, ומבקשים מה שחסר באתר.{' '}
+              כתבו את שם העיר ובקשו המלצה מאנשים שמטיילים שם.{' '}
               <Link href="/facebook" style={{ color: 'inherit', textDecoration: 'underline', textUnderlineOffset: 3 }}>למה כדאי להצטרף?</Link>
             </p>
+            <CompactQuestion>
+            <HomePoll initial={pollOfTheDay()} />
+            </CompactQuestion>
           </div>
           <div className="hp hp-board"><CityBoard /></div>
           <p className="hero-sub hero-sub-after">
