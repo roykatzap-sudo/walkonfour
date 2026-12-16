@@ -9,6 +9,13 @@ import { ShareResult } from '@/components/shared/ShareResult'
 import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { BreedSize } from '@/lib/breeds'
 import {
+  COST_PRICES_DATE,
+  COST_SOURCES,
+  FOOD_PER_KG,
+  START,
+  TYPICAL_KG,
+  compareToGuide,
+  foodGrams,
   SIZES,
   FOODS,
   VET,
@@ -22,6 +29,7 @@ import {
   type CostGroup,
   type OptionId,
   type Projection,
+  type StartId,
 } from '@/lib/costs'
 
 /** מה שהמחשבון צריך לדעת על גזע. מגיע מהשרת דרך CostCalculatorBox. */
@@ -83,7 +91,7 @@ function ChoiceRow<T extends OptionId>({
 
 /** קיצור ₪ לתוויות הגרף: ₪99K / ₪540. */
 function compactShekel(v: number): string {
-  return v >= 1000 ? `₪${Math.round(v / 1000)}K` : `₪${Math.round(v)}`
+  return (v >= 10000 ? Math.round(v / 1000) * 1000 : Math.round(v / 100) * 100).toLocaleString('he-IL')
 }
 
 /** גרף השלכה: עלות מצטברת לאורך השנים (SVG, נגיש). */
@@ -127,7 +135,7 @@ function CostGraph({ projection }: { projection: Projection }) {
             <g key={f}>
               <line x1={padL} x2={W - padR} y1={gy} y2={gy} stroke="#ece4d4" strokeWidth="1" />
               <text x={padL - 7} y={gy + 3.5} textAnchor="end" fontSize="11" fill="#5f5240" fontWeight="700">
-                {compactShekel(maxY * f)}
+                {f === 1 ? '' : compactShekel(maxY * f)}
               </text>
             </g>
           )
@@ -162,6 +170,8 @@ const YEAR_PRESETS = [1, 5, 10, 13]
 type Snapshot = {
   projection: Projection
   result: ReturnType<typeof calcCosts>
+  input: CalcInput
+  start: StartId
   breedName: string | null
 }
 
@@ -172,6 +182,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
     presetBreedObj ? { ...DEFAULT_INPUT, size: BREED_SIZE_MAP[presetBreedObj.size] } : DEFAULT_INPUT
   )
   const [years, setYears] = useState(13)
+  const [start, setStart] = useState<StartId>('adult')
   const [breedSlug, setBreedSlug] = useState(presetBreed ?? '')
 
   // ===== מצב התוצאה - מחושב מיידית (חישוב מקומי מהיר) =====
@@ -209,6 +220,11 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
     set('size', v)
   }
 
+  function pickStart(v: StartId) {
+    setStart(v)
+    markDirty()
+  }
+
   function changeYears(v: number) {
     setYears(v)
     markDirty()
@@ -217,8 +233,10 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
   /** מחשב את התחזית מיידית (חישוב מקומי מהיר - אין סיבה להשהות). */
   function compute() {
     setSnap({
-      projection: projectCosts(input, years),
+      projection: projectCosts(input, years, start),
       result: calcCosts(input),
+      input,
+      start,
       breedName: selectedBreed ? selectedBreed.name : null,
     })
     setDirty(false)
@@ -241,14 +259,14 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                 <span className="cc-breed-info"><Icon name="scale" size={18} /> {presetBreedObj.name}: {selectedWeight} ק״ג · גודל {presetBreedObj.size}</span>
               )}
               <p className="cc-sub" style={{ marginTop: 12 }}>
-                שחקו עם סוג המזון, הווטרינר, הטיפוח והשנים - והתחזית תתעדכן בהתאם.
+                שנו את המזון, הווטרינר, הטיפוח או השנים, ולחצו על חישוב מחדש.
               </p>
             </div>
           ) : (
             <>
               <fieldset className="cc-field">
                 <legend className="cc-legend">גזע ספציפי</legend>
-                <p className="cc-sub">בחרו גזע והגודל ייקבע אוטומטית לפי המשקל שלו - או דלגו ובחרו גודל ידנית למטה.</p>
+                <p className="cc-sub">בחרו גזע, והגודל ייקבע לפיו. אפשר גם לדלג ולבחור גודל למטה.</p>
                 <div className="cc-breed">
                   <select
                     className="cc-select"
@@ -256,7 +274,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                     onChange={(e) => pickBreed(e.target.value)}
                     aria-label="בחירת גזע ספציפי"
                   >
-                    <option value="">- לפי גודל (כללי) -</option>
+                    <option value="">לפי גודל בלבד</option>
                     {breeds.map((b) => (
                       <option key={b.slug} value={b.slug}>{b.name}</option>
                     ))}
@@ -275,10 +293,12 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           <ChoiceRow group={GROOM} value={input.groom} onChange={(v) => set('groom', v)} />
           <ChoiceRow group={GEAR} value={input.gear} onChange={(v) => set('gear', v)} />
 
+          <ChoiceRow group={{ key: 'gear', title: 'איך הכלב מגיע אליכם?', sub: 'קובע את ההוצאות החד-פעמיות של ההתחלה.', options: START }} value={start} onChange={pickStart} />
+
           {/* ===== כמה שנים ===== */}
           <fieldset className="cc-field">
             <legend className="cc-legend">לכמה שנים לחשב?</legend>
-            <p className="cc-sub">מחצית מהכלבים חיים יותר מ-12.5 שנים. בחרו טווח להערכת העלות הכוללת.</p>
+            <p className="cc-sub">מחצית מהכלבים חיים יותר מ-12.5 שנים. החישוב הוא במחירי היום.</p>
             <div className="cc-years">
               <input
                 type="range"
@@ -313,13 +333,12 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           {!snap && (
             <div className="cc-summary card cc-idle">
               <div className="cc-idle-ico"><Icon name="chart" size={44} /></div>
-              <p className="cc-idle-title">מוכנים לתחזית?</p>
+              <p className="cc-idle-title">בחרתם? אפשר לחשב</p>
               <p className="cc-idle-body">
-                בחרו גזע או גודל, מזון, וטרינר, טיפוח, אבזור ומספר שנים - ואנחנו נבנה לכם
-                תחזית עלות מותאמת אישית לאורך כל חיי הכלב.
+                נראה כמה זה לחודש, כמה לשנה, כמה עולה ההתחלה, ומאיפה הגיע כל מספר.
               </p>
               <button type="button" className="btn btn-primary cc-compute-btn kv-press kv-glow" onClick={compute}>
-                בנו לי תחזית עלות
+                חשבו את העלות
               </button>
             </div>
           )}
@@ -331,7 +350,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
               <>
                 {dirty && (
                   <div className="cc-stale-bar">
-                    <span>שיניתם בחירה - התחזית למטה אינה מעודכנת.</span>
+                    <span>שיניתם בחירה. המספרים למטה עוד לא עודכנו.</span>
                     <button type="button" className="btn btn-primary cc-recalc-btn kv-press" onClick={compute}>
                       חשבו מחדש
                     </button>
@@ -340,26 +359,36 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                 <div className={`cc-reveal${dirty ? ' stale' : ''}`}>
                   <div className="cc-summary card cc-proj">
                     <span className="cc-summary-tag">
-                      {snap.breedName ? `${snap.breedName} · ` : ''}עלות כוללת ל־{snap.projection.years} שנים
+                      {snap.breedName ? `${snap.breedName} · ` : ''}סך הכול ל{snap.projection.years === 1 ? 'שנה אחת' : `-${snap.projection.years} שנים`}
                     </span>
                     <div className="cc-big">
                       <span className="cc-big-num">{shekel(animatedTotal)}</span>
                     </div>
                     <div className="cc-proj-meta">
-                      <span>ציוד ראשוני: <strong>{shekel(snap.projection.oneTimeGear)}</strong></span>
-                      <span>וטרינר שנה ראשונה: <strong>{shekel(snap.projection.firstYearVet)}</strong></span>
+                      {snap.projection.oneTime > 0 && <span>חד-פעמי בהתחלה: <strong>{shekel(snap.projection.oneTime)}</strong></span>}
                       <span>שוטף לשנה: <strong>{shekel(snap.projection.yearly)}</strong></span>
                     </div>
                     <CostGraph projection={snap.projection} />
+                    {snap.projection.oneTimeItems.length > 0 && (
+                      <ul className="cc-once">
+                        {snap.projection.oneTimeItems.map((i) => (
+                          <li key={i.label}>
+                            <span>{i.label}</span>
+                            <span>{i.low === i.high ? shekel(i.low) : `${i.low.toLocaleString('he-IL')}-${i.high.toLocaleString('he-IL')} ₪, חישבנו ${i.used.toLocaleString('he-IL')}`}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     <p className="cc-note" style={{ marginTop: 14 }}>
-                      השנה הראשונה יקרה יותר: הגור עובר סדרת חיסונים מלאה לבניית המערכת החיסונית
-                      (3-4 מנות חיסון משולב, כלבת ותילועים), מול דחף שנתי בודד בלבד בכלב בוגר - בנוסף
-                      לשבב, עיקור/סירוס וציוד ראשוני. הגרף מציג את ההוצאה המצטברת לאורך הזמן.
+                      {snap.start === 'puppy'
+                        ? 'מחיר הקנייה של גור לא כלול. עיקור של כלבה גדולה קרוב לקצה העליון של הטווח, וסירוס של כלב קטן קרוב לתחתון. '
+                        : ''}
+                      לא כלולים מחלה, תאונה, אילוף, דוגווקר ופנסיון. הגרף מראה כמה מצטבר עם השנים.
                     </p>
                   </div>
 
                   <div className="cc-summary card">
-                    <span className="cc-summary-tag">העלות המשוערת שלך</span>
+                    <span className="cc-summary-tag">הערכה לחודש</span>
                     <div className="cc-big">
                       <span className="cc-big-num">{shekel(animatedMonthly)}</span>
                       <span className="cc-big-unit">לחודש</span>
@@ -390,10 +419,35 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
                       })}
                     </div>
 
-                    <p className="cc-note">
-                      ההערכה כללית ומבוססת על טווחי מחירים נפוצים בישראל. העלות בפועל משתנה לפי
-                      הגזע, מצב הבריאות, אזור המגורים והבחירות שלכם.
-                    </p>
+                    <p className="cc-guide">{compareToGuide(snap.input, snap.result.monthly)}</p>
+
+                    <details className="cc-how">
+                      <summary>מאיפה המספרים?</summary>
+                      <ul>
+                        <li>
+                          מזון: כלב של כ-{TYPICAL_KG[snap.input.size]} ק״ג, {foodGrams(snap.input.size)} גרם מזון יבש ביום,
+                          ב-{FOOD_PER_KG[snap.input.food]} ₪ לקילו. מזון רטוב או טרי עולה יותר ולא נכלל.
+                        </li>
+                        <li>
+                          וטרינר: קרציות 80-105 ₪ לחודש, ובדיקה, חיסונים ורישיון לכלב מעוקר 30-70 ₪ לחודש.
+                          {snap.input.vet !== 'basic' && ' ועוד בדיקות דם, 180-400 ₪ לשנה.'}
+                          {snap.input.vet === 'insurance' && ' ועוד ביטוח, 60-150 ₪ לחודש.'}
+                          {' '}לכלב שאינו מעוקר הרישיון מוסיף כ-30 ₪ לחודש.
+                        </li>
+                        <li>
+                          טיפוח: {snap.input.groom === 'home' ? '20 ₪ לחודש לשמפו ולציוד. זו הנחה שלנו.' : 'חבילה מלאה במספרה, 250-400 ₪ לכלב קטן ו-350-450 ₪ לגדול, ועוד 20 ₪ לחודש לציוד בבית. המחיר לכלב בינוני ולענק הוא הנחה שלנו.'}
+                        </li>
+                        <li>
+                          חטיפים וציוד: {snap.input.gear === 'standard' ? 'בתוך הטווח של 50-100 ₪ לחודש.' : 'הנחה שלנו.'}
+                        </li>
+                      </ul>
+                      <p>מחירי {COST_PRICES_DATE}, אמצע הטווח בכל סעיף. המחיר אצלכם יכול להיות שונה.</p>
+                      <p className="cc-src">
+                        {COST_SOURCES.map((x) => (
+                          <Link key={x.href} href={x.href}>{x.label}</Link>
+                        ))}
+                      </p>
+                    </details>
                   </div>
                 </div>
               </>
@@ -407,22 +461,23 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
             <div className="cc-save">
               <div className="cc-save-text">
                 <span className="cc-save-tag">טיפ לחיסכון</span>
-                <p className="cc-save-title">המזון הוא רוב ההוצאה</p>
+                <p className="cc-save-title">משווים מזון לפי מחיר לק״ג</p>
                 <p className="cc-save-body">
-                  המזון והאבזור הם רוב ההוצאה החודשית. השוו מחירי מזון בין החנויות וראו איפה זול
-                  יותר - זה החיסכון הכי קל, ובדיוק על מה שאתם קונים ממילא.
+                  מזון קונים כל חודש, ולכן כל שקל לקילו מצטבר. מזינים מחיר, משלוח ומשקל של שני שקים,
+                  ורואים איזה מהם זול יותר.
                 </p>
               </div>
               <Link href="/dog-food-prices" className="btn btn-primary cc-save-btn">
-                למחירון המזון
+                להשוואת מחירי מזון
               </Link>
             </div>
           </Reveal3D>
 
           {snap && (
             <ShareResult
-              label="שווה שחברים ידעו את המספר האמיתי"
-              text={`בדקתי בקהילה על ארבע כמה הכלב שלי עולה בחודש: כ-${snap.result.monthly.toLocaleString('he-IL')} ש"ח. תבדקו גם:`}
+              label="לשלוח את ההערכה"
+              text={`כמה עולה כלב ${SIZES.options.find((o) => o.id === snap.input.size)?.label ?? ''} בחודש? בערך ${snap.result.monthly.toLocaleString('he-IL')} ש"ח, לפי המחשבון של קהילה על ארבע (מחירי ${COST_PRICES_DATE}). כולל מזון, וטרינר, טיפוח וחטיפים, בלי מחלה ובלי פנסיון.`}
+              url="https://walkonfour.org/calculator"
             />
           )}
         </div>
@@ -487,14 +542,15 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           font-family: inherit;
           transition: border-color 0.18s, background 0.18s, transform 0.18s, box-shadow 0.18s;
         }
-        .cc-opt:hover {
-          border-color: var(--brand);
-          transform: translateY(-2px);
+        @media (hover: hover) {
+          .cc-opt:hover {
+            border-color: var(--brand);
+            transform: translateY(-2px);
+          }
         }
         .cc-opt:active {
-          transform: scale(0.975);
-          transition-duration: 0.18s;
-          transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+          transform: scale(0.97);
+          transition-duration: 0.16s;
         }
         .cc-opt.on {
           border-color: var(--brand);
@@ -517,12 +573,11 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
 
         /* ---- תוצאה ---- */
         .cc-summary {
-          padding: 26px 26px 24px;
+          padding: 26px clamp(14px, 5vw, 26px) 24px;
+          container-type: inline-size;
         }
         .cc-summary-tag {
-          font-size: 12px;
-          letter-spacing: 2px;
-          text-transform: uppercase;
+          font-size: 14.5px;
           font-weight: 700;
           color: var(--brand-dark, #8a5a2b);
         }
@@ -534,9 +589,13 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           margin-top: 6px;
         }
         .cc-big-num {
-          font-size: 48px;
+          max-width: 100%;
+          /* לפי רוחב הכרטיס ולא לפי המסך, כדי שלא יגלוש גם בטקסט מוגדל ל-200% */
+          font-size: 30px;
+          font-size: clamp(26px, 11.5cqi, 48px);
+          overflow-wrap: anywhere;
           font-weight: 900;
-          letter-spacing: -1.5px;
+          letter-spacing: -1px;
           color: var(--ink);
           line-height: 1;
         }
@@ -563,9 +622,10 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         .cc-row-head {
           display: flex;
           align-items: center;
-          gap: 8px;
+          flex-wrap: wrap;
+          gap: 2px 8px;
           margin-bottom: 6px;
-          font-size: 14.5px;
+          font-size: 15.5px;
         }
         .cc-dot {
           width: 11px;
@@ -601,12 +661,41 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
 
         .cc-note {
           margin: 22px 0 0;
-          font-size: 12.5px;
+          font-size: 14.5px;
           line-height: 1.6;
-          color: #7a6c58;
+          color: #5f5240;
           border-top: 1px solid #ece4d4;
           padding-top: 16px;
         }
+
+        .cc-once {
+          list-style: none;
+          margin: 14px 0 0;
+          padding: 0;
+          display: grid;
+          gap: 6px;
+          font-size: 14.5px;
+          color: #5a4d3c;
+        }
+        .cc-once li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
+        .cc-once li span:first-child { font-weight: 800; color: var(--ink); }
+        .cc-guide {
+          margin: 20px 0 0;
+          padding: 12px 14px;
+          border-radius: 12px;
+          background: #fdf6e9;
+          font-size: 15.5px;
+          line-height: 1.6;
+          color: var(--ink);
+        }
+        .cc-how { margin-top: 10px; font-size: 15px; line-height: 1.65; color: #5a4d3c; }
+        .cc-how summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; color: var(--brand-dark); }
+        .cc-how summary::before { content: '+'; margin-inline-end: 8px; font-size: 20px; }
+        .cc-how[open] summary::before { content: '-'; }
+        .cc-how ul { margin: 0 0 8px; padding-inline-start: 20px; display: grid; gap: 8px; }
+        .cc-how p { margin: 8px 0 0; }
+        .cc-src { display: flex; flex-wrap: wrap; gap: 0 16px; }
+        .cc-src a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--brand-dark); text-decoration: underline; }
 
         /* ---- באנר חיסכון ---- */
         .cc-save {
@@ -620,9 +709,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           gap: 18px;
         }
         .cc-save-tag {
-          font-size: 12px;
-          letter-spacing: 2px;
-          text-transform: uppercase;
+          font-size: 14.5px;
           font-weight: 700;
           color: var(--brand-light, #e8c887);
         }
@@ -651,7 +738,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         }
         .cc-select {
           flex: 1;
-          min-width: 200px;
+          min-width: min(200px, 100%);
           font-family: inherit;
           font-size: 15px;
           font-weight: 700;

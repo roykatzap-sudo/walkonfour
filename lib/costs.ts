@@ -1,10 +1,15 @@
 /**
- * מחשבון עלות גידול כלב - נתוני עלות משוערים לשוק הישראלי (₪ לחודש).
+ * מחשבון עלות גידול כלב (₪ לחודש).
  *
- * כל המספרים הם הערכה כללית בלבד, לא הבטחה. העלות בפועל תלויה בגזע,
- * בריאות הכלב, אזור מגורים ובחירות אישיות. המקדמים נבנו לפי טווחי מחירים
- * נפוצים בחנויות ובשירותים בישראל (2026).
+ * הבסיס: הטווחים במדריך /guides/monthly-dog-cost ובמדריכי המחירים שהוא מפנה אליהם,
+ * מחירי דצמבר 2026. כל סעיף כאן הוא אמצע של טווח כזה, או הנחה שמסומנת ככזו.
+ * משנים מספר במדריך? לעדכן גם כאן, ולהריץ: npx --no-install tsc + scripts/check-calculators.ts
  */
+import { calcFood } from './foodCalc'
+
+export const COST_PRICES_DATE = 'דצמבר 2026'
+/** הטווח המקובל לחודש לפי המדריך. מופיע גם בסקר ובקישורים ברחבי האתר. */
+export const GUIDE_MONTHLY = { low: 330, high: 670 }
 
 export type SizeId = 'small' | 'medium' | 'large' | 'giant'
 export type FoodId = 'economy' | 'standard' | 'premium'
@@ -32,11 +37,11 @@ export interface CostGroup<T extends OptionId> {
   options: Option<T>[]
 }
 
-/** גודל הכלב - מקדם שמכפיל בעיקר את עלות המזון. */
+/** גודל הכלב. */
 export const SIZES: CostGroup<SizeId> = {
   key: 'size',
   title: 'גודל הכלב',
-  sub: 'הגודל משפיע בעיקר על כמות המזון ועל מחיר חלק מהשירותים.',
+  sub: 'הגודל משנה את כמות האוכל ואת מחיר המספרה.',
   options: [
     { id: 'small', label: 'קטן', hint: 'עד 10 ק״ג · צ׳יוואווה, שיצו, פומרניאן' },
     { id: 'medium', label: 'בינוני', hint: '10-25 ק״ג · בורדר קולי, קוקר, כלבי תערובת' },
@@ -45,46 +50,45 @@ export const SIZES: CostGroup<SizeId> = {
   ],
 }
 
-/** מקדם גודל למזון ולשירותים מסוימים. */
-const SIZE_FACTOR: Record<SizeId, number> = {
-  small: 0.5,
-  medium: 1,
-  large: 1.4,
-  giant: 2.2,
-}
+/** משקל מייצג לכל גודל, לחישוב האוכל בלבד. הנחה שלנו, מוצגת בעמוד. */
+export const TYPICAL_KG: Record<SizeId, number> = { small: 7, medium: 17, large: 32, giant: 55 }
 
-/** מזון - עלות בסיס חודשית לכלב בינוני, מוכפלת במקדם הגודל. */
+/** מזון יבש, משק גדול. */
 export const FOODS: CostGroup<FoodId> = {
   key: 'food',
   title: 'סוג המזון',
-  sub: 'המזון הוא בדרך כלל ההוצאה החודשית הגדולה ביותר.',
+  sub: 'מזון יבש משק גדול. אצל כלב גדול זו בדרך כלל ההוצאה הגדולה ביותר.',
   options: [
-    { id: 'economy', label: 'מזון בסיסי', hint: 'מותגי סופר נפוצים' },
-    { id: 'standard', label: 'מזון במחיר ביניים', hint: 'מותגים של חנויות חיות' },
-    { id: 'premium', label: 'מזון יקר, רטוב או טרי', hint: 'מחיר גבוה לא אומר שהמזון טוב יותר' },
+    { id: 'economy', label: 'מזון בסיסי', hint: 'סביב 12 ₪ לקילו' },
+    { id: 'standard', label: 'מזון במחיר ביניים', hint: 'סביב 20 ₪ לקילו' },
+    { id: 'premium', label: 'מזון יקר', hint: 'סביב 27 ₪ לקילו. יקר לא אומר טוב יותר' },
   ],
 }
 
-/** עלות מזון חודשית בסיס (₪) לכלב בינוני, לפני מקדם גודל. */
-const FOOD_BASE: Record<FoodId, number> = {
-  economy: 110,
-  standard: 205,
-  premium: 350,
+/** מחיר לקילו מזון יבש (₪), לפי השקים שבעמוד מחירי המזון, דצמבר 2026. */
+export const FOOD_PER_KG: Record<FoodId, number> = { economy: 12, standard: 20, premium: 27 }
+
+/** גרם ליום לכלב בוגר מסורס במשקל המייצג, באותה נוסחה של מחשבון האוכל. */
+export function foodGrams(size: SizeId): number {
+  return calcFood(TYPICAL_KG[size], 1.6, 360, 2).gramsPerDay
 }
 
 /** וטרינר / ביטוח - הוצאה חודשית ממוצעת (פריסה שנתית). */
 export const VET: CostGroup<VetId> = {
   key: 'vet',
   title: 'וטרינר וביטוח',
-  sub: 'חיסונים, בדיקות שגרה והיערכות להוצאות בריאות בלתי צפויות.',
+  sub: 'בלי מחלה או תאונה. אותו מחיר לכל גודל.',
   options: [
-    { id: 'basic', label: 'חיסונים בלבד', hint: 'חיסונים, רישיון וטיפול נגד קרציות' },
-    { id: 'checkups', label: 'בדיקות שגרה', hint: 'ביקורת תקופתית ובדיקות דם' },
-    { id: 'insurance', label: 'ביטוח בריאות', hint: 'פוליסה חודשית לכיסוי טיפולים' },
+    { id: 'basic', label: 'הבסיס', hint: 'בדיקה שנתית, חיסונים, רישיון וטיפול נגד קרציות' },
+    { id: 'checkups', label: 'בסיס ובדיקות דם', hint: 'הבסיס, ועוד בדיקות דם פעם בשנה' },
+    { id: 'insurance', label: 'עם ביטוח', hint: 'הבסיס, בדיקות דם ופוליסה חודשית' },
   ],
 }
 
-/** עלות וטרינר/ביטוח חודשית בסיס (₪), מושפעת חלקית מהגודל. */
+/**
+ * basic: אמצע של 110-175 (קרציות 80-105, בדיקה+חיסונים+רישיון לכלב מעוקר 30-70).
+ * checkups: ועוד בדיקות דם 180-400 לשנה. insurance: ועוד ביטוח 60-150 לחודש.
+ */
 const VET_BASE: Record<VetId, number> = {
   basic: 140,
   checkups: 170,
@@ -98,35 +102,35 @@ export const GROOM: CostGroup<GroomId> = {
   sub: 'גזעים עם פרווה ארוכה זקוקים לטיפוח תכוף יותר.',
   options: [
     { id: 'home', label: 'בבית בלבד', hint: 'רחצה וסירוק עצמאיים' },
-    { id: 'occasional', label: 'מדי פעם', hint: 'תספורת אצל מטפח כל כמה חודשים' },
-    { id: 'regular', label: 'קבוע', hint: 'מספרה לכלבים אחת לחודש' },
+    { id: 'occasional', label: 'מדי פעם', hint: 'מספרה שלוש פעמים בשנה' },
+    { id: 'regular', label: 'קבוע', hint: 'מספרה כל 6-8 שבועות' },
   ],
 }
 
-/** עלות טיפוח חודשית בסיס (₪), מושפעת מהגודל. */
-const GROOM_BASE: Record<GroomId, number> = {
-  home: 25,
-  occasional: 90,
-  regular: 180,
-}
+/** ביקור אחד במספרה, חבילה מלאה (₪). קטן 250-400, גדול 350-450; בינוני וענק הם השלמה שלנו. */
+const GROOM_VISIT: Record<SizeId, number> = { small: 325, medium: 360, large: 400, giant: 450 }
+/** ביקורים בשנה: שלושה, או פעם ב-7 שבועות. */
+const GROOM_VISITS: Record<GroomId, number> = { home: 0, occasional: 3, regular: 52 / 7 }
+/** שמפו, מברשת וקוצץ ציפורניים בבית (₪ לחודש). הנחה שלנו. */
+const GROOM_HOME = 20
 
 /** אבזור - רצועות, צעצועים, מצעים, חטיפים ומתכלים. */
 export const GEAR: CostGroup<GearId> = {
   key: 'gear',
-  title: 'אבזור ומתכלים',
-  sub: 'צעצועים, חטיפים, שקיות, מצעים ואביזרים מתחלפים.',
+  title: 'חטיפים וציוד מתכלה',
+  sub: 'חטיפים, שקיות, צעצועים והחלפת ציוד שנשחק.',
   options: [
-    { id: 'minimal', label: 'בסיסי', hint: 'הכרחי בלבד' },
+    { id: 'minimal', label: 'בסיסי', hint: 'שקיות והחלפת ציוד בלבד' },
     { id: 'standard', label: 'רגיל', hint: 'צעצועים וחטיפים מדי פעם' },
-    { id: 'plus', label: 'מפנק', hint: 'אביזרים, חטיפים ופינוקים בקביעות' },
+    { id: 'plus', label: 'מפנק', hint: 'חטיפים, צעצועים ואביזרים בקביעות' },
   ],
 }
 
-/** עלות אבזור חודשית בסיס (₪), מושפעת חלקית מהגודל. */
+/** standard: בתוך 50-100 לחטיפים ופינוקים במדריך. minimal ו-plus הם הנחה שלנו. */
 const GEAR_BASE: Record<GearId, number> = {
-  minimal: 40,
-  standard: 90,
-  plus: 170,
+  minimal: 20,
+  standard: 80,
+  plus: 150,
 }
 
 export interface CalcInput {
@@ -163,46 +167,69 @@ function round10(n: number): number {
   return Math.round(n / 10) * 10
 }
 
-/**
- * מחשב פירוק עלויות חודשי ושנתי לפי הבחירות.
- * המזון מושפע במלואו מהגודל; וטרינר ואבזור מושפעים חלקית; טיפוח כמעט במלואו.
- */
+/** מחשב פירוק עלויות חודשי ושנתי לפי הבחירות. */
 export function calcCosts(input: CalcInput): CostResult {
-  const sf = SIZE_FACTOR[input.size]
-  // השפעת גודל חלקית: 1 בבסיס, מתקרב ל-sf לפי המשקל
-  const partial = (weight: number) => 1 + (sf - 1) * weight
-
-  const food = round10(FOOD_BASE[input.food] * sf)
-  const vet = round10(VET_BASE[input.vet] * partial(0.4))
-  const groom = round10(GROOM_BASE[input.groom] * partial(0.7))
-  const gear = round10(GEAR_BASE[input.gear] * partial(0.3))
+  const food = round10(((foodGrams(input.size) * 365) / 12 / 1000) * FOOD_PER_KG[input.food])
+  const vet = VET_BASE[input.vet]
+  const groom = round10(GROOM_HOME + (GROOM_VISIT[input.size] * GROOM_VISITS[input.groom]) / 12)
+  const gear = GEAR_BASE[input.gear]
 
   const lines: CostLine[] = [
     { key: 'food', label: 'מזון', monthly: food },
-    { key: 'vet', label: 'וטרינר וביטוח', monthly: vet },
+    { key: 'vet', label: input.vet === 'insurance' ? 'וטרינר וביטוח' : 'וטרינר ורישיון', monthly: vet },
     { key: 'groom', label: 'טיפוח', monthly: groom },
-    { key: 'gear', label: 'אבזור ומתכלים', monthly: gear },
+    { key: 'gear', label: 'חטיפים וציוד מתכלה', monthly: gear },
   ]
-
   const monthly = lines.reduce((s, l) => s + l.monthly, 0)
-  const yearly = monthly * 12
-
-  return { lines, monthly, yearly }
+  return { lines, monthly, yearly: monthly * 12 }
 }
 
-/**
- * ציוד ראשוני חד-פעמי לכלב בינוני: כלוב, מיטה, קערות, רצועה, רתמה.
- * מושפע חלקית מהגודל (ציוד גדול יותר עולה יותר).
- */
-const ONE_TIME_GEAR_BASE = 1050
+/** משפט שמסביר איך התוצאה מסתדרת עם הטווח שבמדריך, כדי ששני מספרים באתר לא ייראו כסתירה. */
+export function compareToGuide(input: CalcInput, monthly: number): string {
+  const range = `${GUIDE_MONTHLY.low}-${GUIDE_MONTHLY.high} ₪`
+  if (monthly < GUIDE_MONTHLY.low) {
+    return `זה מתחת לטווח הרגיל, ${range} לחודש, כי בחרתם כמעט רק את ההוצאות שאי אפשר לוותר עליהן.`
+  }
+  if (monthly <= GUIDE_MONTHLY.high) return `זה בתוך הטווח הרגיל לרוב הכלבים, ${range} לחודש.`
+  const why = [
+    input.size === 'giant' ? 'כלב ענק אוכל יותר' : '',
+    input.food === 'premium' ? 'בחרתם מזון יקר' : '',
+    input.vet === 'insurance' ? 'הוספתם ביטוח' : '',
+    input.groom === 'regular' ? 'הוספתם מספרה קבועה' : '',
+    input.gear === 'plus' ? 'הוספתם הרבה חטיפים וציוד' : '',
+  ].filter(Boolean)
+  return `זה מעל הטווח הרגיל, ${range} לחודש${why.length ? `, כי ${why.join(', ')}` : ''}.`
+}
 
-/**
- * עלות וטרינרית מוגברת של השנה הראשונה לכלב בינוני.
- * הגור עובר *סדרת חיסונים* שלמה לבניית המערכת החיסונית: 3-4 מנות חיסון
- * משולב, חיסון כלבת, וכמה תילועים - הרבה מעבר לדחף השנתי הבודד של כלב בוגר.
- * בנוסף: שבב אלקטרוני ועיקור/סירוס. מושפע מהגודל (מנות ועיקור יקרים יותר).
- */
-const FIRST_YEAR_VET_BASE = 1650
+/** איך הכלב מגיע הביתה. קובע את ההוצאות החד-פעמיות. */
+export type StartId = 'adult' | 'puppy' | 'have'
+export const START: { id: StartId; label: string; hint: string }[] = [
+  { id: 'adult', label: 'כלב בוגר מאימוץ', hint: 'מגיע עם שבב וחיסונים, ואחרי עיקור או סירוס' },
+  { id: 'puppy', label: 'גור', hint: 'עם סדרת חיסונים, שבב ועיקור או סירוס. בלי מחיר הקנייה' },
+  { id: 'have', label: 'הכלב כבר אצלי', hint: 'בלי הוצאות התחלה' },
+]
+
+export interface OneTimeItem {
+  label: string
+  low: number
+  high: number
+  /** הסכום שנכנס לחישוב. */
+  used: number
+}
+
+const FIRST_GEAR: OneTimeItem = { label: 'ציוד ראשון', low: 800, high: 2000, used: 1400 }
+
+/** הוצאות התחלה, לפי הטווחים במדריך (דצמבר 2026). */
+export const ONE_TIME: Record<StartId, OneTimeItem[]> = {
+  adult: [{ label: 'סל אימוץ', low: 700, high: 1200, used: 950 }, FIRST_GEAR],
+  puppy: [
+    FIRST_GEAR,
+    { label: 'סדרת חיסונים לגור', low: 460, high: 1100, used: 780 },
+    { label: 'שבב', low: 88, high: 88, used: 88 },
+    { label: 'עיקור או סירוס', low: 430, high: 2500, used: 1230 },
+  ],
+  have: [],
+}
 
 export interface ProjectionYear {
   year: number
@@ -213,12 +240,9 @@ export interface ProjectionYear {
 }
 
 export interface Projection {
-  /** סך כל העלויות החד-פעמיות של השנה הראשונה (ציוד + וטרינר גור). */
+  /** סך ההוצאות החד-פעמיות, מעוגל. */
   oneTime: number
-  /** ציוד ראשוני חד-פעמי. */
-  oneTimeGear: number
-  /** תוספת וטרינרית של שנה ראשונה (סדרת חיסוני גור, שבב, עיקור/סירוס). */
-  firstYearVet: number
+  oneTimeItems: OneTimeItem[]
   monthly: number
   /** הוצאה שוטפת לשנה (בלי החד-פעמי). */
   yearly: number
@@ -228,19 +252,12 @@ export interface Projection {
   perYear: ProjectionYear[]
 }
 
-/**
- * משליך את העלות לאורך מספר שנים נתון.
- * שנה 1 גבוהה יותר: היא כוללת ציוד ראשוני ותוספת וטרינרית של גור
- * (סדרת חיסונים מלאה לבניית החיסון, שבב ועיקור/סירוס).
- */
-export function projectCosts(input: CalcInput, years: number): Projection {
-  const yrs = Math.max(1, Math.min(20, Math.round(years)))
+/** משליך את העלות לאורך השנים, במחירי היום. ההוצאות החד-פעמיות נכנסות לשנה הראשונה. */
+export function projectCosts(input: CalcInput, years: number, start: StartId = 'adult'): Projection {
+  const yrs = Number.isFinite(years) ? Math.max(1, Math.min(20, Math.round(years))) : 1
   const { monthly, yearly } = calcCosts(input)
-  const sf = SIZE_FACTOR[input.size]
-
-  const oneTimeGear = round10(ONE_TIME_GEAR_BASE * (1 + (sf - 1) * 0.35))
-  const firstYearVet = round10(FIRST_YEAR_VET_BASE * (1 + (sf - 1) * 0.5))
-  const oneTime = oneTimeGear + firstYearVet
+  const oneTimeItems = ONE_TIME[start]
+  const oneTime = round10(oneTimeItems.reduce((sum, i) => sum + i.used, 0))
 
   const perYear: ProjectionYear[] = []
   let cumulative = 0
@@ -249,9 +266,18 @@ export function projectCosts(input: CalcInput, years: number): Projection {
     cumulative += annual
     perYear.push({ year: y, annual, cumulative })
   }
-
-  return { oneTime, oneTimeGear, firstYearVet, monthly, yearly, years: yrs, total: oneTime + yearly * yrs, perYear }
+  return { oneTime, oneTimeItems, monthly, yearly, years: yrs, total: cumulative, perYear }
 }
+
+/** מקורות שמוצגים מתחת למחשבון. */
+export const COST_SOURCES: { label: string; href: string }[] = [
+  { label: 'כמה עולה כלב בחודש', href: '/guides/monthly-dog-cost' },
+  { label: 'מחירי מזון', href: '/dog-food-prices' },
+  { label: 'מחירי מספרה', href: '/guides/dog-grooming-cost' },
+  { label: 'מחירי ביטוח', href: '/guides/dog-insurance' },
+  { label: 'מחירי חיסונים', href: '/guides/vaccinations-2026' },
+  { label: 'מחירי עיקור וסירוס', href: '/guides/spay-neuter-cost' },
+]
 
 /** עיצוב מספר כשקלים עם מפריד אלפים עברי. */
 export function shekel(n: number): string {

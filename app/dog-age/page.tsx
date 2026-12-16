@@ -7,7 +7,7 @@ import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'
 export const metadata = buildMetadata({
   title: 'בן כמה הכלב באמת',
   description:
-    '"להכפיל בשבע" זו אגדה. כלב גדול מזדקן אחרת מכלב קטן, והמחשבון יודע את ההבדל - מהיר, ומותאם לגודל הגזע.',
+    'בן כמה הכלב בשנות אדם, לפי הגיל והגודל שלו. לא מכפילים בשבע. עם הסבר על החישוב ומקורות.',
   path: '/dog-age',
   image: ogImageUrl({ title: 'בן כמה הכלב באמת?', subtitle: 'גיל הכלב בשנות אדם, לפי גודל', tag: 'מחשבון' }),
 })
@@ -18,7 +18,7 @@ export default function DogAgePage() {
       <JsonLd
         data={softwareAppSchema({
           name: 'מחשבון גיל הכלב בשנות אדם',
-          description: 'ממיר את גיל הכלב לשנות אדם לפי גודל הגזע - מהיר וחינמי.',
+          description: 'ממיר את גיל הכלב לשנות אדם לפי גודל הכלב.',
           path: '/dog-age',
         })}
       />
@@ -42,9 +42,8 @@ export default function DogAgePage() {
             בן כמה הכלב שלכם <span className="grad-text">בשנות אדם?</span>
           </h1>
           <p className="page-sub" style={{ maxWidth: 520 }}>
-            "להכפיל בשבע" זו אגדה שכולנו גדלנו עליה. האמת: כלב גדול מזדקן הרבה יותר
-            מהר מכלב קטן. המחשבון מתאים את החישוב לגודל הגזע, ואומר לכם באיזה שלב
-            חיים אתם באמת נמצאים.
+            לא מכפילים בשבע. כלב גדול מזדקן מהר יותר מכלב קטן, ולכן המחשבון מתחשב גם
+            בגודל. הוא מראה גם באיזה שלב חיים הכלב שלכם נמצא.
           </p>
         </div>
       </div>
