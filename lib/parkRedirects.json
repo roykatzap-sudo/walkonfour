@@ -261,11 +261,11 @@
  },
  {
   "source": "/dog-parks/herzliya/park-950063",
-  "destination": "/dog-parks/herzliya/ynait-624461603"
+  "destination": "/dog-parks/herzliya/gan-shmoal-tmir-624461603"
  },
  {
   "source": "/dog-parks/jerusalem/park-950093",
-  "destination": "/dog-parks/jerusalem/mala-zab-1557741206"
+  "destination": "/dog-parks/jerusalem/park-sn-simon-1557741206"
  },
  {
   "source": "/dog-parks/kfar-saba/park-950104",
@@ -293,11 +293,11 @@
  },
  {
   "source": "/dog-parks/petah-tikva/park-950172",
-  "destination": "/dog-parks/petah-tikva/hrb-aobdia-yosf-1578883548"
+  "destination": "/dog-parks/petah-tikva/hshopr-1578883548"
  },
  {
   "source": "/dog-parks/kiryat-yam/park-950195",
-  "destination": "/dog-parks/kiryat-yam/tsiporn-1557382212"
+  "destination": "/dog-parks/kiryat-yam/tsiporn-1582205238"
  },
  {
   "source": "/dog-parks/rishon/park-950201",
@@ -380,8 +380,32 @@
   "destination": "/dog-parks/ramat-gan/uziel"
  },
  {
+  "source": "/dog-parks/tel-aviv/park-100005407",
+  "destination": "/city/tel-aviv"
+ },
+ {
+  "source": "/dog-parks/holon/park-162797628",
+  "destination": "/city/holon"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-203418479",
+  "destination": "/city/tel-aviv"
+ },
+ {
+  "source": "/dog-parks/kiryat-yam/park-315288851",
+  "destination": "/dog-parks/kiryat-yam/sderot-pnhs-spir-1582447243"
+ },
+ {
+  "source": "/dog-parks/ramat-gan/park-487510781",
+  "destination": "/city/ramat-gan"
+ },
+ {
   "source": "/dog-parks/rishon/park-585522524",
   "destination": "/dog-parks/rishon/gan-shaar-hamelech-darom"
+ },
+ {
+  "source": "/dog-parks/givat-shmuel/park-620144800",
+  "destination": "/city/givat-shmuel"
  },
  {
   "source": "/dog-parks/rishon/park-682132671",
@@ -394,6 +418,14 @@
  {
   "source": "/dog-parks/rishon/park-847586450",
   "destination": "/dog-parks/rishon/gan-hamanhigim"
+ },
+ {
+  "source": "/dog-parks/kfar-yona/park-993260148",
+  "destination": "/dog-parks/kfar-yona/park-1582831362"
+ },
+ {
+  "source": "/dog-parks/kadima-tzoran/park-1105767522",
+  "destination": "/city/kadima-tzoran"
  },
  {
   "source": "/dog-parks/rishon/park-1272165808",
@@ -410,6 +442,10 @@
  {
   "source": "/dog-parks/givatayim/park-1554321073",
   "destination": "/dog-parks/givatayim/park-givatayim"
+ },
+ {
+  "source": "/dog-parks/kiryat-yam/park-1557382212",
+  "destination": "/dog-parks/kiryat-yam/tsiporn-1582205238"
  },
  {
   "source": "/dog-parks/rishon/park-1558093037",
@@ -432,7 +468,47 @@
   "destination": "/dog-parks/kfar-saba/zetler"
  },
  {
+  "source": "/dog-parks/raanana/sderot-mnhm-bgin-1562181233",
+  "destination": "/city/raanana"
+ },
+ {
   "source": "/dog-parks/netanya/park-1576621179",
   "destination": "/dog-parks/netanya/thomas-edison"
+ },
+ {
+  "source": "/dog-parks/shoham/park-1589886501",
+  "destination": "/dog-parks/shoham/htpoz-1589886500"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-1980017302",
+  "destination": "/city/tel-aviv"
+ },
+ {
+  "source": "/dog-parks/tel-aviv/park-2394469951",
+  "destination": "/city/tel-aviv"
+ },
+ {
+  "source": "/dog-parks/ariel/park-6537958579",
+  "destination": "/dog-parks/ariel/derech-htsionot-1558203162"
+ },
+ {
+  "source": "/dog-parks/ariel/park-9413163003",
+  "destination": "/dog-parks/ariel/derech-hnhshonim-1558203163"
+ },
+ {
+  "source": "/dog-parks/hod-hasharon/park-14134681785",
+  "destination": "/dog-parks/hod-hasharon/simtat-hrina-1583413324"
+ },
+ {
+  "source": "/dog-parks/nes-tziona/park-14165047014",
+  "destination": "/dog-parks/nes-tziona/gan-nave"
+ },
+ {
+  "source": "/dog-parks/kfar-saba/park-14181146067",
+  "destination": "/dog-parks/kfar-saba/gan-htshaa-1593769050"
+ },
+ {
+  "source": "/dog-parks/raanana/park-14201679379",
+  "destination": "/dog-parks/raanana/yaara"
  }
 ]

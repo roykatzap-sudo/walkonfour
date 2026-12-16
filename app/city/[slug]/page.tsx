@@ -21,6 +21,10 @@ import { CityLost } from '@/components/city/CityLost'
 import { CityPoll } from '@/components/city/CityPoll'
 import { Icon } from '@/components/shared/Icon'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
+import { OSM_PARKS_DATE } from '@/lib/dogParksBaked'
+import { parkCountText } from '@/lib/cityCounts'
+import { CITY_NOTICES, CITY_STATEMENTS, type Note } from '@/lib/parkNotes'
+import { forbiddenNear } from '@/lib/forbiddenNear'
 import { SuggestMissing } from '@/components/city/SuggestMissing'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { getGuidesForCity } from '@/lib/relatedContent'
@@ -49,19 +53,19 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
     ? `כלבים ב${community.name}: גינות קרובות, רצועה ורישיון`
     : one
     ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה 2026`
-    : `גינות כלבים ב${community.name}: ${parks.length} גינות${parks.length > inCityCount ? ' בעיר ובסביבה' : ' עם ניווט'} 2026`
+    : `גינות כלבים ב${community.name}: ${parkCountText(hub)}${parks.length > inCityCount ? '' : ' עם ניווט'} 2026`
   const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מקום לטיול' : `${walks.length} מקומות לטיול`} באזור, ` : ''
   const vetsClause = vets.length > 0 ? `${vets.length === 1 ? 'מרפאה וטרינרית' : `${vets.length} מרפאות וטרינריות`} באזור, ` : ''
   const description = none
     ? `עוד לא מיפינו גינת כלבים ב${community.name}. בעמוד: הגינות הקרובות מחוץ ליישוב, ${vetsClause}${walksClause}וכללי הרצועה והרישוי.`
-    : `${one ? 'גינת הכלבים' : `רשימת ${parks.length} גינות הכלבים`} ב${community.name} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
+    : `${one ? 'גינת הכלבים' : 'רשימת גינות הכלבים'} ב${community.name}${one ? '' : ` (${parkCountText(hub)})`} עם ניווט ישיר ב-Waze וב-Google Maps, ${vetsClause}${walksClause}וכללי הרצועה והרישוי שחלים בעיר.`
   return buildMetadata({
     title,
     description,
     path: `/city/${community.slug}`,
     image: ogImageUrl({
       title: `גינות כלבים ב${community.name}`,
-      subtitle: none ? community.district : `${parks.length} ${one ? 'גינה' : 'גינות'} · ${community.district}`,
+      subtitle: none ? community.district : `${parkCountText(hub)} · ${community.district}`,
       tag: 'מדריך עירוני',
     }),
   })
@@ -100,11 +104,26 @@ function WalkBadge({ label, icon, bg, fg, bd }: { label: string; icon: React.Rea
   )
 }
 
+const dots = (iso: string) => iso.split('-').reverse().join('.')
+const NOTE = { margin: '0 0 14px', padding: '14px 16px', borderRadius: 14, background: '#fdf1d8', border: '1.5px solid #c99a3b', fontSize: 16.5, lineHeight: 1.75, color: '#3d2c0c', maxWidth: '66ch' } as const
+
+function NoteText({ n }: { n: Note }) {
+  return (
+    <>
+      {n.text}{' '}
+      <a href={n.source.url} target="_blank" rel="noopener noreferrer" className="link">{n.source.name}<span className="kv-sr-only"> (נפתח בחלון חדש)</span></a>, נקרא ב-{dots(n.source.date)}.
+    </>
+  )
+}
+
 export default function CityPage({ params }: { params: { slug: string } }) {
   const hub = getCityHub(params.slug)
   if (!hub) notFound()
   const { community, parks, inCityCount, walks, vets, municipalVets, petShops } = hub
   const nearbyCount = parks.length - inCityCount
+  const notices = CITY_NOTICES[community.slug] ?? []
+  const statement = CITY_STATEMENTS[community.name]
+  const forbidden = forbiddenNear(community.slug)
   const closest = parks.length > 0 ? [] : parkPages
     .filter((p) => p.gate !== 'hold')
     .map((p) => ({ p, km: distKm(community.lat, community.lng, p.lat, p.lng) }))
@@ -121,8 +140,8 @@ export default function CityPage({ params }: { params: { slug: string } }) {
     })
     .slice(0, 8)
   const seo = buildCitySeo(community, {
-    parks: parks.length,
-    hasNearby: nearbyCount > 0,
+    parks: inCityCount || parks.length,
+    nearby: inCityCount ? nearbyCount : 0,
     fenced: parks.filter((p) => p.fenced).length,
     walks: walks.length,
     vets: vets.length,
@@ -169,7 +188,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
       name: `גינות כלבים ב${community.name}`,
-      description: `${parks.length} גינות כלבים ממופות ב${community.name}${vets.length > 0 ? `, ${vets.length === 1 ? 'מרפאה וטרינרית אחת' : `${vets.length} מרפאות וטרינריות`}` : ''}${walks.length > 0 ? ` ו-${walks.length} מקומות לטיול באזור` : ''}.`,
+      description: `גינות הכלבים הממופות ב${community.name}: ${parkCountText(hub)}${vets.length > 0 ? `, ${vets.length === 1 ? 'מרפאה וטרינרית אחת' : `${vets.length} מרפאות וטרינריות`}` : ''}${walks.length > 0 ? ` ו-${walks.length} מקומות לטיול באזור` : ''}.`,
       url: `${SITE_URL}/city/${community.slug}`,
       inLanguage: 'he-IL',
       about: {
@@ -233,10 +252,11 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             גינות כלבים ב{community.name}
           </h1>
           <p className="page-sub" style={{ maxWidth: 600, fontSize: 17.5, color: '#5b4d3c', lineHeight: 1.7 }}>
-            {parks.length === 0 ? 'עוד לא מיפינו כאן גינת כלבים. בהמשך העמוד: הגינות הקרובות' : parks.length === 1 ? 'גינה אחת ממופה' : `${parks.length} גינות ממופות`}{walks.length > 0 ? (walks.length === 1 ? ' ומקום אחד לטיול באזור' : ` ו-${walks.length} מקומות לטיול באזור`) : ''}{parks.length > 0 ? ', עם ניווט ישיר לכל אחת.' : '.'}
+            {parks.length === 0 ? 'עוד לא מיפינו כאן גינת כלבים. בהמשך העמוד: הגינות הקרובות' : `מיפינו ${parkCountText(hub)}`}{walks.length > 0 ? (walks.length === 1 ? ' ומקום אחד לטיול באזור' : ` ו-${walks.length} מקומות לטיול באזור`) : ''}{parks.length > 0 ? ', עם ניווט ישיר לכל אחת.' : '.'}
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 16 }}>
-            {parks.length > 0 && <Stat n={parks.length} label="גינות כלבים" />}
+            {inCityCount > 0 && <Stat n={inCityCount} label={inCityCount === 1 ? 'גינת כלבים בעיר' : 'גינות כלבים בעיר'} />}
+            {nearbyCount > 0 && <Stat n={nearbyCount} label={nearbyCount === 1 ? 'גינה בסביבה' : 'גינות בסביבה'} />}
             {vets.length > 0 && <Stat n={vets.length} label={vets.length === 1 ? 'מרפאה' : 'מרפאות'} />}
             {petShops.length > 0 && <Stat n={petShops.length} label="חנויות" />}
             {walks.length > 0 && <Stat n={walks.length} label={walks.length === 1 ? 'מקום לטיול' : 'מקומות לטיול'} />}
@@ -273,14 +293,22 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       {parks.length > 0 && (
         <section id="parks" style={{ marginTop: 36, scrollMarginTop: 96 }}>
           <h2 style={{ fontSize: 26, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>
-            {parks.length === 1 ? `גינת כלבים אחת ממופה ב${community.name}` : `${parks.length} גינות כלבים ממופות ב${community.name}${nearbyCount > 0 ? ' ובסביבה' : ''}`}
+            {`גינות כלבים ב${community.name}: ${parkCountText(hub)}`}
           </h2>
           <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 16px' }}>
-            {nearbyCount > 0 && `${inCityCount} בעיר עצמה, ו${nearbyCount === 1 ? 'עוד אחת קרובה' : `עוד ${nearbyCount} קרובות`} מחוץ לה. `}לוחצים על כפתור הניווט ומגיעים למקום. הרחוב שמופיע הוא הרחוב הקרוב לגינה, לצורך התמצאות.
+            {nearbyCount > 0 && inCityCount > 0 && 'הגינות שבעיר עצמה מופיעות ראשונות. '}לוחצים על כפתור הניווט ומגיעים למקום. הרחוב שמופיע הוא הרחוב הקרוב לגינה, לצורך התמצאות.
           </p>
+          {notices.map((n) => (
+            <p key={n.source.url} style={NOTE}><b>הודעת עירייה:</b> <NoteText n={n} /></p>
+          ))}
           <CityMiniMap city={community.name} points={parks.map((p) => ({ id: p.id, t: parkTitle(p), lat: p.lat, lng: p.lng }))} />
           <CityParksList parks={parks} city={community.name} />
           <CityParkFeatures citySlug={community.slug} />
+          {statement && (
+            <p style={{ margin: '16px 0 0', fontSize: 16, lineHeight: 1.75, color: '#453627', maxWidth: '66ch' }}>
+              <b>מה העירייה כותבת על כלל הגינות:</b> <NoteText n={statement} />
+            </p>
+          )}
           <ParkInvite
             src="park-invite-city"
             title={`מי מכיר גינה שקטה ב${community.name}?`}
@@ -377,6 +405,15 @@ export default function CityPage({ params }: { params: { slug: string } }) {
         </section>
       )}
 
+      {forbidden.length > 0 && (
+        <p id="no-dogs" style={{ margin: '28px 0 0', fontSize: 16.5, lineHeight: 1.8, color: '#3d342a', maxWidth: '66ch' }}>
+          <b>אסור להיכנס עם כלב:</b>{' '}
+          {forbidden.map((w, i) => (
+            <span key={w.href}>{i > 0 && (i === forbidden.length - 1 ? ' ו' : ', ')}<Link href={w.href} className="link" style={{ display: 'inline-block', padding: '10px 0' }}>{w.name}</Link></span>
+          ))}. המקור לכל מקום בעמוד הטיולים.
+        </p>
+      )}
+
       {/* אירועי כלבת באזור, מהמאגר הרשמי */}
       <CityRabies city={community.name} lat={community.lat} lng={community.lng} />
 
@@ -413,7 +450,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 8 }}>
         מיקומי הגינות, המרפאות והחנויות: ©{' '}
         <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>
-        , נכון ל-{OSM_DATA_DATE.split('-').reverse().join('.')}, בתוספת רשימות שפרסמו עיריות. מצאתם טעות? הטופס שלמעלה מגיע אלינו. <HowWeCheckLink />.
+        . הגינות נכון ל-{dots(OSM_PARKS_DATE)}, המרפאות והחנויות נכון ל-{dots(OSM_DATA_DATE)}, בתוספת רשימות שפרסמו עיריות. מצאתם טעות? הטופס שלמעלה מגיע אלינו. <HowWeCheckLink />.
       </p>
 
       {/* CTA */}

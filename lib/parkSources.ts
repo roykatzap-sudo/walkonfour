@@ -18,4 +18,10 @@ export const PARK_SOURCES: Record<string, ParkSource> = {
   hh: { name: 'עיריית הוד השרון', url: 'https://www.hod-hasharon.muni.il/כלבים/', date: '2026-12-16' },
   nt: { name: 'עיריית נתניה', url: 'https://www.netanya.muni.il/City/Gardens/PublicGardens/DogParks/Pages/default.aspx', date: '2026-12-16' },
   by: { name: 'עיריית בת ים', url: 'https://www.bat-yam.muni.il/he/articles/item/261/', date: '2026-12-16' },
+  hfg: { name: 'המפה של עיריית חיפה, גינות כלבים', url: 'https://gis.haifa.muni.il/arcgiswebadaptor/rest/services/PublicSite/Haifa_Community_Public/MapServer/18', date: '2026-12-16' },
+  pt: { name: 'המפה של עיריית פתח תקווה, פארקים לכלבים', url: 'https://services9.arcgis.com/tfeLX7LFVABzD11G/arcgis/rest/services/ForPets2/FeatureServer/0', date: '2026-03-25' },
+  hz: { name: 'המפה של עיריית הרצליה, גינות כלבים', url: 'https://services3.arcgis.com/9qGhZGtb39XMVQyR/arcgis/rest/services/Layers_agol/FeatureServer/1', date: '2025-06-22' },
+  hog: { name: 'המפה של עיריית חולון, גינות כלבים', url: 'https://services2.arcgis.com/cjDo9oPmimdHxumn/arcgis/rest/services/Shilat/FeatureServer/1', date: '2026-02-12' },
+  as: { name: 'עיריית אשדוד', url: 'https://www.ashdod.muni.il/he-il/אתר-העיר/תפעול/תברואה-פיקוח-וחניה/השירות-הווטרינרי/גינות-כלבים-בעיר/', date: '2026-12-16' },
+  bsp: { name: 'עיריית באר שבע', url: 'https://www.beer-sheva.muni.il/Residents/Environment/Pages/DogsGardens.aspx', date: '2026-12-16' },
 }

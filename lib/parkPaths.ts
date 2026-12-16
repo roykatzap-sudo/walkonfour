@@ -20,6 +20,8 @@ export type ParkOverride = {
   slug?: string | null
   /** מקום לכלבים שאינו גינה ציבורית (אילוף, פנסיון). לא מופיע באתר ולא נספר. */
   notPark?: boolean
+  /** הסימון נמחק מ-OpenStreetMap ואין לגינה מקור אחר. הכתובת הישנה מפנה לדף העיר. */
+  gone?: boolean
   /** הרשומה ממתינה לבדיקה: העמוד קיים, אבל לא נכנס לגוגל. */
   hold?: boolean | string | null
 }
@@ -105,8 +107,9 @@ export function parkLabel(raw: DogPark): string {
 
 const slugByCommunity = new Map(communities.map((c) => [c.name, c.slug]))
 
-export function citySlugOf(raw: DogPark): string {
-  const city = (corrected(raw).city ?? '').trim()
+export const citySlugOf = (raw: DogPark): string => citySlugByName((corrected(raw).city ?? '').trim())
+
+export function citySlugByName(city: string): string {
   if (!city) return NO_CITY_SLUG
   return slugByCommunity.get(city) ?? TOWN_SLUGS[city] ?? (translit(city) || NO_CITY_SLUG)
 }

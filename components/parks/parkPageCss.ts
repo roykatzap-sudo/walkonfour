@@ -18,6 +18,9 @@ export const PARK_PAGE_CSS = `
 .pk-copied { grid-column: 1 / -1; margin: 0; font-size: 16px; font-weight: 700; color: #135549; user-select: text; }
 .pk-copied:empty { display: none; }
 .pk-approx { margin: 14px 0 0; font-size: 16px; line-height: 1.65; color: #584536; max-width: 60ch; }
+.pk .pk-notice { margin: 16px 0 0; padding: 14px 16px; max-width: 62ch; border-radius: 14px; background: #fdf1d8; border: 1.5px solid #c99a3b; font-size: 17px; line-height: 1.7; color: #3d2c0c; }
+.pk .pk-notice a, .pk-how a { color: #6b4a1c; text-decoration: underline; text-underline-offset: 3px; }
+.pk-sec > p.pk-how { margin: 14px 0 0; font-size: 16px; color: #584536; }
 .pk-sec { margin-top: 40px; }
 .pk-sec > h2 { margin: 0 0 12px; font-size: 25px; line-height: 1.3; font-weight: 900; color: var(--ink); }
 .pk-sec > p { margin: 0 0 14px; font-size: 17px; line-height: 1.7; color: #453627; max-width: 62ch; }
@@ -54,7 +57,8 @@ export const PARK_PAGE_CSS = `
 .pk .kv-sr-only { position: absolute; }
 @media (max-width: 560px) {
   .pk-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .pk-table tbody tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; border-bottom: 1px solid #e6d8bf; padding: 10px 0; }
+  .pk-table tbody tr { display: grid; grid-template-columns: minmax(84px, auto) minmax(0, 1fr); gap: 0 12px; border-bottom: 1px solid #e6d8bf; padding: 10px 0; }
+  .pk-table tbody td:not(.pk-src) { text-align: end; }
   .pk-table tbody th, .pk-table tbody td { border: 0; padding: 2px 0; }
   .pk-table tbody .pk-src { grid-column: 1 / -1; }
 }

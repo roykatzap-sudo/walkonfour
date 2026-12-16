@@ -17,9 +17,10 @@ export type CitySeo = {
 }
 
 export type CityCounts = {
+  /** הגינות שרשומות בעיר עצמה. אם אין כאלה, הגינות שבסביבה. */
   parks: number
-  /** האם הרשימה כוללת גם גינות סמוכות, מחוץ לעיר עצמה. */
-  hasNearby: boolean
+  /** כמה גינות סמוכות מחוץ לעיר מופיעות ברשימה. */
+  nearby: number
   /** כמה מהגינות מסומנות כמגודרות. */
   fenced: number
   walks: number
@@ -37,8 +38,8 @@ export type CityCounts = {
 export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
   const name = community.name
   const parkWord = c.parks === 1 ? 'גינת כלבים אחת' : `${c.parks} גינות כלבים`
-  const around = c.hasNearby ? ' ובסביבה הקרובה' : ''
-  const fencedClause = c.fenced > 0 ? `, ${c.fenced === 1 ? 'אחת מהן מסומנת כמגודרת' : `${c.fenced} מהן מסומנות כמגודרות`}` : ''
+  const around = c.nearby > 0 ? `, ועוד ${c.nearby === 1 ? 'אחת קרובה' : `${c.nearby} קרובות`} מחוץ לעיר` : ''
+  const fencedClause = c.fenced > 0 ? `, ${c.fenced === 1 ? 'אחת מסומנת כמגודרת' : `${c.fenced} מסומנות כמגודרות`}` : ''
   const clinics = c.vets === 1 ? 'מרפאה וטרינרית אחת' : `${c.vets} מרפאות וטרינריות`
   const clinicsWhere = c.vets === c.vetsOutside ? `ביישוב סמוך ל${name}` : `ב${name}${c.vetsOutside > 0 ? ' ובסביבה' : ''}`
   const clinicsSource =
@@ -52,7 +53,7 @@ export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
   const walksClause = c.walks > 0 ? ` באזור יש גם ${c.walks === 1 ? 'מקום טיול אחד שמותר להיכנס אליו' : `${c.walks} מקומות טיול שמותר להיכנס אליהם`} עם כלב.` : ''
 
   const quickAnswer =
-    (c.parks === 0 ? `עוד לא מיפינו גינת כלבים ב${name}. זה לא אומר שאין כזאת.` : `ב${name}${around} ממופות ${parkWord}${fencedClause}. לכל גינה יש כפתור ניווט ישיר, ולרבות מהן גם הרחוב הקרוב.`) +
+    (c.parks === 0 ? `עוד לא מיפינו גינת כלבים ב${name}. זה לא אומר שאין כזאת.` : `ב${name} ${c.parks === 1 ? 'ממופה' : 'ממופות'} ${parkWord}${around}${fencedClause}. לכל גינה יש כפתור ניווט ישיר, ולרבות מהן גם הרחוב הקרוב.`) +
     vetsClause +
     walksClause +
     ' הנתונים מבוססים על מפת OpenStreetMap ועל רשימות שפרסמו עיריות, ואפשר לדווח על גינה חסרה בתחתית העמוד.'
@@ -60,7 +61,7 @@ export function buildCitySeo(community: Community, c: CityCounts): CitySeo {
   const faq: CityFaq[] = [
     {
       q: `כמה גינות כלבים יש ב${name}?`,
-      a: c.parks === 0 ? `עוד לא מיפינו גינת כלבים ב${name}, אבל ייתכן שיש. כדאי לבדוק באתר הרשות המקומית. אם אתם מכירים גינה, אפשר להוסיף אותה דרך הטופס בתחתית העמוד.` : `במפה שלנו מסומנות ${parkWord} ב${name}${around}${fencedClause}. ייתכן שיש גינות נוספות שעדיין לא מופו. אם אתם מכירים גינה שלא מופיעה, אפשר להוסיף אותה דרך הטופס בתחתית העמוד.`,
+      a: c.parks === 0 ? `עוד לא מיפינו גינת כלבים ב${name}, אבל ייתכן שיש. כדאי לבדוק באתר הרשות המקומית. אם אתם מכירים גינה, אפשר להוסיף אותה דרך הטופס בתחתית העמוד.` : `במפה שלנו ${c.parks === 1 ? 'מסומנת' : 'מסומנות'} ${parkWord} ב${name}${around}${fencedClause}. ייתכן שיש גינות נוספות שעדיין לא מופו. אם אתם מכירים גינה שלא מופיעה, אפשר להוסיף אותה דרך הטופס בתחתית העמוד.`,
     },
     {
       q: `איפה מותר לשחרר כלב מהרצועה ב${name}?`,

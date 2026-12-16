@@ -9,6 +9,7 @@ import { guides } from './guides'
 import { breeds } from './breeds'
 import { hasArticle } from './articles'
 import { allCityHubs } from './cityHubs'
+import { parkCountText } from './cityCounts'
 import { lawSpokes } from './lawSpokes'
 import { glossary } from './glossary'
 import { polls } from './polls'
@@ -77,7 +78,7 @@ export function buildSearchIndex(): SearchEntry[] {
   for (const h of allCityHubs()) {
     out.push({
       t: `גינות כלבים ב${h.community.name}`,
-      d: `${h.parks.length} גינות בעיר ובסביבה${h.vets.length ? `, ${h.vets.length} וטרינרים` : ''}`,
+      d: `${parkCountText(h)}${h.vets.length ? `, ${h.vets.length} וטרינרים` : ''}`,
       u: `/city/${h.community.slug}`,
       k: 'עיר',
       x: `${h.community.name} ${h.community.district}`,

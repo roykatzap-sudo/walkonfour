@@ -10,6 +10,7 @@
    ════════════════════════════════════════════════════════════ */
 
 import { allCityHubs, getCityHub } from '@/lib/cityHubs'
+import { parkCountText } from '@/lib/cityCounts'
 import { isNamedPark, parkTitle } from '@/components/city/CityParksList'
 import { lawQuiz } from '@/lib/lawQuiz'
 import { getGuide } from '@/lib/guides'
@@ -36,7 +37,7 @@ export type KitPost = {
   linkLine: string
 }
 
-export type CityCard = { slug: string; name: string; count: number; parks: { title: string; where: string }[] }
+export type CityCard = { slug: string; name: string; count: number; countText: string; parks: { title: string; where: string }[] }
 
 /** עד חמש גינות להצגה בתמונה: קודם גינות עם שם, אחר כך גינות שיש להן רחוב קרוב. בלי כפילויות. */
 export function cityCard(slug: string): CityCard | null {
@@ -55,7 +56,7 @@ export function cityCard(slug: string): CityCard | null {
     rows.push({ title, where: where || '' })
     if (rows.length === 5) break
   }
-  return { slug, name: hub.community.name, count: hub.parks.length, parks: rows }
+  return { slug, name: hub.community.name, count: hub.parks.length, countText: parkCountText(hub), parks: rows }
 }
 
 function tagged(path: string, campaign: string): string {
@@ -71,12 +72,12 @@ export function cityPosts(): KitPost[] {
       return {
         id: `city-${c.slug}`,
         kind: 'city' as const,
-        label: `${c.name} (${c.count} גינות)`,
+        label: `${c.name} (${c.countText})`,
         image: `/og/post?k=city&s=${c.slug}`,
         alt: `רשימה: ${c.parks.length} מתוך ${c.count} גינות הכלבים ב${c.name} ובסביבה. ${c.parks.map((p) => p.title).join(', ')}.`,
         link,
         body: [
-          `ריכזתי במקום אחד את גינות הכלבים ב${c.name} ובסביבה: ${c.count} גינות, ולכל אחת כפתור ניווט.`,
+          `ריכזתי במקום אחד את גינות הכלבים ב${c.name}: ${c.countText}, ולכל אחת כפתור ניווט.`,
           '',
           `בתמונה ${c.parks.length} מהן.`,
           '',
