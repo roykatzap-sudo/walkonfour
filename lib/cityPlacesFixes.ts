@@ -31,9 +31,20 @@ export const PLACE_FIXES: Record<string, Partial<CityPlace> & { note?: string }>
   'node-12572236317': { name: 'המועצה המקומית שוהם, חיסוני כלבת' },
   'node-1684381741': { name: 'השירות הווטרינרי העירוני ירושלים' },
   'node-278197186': { note: 'לפי השם ייתכן שזה שירות עירוני ולא מרפאה פרטית. מבררים לפני שנוסעים.' },
+  // האתר שרשום ב-OSM לא נפתח (16.12.2026), ולכן גם הטלפון לא אומת
+  'node-2604623154': { phone: null, website: null },
+  'node-4233884489': { phone: null, website: null },
+  'way-453824561': { website: null },
+  // טלפון שמופיע רק ב-OSM, ולא אומת מול דף רשמי של המקום (16.12.2026)
+  'node-2288503806': { phone: null },
+  'node-7463282296': { phone: null },
+  'node-7463282298': { phone: null },
+  'node-12546691302': { phone: null },
+  'node-10963988580': { phone: null },
+  'node-3135831582': { phone: null },
   // שם הרחוב ב-OSM בערבית בלבד
-  'node-12581438501': { street: null },
-  'node-4283847290': { street: 'רחוב הפלמ"ח 40א' },
+  'node-12581438501': { street: null, phone: null },
+  'node-4283847290': { street: 'רחוב הפלמ"ח 40א', phone: null },
 }
 
 /**
