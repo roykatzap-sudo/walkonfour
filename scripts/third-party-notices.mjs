@@ -51,7 +51,7 @@ for (const [path, meta] of Object.entries(json('package-lock.json').packages)) {
   }
   const pkg = json(join(path, 'package.json'))
   count++
-  const license = pkg.license ?? meta.license
+  const license = pkg.license ?? pkg.licenses?.[0]?.type ?? meta.license
   const label = `${pkg.name} ${pkg.version} (${license})`
   const sibling = SAME_REPO(pkg.name)
   const text = licenceText(path) || (sibling ? licenceText(`node_modules/${sibling}`) : '')
@@ -69,6 +69,13 @@ const walk = (dir, name) => {
   for (const e of entries) if (e.isDirectory() && (name === '' || name.startsWith('@')) && !name.includes('/')) walk(join(dir, e.name), name ? `${name}/${e.name}` : e.name)
 }
 walk(bundled, '')
+
+// קוד שארוז בתוך קבצים של next בלי קובץ רישיון משלו. הנוסח הועתק מהמאגר של כל פרויקט (scripts/licenses)
+const polyfills = 'node_modules/next/dist/build/polyfills/polyfill-nomodule.js'
+const coreJs = existsSync(polyfills) ? readFileSync(polyfills, 'utf8').match(/core-js\/blob\/v([\d.]+)/)?.[1] : null
+add(`core-js${coreJs ? ` ${coreJs}` : ''} (MIT), bundled in next`, read('scripts/licenses/core-js.txt'))
+add('base64-js (MIT), bundled in next', read('scripts/licenses/base64-js.txt'))
+add('ieee754 (BSD-3-Clause), bundled in next', read('scripts/licenses/ieee754.txt'))
 
 const rule = '='.repeat(72)
 const body = [...groups.values()]

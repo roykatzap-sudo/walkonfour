@@ -49,6 +49,9 @@ const LAYERS: Record<string, { lamps?: Source; shade?: Source; trees?: Source; t
   },
 }
 
+/** כל השכבות שמהן חישבנו, לעמוד הקרדיטים. */
+export const PARK_LAYERS: Source[] = Object.values(LAYERS).flatMap((l) => Object.values(l))
+
 const manualById = new Map(manualParks.map((p) => [p.id, p]))
 
 // ── סף האיכות ───────────────────────────────────────────────

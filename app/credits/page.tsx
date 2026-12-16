@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { LIFESPAN_STUDY_URL } from '@/lib/lifespan'
+import { PARK_LAYERS } from '@/lib/parkPages'
 import { PARK_SOURCES } from '@/lib/parkSources'
 import { RABIES_DATASET_URL } from '@/lib/rabies'
 import './credits.css'
@@ -42,7 +43,7 @@ export default function CreditsPage() {
       <h2 id="maps">מפות ומיקומים</h2>
       <ul>
         <li>
-          רקע המפות, רוב מיקומי הגינות, המרפאות והחנויות בעמודי הערים, הרחוב הקרוב לכל גינה ושמות היישובים במפת הכלבת:
+          רקע המפות, רוב מיקומי הגינות, המרפאות והחנויות בעמודי הערים, הרחוב הקרוב לכל גינה, חלק מנקודות המסלולים ושמות היישובים במפת הכלבת:
           © <Out href="https://www.openstreetmap.org/copyright">תורמי OpenStreetMap</Out>.
           הנתונים זמינים לפי <Out href="https://opendatacommons.org/licenses/odbl/1-0/">רישיון ODbL</Out>.
         </li>
@@ -50,6 +51,13 @@ export default function CreditsPage() {
           את סימוני הגינות מהמפה אפשר <a href="/data/dog-parks-israel.csv" download className="link">להוריד כקובץ טבלה</a>.
           הקובץ כולו לפי אותו רישיון. ליד כל סימון כתוב אם הוא מוצג באתר, אוחד או הוסר. מי שמשתמש בקובץ צריך לתת קרדיט לתורמי OpenStreetMap,
           ולשתף באותו רישיון מאגר שבנה ממנו ופרסם.
+        </li>
+        <li>
+          גם את המרפאות והחנויות שלקחנו מהמפה אפשר <a href="/data/pet-places-israel.csv" download className="link">להוריד כקובץ טבלה</a>, באותו רישיון.
+          ליד כל מקום כתוב מה תיקנו או הסרנו. מרפאות שבדקנו באתר שלהן ולא באו מהמפה לא נמצאות בקובץ.
+        </li>
+        <li>
+          מצאתם טעות במפה עצמה? אפשר <Out href="https://www.openstreetmap.org/fixthemap">לדווח לקהילת OpenStreetMap</Out>.
         </li>
       </ul>
 
@@ -63,9 +71,13 @@ export default function CreditsPage() {
           גינות בבאר שבע: <Out href={BEER_SHEVA.url}>{BEER_SHEVA.name}</Out>, באתר מאגרי המידע הממשלתיים, מעודכן ל-{day(BEER_SHEVA.date)}.
         </li>
         <li>
-          שמות וכתובות של גינות בערים נוספות נלקחו מפרסומים של העיריות:{' '}
+          שמות, כתובות, ולפעמים גם שעות, גודל ומתקנים של גינות בערים נוספות נלקחו מפרסומים של העיריות:{' '}
           {Object.values(OTHER_CITIES).map((s, i) => <span key={s.url}>{i > 0 && ', '}<Out href={s.url}>{s.name}</Out></span>)}.
-          העיריות לא קשורות לאתר ולא אישרו אותו.
+          העיריות לא קשורות לאתר ולא אישרו אותו. אלה פרסומים של העיריות, ולא קבצים שקיבלנו עליהם רישיון, ולכן הם לא נמצאים בקובץ להורדה.
+        </li>
+        <li>
+          תאורה, צל, עצים וברזיות ליד הגינות: חישוב שלנו לפי שכבות של העיריות:{' '}
+          {PARK_LAYERS.map((s, i) => <span key={s.url}>{i > 0 && ', '}<Out href={s.url}>{s.name}</Out></span>)}.
         </li>
         <li>
           מזג האוויר בעמודי הערים: <Out href="https://open-meteo.com/">Open-Meteo</Out>, לפי <Out href={CC_BY}>רישיון ייחוס 4.0</Out>. הטמפרטורות מעוגלות.
