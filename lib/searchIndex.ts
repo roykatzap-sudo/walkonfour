@@ -12,6 +12,7 @@ import { allCityHubs } from './cityHubs'
 import { lawSpokes } from './lawSpokes'
 import { glossary } from './glossary'
 import { polls } from './polls'
+import { allWalks, walkAnchor } from './walks'
 
 export type SearchKind = 'מדריך' | 'גזע' | 'עיר' | 'חוק' | 'כלי' | 'מושג' | 'עמוד'
 
@@ -80,6 +81,15 @@ export function buildSearchIndex(): SearchEntry[] {
       u: `/city/${h.community.slug}`,
       k: 'עיר',
       x: `${h.community.name} ${h.community.district}`,
+    })
+  }
+  for (const w of allWalks) {
+    out.push({
+      t: w.name,
+      d: w.policy.entry === 'allowed' ? 'מותר להיכנס עם כלב. הכללים והמקור בעמוד הטיולים.' : w.policy.entry === 'forbidden' ? 'אסור להיכנס עם כלב. מקום אחר שמותר מופיע בעמוד הטיולים.' : 'לא מצאנו כלל ברור לגבי כלבים. כדאי לברר לפני שנוסעים.',
+      u: `/walks#${walkAnchor(w.id)}`,
+      k: 'עמוד',
+      x: 'טיול מסלול מותר אסור שמורה גן לאומי',
     })
   }
   for (const l of lawSpokes) {

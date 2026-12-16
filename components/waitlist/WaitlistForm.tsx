@@ -150,7 +150,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number }) {
         </div>
       )}
       <p style={{ fontSize: 14, color: 'var(--text-muted)', textAlign: 'center', lineHeight: 1.55 }}>
-        רק שם פרטי ומייל. בלי דיוור שיווקי ובלי שיתוף עם אף אחד - נשלח עדכון אחד כשנפתחים בעיר שבחרתם.{' '}
+        דיוור שיווקי נשלח רק למי שסימן את התיבה למעלה. למי שלא סימן, נשלח עדכון אחד כשנפתחים בעיר שבחרתם.{' '}
         <a href="/privacy" style={{ color: 'var(--brand-dark)', fontWeight: 700 }}>מדיניות הפרטיות</a>
       </p>
     </form>

@@ -2,19 +2,13 @@
 
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { cityKey, norm as baseNorm } from '@/components/map/parkSearch'
 import type { SearchEntry } from '@/lib/searchIndex'
 
 /* חיפוש באתר. האינדקס נטען פעם אחת כקובץ סטטי, וההתאמה נעשית בדפדפן. */
 
-/** מנרמל טקסט להשוואה: בלי ניקוד, גרשיים, מקפים וסימני פיסוק. */
-function norm(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[֑-ׇ]/g, '')
-    .replace(/["'`׳״\-־:,.?!()]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim()
-}
+/** אותו נרמול של חיפוש הגינות, ובנוסף סימני פיסוק של משפטים. */
+const norm = (s: string) => baseNorm(s.replace(/[:?!]/g, ' '))
 
 /** מוריד תחילית נפוצה (ה, ו, ב, ל, מ, ש, כ) ממילה של 4 אותיות ומעלה, כדי ש"בחיפה" ימצא את "חיפה". */
 function stripPrefix(w: string): string {
@@ -50,7 +44,10 @@ export function SiteSearch() {
   }, [])
 
   const results = useMemo(() => {
-    const words = norm(q).split(' ').filter((w) => w.length >= 2)
+    // ת"א, ראשל"צ ודומיהם: קודם השם המלא, אחר כך מילה מילה
+    const nq = norm(q)
+    const full = cityKey(nq)
+    const words = full.split(' ').filter((w) => w.length >= 2)
     if (!index || words.length === 0) return []
     return index
       .map((e) => ({ e, s: score(e, words) }))

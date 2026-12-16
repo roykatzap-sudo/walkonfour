@@ -37,7 +37,7 @@ export function calcFood(weightKg: number, factor: number, kcalPer100g: number, 
   const safeW = Math.max(0.5, weightKg)
   const rer = 70 * Math.pow(safeW, 0.75)
   const dailyKcal = rer * factor
-  const density = Math.max(200, kcalPer100g) / 100 // קק״ל לגרם
+  const density = Math.max(50, kcalPer100g) / 100 // קק״ל לגרם
   const gramsPerDay = dailyKcal / density
   const m = Math.max(1, meals)
   return {

@@ -1,5 +1,6 @@
 'use client'
 
+import { ManualCopy } from '@/components/shared/ManualCopy'
 import { useEffect, useState } from 'react'
 import { Icon } from '@/components/shared/Icon'
 
@@ -21,6 +22,7 @@ export function ShareResult({
   label?: string
 }) {
   const [copied, setCopied] = useState(false)
+  const [manual, setManual] = useState('')
 
   const link = () => url ?? (typeof window !== 'undefined' ? window.location.href : 'https://walkonfour.org')
   const message = () => `${text}\n\n${link()}`
@@ -35,7 +37,7 @@ export function ShareResult({
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2200)
     } catch {
-      /* דפדפן חסם קליפבורד - הכפתורים האחרים עדיין עובדים */
+      setManual(message())
     }
   }
 
@@ -70,6 +72,7 @@ export function ShareResult({
           </button>
         )}
       </div>
+      {manual && <ManualCopy text={manual} />}
 
       <style jsx>{`
         .shr {

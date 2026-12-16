@@ -61,7 +61,7 @@ export function SuggestMissing({ city }: { city: string }) {
           חסר משהו ב{city}?
         </h2>
         <p style={{ fontSize: 16, color: '#5b4d3c', margin: '0 auto', maxWidth: 470, lineHeight: 1.65 }}>
-          מכירים גינת כלבים או מסלול טיול שלא רשום כאן? ספרו לנו ונוסיף - הקהילה תודה לכם.
+          מכירים גינת כלבים או מסלול טיול שלא רשום כאן? ספרו לנו, ונוסיף אחרי בדיקה. תודה!
         </p>
 
         {!open ? (

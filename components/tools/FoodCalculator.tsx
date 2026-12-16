@@ -13,7 +13,9 @@ export function FoodCalculator() {
   const [meals, setMeals] = useState(2)
 
   const mode = FEED_MODES.find((m) => m.id === modeId) ?? FEED_MODES[1]
-  const kcalNum = Number(kcal) > 0 ? Number(kcal) : 360
+  // 50 עד 600: מזון רטוב ועד מזון יבש עשיר. מספר אחר הוא כמעט תמיד נתון לק"ג
+  const kcalOk = Number(kcal) >= 50 && Number(kcal) <= 600
+  const kcalNum = kcalOk ? Number(kcal) : 360
   const result = useMemo(() => calcFood(weight, mode.factor, kcalNum, meals), [weight, mode, kcalNum, meals])
 
   // המספרים בכרטיס ה"פרס" מתגלגלים לערך החדש בכל שינוי (מכבד reduced-motion).
@@ -88,17 +90,21 @@ export function FoodCalculator() {
             id="fc-kcal"
             className="input"
             type="number"
-            min={200}
+            min={50}
+            aria-invalid={!kcalOk}
+            aria-describedby="fc-kcal-note"
             max={600}
             value={kcal}
             onChange={(e) => setKcal(e.target.value)}
-            onBlur={(e) => {
-              const n = Number(e.target.value)
-              setKcal(String(n > 0 ? Math.min(600, Math.max(200, n)) : 360))
-            }}
             dir="ltr"
           />
-          <span className="muted" style={{ fontSize: 13.5 }}>מופיע על שק המזון. ברירת מחדל: 360.</span>
+          <span id="fc-kcal-note" role="status" className={kcalOk ? 'muted' : undefined} style={{ fontSize: 14.5, lineHeight: 1.5, color: kcalOk ? undefined : '#a23c2e', fontWeight: kcalOk ? undefined : 700 }}>
+            {kcalOk
+              ? 'מופיע על שק המזון. אם לא מצאתם, השאירו 360.'
+              : Number(kcal) >= 800 && Number(kcal) <= 6000
+                ? `נראה שזה המספר לק״ג. ל-100 גרם כתבו ${Math.round(Number(kcal) / 10)}. בינתיים חישבנו לפי 360.`
+                : 'כתבו מספר בין 50 ל-600. בינתיים חישבנו לפי 360.'}
+          </span>
         </div>
         <div className="field" style={{ marginBottom: 0 }}>
           <label htmlFor="fc-meals">ארוחות ביום</label>

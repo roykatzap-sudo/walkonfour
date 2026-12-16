@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { cityKey, norm } from '@/components/map/parkSearch'
 
 /**
  * חיפוש עיר בעמוד מדריכי הערים. הכרטיסים עצמם מרונדרים בשרת (וכולם ב-HTML);
@@ -10,10 +11,12 @@ export function CityFilter({ total }: { total: number }) {
   const [shown, setShown] = useState(total)
 
   function onChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const q = e.target.value.trim()
+    const q = norm(e.target.value)
+    const key = cityKey(q)
     let n = 0
     document.querySelectorAll<HTMLElement>('.city-card[data-name]').forEach((el) => {
-      const match = !q || (el.dataset.name ?? '').includes(q)
+      const name = norm(el.dataset.name)
+      const match = !q || name.includes(q) || cityKey(name) === key
       el.style.display = match ? '' : 'none'
       if (match) n += 1
     })
@@ -38,7 +41,7 @@ export function CityFilter({ total }: { total: number }) {
         }}
       />
       <p role="status" aria-live="polite" style={{ margin: '8px 0 0', fontSize: 15, color: '#5b4d3c' }}>
-        {shown === total ? `${total} ערים` : shown === 0 ? 'לא נמצאה עיר בשם הזה' : `${shown} ערים תואמות`}
+        {shown === total ? `${total} ערים` : shown === 0 ? 'לא נמצאה עיר בשם הזה' : shown === 1 ? 'נמצאה עיר אחת' : `נמצאו ${shown} ערים`}
       </p>
     </div>
   )

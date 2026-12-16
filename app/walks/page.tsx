@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { WalkBoard } from '@/components/walks/WalkCard'
 import '@/components/walks/walks.css'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
@@ -8,11 +9,13 @@ import { PageArt } from '@/components/shared/PageArt'
 const DESCRIPTION =
   'לאן מותר לטייל עם כלב, ולאן אסור: גנים לאומיים, שמורות, פארקים וחוף. לכל מקום כתוב אם צריך רצועה ומחסום פה, עם קישור למקור הרשמי ותאריך הבדיקה.'
 
-export const metadata = {
-  alternates: { canonical: '/walks' },
+export const metadata = buildMetadata({
   title: 'איפה מטיילים עם הכלב: לאן מותר ולאן אסור · קהילה על ארבע',
+  rawTitle: true,
   description: DESCRIPTION,
-}
+  path: '/walks',
+  image: ogImageUrl({ title: 'לאן מותר לטייל עם הכלב?', subtitle: 'איפה מותר, איפה אסור, ומה המקור', tag: 'טיולים' }),
+})
 
 export default function WalksPage() {
   return (

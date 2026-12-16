@@ -1,5 +1,6 @@
 'use client'
 
+import { ManualCopy } from '@/components/shared/ManualCopy'
 import { useState } from 'react'
 
 /**
@@ -9,6 +10,7 @@ import { useState } from 'react'
  */
 export function GuideShare({ title, quickAnswer, path }: { title: string; quickAnswer?: string; path: string }) {
   const [copied, setCopied] = useState(false)
+  const [manual, setManual] = useState(false)
   const url = `https://walkonfour.org${path}?utm_source=share`
   const plain = (quickAnswer ?? '').replace(/\*\*/g, '')
   const message = plain
@@ -24,7 +26,7 @@ export function GuideShare({ title, quickAnswer, path }: { title: string; quickA
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2400)
     } catch {
-      /* הדפדפן חסם גישה ללוח - שאר הכפתורים עובדים */
+      setManual(true)
     }
   }
 
@@ -38,6 +40,7 @@ export function GuideShare({ title, quickAnswer, path }: { title: string; quickA
         </button>
         <button type="button" className="gsh-b" onClick={() => window.print()}>הדפסה</button>
       </div>
+      {manual && <ManualCopy text={message} />}
       <style jsx>{`
         .gsh {
           display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;

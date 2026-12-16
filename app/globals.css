@@ -1133,6 +1133,17 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 
 /* שאלות נפתחות: כל גובה הכרטיס לחיץ (44px), בלי לשנות איך הוא נראה */
 :is(.guide-faq, .law-faq, .match-faq, .cmp-faq, .df-faq, .city-faq, .breed-faq) > summary { min-height: 44px; margin-block: -9px; align-content: center; }
-.kv-logo { min-height: 44px; align-items: center; }
+.kv-logo { min-height: 44px; align-items: center; white-space: pre; }
 .kv-footer-links a { min-width: 44px; }
 
+/* טלפון: הלוגו (עם הרווח בין המילים) וכפתור הקבוצה בשורה אחת, גם ב-320 */
+.kv-nav-btn { white-space: nowrap; }
+@media (max-width: 480px) {
+  .kv-nav-r .kv-nav-btn { padding-inline: 14px; }
+  .kv-nav-r { gap: 8px; }
+}
+@media (max-width: 350px) {
+  .kv-nav { padding: 0 12px; }
+  .kv-nav .kv-logo { font-size: 16px; }
+  .kv-nav-r .kv-nav-btn { padding-inline: 11px; font-size: 13px; }
+}
