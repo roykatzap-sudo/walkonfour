@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import deadRabiesLinks from '@/lib/deadRabiesLinks.json'
 import { buildMetadata, ogImageUrl, SITE_URL } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
@@ -8,6 +9,9 @@ import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/L
 import { RabiesExplorer, type RabiesPoint } from '@/components/rabies/RabiesExplorer'
 import { getRabiesEvents, isInCity, isLiveRabiesData, rabiesStats, yearAgo, RABIES_DATASET_URL, RABIES_PUBLISHED, type RabiesEvent } from '@/lib/rabies'
 import { allCityHubs } from '@/lib/cityHubs'
+
+/** דוחות שהחזירו 404 באתר הממשלתי בבדיקה מ-16.12.2026. */
+const DEAD_LINKS = new Set<string>(deadRabiesLinks)
 
 // המאגר הרשמי נבדק מחדש פעמיים ביום
 export const revalidate = 43200
@@ -42,9 +46,9 @@ function EventRows({ events }: { events: RabiesEvent[] }) {
         <tr key={`${e.year}-${e.n}-${i}`}>
           <td className="rb-date">{e.date ? <time dateTime={e.date}>{shortDate(e.date)}</time> : 'לא צוין'}</td>
           <th scope="row">
-            {e.link ? (
+            {e.link && !DEAD_LINKS.has(e.link) ? (
               <a href={e.link} target="_blank" rel="noopener noreferrer" className="link">{e.place || 'מקום לא צוין'}<span className="kv-sr-only"> (הדוח הרשמי, נפתח בחלון חדש)</span></a>
-            ) : (e.place || 'מקום לא צוין')}
+            ) : e.link ? (<>{e.place || 'מקום לא צוין'}<span style={{ display: 'block', fontSize: 13, fontWeight: 400 }}>הדוח לא נפתח באתר הממשלתי</span></>) : (e.place || 'מקום לא צוין')}
           </th>
           <td>{e.animal || 'לא צוין'}</td>
         </tr>

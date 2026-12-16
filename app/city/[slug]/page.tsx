@@ -47,8 +47,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   // ★ SEO title שמתחיל ב"גינות כלבים [עיר]" - המילה הראשונה הכי חזקה לגוגל.
   // הכותרת לא מבטיחה מסלולי טיול כשאין כאלה, והתיאור לא מבטיח חוקים ווטרינרים
   // שלא קיימים על העמוד (מלכודת CTR שמייצרת נטישה).
-  const one = parks.length === 1
-  const none = parks.length === 0
+  const one = inCityCount === 1 && parks.length === 1
+  const none = inCityCount === 0
   const title = none
     ? `כלבים ב${community.name}: גינות קרובות, רצועה ורישיון`
     : one
@@ -140,7 +140,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
     })
     .slice(0, 8)
   const seo = buildCitySeo(community, {
-    parks: inCityCount || parks.length,
+    parks: inCityCount,
     nearby: inCityCount ? nearbyCount : 0,
     fenced: parks.filter((p) => p.fenced).length,
     walks: walks.length,
