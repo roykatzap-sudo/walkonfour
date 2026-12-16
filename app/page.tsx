@@ -16,6 +16,7 @@ import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedAlt, breedFace } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
 import { pollOfTheDay } from '@/lib/polls'
+import { MicroArt } from '@/components/shared/MicroArt'
 import { CompactQuestion } from '@/components/home/CompactQuestion'
 import woQuick from '@/components/home/CompactQuestion.module.css'
 import { GroupLink } from '@/components/shared/GroupLink'
@@ -106,9 +107,9 @@ export default function Home() {
           <HomeParkSearch />
           {/* מטרה אחת בראש העמוד: להצביע בשאלה של היום, ואז להצטרף לקבוצה. כל השאר מתחת. */}
           <nav aria-label="עוד כלים לבעלי כלבים" className={woQuick.actions}>
-            <Link href="/walks" prefetch={false}>לאן מטיילים?</Link>
-            <Link href="/calculator" prefetch={false}>כמה עולה כלב?</Link>
-            <Link href="/vet" prefetch={false}>בריאות הכלב</Link>
+            <Link href="/walks" prefetch={false}><MicroArt name="trail" /><span>לאן מטיילים?</span></Link>
+            <Link href="/calculator" prefetch={false}><MicroArt name="budget" /><span>כמה עולה כלב?</span></Link>
+            <Link href="/vet" prefetch={false}><MicroArt name="welcome" /><span>בריאות הכלב</span></Link>
           </nav>
           <div className="hero-join">
             <p className="hero-join-h">מי מכיר גינה עם צל באזור שלכם?</p>
