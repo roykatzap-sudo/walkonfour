@@ -83,6 +83,7 @@ export default function ParkPageView({ params }: Props) {
   const title = `${p.label}${p.city && !p.label.includes(p.city) ? `, ${p.city}` : ''}`
   const share = `${title}\nפרטים וניווט: ${url}?utm_source=wa_park`
   const reason = (o: ParkPage) => {
+    if (o.notice) return 'שימו לב, יש הודעת עירייה על הגינה הזאת. הפרטים בעמוד שלה'
     const w = factWords(o).join(', ')
     return [w && `ידוע: ${w}`, o.address ? `כתובת: ${o.address}` : o.hood ? `אזור: ${o.hood}` : ''].filter(Boolean).join('. ') || 'מיקום וניווט. אין לנו עדיין מידע על המתקנים'
   }
@@ -133,6 +134,7 @@ export default function ParkPageView({ params }: Props) {
         {p.trustedLocation
           ? 'הניווט מוביל לנקודה של הגינה על המפה. הכניסה עצמה יכולה להיות מצד אחר.'
           : 'המיקום חושב לפי הכתובת ולא נבדק בשטח, ולכן הגינה יכולה להיות קצת רחוק מהנקודה.'}
+        {p.border && ` הנקודה צמודה לגבול בין ${p.city} ל${p.border}, ולכן ייתכן שהגינה בתחום ${p.border}.`}
       </p>
 
       <section className="pk-sec" aria-labelledby="pk-what">
