@@ -280,7 +280,7 @@ export function DogParksMap() {
                 <div class="pp-join-h">${escapeHtml(ask.title)}</div>
                 <div class="pp-join-p">שאלו בקבוצת הפייסבוק אם יש צל ומים.</div>
               </div>
-              <img src="/art/${wantsStill() ? 'park-pals-still' : 'park-pals'}.svg" width="84" height="70" alt="">
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="/wof/still/01-park-pals.svg"><img src="${wantsStill() ? '/wof/still/01-park-pals.svg' : '/wof/svg/01-park-pals.svg'}" width="84" height="70" alt=""></picture>
             </div>
             <a class="pp-btn pp-fb" data-group-src="map-park" href="${FB_GROUP_URL}" target="_blank" rel="noopener noreferrer">לקבוצת הפייסבוק<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
             <button type="button" class="pp-copy">להעתיק שאלה מוכנה</button>
@@ -299,7 +299,9 @@ export function DogParksMap() {
       const target = map.project([park.lat, park.lng], 15).subtract([0, (box?.offsetHeight ?? 0) / 2])
       return map.unproject(target, 15)
     }
-    map.flyTo(center(), 15, motion())
+    // מקישור ישיר לגינה: קפיצה ולא טיסה, כדי לא לטעון מאות אריחים של המפה הפתוחה בדרך
+    if (map.getZoom() < 13) map.setView(center(), 15, { animate: false })
+    else map.flyTo(center(), 15, motion())
     presentPopup(popup, content, parkTitle(park), park.id)
     box?.querySelector('.pp-fb')?.addEventListener('click', () => trackGroupClick('map-park'))
     box?.querySelector('.pp-copy')?.addEventListener('click', async () => {

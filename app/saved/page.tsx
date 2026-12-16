@@ -16,7 +16,7 @@ import { ListingCard } from '@/components/market/ListingCard'
 import { AdoptCard } from '@/components/adopt/AdoptCard'
 import { FavButton } from '@/components/shared/FavButton'
 import { useFavorites } from '@/lib/useFavorites'
-import { breeds, breedFace, type Breed } from '@/lib/breeds'
+import { breeds, breedFace, breedAlt, type Breed } from '@/lib/breeds'
 import { demoListings, type Listing } from '@/lib/market'
 import { adoptDogs, type AdoptDog } from '@/lib/adopt'
 import { DOG_NAMES, STYLE_LABELS, STYLE_EMOJI, type DogName } from '@/lib/dogNames'
@@ -272,7 +272,7 @@ function SavedBreedCard({ breed }: { breed: Breed }) {
             loading="lazy"
             decoding="async"
             src={breedFace(breed.photo, 480)}
-            alt={`כלב מגזע ${breed.name}`}
+            alt={breedAlt(breed)}
             style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center top', display: 'block' }}
           />
           <div

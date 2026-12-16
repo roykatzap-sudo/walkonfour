@@ -400,8 +400,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         <p className="muted" style={{ marginTop: 10, fontSize: 14, lineHeight: 1.7 }}>
           <strong>איך נכתב המדריך:</strong> מערכת קהילה על ארבע כתבה אותו בעזרת כלי בינה מלאכותית.
           {guide.sources && guide.sources.length > 0
-            ? ' העובדות נבדקו מול המקורות שברשימה למעלה, נכון לתאריך העדכון.'
-            : ''}{' '}
+            ? ' הוא מבוסס על המקורות שברשימה למעלה. תאריך העדכון הוא היום שבו הטקסט השתנה לאחרונה, ולא בדיקה מחדש של כל מקור.'
+            : ''}
+          {guide.category === 'בריאות' && ' וטרינר לא כתב ולא בדק את המדריך.'}{' '}
           מצאתם טעות? <Link href="/how-we-check#report" className="link">כתבו לנו</Link> ונתקן.{' '}
           <HowWeCheckLink />.
         </p>

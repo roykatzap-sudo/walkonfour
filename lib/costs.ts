@@ -86,8 +86,9 @@ export const VET: CostGroup<VetId> = {
 }
 
 /**
- * basic: אמצע של 110-175 (קרציות 80-105, בדיקה+חיסונים+רישיון לכלב מעוקר 30-70).
- * checkups: ועוד בדיקות דם 180-400 לשנה. insurance: ועוד ביטוח 60-150 לחודש.
+ * basic: אמצע של 115-160 (קרציות 80-105, בדיקה+חיסונים+רישיון לכלב מעוקר 35-55), מעוגל.
+ * הבדיקה והחיסונים: מחירונים ששלושה וטרינרים מפרסמים באתר שלהם, סוכנות ביטוח אחת ואגרות עירוניות. לא מאתרי השוואת מחירים.
+ * checkups: ועוד בדיקות דם 200-500 לשנה. insurance: ועוד ביטוח 60-150 לחודש.
  */
 const VET_BASE: Record<VetId, number> = {
   basic: 140,
@@ -107,8 +108,8 @@ export const GROOM: CostGroup<GroomId> = {
   ],
 }
 
-/** ביקור אחד במספרה, חבילה מלאה (₪). קטן 250-400, גדול 350-450; בינוני וענק הם השלמה שלנו. */
-const GROOM_VISIT: Record<SizeId, number> = { small: 325, medium: 360, large: 400, giant: 450 }
+/** ביקור אחד במספרה, חבילה מלאה (₪). קטן 280-400, גדול 350-500 (שלוש מספרות שמפרסמות מחירון); בינוני וענק הם השלמה שלנו. */
+const GROOM_VISIT: Record<SizeId, number> = { small: 340, medium: 380, large: 425, giant: 480 }
 /** ביקורים בשנה: שלושה, או פעם ב-7 שבועות. */
 const GROOM_VISITS: Record<GroomId, number> = { home: 0, occasional: 3, regular: 52 / 7 }
 /** שמפו, מברשת וקוצץ ציפורניים בבית (₪ לחודש). הנחה שלנו. */
@@ -224,9 +225,9 @@ export const ONE_TIME: Record<StartId, OneTimeItem[]> = {
   adult: [{ label: 'סל אימוץ', low: 700, high: 1200, used: 950 }, FIRST_GEAR],
   puppy: [
     FIRST_GEAR,
-    { label: 'סדרת חיסונים לגור', low: 460, high: 1100, used: 780 },
+    { label: 'סדרת חיסונים לגור', low: 610, high: 1060, used: 835 },
     { label: 'שבב', low: 88, high: 88, used: 88 },
-    { label: 'עיקור או סירוס', low: 430, high: 2500, used: 1230 },
+    { label: 'עיקור או סירוס', low: 700, high: 2500, used: 1360 },
   ],
   have: [],
 }
@@ -273,6 +274,7 @@ export function projectCosts(input: CalcInput, years: number, start: StartId = '
 export const COST_SOURCES: { label: string; href: string }[] = [
   { label: 'כמה עולה כלב בחודש', href: '/guides/monthly-dog-cost' },
   { label: 'מחירי מזון', href: '/dog-food-prices' },
+  { label: 'מחירי ביקור ובדיקות', href: '/guides/vet-visit-cost' },
   { label: 'מחירי מספרה', href: '/guides/dog-grooming-cost' },
   { label: 'מחירי ביטוח', href: '/guides/dog-insurance' },
   { label: 'מחירי חיסונים', href: '/guides/vaccinations-2026' },

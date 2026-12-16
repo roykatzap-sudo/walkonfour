@@ -47,7 +47,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'נועה',
     city: 'תל אביב',
     caption: 'בוקר ראשון על הדשא - מאז הוא לא מסכים לחזור הביתה.',
-    photo: 'photo-1543071220-6ee5bf71a54e',
+    photo: '/wof/still/01-park-pals.svg',
     hearts: 312,
     shape: 'tall',
   },
@@ -91,7 +91,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'תמר',
     city: 'נתניה',
     caption: 'כדור פרווה קטן עם אופי של אריה.',
-    photo: 'photo-1564631027894-5bdb17618445',
+    photo: '/wof/still/01-park-pals.svg',
     hearts: 356,
     shape: 'tall',
   },
@@ -135,7 +135,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'ליאת',
     city: 'אשדוד',
     caption: 'האף הזה הוביל אותנו לחצי קילו נקניק.',
-    photo: 'photo-1505628346881-b72b27e84530',
+    photo: '/wof/still/01-park-pals.svg',
     hearts: 245,
     shape: 'wide',
   },
@@ -157,7 +157,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'דנה',
     city: 'חולון',
     caption: 'האוזניים האלה שומעות פותחן של פחית מקילומטר.',
-    photo: 'photo-1583511655857-d19b40a7a54e',
+    photo: '/wof/still/01-park-pals.svg',
     hearts: 389,
     shape: 'tall',
   },
@@ -168,7 +168,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'מאיה',
     city: 'מודיעין',
     caption: 'ריצה ראשונה בשדה - והוא מצא את הגן עדן שלו.',
-    photo: 'photo-1518715308788-300e1e1bb3a8',
+    photo: '/wof/still/01-park-pals.svg',
     hearts: 218,
     shape: 'wide',
   },
@@ -190,7 +190,7 @@ export const wallPhotos: WallPhoto[] = [
     owner: 'טל',
     city: 'אילת',
     caption: 'גדולה כמו דוב, עדינה כמו נוצה.',
-    photo: 'photo-1605897472359-85e4b94d685d',
+    photo: 'photo-1612774412771-005ed8e861d2',
     hearts: 298,
     shape: 'tall',
   },
@@ -209,6 +209,7 @@ export function isDogOfTheWeek(p: WallPhoto): boolean {
 
 /** בונה כתובת תמונת unsplash אחידה (q=55, lazy ידידותי) - זהה לשאר האתר. */
 export function wallImg(id: string, w: number): string {
+  if (id.startsWith('/')) return id
   return `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
 }
 

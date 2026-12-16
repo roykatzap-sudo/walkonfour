@@ -65,7 +65,7 @@ export const adoptDogs: AdoptDog[] = [
     description:
       'קופיקו לא הכיר בית מעולם - נולד בפונדק, וזו תהיה המשפחה הראשונה שלו. גור, אז תתכוננו: לועס הכול, ישן באמצע המשחק, ולומד פקודה תוך יומיים. צריך מישהו עם זמן וסבלנות לחודשים הקרובים. ייתן בתמורה הכול.',
     traits: ['אנרגטי', 'לומד מהר', 'חברותי'],
-    photo: 'photo-1583511655857-d19b40a7a54e',
+    photo: '/wof/still/01-park-pals.svg',
     urgency: 'דחוף',
     vaccinated: true,
   },
@@ -220,4 +220,4 @@ export function sortByUrgency(dogs: AdoptDog[]): AdoptDog[] {
 
 /** בונה כתובת תמונת unsplash אחידה (q=55, lazy ידידותי). */
 export const adoptImg = (id: string, w = 480) =>
-  `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
+  id.startsWith('/') ? id : `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`

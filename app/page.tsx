@@ -13,7 +13,7 @@ import { HomeParkSearch } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
-import { breeds, getBreed, breedAlt, breedImg } from '@/lib/breeds'
+import { breeds, getBreed, breedAlt, breedFace } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
 import { pollOfTheDay } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'
@@ -345,7 +345,7 @@ export default function Home() {
                       <img
                         loading="lazy"
                         decoding="async"
-                        src={breedImg(b.photo, 500)}
+                        src={breedFace(b.photo)}
                         alt={breedAlt(b)}
                       />
                       <span className="kv-card-size">{b.size}</span>

@@ -47,7 +47,7 @@ export const demoListings: Listing[] = [
     seller: 'דנה ל.',
     description:
       'כלוב ברזל מתקפל במידה 107 ס"מ, מתאים לגזע גדול. שימש חודשיים בלבד לאילוף גור. מגיע עם מגש תחתון נשלף ושתי דלתות. נאסף מהבית בצפון תל אביב.',
-    photo: 'photo-1583511655857-d19b40a7a54e',
+    photo: '/wof/still/01-park-pals.svg',
     promoted: true,
     postedAgo: 'לפני יומיים',
   },
@@ -88,7 +88,7 @@ export const demoListings: Listing[] = [
     seller: 'דניאל א.',
     description:
       'מארז צעצועים מגומי טבעי וחבל: כדור מקפץ, עצם לעיסה, שני חבלי משיכה וצעצוע פאזל להחבאת חטיפים. הכל שטוף ומחוטא. הכלב פשוט בחר לו מועדף אחד.',
-    photo: 'photo-1576201836106-db1758fd1c97',
+    photo: '/wof/still/01-park-pals.svg',
     postedAgo: 'לפני 3 ימים',
   },
   {
@@ -141,7 +141,7 @@ export const demoListings: Listing[] = [
     seller: 'אבי פ.',
     description:
       'מתחם אילוף מתכת לגור, נפתח לצורות שונות לפי המרחב. שמונה פאנלים עם דלת נעילה. סימני שימוש וכמה שריטות, אבל יציב ובטוח לחלוטין. מצוין לתקופת ההסתגלות.',
-    photo: 'photo-1593134257782-e89567b7718a',
+    photo: '/wof/still/01-park-pals.svg',
     postedAgo: 'לפני שבועיים',
   },
   {
@@ -180,7 +180,7 @@ export const demoListings: Listing[] = [
     seller: 'גלי ד.',
     description:
       'תיק נשיאה מאוורר לכלב קטן עד 6 ק"ג, עם רשת לאוורור, פתח עליון וכיס צד לחטיפים. ליווה אותנו בטיולים והשתמר יפה. מתאים לשבילים ולנסיעות קצרות.',
-    photo: 'photo-1444212477490-ca407925329e',
+    photo: '/wof/still/01-park-pals.svg',
     postedAgo: 'לפני שבוע',
   },
   {
@@ -200,7 +200,7 @@ export const demoListings: Listing[] = [
 
 /** בונה כתובת תמונת unsplash תקנית (q=55, lazy בשימוש בכרטיס). */
 export const listingImg = (id: string, w = 600) =>
-  `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
+  id.startsWith('/') ? id : `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
 
 /** "הכל" + הקטגוריות - שורת הצ'יפים לסינון בעמוד. */
 export const CATEGORY_FILTERS = ['הכל', ...MARKET_CATEGORIES] as const
