@@ -1,7 +1,8 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { DOG_SIZES, SIZE_LABEL, dogToHuman, lifeStage, type DogSize } from '@/lib/dogAge'
+import { AGE_TABLE_MAX, DOG_AGE_SOURCES, DOG_SIZES, SIZE_LABEL, ageLabel, dogToHuman, lifeStage, type DogSize } from '@/lib/dogAge'
+import { ShareResult } from '@/components/shared/ShareResult'
 import { useCountUp } from './useCountUp'
 
 export function DogAgeCalculator() {
@@ -11,7 +12,7 @@ export function DogAgeCalculator() {
 
   const dogYears = years + months / 12
   const human = useMemo(() => dogToHuman(dogYears, size), [dogYears, size])
-  const stage = useMemo(() => lifeStage(human), [human])
+  const stage = useMemo(() => lifeStage(dogYears, size), [dogYears, size])
 
   // גיל האדם מתגלגל למספר החדש בכל שינוי (מכבד reduced-motion).
   const humanAnimated = useCountUp(human)
@@ -24,10 +25,7 @@ export function DogAgeCalculator() {
         {/* גיל */}
         <div>
           <label htmlFor="dog-years" style={{ display: 'block', fontWeight: 700, marginBottom: 10, color: '#3a3128', fontSize: 16 }}>
-            גיל הכלב: <strong style={{ color: '#a87a3e' }}>{[
-              years === 0 ? '' : years === 1 ? 'שנה' : years === 2 ? 'שנתיים' : `${years} שנים`,
-              months === 0 ? '' : months === 1 ? 'חודש' : months === 2 ? 'חודשיים' : `${months} חודשים`,
-            ].filter(Boolean).join(' ו') || 'פחות מחודש'}</strong>
+            גיל הכלב: <strong style={{ color: '#8a5f2e' }}>{ageLabel(years, months)}</strong>
           </label>
           <div className="da-slider-wrap">
             <input
@@ -58,7 +56,7 @@ export function DogAgeCalculator() {
                 aria-pressed={months === m}
                 className={`da-month${months === m ? ' on' : ''}`}
               >
-                +{m} חודשים
+                {m === 0 ? 'בלי חודשים' : `ועוד ${m} חודשים`}
               </button>
             ))}
           </div>
@@ -67,7 +65,7 @@ export function DogAgeCalculator() {
         {/* גודל */}
         <div role="group" aria-label="גודל הכלב">
           <span style={{ display: 'block', fontWeight: 700, marginBottom: 10, color: '#3a3128', fontSize: 16 }}>גודל הכלב</span>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: 8 }}>
             {DOG_SIZES.map((s) => {
               const on = size === s
               return (
@@ -90,20 +88,53 @@ export function DogAgeCalculator() {
       <div className="da-prize" aria-live="polite">
         <div className="da-prize-tag">בשנות אדם</div>
         {/* key על גודל+שלב: כשמשנים בחירה, המספר "מתמקם" בקפיצה עדינה */}
-        <div className="da-prize-num" aria-label={`${human} בשנות אדם`} key={`${size}-${stage.label}`}>
-          {humanAnimated}
-        </div>
-        <div className="da-prize-stage">
-          שלב חיים: <strong>{stage.label}</strong>
-        </div>
-        <p className="da-prize-note">{stage.note}</p>
+        {dogYears === 0 ? (
+          <p className="da-prize-note">בחרו גיל: הזיזו את הפס, או לחצו על מספר החודשים.</p>
+        ) : (
+          <>
+            <div className="da-prize-num" aria-label={`${human} בשנות אדם`} key={`${size}-${stage.label}`}>
+              {humanAnimated}
+            </div>
+            <div className="da-prize-stage">
+              שלב חיים: <strong>{stage.label}</strong>
+            </div>
+            <p className="da-prize-note">{stage.note}</p>
+            {dogYears > AGE_TABLE_MAX && (
+              <p className="da-prize-note">הטבלאות שהשווינו אליהן נגמרות בגיל {AGE_TABLE_MAX}. מעל זה המספר הוא המשך של אותו קו בלבד.</p>
+            )}
+          </>
+        )}
       </div>
 
-      <p className="muted" style={{ marginTop: 16, fontSize: 13, lineHeight: 1.6, textAlign: 'center' }}>
-        הערכה כללית - קצב ההזדקנות משתנה בין גזעים ובין פרטים. אינו תחליף לבדיקה וטרינרית.
-      </p>
+      {dogYears > 0 && (
+        <ShareResult
+          label="לשלוח את התוצאה"
+          text={`כלב בגיל ${ageLabel(years, months)}, בגודל ${SIZE_LABEL[size].split(' · ')[0]}, הוא בערך בן ${human} בשנות אדם. לפי המחשבון של קהילה על ארבע.`}
+          url="https://walkonfour.org/dog-age"
+        />
+      )}
+
+      <section className="da-how">
+        <h2>איך זה מחושב?</h2>
+        <p>
+          השנה הראשונה שווה בערך 15 שנות אדם, והשנייה מוסיפה עוד 9. אחר כך כל שנה מוסיפה 4 שנות אדם לכלב קטן,
+          4.5 לבינוני, 5.5 לגדול ו-7 לענק. כלב קטן או בינוני נחשב כאן מבוגר מגיל 7, גדול מגיל 6 וענק מגיל 5.
+        </p>
+        <p>זה כלל אצבע ולא מדידה. הקצב משתנה בין גזעים ובין כלבים, ואתרים אחרים מציגים מספרים מעט שונים.</p>
+        <ul>
+          {DOG_AGE_SOURCES.map((x) => (
+            <li key={x.url}><a href={x.url} target="_blank" rel="noopener noreferrer">{x.label}</a></li>
+          ))}
+        </ul>
+      </section>
 
       <style jsx>{`
+        .da-how { margin-top: 22px; font-size: 16px; line-height: 1.7; color: #4d4234; }
+        .da-how h2 { font-size: 20px; font-weight: 900; color: var(--ink); margin: 0 0 6px; }
+        .da-how p { margin: 0 0 10px; }
+        .da-how ul { list-style: none; margin: 0; padding: 0; }
+        .da-how a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--brand-dark); text-decoration: underline; }
+
         /* ---- סליידר ---- */
         .da-slider-wrap {
           position: relative;
@@ -193,8 +224,8 @@ export function DogAgeCalculator() {
           border-color: var(--brand);
         }
         .da-month.on {
-          background: var(--brand);
-          border-color: var(--brand);
+          background: var(--brand-dark);
+          border-color: var(--brand-dark);
           color: #fff;
         }
 
@@ -213,14 +244,15 @@ export function DogAgeCalculator() {
           min-height: 52px;
           transition: border-color 0.18s, background 0.18s, transform 0.18s, box-shadow 0.18s;
         }
-        .da-size:hover {
-          border-color: var(--brand);
-          transform: translateY(-2px);
+        @media (hover: hover) {
+          .da-size:hover {
+            border-color: var(--brand);
+            transform: translateY(-2px);
+          }
         }
         .da-size:active {
-          transform: scale(0.975);
-          transition-duration: 0.18s;
-          transition-timing-function: cubic-bezier(0.34, 1.4, 0.5, 1);
+          transform: scale(0.97);
+          transition-duration: 0.16s;
         }
         .da-size.on {
           background: #fdf6e9;

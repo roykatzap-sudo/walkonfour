@@ -77,6 +77,12 @@ export async function DELETE(req: Request) {
     const photoUrls = photos.rows.map((r) => r.photo_url as string)
     // אנונימיזציית audit_log (לפי המלצת הסקירה המשפטית - שומרים אירועים בלי מזהה)
     await c.query('update community_audit_log set user_id = null where user_id = $1', [session.userId])
+    // ברישומי הכניסה שמור גם המייל עצמו. בלי השורה הזו הלוג לא באמת נשאר "ללא מזהה אישי".
+    await c.query(
+      `update community_audit_log set details = details - 'email_lc'
+        where details->>'email_lc' = (select lower(email) from community_users where id = $1)`,
+      [session.userId],
+    )
     // CASCADE delete של המשתמש מוחק dogs, park_plans, park_messages
     const del = await c.query('delete from community_users where id = $1', [session.userId])
     await logAudit(c, null, 'account.deleted', ip, { previous_user_id: session.userId, photos_removed: photoUrls.length })

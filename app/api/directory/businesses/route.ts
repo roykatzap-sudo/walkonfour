@@ -1,6 +1,5 @@
 import { NextResponse } from 'next/server'
 import { clientIp, rateLimited } from '@/lib/rateLimit'
-import { hashIp } from '@/lib/community/db'
 import { listLiveBusinesses, addBusiness, directoryConfigured } from '@/lib/directory/store'
 
 export const dynamic = 'force-dynamic'
@@ -59,7 +58,7 @@ export async function POST(req: Request) {
       whatsapp: typeof body?.whatsapp === 'string' ? body.whatsapp : undefined,
       website: typeof body?.website === 'string' ? body.website : undefined,
     },
-    hashIp(ip),
+    null, // טביעת ה-IP של מי שהוסיף עסק לא שימשה לשום דבר, ולכן לא נשמרת
   )
 
   if (result === 'err') {

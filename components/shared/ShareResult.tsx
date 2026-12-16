@@ -64,7 +64,7 @@ export function ShareResult({
           שלחו בוואטסאפ
         </button>
         <button type="button" onClick={copy} className="shr-b shr-cp">
-          {copied ? 'הועתק' : <><Icon name="link" size={18} /> העתקת קישור</>}
+          {copied ? 'הועתק' : <><Icon name="link" size={18} /> העתקה</>}
         </button>
         {hasNative && (
           <button type="button" onClick={nativeShare} className="shr-b shr-cp shr-native">

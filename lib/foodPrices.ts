@@ -1,74 +1,65 @@
 /* ════════════════════════════════════════════════════════════
-   מחירון מזון כלבים - מחירים מקורבים שנאספו ממקורות ישראליים
-   (זאפ, All4pet, חנויות חיות) ביוני 2026. מחירים משתנים בין
-   חנויות ובזמן - לכל מוצר יש לינק ל"השוואה חיה" בזאפ לאימות.
-   *** לא להציג מחיר בלי לעדכן את FOOD_PRICES_UPDATED. ***
+   מחירי שקי מזון יבש לכלבים, שנפתחו בעמודי החנויות עצמן.
+   כלל: שורה נכנסת רק אחרי שפתחו את עמוד החנות באותו יום, והמוצר היה במלאי.
+   מעדכנים את checked בכל שורה שנבדקה, ומוחקים שורה שלא נבדקה מחדש.
+   אחרי STALE_DAYS ימים העמוד מסמן בעצמו שהמחיר ישן.
    ════════════════════════════════════════════════════════════ */
-
-export type FoodTier = 'תקציבי' | 'פרימיום' | 'סופר פרימיום'
 
 export type FoodPrice = {
   brand: string
   product: string
-  tier: FoodTier
   weightKg: number
-  low: number // מחיר נמוך שנצפה (₪)
-  high: number // מחיר גבוה שנצפה (₪)
-  zap: string // קישור להשוואה חיה בזאפ
+  /** המחיר לתשלום ביום הבדיקה (₪), בלי משלוח */
+  price: number
+  /** המחיר לפני הנחה, אם החנות הציגה כזה */
+  before?: number
+  shop: string
+  url: string
+  /** YYYY-MM-DD */
+  checked: string
 }
 
-export const FOOD_PRICES_UPDATED = 'יוני 2026'
+export const STALE_DAYS = 45
+
+const JUNGLE = 'https://www.jungle-city.co.il/page/%D7%9E%D7%96%D7%95%D7%9F-%D7%99%D7%91%D7%A9-%D7%9C%D7%9B%D7%9C%D7%91'
+const SHUFERSAL = 'https://www.shufersal.co.il/online/he/c/A370201'
+const ACANA = 'https://petplanet.co.il/brand/%D7%90%D7%A7%D7%90%D7%A0%D7%94'
+const HILLS = 'https://petplanet.co.il/brand/%D7%94%D7%99%D7%9C%D7%A1'
+const petbuy = (group: number) => `https://www.petbuy.co.il/SearchProduct.aspx?op=search&group_id=${group}&mini_store_id=`
+const D = '2026-12-16'
 
 export const foodPrices: FoodPrice[] = [
-  {
-    brand: 'רויאל קנין',
-    product: 'Medium Adult (גזע בינוני, בוגר)',
-    tier: 'פרימיום',
-    weightKg: 15,
-    low: 319,
-    high: 349,
-    zap: 'https://www.zap.co.il/model.aspx?modelid=720124',
-  },
-  {
-    brand: 'הילס',
-    product: 'Science Plan Adult',
-    tier: 'פרימיום',
-    weightKg: 12,
-    low: 329,
-    high: 389,
-    zap: 'https://www.zap.co.il/models.aspx?sog=an-dogfood&db663261=3205624&db9051672=9063579',
-  },
-  {
-    brand: 'אקאנה',
-    product: 'Heritage / Pacifica (נטול דגנים)',
-    tier: 'סופר פרימיום',
-    weightKg: 11.4,
-    low: 309,
-    high: 419,
-    zap: 'https://www.zap.co.il/models.aspx?sog=an-dogfood&db663261=663264&db9051672=9063575',
-  },
-  {
-    brand: 'פרו פלאן',
-    product: 'Adult (בוגר)',
-    tier: 'פרימיום',
-    weightKg: 14,
-    low: 270,
-    high: 339,
-    zap: 'https://www.zap.co.il/models.aspx?sog=an-dogfood',
-  },
-  {
-    brand: 'בונזו',
-    product: 'מזון יומיומי (עוף ודגנים)',
-    tier: 'תקציבי',
-    weightKg: 15,
-    low: 95,
-    high: 140,
-    zap: 'https://www.zap.co.il/models.aspx?sog=an-dogfood&db663261=663268&db9051672=9063594',
-  },
+  { brand: 'בונזו', product: 'לכלב בוגר, בשר', weightKg: 20, price: 189, before: 199, shop: 'פטביי', url: petbuy(242), checked: D },
+  { brand: 'בונזו', product: 'לכלבים', weightKg: 10.2, price: 135, shop: 'שופרסל', url: SHUFERSAL, checked: D },
+  { brand: 'פרו פלאן', product: 'לכלב בוגר, עוף', weightKg: 14, price: 239, before: 299, shop: `ג'ונגל בעיר`, url: JUNGLE, checked: D },
+  { brand: 'פרו פלאן', product: 'לכלב בוגר בינוני, עוף', weightKg: 14, price: 269, before: 280, shop: 'פטביי', url: petbuy(240), checked: D },
+  { brand: 'רויאל קנין', product: 'לכלב בוגר בינוני', weightKg: 15, price: 340, before: 350, shop: 'פטביי', url: petbuy(241), checked: D },
+  { brand: 'הילס', product: 'לכלב בוגר גדול, כבש ואורז', weightKg: 14, price: 319, shop: 'פט פלנט', url: HILLS, checked: D },
+  { brand: 'אקאנה', product: 'לכלב בוגר גדול', weightKg: 17, price: 399, before: 439, shop: 'פט פלנט', url: ACANA, checked: D },
+  { brand: 'אקאנה', product: 'קלאסיק, דגים', weightKg: 14.5, price: 349, before: 389, shop: 'פט פלנט', url: ACANA, checked: D },
+  { brand: 'אקאנה', product: 'פסיפיקה, דגים', weightKg: 11.4, price: 359, shop: 'פט פלנט', url: ACANA, checked: D },
 ]
 
-/** מקורות שנבדקו, לשקיפות. */
-export const FOOD_SOURCES: { label: string; url: string }[] = [
-  { label: 'זאפ - השוואת מחירי מזון כלבים', url: 'https://www.zap.co.il/models.aspx?sog=an-dogfood' },
-  { label: 'All4pet', url: 'https://www.all4pet.co.il' },
+export const perKg = (p: FoodPrice) => p.price / p.weightKg
+
+/** 2026-12-16 > 16.12.2026 */
+export function hebDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number)
+  return `${d}.${m}.${y}`
+}
+
+export function isStale(iso: string, now: Date): boolean {
+  return now.getTime() - new Date(`${iso}T00:00:00Z`).getTime() > STALE_DAYS * 86400000
+}
+
+const oldest = foodPrices.map((p) => p.checked).sort()[0]
+/** התאריך הישן ביותר בטבלה. */
+export const FOOD_PRICES_CHECKED = oldest
+export const FOOD_PRICES_UPDATED = hebDate(oldest)
+
+export const FOOD_SHOPS: { label: string; url: string }[] = [
+  { label: 'פטביי', url: 'https://www.petbuy.co.il/' },
+  { label: `ג'ונגל בעיר`, url: JUNGLE },
+  { label: 'פט פלנט', url: 'https://petplanet.co.il/' },
+  { label: 'שופרסל', url: SHUFERSAL },
 ]

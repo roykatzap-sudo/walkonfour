@@ -8,6 +8,7 @@
 
 import { Client } from 'pg'
 import { getDbUrl } from './dbUrl'
+import { lockDown } from './dbLockdown'
 
 const DB = getDbUrl()
 
@@ -39,6 +40,7 @@ export async function addPostVisit(src: string, campaign: string | null, page: s
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['post_visits'])
     await client.query('insert into post_visits (src, campaign, page) values ($1, $2, $3)', [src, campaign, page])
     return true
   } catch (e) {
@@ -69,6 +71,7 @@ export async function postVisitStats(): Promise<PostVisitStats> {
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['post_visits'])
     const totals = await client.query(`
       select count(*)::int as total,
              count(*) filter (where created_at > now() - interval '7 days')::int as last7,

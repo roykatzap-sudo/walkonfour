@@ -15,7 +15,7 @@ import { LazyFx } from '@/components/fx/LazyFx'
 import { RouteProgress } from '@/components/fx/RouteProgress'
 import { SignatureMotion } from '@/components/fx/useSignatureMotion'
 import { JsonLd, organizationSchema, websiteSchema } from '@/components/seo/JsonLd'
-import { Analytics } from '@vercel/analytics/next'
+import { SafeAnalytics } from '@/components/fx/SafeAnalytics'
 import { PostVisitBeacon } from '@/components/fx/PostVisitBeacon'
 import {
   SITE_URL,
@@ -55,6 +55,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
         alt: `קהילה על ארבע - ${SITE_TAGLINE}`,
       },
     ],
@@ -93,7 +95,7 @@ export default function RootLayout({
           <LazyFx />
           <PostVisitBeacon />
         </ToastProvider>
-        <Analytics />
+        <SafeAnalytics />
       </body>
     </html>
   )

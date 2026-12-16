@@ -6,6 +6,7 @@
 
 import { Client } from 'pg'
 import { getDbUrl } from './dbUrl'
+import { lockDown } from './dbLockdown'
 
 const DB = getDbUrl()
 
@@ -31,6 +32,7 @@ export async function addGuideFeedback(slug: string, helpful: boolean): Promise<
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['guide_feedback'])
     await client.query('insert into guide_feedback (slug, helpful) values ($1, $2)', [slug, helpful])
     return true
   } catch (e) {
@@ -49,6 +51,7 @@ export async function guideFeedbackSummary(): Promise<GuideFeedbackRow[]> {
   try {
     await client.connect()
     await client.query(CREATE_SQL)
+    await lockDown(client, ['guide_feedback'])
     const res = await client.query(`
       select slug,
              count(*) filter (where helpful)::int as yes,

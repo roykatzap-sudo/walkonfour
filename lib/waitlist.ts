@@ -18,6 +18,7 @@
 import { Client } from 'pg'
 
 import { getDbUrl } from './dbUrl'
+import { lockDown } from './dbLockdown'
 
 // מאתר את ה-DB בכל שם משתנה (Railway / Vercel-Neon / prefix מותאם)
 const DB = getDbUrl()
@@ -50,6 +51,7 @@ export async function waitlistCount(): Promise<number> {
   const client = makeClient()
   try {
     await client.connect()
+    await lockDown(client, ['waitlist'])
     const res = await client.query('select count(*)::int as n from waitlist')
     return res.rows[0]?.n ?? 0
   } catch {
@@ -72,6 +74,7 @@ export async function waitlistAdd(
     await client.connect()
     await client.query(CREATE_SQL) // יצירת הטבלה אם עוד לא קיימת (idempotent)
     await client.query(ALTER_SQL)  // הוספת עמודת ההסכמה לטבלאות ישנות
+    await lockDown(client, ['waitlist'])
     const res = await client.query(
       `insert into waitlist (email, name, city, marketing_consent) values ($1, $2, $3, $4)
        on conflict (email) do nothing returning id`,
@@ -109,6 +112,22 @@ export async function waitlistList(): Promise<WaitlistRow[]> {
   } catch (e) {
     console.error('[waitlist] list failed', e)
     return []
+  } finally {
+    try { await client.end() } catch {}
+  }
+}
+
+/** אדמין: מחיקה לתמיד של נרשם, לבקשתו. */
+export async function waitlistDelete(id: number): Promise<boolean> {
+  if (!waitlistConfigured()) return false
+  const client = makeClient()
+  try {
+    await client.connect()
+    const res = await client.query('delete from waitlist where id = $1', [id])
+    return (res.rowCount ?? 0) > 0
+  } catch (e) {
+    console.error('[waitlist] delete failed', e)
+    return false
   } finally {
     try { await client.end() } catch {}
   }

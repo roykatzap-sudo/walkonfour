@@ -9,13 +9,14 @@ export type Community = {
   lng: number
 }
 
+/* תמונות כלבים כלליות, לא של העיר. לא לשים כאן נוף של עיר (היה כאן לוס אנג'לס) ולא מותג גלוי. */
 const P = {
   tlv: 'photo-1503256207526-0d5d80fa2f47',
   park: 'photo-1450778869180-41d0601e046e',
   run: 'photo-1517849845537-4d257902454a',
-  city: 'photo-1444723121867-7a241cacace9',
+  city: 'photo-1605897472359-85e4b94d685d',
   golden: 'photo-1552053831-71594a27632d',
-  pup: 'photo-1583511655857-d19b40a7a54e',
+  pup: 'photo-1525253013412-55c1a69a5738',
   beach: 'photo-1530281700549-e82e7bf110d6',
   field: 'photo-1568572933382-74d440642117',
 }
