@@ -27,14 +27,30 @@ function score(e: SearchEntry & { nt: string; nall: string }, words: string[]): 
   return total
 }
 
+type Park = { t: string; d: string; u: string; nt: string; nall: string }
+
+/** גינה עולה בתוצאות רק כשמילה מהחיפוש מופיעה בשם שלה. חיפוש של עיר בלבד מוביל לעמוד העיר, ולא למאות גינות. */
+function parkScore(p: Park, words: string[]): number {
+  const s = score({ ...p, k: 'גינה' } as SearchEntry & { nt: string; nall: string }, words)
+  if (!s) return 0
+  const named = words.some((w) => p.nt.includes(w) || p.nt.includes(stripPrefix(w)))
+  return named && !/^גינת כלבים( ליד| ב)?$/.test(p.nt) ? s : 0
+}
+
+/** מה שהוקלד נשמר ברשומת ההיסטוריה של הדפדפן, ולא בכתובת: חוזרים מתוצאה ומוצאים את החיפוש, והטקסט לא נשלח לשום מקום. */
+const STATE_KEY = 'kvSearch'
+
 export function SiteSearch() {
   const [index, setIndex] = useState<(SearchEntry & { nt: string; nall: string })[] | null>(null)
   const [failed, setFailed] = useState(false)
   const [q, setQ] = useState('')
+  const [parks, setParks] = useState<Park[] | null>(null)
+  const parksAsked = useRef(false)
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
-    const initial = new URLSearchParams(window.location.search).get('q')
+    const kept = (window.history.state as Record<string, unknown> | null)?.[STATE_KEY]
+    const initial = typeof kept === 'string' && kept ? kept : new URLSearchParams(window.location.search).get('q')
     if (initial) setQ(initial)
     inputRef.current?.focus()
     fetch('/search-index.json')
@@ -43,19 +59,45 @@ export function SiteSearch() {
       .catch(() => setFailed(true))
   }, [])
 
+  const typedLen = norm(q).length
+  // רשימת הגינות נטענת רק בפעם הראשונה שמקלידים
+  useEffect(() => {
+    if (typedLen < 2 || parksAsked.current) return
+    parksAsked.current = true
+    fetch('/search-parks.json')
+      .then((r) => r.json())
+      .then((rows: [string, string, string, string][]) =>
+        setParks(rows.map(([t, city, u, hood]) => {
+          const d = [hood, city].filter(Boolean).join(', ')
+          return { t, d: `גינת כלבים${d ? ` · ${d}` : ''}`, u, nt: norm(t), nall: norm(`${t} ${city} ${hood}`) }
+        })),
+      )
+      .catch(() => { parksAsked.current = false })
+  }, [typedLen])
+
+  function change(v: string) {
+    setQ(v)
+    try { window.history.replaceState({ ...(window.history.state ?? {}), [STATE_KEY]: v }, '') } catch { /* לא חשוב */ }
+  }
+
   const results = useMemo(() => {
     // ת"א, ראשל"צ ודומיהם: קודם השם המלא, אחר כך מילה מילה
     const nq = norm(q)
     const full = cityKey(nq)
     const words = full.split(' ').filter((w) => w.length >= 2)
     if (!index || words.length === 0) return []
-    return index
-      .map((e) => ({ e, s: score(e, words) }))
+    const pages = index.map((e) => ({ e: e as SearchEntry, s: score(e, words) })).filter((r) => r.s > 0)
+    // גינות אחרי עמודים עם אותו ציון, ולכל היותר 12
+    const parkHits = (parks ?? [])
+      .map((p) => ({ e: { t: p.t, d: p.d, u: p.u, k: 'גינה' } as SearchEntry, s: parkScore(p, words) - 0.5 }))
       .filter((r) => r.s > 0)
+      .sort((a, b) => b.s - a.s)
+      .slice(0, 12)
+    return [...pages, ...parkHits]
       .sort((a, b) => b.s - a.s)
       .slice(0, 30)
       .map((r) => r.e)
-  }, [index, q])
+  }, [index, parks, q])
 
   const typed = norm(q).length >= 2
 
@@ -72,7 +114,7 @@ export function SiteSearch() {
           inputMode="search"
           autoComplete="off"
           value={q}
-          onChange={(e) => setQ(e.target.value)}
+          onChange={(e) => change(e.target.value)}
           placeholder="למשל: חיפה, קרציות, גולדן, רישיון"
           style={{
             width: '100%', minHeight: 56, padding: '12px 18px', font: 'inherit', fontSize: 18,

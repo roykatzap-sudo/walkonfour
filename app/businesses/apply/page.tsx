@@ -61,7 +61,10 @@ export default function BusinessApplyPage() {
     if (form.name.length > LIMITS.name) next.name = `עד ${LIMITS.name} תווים`
     if (form.description.length > LIMITS.description) next.description = `עד ${LIMITS.description} תווים`
     setErrors(next)
-    return Object.keys(next).length === 0
+    // הפוקוס עובר לשדה הראשון שחסר, לפי הסדר בטופס
+    const first = (['name', 'city', 'pricing', 'description'] as const).find((k) => next[k])
+    if (first) document.getElementById(`biz-${first}`)?.focus()
+    return !first
   }
 
   async function onSubmit(e: React.FormEvent) {

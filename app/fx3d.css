@@ -105,7 +105,7 @@
 /* ── 3D pill chip ── */
 .chip3d {
   display: inline-flex; align-items: center; gap: 6px;
-  padding: var(--chip-lg-pad); border-radius: var(--pill-radius); font-size: 12px; font-weight: 800;
+  padding: var(--chip-lg-pad); border-radius: var(--pill-radius); font-size: 13px; font-weight: 800;
   background: rgba(232,200,135,.12); color: #7a5a2e; border: 1px solid rgba(232,200,135,.25);
 }
 /* צ'יפים לחיצים - מעבר חלק בסגנון upwind (בלי קפיצת ספרינג) */

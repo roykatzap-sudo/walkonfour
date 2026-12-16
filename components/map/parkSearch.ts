@@ -40,6 +40,17 @@ const ALIASES = new Map<string, string>(
       ['יקנעם', 'יקנעם עילית'],
       ['נצרת עילית', 'נוף הגליל'],
       ['באר יעקוב', 'באר יעקב'],
+      // באותיות לועזיות
+      ['tel aviv', 'תל אביב'], ['jaffa', 'תל אביב'], ['jerusalem', 'ירושלים'], ['haifa', 'חיפה'], ['rishon lezion', 'ראשון לציון'],
+      ['rishon le zion', 'ראשון לציון'], ['rishon', 'ראשון לציון'], ['petah tikva', 'פתח תקווה'], ['petach tikva', 'פתח תקווה'], ['ashdod', 'אשדוד'],
+      ['ashkelon', 'אשקלון'], ['netanya', 'נתניה'], ['beer sheva', 'באר שבע'], ['beersheba', 'באר שבע'], ['beersheva', 'באר שבע'],
+      ['holon', 'חולון'], ['bat yam', 'בת ים'], ['bnei brak', 'בני ברק'], ['ramat gan', 'רמת גן'], ['givatayim', 'גבעתיים'], ['herzliya', 'הרצליה'],
+      ['herzliyya', 'הרצליה'], ['kfar saba', 'כפר סבא'], ['raanana', 'רעננה'], ['hod hasharon', 'הוד השרון'], ['ramat hasharon', 'רמת השרון'],
+      ['rehovot', 'רחובות'], ['rehovoth', 'רחובות'], ['ness ziona', 'נס ציונה'], ['nes ziona', 'נס ציונה'], ['modiin', 'מודיעין'], ['lod', 'לוד'],
+      ['ramla', 'רמלה'], ['hadera', 'חדרה'], ['afula', 'עפולה'], ['nahariya', 'נהריה'], ['acre', 'עכו'], ['akko', 'עכו'], ['karmiel', 'כרמיאל'],
+      ['tiberias', 'טבריה'], ['eilat', 'אילת'], ['yavne', 'יבנה'], ['omer', 'עומר'], ['rosh haayin', 'ראש העין'], ['beit shemesh', 'בית שמש'],
+      ['dimona', 'דימונה'], ['arad', 'ערד'], ['sderot', 'שדרות'], ['netivot', 'נתיבות'], ['kiryat gat', 'קריית גת'], ['kiryat ata', 'קריית אתא'],
+      ['kiryat bialik', 'קריית ביאליק'], ['kiryat motzkin', 'קריית מוצקין'], ['kiryat ono', 'קריית אונו'],
     ] as const
   ).map(([from, to]) => [norm(from), norm(to)]),
 )

@@ -26,7 +26,8 @@ export async function POST(req: Request) {
   if (rateLimited(`${ip}:dir-biz`, 3, 3_600_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
   }
-  if (Number(req.headers.get('content-length') || 0) > 2000) {
+  // אות עברית היא שני בתים. כל השדות מלאים עד הסוף (LIMITS) הם כ-2,300 בתים
+  if (Number(req.headers.get('content-length') || 0) > 6000) {
     return NextResponse.json({ ok: false, error: 'too_large' }, { status: 413 })
   }
   if (!directoryConfigured()) {

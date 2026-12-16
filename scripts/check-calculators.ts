@@ -10,6 +10,12 @@ import { foodPrices, isStale, perKg } from '../lib/foodPrices'
 const bag = (x: Partial<BagInput>): BagInput => ({ ...EMPTY_BAG, ...x })
 
 /* ---- מחיר לק"ג ---- */
+// 1.299 לא ברור: לא מחשבים, שואלים. 1,299 ו-12.50 ברורים, ובמשקל 11.400 הוא 11.4 ק"ג
+assert.equal(checkBag(bag({ price: '1.299', weight: '12' })).result, null)
+assert.match(checkBag(bag({ price: '1.299 ₪', weight: '12' })).errors.price!, /1,299/)
+assert.ok(checkBag(bag({ price: '240', delivery: '1.000', weight: '12' })).errors.delivery)
+assert.equal(checkBag(bag({ price: '1,299', weight: '12' })).result!.perKg, 108.25)
+assert.equal(checkBag(bag({ price: '12.50', weight: '11.400' })).result!.totalKg, 11.4)
 const a = checkBag(bag({ price: '240', delivery: '24', weight: '12' })).result!
 assert.deepEqual([a.perKg, a.perKgDelivered], [20, 22])
 const two = checkBag(bag({ price: '240', delivery: '24', weight: '6', count: '2', grams: '200' })).result!

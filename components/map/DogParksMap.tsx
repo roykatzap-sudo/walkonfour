@@ -113,7 +113,7 @@ export function DogParksMap() {
   const [reportPoint, setReportPoint] = useState<{ lat: number; lng: number } | null>(null)
   const [rName, setRName] = useState('')
   const [rNote, setRNote] = useState('')
-  const [rState, setRState] = useState<'idle' | 'sending' | 'done' | 'err' | 'noconfig'>('idle')
+  const [rState, setRState] = useState<'idle' | 'sending' | 'done' | 'err' | 'rate' | 'noconfig'>('idle')
   const [notif, setNotif] = useState('')
   const [notifShow, setNotifShow] = useState(false)
   const notifTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -279,7 +279,7 @@ export function DogParksMap() {
                 <div class="pp-join-h">${escapeHtml(ask.title)}</div>
                 <div class="pp-join-p">שאלו בקבוצת הפייסבוק אם יש צל ומים.</div>
               </div>
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="/art/park-pals-still.svg"><img src="/art/park-pals.svg" width="84" height="70" alt=""></picture>
+              <img src="/art/${wantsStill() ? 'park-pals-still' : 'park-pals'}.svg" width="84" height="70" alt="">
             </div>
             <a class="pp-btn pp-fb" data-group-src="map-park" href="${FB_GROUP_URL}" target="_blank" rel="noopener noreferrer">לקבוצת הפייסבוק<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
             <button type="button" class="pp-copy">להעתיק שאלה מוכנה</button>
@@ -520,6 +520,7 @@ export function DogParksMap() {
       const data = await res.json()
       if (data.ok) setRState('done')
       else if (data.configured === false) setRState('noconfig')
+      else if (res.status === 429) setRState('rate')
       else setRState('err')
     } catch {
       setRState('err')
@@ -890,17 +891,22 @@ export function DogParksMap() {
                   onChange={(e) => setRName(e.target.value)}
                   placeholder="שם הגינה / מיקום (למשל: גינת כלבים רחוב הרצל)"
                   aria-label="שם הגינה"
+                  maxLength={120}
                   style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1.5px solid rgba(201,154,91,.35)', fontSize: 15, marginBottom: 10 }}
                 />
                 <textarea
                   value={rNote}
                   onChange={(e) => setRNote(e.target.value)}
                   placeholder="פרטים נוספים (לא חובה): שעות, מגודר, כל מה שיעזור לנו לאמת"
-                  aria-label="פרטים נוספים"
+                  aria-label="פרטים נוספים, עד 400 תווים"
+                  maxLength={400}
                   rows={3}
                   style={{ width: '100%', padding: '12px 14px', borderRadius: 12, border: '1.5px solid rgba(201,154,91,.35)', fontSize: 14.5, resize: 'vertical', fontFamily: 'inherit' }}
                 />
-                {rState === 'err' && <div style={{ color: '#b04a3a', fontSize: 13, marginTop: 8 }}>משהו השתבש. נסו שוב.</div>}
+                <div role="alert" style={{ color: '#a23c2e', fontSize: 15, fontWeight: 700, lineHeight: 1.5 }}>
+                  {rState === 'err' && <p style={{ margin: '8px 0 0' }}>הדיווח לא נשמר. הטקסט עדיין כאן. בדקו את החיבור ונסו שוב.</p>}
+                  {rState === 'rate' && <p style={{ margin: '8px 0 0' }}>נשלחו כמה דיווחים ברצף. חכו דקה ונסו שוב. הטקסט עדיין כאן.</p>}
+                </div>
                 <div style={{ display: 'flex', gap: 10, marginTop: 16 }}>
                   <button type="button" className="btn btn-primary" disabled={rName.trim().length < 2 || rState === 'sending'} onClick={submitReport} style={{ flex: 1 }}>
                     {rState === 'sending' ? 'שולח…' : 'שליחת דיווח'}

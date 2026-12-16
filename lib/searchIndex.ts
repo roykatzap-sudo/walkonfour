@@ -15,7 +15,8 @@ import { glossary } from './glossary'
 import { polls } from './polls'
 import { allWalks, walkAnchor } from './walks'
 
-export type SearchKind = 'מדריך' | 'גזע' | 'עיר' | 'חוק' | 'כלי' | 'מושג' | 'עמוד'
+/** 'גינה' מגיע מקובץ נפרד (/search-parks.json), שנטען רק כשמקלידים. */
+export type SearchKind = 'מדריך' | 'גזע' | 'עיר' | 'חוק' | 'כלי' | 'מושג' | 'עמוד' | 'גינה'
 
 export type SearchEntry = {
   /** כותרת */

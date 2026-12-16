@@ -52,6 +52,13 @@ export function parseAmount(raw: string): number | null {
   return NaN
 }
 
+/** 1.299 יכול להיות אלף מאתיים תשעים ותשע, או שקל ושלושים. לא מנחשים, שואלים. */
+const dotThousands = (raw: string) => /^\d{1,3}\.\d{3}$/.test(raw.replace(/[\s₪\u200e\u200f]/g, ''))
+const ASK_DOT = (raw: string) => {
+  const digits = raw.replace(/[^\d]/g, '')
+  return `הנקודה לא ברורה. התכוונתם ל-${num(Number(digits), 0)}? כתבו ${Number(digits)} בלי נקודה. שקלים ואגורות? כתבו עד שתי ספרות אחרי הנקודה.`
+}
+
 const NOT_A_NUMBER = 'כתבו מספר בלבד, למשל 240 או 12.5.'
 
 export function checkBag(b: BagInput): BagCheck {
@@ -61,12 +68,14 @@ export function checkBag(b: BagInput): BagCheck {
   const price = parseAmount(b.price)
   if (price === null) missing.push('מחיר')
   else if (Number.isNaN(price)) errors.price = NOT_A_NUMBER
+  else if (dotThousands(b.price)) errors.price = ASK_DOT(b.price)
   else if (price <= 0) errors.price = 'המחיר צריך להיות גדול מאפס.'
   else if (price > 20000) errors.price = 'המחיר גבוה מדי. בדקו שלא נוספה ספרה.'
 
   const delivery = parseAmount(b.delivery)
   if (delivery !== null) {
     if (Number.isNaN(delivery)) errors.delivery = NOT_A_NUMBER
+    else if (dotThousands(b.delivery)) errors.delivery = ASK_DOT(b.delivery)
     else if (delivery < 0) errors.delivery = 'משלוח לא יכול להיות שלילי. אין תשלום? כתבו 0.'
     else if (delivery > 1000) errors.delivery = 'המשלוח גבוה מדי. בדקו שלא נוספה ספרה.'
   }

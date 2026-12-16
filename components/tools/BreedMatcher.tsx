@@ -25,6 +25,8 @@ const TEXT = 'var(--text)'
 const CHIP_DATA: React.CSSProperties = { fontSize: 14, padding: '6px 13px' }
 
 /** האם להפחית תנועה. מכבד OS + מתג הנגישות באתר. בטוח ל-SSR. */
+const HISTORY_KEY = 'kvMatch'
+
 function reduceMotion(): boolean {
   if (typeof window === 'undefined') return false
   const root = document.documentElement
@@ -44,6 +46,28 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
 
   useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current) }, [])
 
+  // כל שאלה היא רשומה בהיסטוריה של הדפדפן: "אחורה" מחזיר לשאלה הקודמת ולא מחוץ לחידון,
+  // ומי שחוזר מעמוד של גזע מוצא את התוצאות שלו.
+  useEffect(() => {
+    const apply = (state: unknown) => {
+      const saved = (state as { [HISTORY_KEY]?: { step: number; answers: Answers } } | null)?.[HISTORY_KEY]
+      if (advanceTimer.current) clearTimeout(advanceTimer.current)
+      setJustPicked(null)
+      setStep(saved?.step ?? 0)
+      if (saved) setAnswers((prev) => ({ ...saved.answers, ...prev }))
+    }
+    apply(window.history.state)
+    const onPop = (e: PopStateEvent) => apply(e.state)
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
+  function remember(nextStep: number, nextAnswers: Answers) {
+    try {
+      window.history.pushState({ ...(window.history.state ?? {}), [HISTORY_KEY]: { step: nextStep, answers: nextAnswers } }, '')
+    } catch { /* בלי היסטוריה החידון עובד כרגיל */ }
+  }
+
   const total = QUESTIONS.length
   const isResults = step >= total
   // step תמיד < QUESTIONS.length כש-!isResults; ה-null מונע גישה ל-undefined אם ירופקטר.
@@ -61,21 +85,25 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
   function choose(value: string) {
     if (!current || justPicked) return
     const id = current.id
-    setAnswers((prev) => ({ ...prev, [id]: value }))
+    const nextAnswers = { ...answers, [id]: value }
+    setAnswers(nextAnswers)
     // רגע "נבחר!" קצר: הכפתור נדלק, מסמן וי, ואז מחליק לשאלה הבאה.
     // תחת הפחתת-תנועה מדלגים על ההשהיה כדי שהמעבר יהיה מיידי.
     setJustPicked(value)
     const delay = reduceMotion() ? 0 : 460
     advanceTimer.current = setTimeout(() => {
-      setStep((s) => s + 1)
+      setStep(step + 1)
       setJustPicked(null)
+      remember(step + 1, nextAnswers)
     }, delay)
   }
 
   function back() {
     if (advanceTimer.current) clearTimeout(advanceTimer.current)
     setJustPicked(null)
-    setStep((s) => Math.max(0, s - 1))
+    // אותו דבר כמו "אחורה" בדפדפן, כדי שההיסטוריה והחידון יישארו מסונכרנים
+    if ((window.history.state as Record<string, unknown> | null)?.[HISTORY_KEY]) window.history.back()
+    else setStep((s) => Math.max(0, s - 1))
   }
 
   function restart() {
@@ -83,6 +111,7 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
     setJustPicked(null)
     setAnswers({})
     setStep(0)
+    remember(0, {})
   }
 
   // האם כל שלוש ההתאמות כבר שמורות (קובע את מצב כפתור "שמרו את שלושתן").

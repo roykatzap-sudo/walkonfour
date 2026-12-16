@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Icon } from '@/components/shared/Icon'
 
 /* תזכורת חיסון ליומן. המשתמש מזין מתי היה החיסון האחרון ומתי הבא (לפי הפנקס או הווטרינר),
@@ -26,11 +26,18 @@ export function VaccineReminder() {
   const [mode, setMode] = useState<Mode>('1y')
   const [custom, setCustom] = useState('')
   const [what, setWhat] = useState('חיסון כלבת')
+  // נקבע אחרי הטעינה: העמוד עצמו נבנה מראש, והתאריך של הבנייה כבר ישן
+  const [today, setToday] = useState<string>()
+  useEffect(() => { const d = new Date(); setToday(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`) }, [])
+
+  // חיסון שכבר היה לא יכול להיות מחר. max מגביל את לוח השנה, והבדיקה תופסת גם הקלדה.
+  const lastDate = mode === 'date' ? null : parse(last)
+  const future = lastDate !== null && lastDate.getTime() > new Date().setHours(0, 0, 0, 0)
 
   const due = useMemo(() => {
     if (mode === 'date') return parse(custom)
     const l = parse(last)
-    if (!l) return null
+    if (!l || l.getTime() > new Date().setHours(0, 0, 0, 0)) return null
     const d = new Date(l)
     d.setFullYear(d.getFullYear() + (mode === '1y' ? 1 : 2))
     return d
@@ -54,7 +61,7 @@ export function VaccineReminder() {
   function ics(): string {
     const next = new Date(remind!)
     next.setDate(next.getDate() + 1)
-    const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\;').replace(/\n/g, '\\n')
+    const esc = (s: string) => s.replace(/\\/g, '\\\\').replace(/,/g, '\\,').replace(/;/g, '\\;').replace(/\n/g, '\\n')
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
     return [
       'BEGIN:VCALENDAR',
@@ -118,7 +125,7 @@ export function VaccineReminder() {
         ) : (
           <label className="vr-f">
             <span>מתי היה החיסון האחרון</span>
-            <input type="date" value={last} onChange={(e) => setLast(e.target.value)} />
+            <input type="date" value={last} max={today} aria-invalid={future} onChange={(e) => setLast(e.target.value)} />
           </label>
         )}
         <p className="vr-note">
@@ -128,7 +135,9 @@ export function VaccineReminder() {
 
       <div className="vr-out" role="status" aria-live="polite">
         {!due || !remind ? (
-          <p className="vr-empty">מלאו תאריך, והתזכורת תופיע כאן.</p>
+          future
+            ? <p className="vr-warn">התאריך של החיסון האחרון עוד לא הגיע. בדקו את השנה. אם זה המועד הבא שקיבלתם, בחרו "יש לי תאריך מהווטרינר".</p>
+            : <p className="vr-empty">מלאו תאריך, והתזכורת תופיע כאן.</p>
         ) : (
           <>
             <p className="vr-line">המועד הבא: <strong>{heDate(due)}</strong></p>

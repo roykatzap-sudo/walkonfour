@@ -20,6 +20,7 @@ export function ReportForm() {
   const [what, setWhat] = useState('')
   const [relation, setRelation] = useState('')
   const [contact, setContact] = useState('')
+  const [missing, setMissing] = useState('')
   const [state, setState] = useState<'idle' | 'sending' | 'done' | 'off' | 'error'>('idle')
 
   // מי שהגיע מהקישור "דיווח על בעיית זכויות או פרטיות" מתחיל מהסוג הנכון
@@ -34,7 +35,15 @@ export function ReportForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
-    if (state === 'sending' || !what.trim() || !link.trim()) return
+    if (state === 'sending') return
+    // required של הדפדפן מקבל גם רווח
+    const empty = !link.trim() ? 'hwc-link' : !what.trim() ? 'hwc-what' : null
+    if (empty) {
+      setMissing(empty === 'hwc-link' ? 'חסר קישור או שם של עמוד.' : 'חסר תיאור של הבעיה.')
+      document.getElementById(empty)?.focus()
+      return
+    }
+    setMissing('')
     setState('sending')
     const details = [
       what.trim(),
@@ -92,6 +101,7 @@ export function ReportForm() {
       <span id="hwc-contact-h" className="hwc-hint">מייל, רק אם אתם רוצים תשובה. הפרטים נשמרים אצלנו, משמשים רק לטיפול בפנייה ולא מתפרסמים. אין צורך לשלוח תעודה מזהה.</span>
       <button type="submit" className="btn btn-primary kv-press" disabled={state === 'sending'}>{state === 'sending' ? 'שולח...' : 'שליחת הפנייה'}</button>
       <div role="alert" className="hwc-err">
+        {missing}
         {state === 'off' && 'הטופס לא פעיל כרגע והפנייה לא נשמרה. נסו שוב מאוחר יותר.'}
         {state === 'error' && 'הפנייה לא נשמרה. נסו שוב בעוד רגע.'}
       </div>

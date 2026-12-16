@@ -55,11 +55,11 @@ function EventRows({ events }: { events: RabiesEvent[] }) {
 
 function EventTable({ events, caption }: { events: RabiesEvent[]; caption: string }) {
   return (
-    <table className="rb-table">
+    <div className="rb-scroll"><table className="rb-table">
       <caption className="kv-sr-only">{caption}</caption>
       <thead><tr><th scope="col">תאריך</th><th scope="col">מקום והדוח הרשמי</th><th scope="col">בעל חיים</th></tr></thead>
       <tbody><EventRows events={events} /></tbody>
-    </table>
+    </table></div>
   )
 }
 
@@ -183,6 +183,7 @@ export default async function RabiesMapPage() {
             .rb-table th, .rb-table td { padding: 11px 12px; text-align: start; border-bottom: 1px solid rgba(201,154,91,.18); color: #3a2e22; line-height: 1.45; }
             .rb-table thead th { background: #fdf6e9; font-weight: 800; color: #2a2018; font-size: 15.5px; }
             .rb-table tbody th { font-weight: 700; }
+            .rb-scroll { overflow-x: auto; }
             .rb-table .rb-date { white-space: nowrap; font-variant-numeric: tabular-nums; }
             .rb-more summary { cursor: pointer; min-height: 52px; display: flex; align-items: center; justify-content: center; font-size: 16.5px; font-weight: 800; color: #7a5a2e; background: #fdf6e9; border: 1px solid rgba(201,154,91,.3); border-top: none; border-radius: 0 0 14px 14px; }
             .rb-more summary:focus-visible { outline: 3px solid #5c3d17; outline-offset: -3px; }
@@ -264,11 +265,11 @@ export default async function RabiesMapPage() {
       <section style={{ marginBottom: 32 }}>
         <h2 style={h2}>לפי אזור</h2>
         <p style={p}>אלה שמות האזורים כפי שהם מופיעים במאגר.{noRegion > 0 ? ` ב-${noRegion === 1 ? 'אירוע אחד' : `${noRegion} אירועים`} לא צוין אזור.` : ''}</p>
-        <table className="rb-table">
+        <div className="rb-scroll"><table className="rb-table">
           <caption className="kv-sr-only">אירועי כלבת לפי אזור, {s.year} לעומת {s.year - 1}</caption>
           <thead><tr><th scope="col">אזור</th><th scope="col">{s.year} עד {shortDate(s.lastDate)}</th><th scope="col">{s.year - 1} כולה</th></tr></thead>
           <tbody>{regionRows.map((r) => <tr key={r.k}><th scope="row">{r.k}</th><td>{r.now}</td><td>{r.prev}</td></tr>)}</tbody>
-        </table>
+        </table></div>
         {cityEvents.length > 0 && (
           <p style={{ ...p, marginTop: 14 }}>
             ערים שבהן נרשם אירוע ב-12 החודשים האחרונים:{' '}
@@ -279,7 +280,7 @@ export default async function RabiesMapPage() {
 
       <section style={{ marginBottom: 32 }}>
         <h2 style={h2}>כמה אירועים נרשמו בכל שנה</h2>
-        <table className="rb-table">
+        <div className="rb-scroll"><table className="rb-table">
           <caption className="kv-sr-only">מספר אירועי הכלבת בכל שנה מאז {s.firstYear}</caption>
           <thead><tr><th scope="col">שנה</th><th scope="col">אירועים</th></tr></thead>
           <tbody>
@@ -290,7 +291,7 @@ export default async function RabiesMapPage() {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
         <p style={{ fontSize: 15, lineHeight: 1.7, margin: '10px 0 0', color: '#5b4d3c' }}>* עד {hebrewDate(s.lastDate)}. המספרים כוללים את כל בעלי החיים{others.length > 0 ? `, לא רק כלבים` : ''}.</p>
       </section>
 

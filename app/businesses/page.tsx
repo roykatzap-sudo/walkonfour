@@ -25,9 +25,9 @@ export default function BusinessesPage() {
       try {
         const res = await fetch('/api/directory/businesses')
         const data = await res.json()
-        if (!cancelled && data.ok) {
-          setBusinesses(data.businesses ?? [])
-        }
+        if (cancelled) return
+        if (res.ok && data.ok) setBusinesses(data.businesses ?? [])
+        else setError(true)
       } catch {
         if (!cancelled) setError(true)
       } finally {
@@ -219,14 +219,14 @@ export default function BusinessesPage() {
           ))}
         </div>
       ) : error ? (
-        <div className="alert alert-error" style={{ textAlign: 'center' }}>
+        <div role="alert" className="alert alert-error" style={{ textAlign: 'center' }}>
           לא הצלחנו לטעון את המדריך. נסו לרענן את העמוד.
         </div>
       ) : (
         <>
           {/* ── מונה תוצאות ── */}
           <p className="muted" style={{ marginBottom: 18, fontWeight: 600 }} aria-live="polite">
-            {filtered.length} עסקים
+            {filtered.length === 1 ? 'עסק אחד' : `${filtered.length} עסקים`}
           </p>
 
           {/* ── גריד העסקים ── */}

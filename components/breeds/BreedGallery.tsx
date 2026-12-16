@@ -466,7 +466,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
           {/* טמפרמנט כצ'יפים */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {breed.temperament.map((t) => (
-              <span key={t} className="chip3d-dark" style={{ fontSize: 11, padding: '4px 10px' }}>
+              <span key={t} className="chip3d-dark" style={{ fontSize: 13, padding: '4px 10px' }}>
                 {t}
               </span>
             ))}

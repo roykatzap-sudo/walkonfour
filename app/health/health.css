@@ -51,7 +51,7 @@
   flex-shrink: 0;
   background: var(--brand);
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 1px;
   padding: var(--chip-lg-pad);
@@ -160,7 +160,7 @@
 .u-pill {
   flex-shrink: 0;
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.3px;
   padding: var(--chip-md-pad);
@@ -275,7 +275,7 @@
 .vax-tag {
   display: inline-block;
   margin-top: 10px;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--brand-dark);
   border: 1px solid rgba(201, 154, 91, 0.4);
@@ -358,7 +358,7 @@
 .season-flag-label {
   background: var(--u-emergency);
   color: #fff;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.5px;
   padding: var(--chip-lg-pad);
