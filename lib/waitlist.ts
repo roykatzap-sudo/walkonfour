@@ -61,6 +61,10 @@ export async function waitlistCount(): Promise<number> {
   }
 }
 
+/** מתחת למספר הזה לא מפרסמים כמה נרשמו, לא בעמוד ולא ב-API. */
+export const WAITLIST_COUNT_MIN = 25
+export const publicWaitlistCount = (n: number): number | null => (n >= WAITLIST_COUNT_MIN ? n : null)
+
 /** מוסיף נרשם. מחזיר 'ok' | 'dup' (כבר קיים) | 'err'. שם פרטי/כינוי אופציונלי (לא שם מלא - לפי מדיניות הפרטיות). */
 export async function waitlistAdd(
   email: string,
@@ -133,9 +137,10 @@ export async function waitlistDelete(id: number): Promise<boolean> {
   }
 }
 
-/** הסרה מדיוור (חוק הספאם): מבטל את ההסכמה לשיווק. מחזיר true אם נמצא ועודכן. */
-export async function waitlistUnsubscribe(email: string): Promise<boolean> {
-  if (!waitlistConfigured()) return false
+/** הסרה מדיוור (חוק הספאם): מבטל את ההסכמה לשיווק.
+ *  'none' = המייל לא ברשימה. 'err' = לא נשמר, ואסור לומר למבקש שהוסר. */
+export async function waitlistUnsubscribe(email: string): Promise<'ok' | 'none' | 'err'> {
+  if (!waitlistConfigured()) return 'err'
   const client = makeClient()
   try {
     await client.connect()
@@ -144,9 +149,10 @@ export async function waitlistUnsubscribe(email: string): Promise<boolean> {
       'update waitlist set marketing_consent = false where lower(email) = lower($1)',
       [email],
     )
-    return (res.rowCount ?? 0) > 0
-  } catch {
-    return false
+    return (res.rowCount ?? 0) > 0 ? 'ok' : 'none'
+  } catch (e) {
+    console.error('[waitlist] unsubscribe failed', e)
+    return 'err'
   } finally {
     try { await client.end() } catch {}
   }

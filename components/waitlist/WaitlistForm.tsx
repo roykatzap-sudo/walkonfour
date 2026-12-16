@@ -10,10 +10,9 @@ const CITIES = [
   'מודיעין', 'רעננה', 'הוד השרון', 'אחר',
 ]
 
-// מתחת לסף הזה לא מציגים מספר - מספר קטן פוגע בהמרה (אנטי הוכחה חברתית).
-const COUNT_DISPLAY_MIN = 25
+/* initialCount הוא null כשנרשמו מעט מדי כדי לפרסם מספר (WAITLIST_COUNT_MIN ב-lib/waitlist.ts) */
 
-export function WaitlistForm({ initialCount }: { initialCount: number }) {
+export function WaitlistForm({ initialCount }: { initialCount: number | null }) {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [city, setCity] = useState('')
@@ -57,7 +56,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number }) {
         <p style={{ fontSize: 15, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.6 }}>
           נעדכן אתכם במייל ברגע שהקהילה נפתחת. בינתיים התוכן והכלים באתר פתוחים.
         </p>
-        {count >= COUNT_DISPLAY_MIN ? (
+        {count !== null ? (
           <div style={{ marginTop: 10, fontSize: 14, fontWeight: 800, color: 'var(--brand)' }}>
             אתם בין {count.toLocaleString('he-IL')} שכבר ברשימה
           </div>

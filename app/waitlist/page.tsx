@@ -4,7 +4,7 @@ import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { WaitlistForm } from '@/components/waitlist/WaitlistForm'
-import { waitlistConfigured, waitlistCount } from '@/lib/waitlist'
+import { waitlistConfigured, waitlistCount, publicWaitlistCount } from '@/lib/waitlist'
 
 export const metadata = buildMetadata({
   title: 'הצטרפו לקהילת קהילה על ארבע',
@@ -16,7 +16,6 @@ export const metadata = buildMetadata({
 export const dynamic = 'force-dynamic'
 
 // מתחת לסף הזה לא מציגים מספר - מספר קטן פוגע בהמרה. תואם ל-WaitlistForm.
-const COUNT_DISPLAY_MIN = 25
 
 // דברים שאנחנו רוצים לבנות. אף אחד מהם עוד לא קיים, והכותרת בעמוד אומרת את זה.
 const INSIDE: [IconName, string, string][] = [
@@ -27,7 +26,7 @@ const INSIDE: [IconName, string, string][] = [
 
 export default async function WaitlistPage() {
   const configured = waitlistConfigured()
-  const count = await waitlistCount()
+  const count = publicWaitlistCount(await waitlistCount())
 
   return (
     <main className="page" style={{ maxWidth: 640 }}>
@@ -51,7 +50,7 @@ export default async function WaitlistPage() {
         {configured ? (
           <>
             <div style={{ textAlign: 'center', marginBottom: 14, fontSize: 14.5, fontWeight: 800, color: 'var(--brand)' }}>
-              {count >= COUNT_DISPLAY_MIN
+              {count !== null
                 ? `${count.toLocaleString('he-IL')} בעלי כלבים כבר ברשימה`
                 : 'הרשימה פתוחה'}
             </div>
@@ -74,7 +73,7 @@ export default async function WaitlistPage() {
       {/* שורת אמון - הבטחות פשוטות, בלי מספרים מומצאים */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', margin: '-14px 0 30px' }}>
         {([
-          ['shield', 'הפרטים שלכם נשמרים אצלנו בלבד'],
+          ['shield', 'הפרטים שלכם לא נמכרים ולא מתפרסמים'],
           ['megaphone', 'עדכון כשאזור הקהילה ייפתח'],
         ] as [IconName, string][]).map(([icon, label]) => (
           <span
