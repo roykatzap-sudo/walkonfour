@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { breedArticles, getArticle, hasArticle } from '@/lib/articles'
 import { getBreed, breedAlt, breedImg, breedFace, breeds, type Breed } from '@/lib/breeds'
+import { BreedPhotoCredit } from '@/components/shared/BreedPhotoCredit'
 import { getRelatedBreeds } from '@/lib/relatedBreeds'
 import { getGuidesForBreed } from '@/lib/relatedContent'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
@@ -201,8 +202,14 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             }
 
             /* ── רצועת תמונה פנימית ── */
-            .article-photoband { margin: 40px 0; border-radius: 18px; overflow: hidden; position: relative; }
-            .article-photoband img { width: 100%; height: 280px; object-fit: cover; object-position: center 20%; display: block; }
+            .article-photoband { margin: 40px auto; max-width: 460px; border-radius: 18px; overflow: hidden; position: relative; }
+            .article-photoband img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+            /* במסך רחב התצלום תופס חצי מהרוחב, כדי שהראש של הכלב יישאר שלם */
+            .article-hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%; }
+            @media (min-width: 800px) {
+              .article-hero-photo { inset-inline-start: auto; inset-inline-end: 0; width: min(50%, 700px); }
+              .article-hero-shade { background: linear-gradient(to left, #2a2018 50%, rgba(42,32,24,.15) 75%, rgba(42,32,24,.1)) !important; }
+            }
             .article-photoband figcaption {
               position: absolute; bottom: 0; inset-inline-start: 0; width: 100%;
               padding: 16px 18px; color: #fff; font-size: 14.5px; font-weight: 600;
@@ -212,7 +219,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         }}
       />
       {/* HERO */}
-      <section style={{ position: 'relative', minHeight: 460, display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
+      <section style={{ position: 'relative', minHeight: 460, display: 'flex', alignItems: 'flex-end', overflow: 'hidden', background: '#2a2018' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           loading="eager"
@@ -220,9 +227,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           decoding="async"
           src={breed ? breedImg(breed.photo, 1400) : ''}
           alt={breed ? breedAlt(breed) : article.title}
-          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }}
+          className="article-hero-photo"
         />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(42,32,24,.94), rgba(42,32,24,.45) 55%, rgba(42,32,24,.25))' }} />
+        <div className="article-hero-shade" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(42,32,24,.94), rgba(42,32,24,.45) 55%, rgba(42,32,24,.25))' }} />
         <div style={{ position: 'relative', zIndex: 2, maxWidth: 900, margin: '0 auto', width: '100%', padding: '120px 24px 44px', color: '#fff' }}>
           <Link
             href="/articles"
@@ -249,6 +256,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           </p>
         </div>
       </section>
+      {breed && <div style={{ maxWidth: 900, margin: '0 auto', padding: '0 8px' }}><BreedPhotoCredit slug={breed.slug} /></div>}
 
       <div className="article-layout">
         {/* תוכן עניינים - ריל דביק בדסקטופ, מתקפל במובייל */}

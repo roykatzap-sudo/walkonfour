@@ -2,13 +2,17 @@ import Link from 'next/link'
 import { buildMetadata, SITE_URL } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd } from '@/components/seo/JsonLd'
+import { breedAlt, breedImg, getBreed } from '@/lib/breeds'
+import { BreedPhotoCredit } from '@/components/shared/BreedPhotoCredit'
+
+const CANAAN = getBreed('canaan')!
 
 export const metadata = buildMetadata({
   title: 'הכלב הכנעני: הסיפור של הגזע הישראלי היחיד',
   description:
     'כלב מדבר ששרד אלפי שנים, ניצל מהכחדה בידי חוקרת שנמלטה מווינה, גילה מוקשים במלחמת העולם והוליד את יחידת עוקץ. הסיפור המלא של הגזע הלאומי של ישראל.',
   path: '/canaan-dog',
-  image: '/breeds-wc/canaan.png',
+  image: '/breeds-wc/canaan-share.jpg',
   type: 'article',
   article: { section: 'סיפור' },
 })
@@ -50,7 +54,7 @@ export default function CanaanDogPage() {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: 'הכלב הכנעני: הסיפור של הגזע הישראלי היחיד',
-    image: `${SITE_URL}/breeds-wc/canaan.png`,
+    image: `${SITE_URL}/breeds-wc/canaan-share.jpg`,
     author: { '@type': 'Organization', name: 'קהילה על ארבע' },
     publisher: { '@type': 'Organization', name: 'קהילה על ארבע' },
     datePublished: '2026-07-01',
@@ -83,12 +87,13 @@ export default function CanaanDogPage() {
       <figure style={{ margin: '0 0 8px' }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/breeds-wc/canaan.webp"
-          alt="איור צבעי-מים של כלב כנעני"
+          src={breedImg(CANAAN.photo)}
+          alt={breedAlt(CANAAN)}
           style={{ width: '100%', maxWidth: 420, display: 'block', margin: '0 auto', borderRadius: 24, boxShadow: '0 18px 50px rgba(42,32,24,.18)' }}
         />
         <figcaption style={{ textAlign: 'center', fontSize: 13.5, color: '#8a7c66', marginTop: 10 }}>
           הכלב הכנעני - מבנה מרובע, ראש בצורת טריז, ומבט שתמיד בודק קודם.
+          <BreedPhotoCredit slug="canaan" />
         </figcaption>
       </figure>
 

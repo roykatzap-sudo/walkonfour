@@ -13,10 +13,10 @@ export default function NotFound() {
     <main className="page" style={{ maxWidth: 640, textAlign: 'center', paddingTop: 48 }}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/breeds-wc/pomeranian.webp"
+        src="/wof/still/02-sniff-search.svg"
         alt=""
         width={170}
-        height={238}
+        height={142}
         style={{ display: 'block', margin: '0 auto 14px', borderRadius: 20 }}
       />
       <span className="section-tag">404</span>

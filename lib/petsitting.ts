@@ -22,7 +22,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 140,
     bio: 'בעלים ותיקה של גולדן, גרה צמוד לפארק הירקון. אצלי הכלב מקבל טיולים ארוכים לאורך הנהר ובית חמים שמרגיש כמו שלו.',
     services: ['לינה', 'טיולים', 'דוג ווקינג'],
-    photo: 'photo-1494790108377-be9c29b29330',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
   {
@@ -34,7 +34,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 95,
     bio: 'מאלף כלבים בהכשרתי, מתמחה דווקא בכלבים אנרגטיים שצריכים תעסוקה. בכרמל מחכה חצר גדולה ושלוש יציאות מסודרות ביום.',
     services: ['לינה', 'טיולים', 'ביקורי בית'],
-    photo: 'photo-1500648767791-00dcc994a43e',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
   {
@@ -46,7 +46,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 110,
     bio: 'אוהבת כלבים מכל הלב וגרה בשכונה ירושלמית שקטה, שופעת שבילי הליכה. בכל יום תקבלו עדכון ותמונות כדי שתדעו שהכול בסדר.',
     services: ['לינה', 'דוג ווקינג', 'ביקורי בית'],
-    photo: 'photo-1438761681033-6461ffad8d80',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
   {
@@ -58,7 +58,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 120,
     bio: 'משפחה חמה עם ילדים וחצר מגודרת ובטוחה. אצלנו הכלב לא אורח אלא חלק מהמשפחה לכל אורך השהות.',
     services: ['לינה', 'טיולים'],
-    photo: 'photo-1507003211169-0a1dd7228f2d',
+    photo: '/wof/still/08-adoption.svg',
     verified: false,
   },
   {
@@ -70,7 +70,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 160,
     bio: 'מטיילת כלבים מקצועית עם חמש שנות ניסיון. גמישה בשעות, רגילה לעבוד גם עם גזעים גדולים וחזקים ויודעת להחזיק כלב מאומן בטיול.',
     services: ['טיולים', 'דוג ווקינג', 'ביקורי בית'],
-    photo: 'photo-1544005313-94ddf0286df2',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
   {
@@ -82,7 +82,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 70,
     bio: 'סטודנט לרפואה וטרינרית שחי ונושם כלבים. גר בבית פרטי עם חצר, קרוב לשבילי הליכה פתוחים בקצה המדבר.',
     services: ['לינה', 'ביקורי בית'],
-    photo: 'photo-1534528741775-53994a69daeb',
+    photo: '/wof/still/08-adoption.svg',
     verified: false,
   },
   {
@@ -94,7 +94,7 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 100,
     bio: 'גרה ממש מול הים ויוצאת לחוף הכלבים מדי בוקר. סבלנית במיוחד, ומרגישה בנוח גם עם גורים קטנים וגם עם כלבים מבוגרים.',
     services: ['לינה', 'טיולים', 'דוג ווקינג'],
-    photo: 'photo-1599566150163-29194dcaad36',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
   {
@@ -106,13 +106,13 @@ export const demoSitters: Sitter[] = [
     pricePerNight: 85,
     bio: 'גמלאי פעיל שגר ליד הפארק הלאומי ופנוי לאורך כל היום. מעניק יחס אישי ובלתי מתחלק, בבית רגוע ושקט.',
     services: ['לינה', 'טיולים', 'ביקורי בית'],
-    photo: 'photo-1463453091185-61582044d556',
+    photo: '/wof/still/08-adoption.svg',
     verified: true,
   },
 ]
 
 export const sitterImg = (id: string, w = 400) =>
-  `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
+  id.startsWith('/') ? id : `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
 
 /* ════════════════════════════════════════════════════════════
    תוכנית ההמלצות (Referral) - כלי עזר משותפים

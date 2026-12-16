@@ -1,6 +1,7 @@
 import { Icon } from '@/components/shared/Icon'
 import type { Breed } from '@/lib/breeds'
-import { breedAlt, breedImg } from '@/lib/breeds'
+import { breedAlt, breedFace, breedImg } from '@/lib/breeds'
+import { BreedPhotoCredit } from '@/components/shared/BreedPhotoCredit'
 import { getBreedDetail, type BreedDetail } from '@/lib/breedDetails'
 import { hasArticle } from '@/lib/articles'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -85,7 +86,8 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
               grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
               gap: 0; align-items: stretch;
             }
-            .breed-hero-img { position: relative; min-height: 460px; }
+            .breed-hero-media { display: flex; flex-direction: column; }
+            .breed-hero-img { position: relative; min-height: 460px; flex: 1; }
             .breed-hero-fade {
               position: absolute; inset: 0;
               background: linear-gradient(to left, rgba(42,32,24,0) 55%, rgba(42,32,24,.92) 100%);
@@ -100,7 +102,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             }
             @media (max-width: 760px) {
               .breed-hero-grid { grid-template-columns: 1fr; }
-              .breed-hero-img { min-height: 0; aspect-ratio: 4 / 3; }
+              .breed-hero-img { min-height: 0; flex: none; aspect-ratio: 6 / 5; }
               .breed-hero-fade {
                 background: linear-gradient(to top, rgba(42,32,24,.92) 0%, rgba(42,32,24,0) 55%);
               }
@@ -187,13 +189,14 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
         <FloatingShapes dark />
         <div className="breed-hero-grid">
           {/* תמונה */}
+          <div className="breed-hero-media">
           <div className="breed-hero-img">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               fetchPriority="high"
               decoding="async"
               src={breedImg(breed.photo, 1400)}
-              srcSet={`${breedImg(breed.photo, 700)} 700w, ${breedImg(breed.photo, 1100)} 1100w, ${breedImg(breed.photo, 1400)} 1400w`}
+              srcSet={`${breedFace(breed.photo)} 400w, ${breedImg(breed.photo)} 600w`}
               sizes="(max-width: 760px) 100vw, 55vw"
               alt={breedAlt(breed)}
               style={{
@@ -208,6 +211,8 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             <div aria-hidden className="breed-hero-fade" />
             {/* מבטא חי: ברק זהב עדין שחולף פעם אחת על התמונה עם החשיפה */}
             <div aria-hidden className="breed-hero-sheen" />
+          </div>
+          <BreedPhotoCredit slug={breed.slug} dark />
           </div>
 
           {/* מידע */}

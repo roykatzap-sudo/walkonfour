@@ -5,6 +5,9 @@ import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { LIFESPAN_STUDY_URL } from '@/lib/lifespan'
 import { PARK_SOURCES } from '@/lib/parkSources'
 import { RABIES_DATASET_URL } from '@/lib/rabies'
+import { BREED_PHOTOS } from '@/lib/breedPhotos'
+import { breeds } from '@/lib/breeds'
+import { UNSPLASH_PHOTOS } from '@/lib/photoCredits'
 import './credits.css'
 
 /* כלל לעמוד הזה: כותבים כאן רק מקור ורישיון שיש להם ראיה. חומר שמקורו לא הוכח לא נכנס לכאן.
@@ -80,12 +83,31 @@ export default function CreditsPage() {
       <ul>
         <li>
           התצלומים בדף הבית ובמדריכים הם מ-Unsplash, לפי <Out href="https://unsplash.com/license">הרישיון של האתר</Out>. הם להמחשה, ולא מראים כלבים של חברי הקהילה.
-          הרישיון לא מחייב לציין את שם הצלם. עדיין אין לנו רשימה של שמות הצלמים.
+          הרישיון לא מחייב לציין את שם הצלם, אבל אנחנו רוצים לומר תודה.{' '}
+          <details>
+            <summary>שמות הצלמים של התצלומים האלה</summary>
+            <p>{UNSPLASH_PHOTOS.map((p, i) => <span key={p.id}>{i > 0 && ', '}<Out href={p.url}><bdi>{p.author}</bdi></Out></span>)}.</p>
+          </details>
         </li>
-        <li>
-          תמונת הפתיחה בדף הבית ותמונות הגזעים נוצרו בכלי בינה מלאכותית. האנשים בתמונת הפתיחה לא אמיתיים.
-          תמונה של גזע היא המחשה, ולא תקן של הגזע.
-        </li>
+        <li>תמונת הפתיחה בדף הבית נוצרה בכלי בינה מלאכותית. האנשים בה לא אמיתיים.</li>
+        <li>האיורים המונפשים באתר נוצרו בקוד, בעזרת כלי בינה מלאכותית.</li>
+      </ul>
+
+      <h3 id="breed-photos">תצלומי הגזעים</h3>
+      <p>
+        תמונות הגזעים הן תצלומים של כלבים אמיתיים, ממאגר Wikimedia Commons. את כל התצלומים חתכנו והקטנו. כלב אחד לא מייצג גזע שלם.
+        הצלמים לא קשורים לאתר ולא אישרו אותו. תצלום שהרישיון שלו הוא BY-SA נשאר תחת אותו רישיון גם אחרי החיתוך.
+      </p>
+      <ul className="crd-photos">
+        {breeds.filter((b) => BREED_PHOTOS[b.slug]).map((b) => {
+          const p = BREED_PHOTOS[b.slug]
+          return (
+            <li key={b.slug} id={`photo-${b.slug}`}>
+              <Link href={`/breeds/${b.slug}`} className="link">{b.name}</Link>: צילום <bdi>{p.author}</bdi>,{' '}
+              <Out href={p.source}><bdi lang="en">{p.title}</bdi></Out>, {p.licenceUrl ? <>רישיון <Out href={p.licenceUrl}><bdi>{p.licence}</bdi></Out>.</> : <>{p.licence}.</>} נחתך והוקטן.
+            </li>
+          )
+        })}
       </ul>
 
       <h2 id="fonts">גופנים</h2>

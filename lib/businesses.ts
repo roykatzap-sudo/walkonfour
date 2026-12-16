@@ -57,7 +57,7 @@ export const demoBusinesses: Business[] = [
       'הגענו לכאן ב-2 בלילה כשהכלב בלע גרב, ולא חיכינו דקה. מרפאה מלאה עם מעבדה במקום, אז תוצאות דם חוזרות תוך שעה במקום למחרת. ד"ר כהן זוכר את השם של הכלב, לא רק את התיק שלו.',
     tags: ['חירום 24/7', 'חיסונים', 'ניתוחים', 'מעבדה'],
     phone: '03-555-0101',
-    photo: 'photo-1576201836106-db1758fd1c97',
+    photo: '/wof/still/01-park-pals.svg',
     verified: true,
     premium: true,
   },
@@ -87,7 +87,7 @@ export const demoBusinesses: Business[] = [
       'פתוחים עד 8 בערב, מה שמציל כשחוזרים מהעבודה ואין כוח לרוץ. עשו פה עיקור ושבב בלי שנשבר לי הארנק, וההסבר אחרי הניתוח היה ברור ואנושי. קרוב לרמות ולנווה זאב.',
     tags: ['שבב', 'עיקור וסירוס', 'חיסונים'],
     phone: '08-555-0103',
-    photo: 'photo-1628009368231-7bb7cfcb0def',
+    photo: '/wof/still/01-park-pals.svg',
     verified: true,
     premium: false,
   },
@@ -102,7 +102,7 @@ export const demoBusinesses: Business[] = [
       'הכלבה שלי מפחדת ממספרות, וכאן בפעם הראשונה היא לא רעדה. תור אחד בכל שעה, בלי כלובים ובלי תור של חמישה כלבים שנובחים. תספורת פודל מדויקת, והם יודעים להתיר פרווה מסובכת בלי לגזור הכול.',
     tags: ['תספורת גזעית', 'אמבטיית ספא', 'ללא כלובים'],
     phone: '03-555-0104',
-    photo: 'photo-1583337130417-3346a1be7dee',
+    photo: '/wof/still/01-park-pals.svg',
     verified: true,
     premium: true,
   },
@@ -237,7 +237,7 @@ export const demoBusinesses: Business[] = [
       'מחזיקים את כל מותגי המזון הטובים, וגם את השק הגדול שאף אחד אחר לא מחזיק במלאי. המוכר באמת מבין בתזונה ולא סתם דוחף את היקר ביותר. משלוח עד הבית למחרת, וזה מציל כשנגמר האוכל בשבת.',
     tags: ['מזון פרימיום', 'משלוחים', 'ייעוץ תזונה'],
     phone: '03-555-0113',
-    photo: 'photo-1556228453-efd6c1ff04f6',
+    photo: '/wof/still/01-park-pals.svg',
     verified: true,
     premium: true,
   },
@@ -280,4 +280,4 @@ export const BIZ_CITIES = Array.from(
 
 /** בונה כתובת תמונת Unsplash תקנית (auto-format, q=55). */
 export const bizImg = (id: string, w = 600) =>
-  `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`
+  id.startsWith('/') ? id : `https://images.unsplash.com/${id}?w=${w}&auto=format&fit=crop&q=55`

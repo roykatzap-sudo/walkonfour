@@ -278,7 +278,7 @@ export function DogParksMap() {
                 <div class="pp-join-h">${escapeHtml(ask.title)}</div>
                 <div class="pp-join-p">שאלו בקבוצת הפייסבוק מתי נעים להגיע ואם יש צל.</div>
               </div>
-              <picture><source media="(prefers-reduced-motion: reduce)" srcset="/art/park-pals-still.svg"><img src="/art/park-pals.svg" width="84" height="70" alt=""></picture>
+              <picture><source media="(prefers-reduced-motion: reduce)" srcset="/wof/still/01-park-pals.svg"><img src="/wof/svg/01-park-pals.svg" width="84" height="70" alt=""></picture>
             </div>
             <a class="pp-btn pp-fb" data-group-src="map-park" href="${FB_GROUP_URL}" target="_blank" rel="noopener noreferrer">לקבוצת הפייסבוק<span class="kv-sr-only"> (נפתח בחלון חדש)</span></a>
             <button type="button" class="pp-copy">להעתיק שאלה מוכנה</button>

@@ -29,7 +29,9 @@ const BRAND_LIGHT = '#e8c887'
 const MUTED = '#6a6155'
 
 function clamp(s: string, max: number) {
-  const t = s.replace(/\s+/g, ' ').trim()
+  // בלי אימוג'י: המחולל מצייר אותם מספריית איורים שדורשת קרדיט
+  const EMOJI = new RegExp('[\\p{Extended_Pictographic}\\p{Regional_Indicator}\\u200d\\ufe0f]', 'gu')
+  const t = s.replace(EMOJI, '').replace(/\s+/g, ' ').trim()
   return t.length > max ? t.slice(0, max - 1).trimEnd() + '…' : t
 }
 
