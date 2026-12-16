@@ -8,7 +8,7 @@ import { getBusinessBySlug } from '@/lib/directory/store'
 import { ReviewForm } from '@/components/businesses/ReviewForm'
 import { ReportButton } from '@/components/businesses/ReportButton'
 import { BusinessBadge } from '@/components/businesses/BusinessBadge'
-import type { DirectoryReview } from '@/lib/directory/types'
+import type { PublicReview } from '@/lib/directory/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -53,7 +53,7 @@ function digitsOnly(s: string): string {
   return s.replace(/[^\d+]/g, '')
 }
 
-function ReviewItem({ review }: { review: DirectoryReview }) {
+function ReviewItem({ review }: { review: PublicReview }) {
   return (
     <div
       style={{

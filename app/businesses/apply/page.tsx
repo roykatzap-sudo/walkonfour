@@ -6,7 +6,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { BIZ_CATEGORIES } from '@/lib/businesses'
 import { LIMITS } from '@/lib/directory/types'
 
-type FormStatus = 'idle' | 'sending' | 'done' | 'pending' | 'rate' | 'error' | 'invalid' | 'too_large'
+type FormStatus = 'idle' | 'sending' | 'pending' | 'rate' | 'error' | 'invalid' | 'too_large'
 
 type FormState = {
   name: string
@@ -46,7 +46,6 @@ export default function BusinessApplyPage() {
   const [form, setForm] = useState<FormState>(EMPTY)
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [status, setStatus] = useState<FormStatus>('idle')
-  const [resultSlug, setResultSlug] = useState<string | null>(null)
 
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((f) => ({ ...f, [key]: value }))
@@ -91,9 +90,8 @@ export default function BusinessApplyPage() {
       })
       const data = await res.json()
 
-      if (data.ok && data.slug) {
-        setResultSlug(data.slug)
-        setStatus(data.pending ? 'pending' : 'done')
+      if (data.ok) {
+        setStatus('pending')
       } else if (data.error === 'rate') {
         setStatus('rate')
       } else if (data.error === 'too_large') {
@@ -124,55 +122,15 @@ export default function BusinessApplyPage() {
           }}
         >
           <div style={{ fontSize: 22, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>
-            העסק נשלח לבדיקה קצרה
+            העסק נשלח לבדיקה
           </div>
           <p style={{ color: 'var(--text-muted)', fontSize: 15, lineHeight: 1.65, marginBottom: 22 }}>
-            הפרטים התקבלו. חלק מההגשות עוברות בדיקה ידנית קצרה לפני פרסום,
-            והעמוד שלכם יעלה לאתר מיד לאחר האישור (בדרך כלל תוך יום עסקים).
+            הפרטים התקבלו. כל עסק חדש נבדק לפני הפרסום,
+            והעמוד יופיע במדריך אחרי האישור.
           </p>
           <Link href="/businesses" className="btn btn-primary">
             חזרה למדריך
           </Link>
-        </div>
-      </main>
-    )
-  }
-
-  if (status === 'done' && resultSlug) {
-    return (
-      <main className="page">
-        <div
-          style={{
-            textAlign: 'center',
-            padding: '48px 24px',
-            background: 'linear-gradient(135deg, #fffaf0, #fdf6e9)',
-            borderRadius: 24,
-            border: '1px solid rgba(201,154,91,.45)',
-            boxShadow: 'var(--shadow-sm)',
-            maxWidth: 560,
-            margin: '0 auto',
-          }}
-        >
-          <div style={{ fontSize: 22, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>
-            העסק עלה למדריך!
-          </div>
-          <p style={{ color: 'var(--text-muted)', fontSize: 15, lineHeight: 1.65, marginBottom: 22 }}>
-            העמוד שלכם חי באתר. שתפו אותו עם לקוחות כדי שיכתבו ביקורות.
-          </p>
-          <Link
-            href={`/businesses/${resultSlug}`}
-            className="btn btn-primary"
-          >
-            לצפייה בעמוד העסק שלכם
-          </Link>
-          <div style={{ marginTop: 16 }}>
-            <Link
-              href="/businesses"
-              style={{ fontSize: 14, color: 'var(--brand-dark)', fontWeight: 600 }}
-            >
-              חזרה למדריך
-            </Link>
-          </div>
         </div>
       </main>
     )
@@ -202,7 +160,7 @@ export default function BusinessApplyPage() {
             הוסיפו את העסק שלכם
           </h1>
           <p className="page-sub" style={{ margin: '0 auto', maxWidth: 560 }}>
-            פרסום חינם, עולה לאתר מיד, ונחשף לכל קהילת בעלי הכלבים שלנו.
+            הפרסום חינם. כל עסק חדש נבדק לפני שהוא עולה לאתר.
           </p>
         </div>
       </section>
@@ -342,7 +300,7 @@ export default function BusinessApplyPage() {
         </div>
 
         <p style={{ margin: 0, fontSize: 15, lineHeight: 1.6, color: '#5b4d3c' }}>
-          כל מה שתכתבו בטופס יוצג לכולם בעמוד העסק. כתבו מספרים של העסק, ולא מספר שאתם רוצים להשאיר פרטי.
+          אחרי האישור, כל מה שתכתבו בטופס יוצג לכולם בעמוד העסק. כתבו מספרים של העסק, ולא מספר שאתם רוצים להשאיר פרטי.
         </p>
 
         {/* אתר */}
@@ -434,7 +392,7 @@ export default function BusinessApplyPage() {
           }}
         >
           <button type="submit" className="btn btn-primary" disabled={status === 'sending'}>
-            {status === 'sending' ? 'שולח...' : 'הוסיפו את העסק'}
+            {status === 'sending' ? 'שולח...' : 'שליחה לבדיקה'}
           </button>
           <Link href="/businesses" className="btn btn-ghost" style={{ minHeight: 44 }}>
             חזרה למדריך

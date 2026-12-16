@@ -5,10 +5,10 @@
 
 import { withDirectoryDb, directoryConfigured as _dirCfg } from './db'
 import { LIMITS } from './types'
-import type { DirectoryBusiness, DirectoryReview, NewBusinessInput, NewReviewInput } from './types'
+import type { DirectoryBusiness, DirectoryReview, NewBusinessInput, NewReviewInput, PublicBusiness, PublicReview } from './types'
 import { BIZ_CATEGORIES } from '../businesses'
 import { screenBusiness, screenReview } from './moderation'
-import { notifyPendingItem } from './notifyAdmin'
+import { notifyPendingItem, notifyReport } from './notifyAdmin'
 
 export { _dirCfg as directoryConfigured }
 
@@ -37,7 +37,7 @@ function trimOpt(v: string | undefined | null, max: number): string | null {
 
 export async function listLiveBusinesses(
   filters?: { category?: string; city?: string },
-): Promise<DirectoryBusiness[] | null> {
+): Promise<PublicBusiness[] | null> {
   return withDirectoryDb(async (c) => {
     const params: string[] = []
     const wheres = [`b.status = 'live'`]
@@ -66,13 +66,13 @@ export async function listLiveBusinesses(
       ORDER BY avg_rating DESC NULLS LAST, b.created_at DESC
     `
     const { rows } = await c.query(sql, params)
-    return rows.map(rowToBusiness)
+    return rows.map((r) => toPublic(rowToBusiness(r)))
   })
 }
 
 export async function getBusinessBySlug(
   slug: string,
-): Promise<{ business: DirectoryBusiness; reviews: DirectoryReview[] } | null> {
+): Promise<{ business: PublicBusiness; reviews: PublicReview[] } | null> {
   return withDirectoryDb(async (c) => {
     // עסק חי בלבד
     const bizSql = `
@@ -101,9 +101,9 @@ export async function getBusinessBySlug(
       ORDER BY created_at DESC
     `
     const { rows: revRows } = await c.query(revSql, [business.id])
-    const reviews: DirectoryReview[] = revRows.map(rowToReview)
+    const reviews = revRows.map((r) => toPublic(rowToReview(r)))
 
-    return { business, reviews }
+    return { business: toPublic(business), reviews }
   })
 }
 
@@ -129,9 +129,10 @@ export async function addBusiness(
   // website חייב להתחיל ב-http:// או https:// אם ניתן
   if (website && !/^https?:\/\//.test(website)) return 'err'
 
-  // סינון אוטומטי: תפיסה -> pending (ממתין לאישור אדמין), לא חוסמים
+  // כל עסק חדש מחכה לאישור: אין לנו דרך לדעת שמי ששלח הוא בעל העסק ושהטלפון שלו.
+  // הסינון האוטומטי רק מוסיף סיבה לפאנל.
   const screen = screenBusiness({ name, description, pricing, area })
-  const status = screen.flagged ? 'pending' : 'live'
+  const status = 'pending'
   const flagReason = screen.flagged ? screen.reasons.join(', ') : null
 
   const baseSlug = toBaseSlug(name)
@@ -155,12 +156,12 @@ export async function addBusiness(
        VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)`,
       [slug, name, category, city, area, phone, whatsapp, website, pricing, description, status, flagReason, ipHash],
     )
-    return { slug, pending: screen.flagged }
+    return { slug, pending: true }
   })
 
-  if (result && screen.flagged) {
-    // fire-and-forget - לא חוסם את התגובה למשתמש
-    void notifyPendingItem({
+  if (result) {
+    // מחכים לשליחה (עד 4 שניות): בשרת של Vercel עבודה שנשארת אחרי התשובה עלולה להיקטע
+    await notifyPendingItem({
       type: 'business',
       title: `${name} (${category}, ${city})`,
       reasons: screen.reasons,
@@ -183,9 +184,10 @@ export async function addReview(
   if (!slug || !authorName) return 'err'
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return 'err'
 
-  // סינון אוטומטי: תפיסה -> pending (ממתין לאישור אדמין)
+  // ביקורת עם טקסט תמיד מחכה לאישור. דירוג בלי טקסט עולה, אלא אם השם נתפס בסינון.
   const screen = screenReview({ author_name: authorName, text })
-  const status = screen.flagged ? 'pending' : 'live'
+  const waits = screen.flagged || text !== null
+  const status = waits ? 'pending' : 'live'
   const flagReason = screen.flagged ? screen.reasons.join(', ') : null
 
   const result = await withDirectoryDb(async (c) => {
@@ -214,11 +216,11 @@ export async function addReview(
        VALUES ($1, $2, $3, $4, $5, $6, $7)`,
       [businessId, rating, authorName, text, status, flagReason, ipHash],
     )
-    return screen.flagged ? ('pending' as const) : ('ok' as const)
+    return waits ? ('pending' as const) : ('ok' as const)
   })
 
   if (result === 'pending') {
-    void notifyPendingItem({
+    await notifyPendingItem({
       type: 'review',
       title: `ביקורת מאת ${authorName} (${rating} כוכבים) על עסק ${slug}`,
       reasons: screen.reasons,
@@ -236,14 +238,17 @@ export async function reportItem(
   const table = type === 'business' ? 'directory_businesses' : 'directory_reviews'
 
   const result = await withDirectoryDb(async (c) => {
-    const { rowCount } = await c.query(
-      `UPDATE ${table} SET reports_count = reports_count + 1 WHERE id = $1`,
+    const { rows } = await c.query(
+      `UPDATE ${table} SET reports_count = reports_count + 1 WHERE id = $1 RETURNING status, reports_count`,
       [id],
     )
-    return (rowCount ?? 0) > 0 ? ('ok' as const) : ('err' as const)
+    return (rows[0] ?? null) as { status: string; reports_count: number } | null
   })
+  if (!result) return 'err'
 
-  return result ?? 'err'
+  // פריט שכבר לא מוצג לא צריך התראה
+  if (result.status === 'live') await notifyReport(type, id, Number(result.reports_count))
+  return 'ok'
 }
 
 /* ────────── admin helpers ────────── */
@@ -313,6 +318,14 @@ export async function moderate(
 }
 
 /* ────────── row mappers ────────── */
+
+/** שדות הבקרה (סטטוס, סיבת סינון, מספר דיווחים) הם לפאנל הניהול בלבד. */
+function toPublic<T extends { status: unknown; flag_reason: unknown; reports_count: unknown }>(
+  row: T,
+): Omit<T, 'status' | 'flag_reason' | 'reports_count'> {
+  const { status: _s, flag_reason: _f, reports_count: _r, ...rest } = row
+  return rest
+}
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function rowToBusiness(r: any): DirectoryBusiness {

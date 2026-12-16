@@ -2,7 +2,7 @@
 // קובץ זה הוא ה-source of truth לצורות הנתונים בין ה-API, ה-DB וה-UI.
 // אין לשנות שמות שדות בלי לעדכן את כל הצרכנים.
 
-/** 'pending' = נתפס בסינון האוטומטי, ממתין לאישור אדמין (לא מוצג בציבורי) */
+/** 'pending' = ממתין לאישור אדמין (לא מוצג בציבורי) */
 export type DirectoryStatus = 'live' | 'hidden' | 'pending'
 
 export type DirectoryBusiness = {
@@ -41,6 +41,11 @@ export type DirectoryReview = {
   created_at: string
 }
 
+/** מה שיוצא לציבור, בלי שדות הבקרה */
+type AdminOnly = 'status' | 'flag_reason' | 'reports_count'
+export type PublicBusiness = Omit<DirectoryBusiness, AdminOnly>
+export type PublicReview = Omit<DirectoryReview, AdminOnly>
+
 export type NewBusinessInput = {
   name: string
   category: string
@@ -78,25 +83,25 @@ export const LIMITS = {
 API contract:
 
 GET  /api/directory/businesses?category=&city=
-  -> { ok: true, configured: boolean, businesses: DirectoryBusiness[] }
+  -> { ok: true, configured: boolean, businesses: PublicBusiness[] }
      (רק status='live', ממוין: avg_rating יורד nulls-last, ואז created_at יורד)
 
 POST /api/directory/businesses   body: NewBusinessInput
   -> { ok: true, slug: string, pending: boolean } | { ok: false, error: 'rate'|'invalid'|'server'|'too_large' }
      rate limit: 3 לשעה לפי IP. slug נגזר מהשם (עברית מותרת), ייחודיות עם סיומת -2, -3...
-     pending=true כשהסינון האוטומטי (lib/directory/moderation.ts) תפס - העסק לא חי עד אישור אדמין.
+     pending תמיד true: כל עסק חדש מחכה לאישור אדמין, ונשלח מייל לאדמין.
 
 GET  /api/directory/businesses/[slug]
-  -> { ok: true, business: DirectoryBusiness, reviews: DirectoryReview[] } | 404
+  -> { ok: true, business: PublicBusiness, reviews: PublicReview[] } | 404
 
 POST /api/directory/reviews      body: NewReviewInput
   -> { ok: true, pending: boolean } | { ok: false, error: 'rate'|'invalid'|'dup'|'server' }
      חסימה: ביקורת אחת לעסק לאותו ip_hash ב-24 שעות ('dup') + rateLimited כללי 5/דקה
-     pending=true כשהסינון האוטומטי תפס - הביקורת לא מוצגת עד אישור אדמין.
+     pending=true כשיש טקסט או כשהסינון האוטומטי תפס את השם. דירוג בלי טקסט עולה מיד.
 
 POST /api/directory/report       body: { type: 'business'|'review', id: number }
   -> { ok: true } | { ok: false, error: 'rate'|'invalid'|'server' }
-     מעלה reports_count ב-1. rate limit 5/דקה לפי IP.
+     מעלה reports_count ב-1 ושולח מייל לאדמין. rate limit 5/דקה לפי IP.
 
 GET  /api/admin/directory        (מוגן isAdminRequest)
   -> { ok: true, businesses: DirectoryBusiness[], reviews: (DirectoryReview & { business_name: string })[] }
@@ -108,8 +113,8 @@ POST /api/admin/directory/moderate  (מוגן isAdminRequest)
      'show' משמש גם לאישור פריט pending (pending -> live).
 
 Server-side store (lib/directory/store.ts) חייב לייצא:
-  listLiveBusinesses(filters?: { category?: string; city?: string }): Promise<DirectoryBusiness[] | null>
-  getBusinessBySlug(slug: string): Promise<{ business: DirectoryBusiness; reviews: DirectoryReview[] } | null>
+  listLiveBusinesses(filters?: { category?: string; city?: string }): Promise<PublicBusiness[] | null>
+  getBusinessBySlug(slug: string): Promise<{ business: PublicBusiness; reviews: PublicReview[] } | null>
   addBusiness(input: NewBusinessInput, ipHash: string | null): Promise<{ slug: string; pending: boolean } | 'err'>
   addReview(input: NewReviewInput, ipHash: string | null): Promise<'ok' | 'pending' | 'dup' | 'notfound' | 'err'>
   reportItem(type: 'business' | 'review', id: number): Promise<'ok' | 'err'>
