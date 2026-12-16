@@ -9,6 +9,8 @@ import type { Guide } from './guides'
 import { LOW_SHEDDING_BREEDS, SHEDDING_SOURCE_URL, SHEDDING_TOTAL, lowSheddingRows } from './shedding'
 
 const DATE = '2026-12-14'
+/** מדריך שהטקסט שלו השתנה אחרי הפרסום. */
+const UPDATED = '2026-12-16'
 const SHED_HEAD = [`גזע`, `אורך הפרווה`, `כמה מסרקים`]
 const shedCount = LOW_SHEDDING_BREEDS.length
 const dailyCount = LOW_SHEDDING_BREEDS.filter((b) => b.groom === 'daily').length
@@ -231,7 +233,7 @@ export const dailyGuides: Guide[] = [
       { q: `אילו צעצועי לעיסה מתאימים לגור?`, a: `כאלה שאפשר להשאיר בהם סימן עם הציפורן. צעצועים קשים מאוד, פרסות וקוביות קרח גדולות עלולים לשבור שן. משגיחים עליו כשהוא לועס.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `VCA: Play Biting in Puppies`, url: 'https://vcahospitals.com/know-your-pet/play-biting-in-puppies' },
       { label: `Dogs Trust: לעיסה ונשיכות (2026)`, url: 'https://www.dogstrust.org.uk/dog-advice/unwanted-behaviours/stop-your-dog-chewing-mouthing' },
@@ -325,7 +327,7 @@ export const dailyGuides: Guide[] = [
         heading: `מה לא לתת`,
         paragraphs: [],
         bullets: [
-          `**סירופ, כדורים או טיפות אף של בני אדם.** הרבה מהם מכילים גם פרצטמול, משככי כאבים או חומרים נגד גודש, ואלה מסוכנים לכלבים.`,
+          `**סירופ, כדורים או טיפות אף של בני אדם.** הרבה מהם מכילים גם משככי כאבים, חומרים להורדת חום או חומרים נגד גודש, ואלה מסוכנים לכלבים.`,
           `**כל דבר "ללא סוכר".** קסיליטול יכול להפיל את הסוכר בדם תוך 30 דקות.`,
           `**משתיק שיעול בלי וטרינר.** בדלקת ריאות ובאי ספיקת לב הוא עלול להזיק.`,
           `**דבש?** לא ברור שהוא עוזר לשיעול. כמאכל או כתרופה לשיעול לא נותנים אותו לגור עד גיל שנה ולא לכלב עם סוכרת. החריג היחיד הוא מצב חירום של [נפילת סוכר אצל גור קטן](/guides/dog-not-eating): מעט על החניכיים, ונוסעים מיד לווטרינר.`,
@@ -347,10 +349,10 @@ export const dailyGuides: Guide[] = [
       { q: `כלב משתעל ונחנק אחרי שתיית מים. למה?`, a: `אם זה קורה שוב ושוב, בעיקר אצל כלב קטן, זו יכולה להיות קריסת קנה, ששתייה ואכילה מעוררות. עוברים לרתמה וקובעים תור.` },
       { q: `כמה זמן נמשכת שעלת המכלאות?`, a: `בין שבוע לשלושה שבועות, לפי המקורות שבדקנו. אם אין שיפור אחרי כמה ימים, או שיש חום, חולשה או חוסר תיאבון, פונים לווטרינר.` },
       { q: `האם אנחנו יכולים להידבק מכלב משתעל?`, a: `זה נדיר מאוד, וקורה בעיקר אצל אנשים עם מערכת חיסון חלשה. במצב כזה שואלים רופא.` },
-      { q: `אפשר לתת לכלב סירופ לשיעול של ילדים?`, a: `לא. סירופים מכילים לפעמים פרצטמול, חומרים נגד גודש או קסיליטול, שמסוכנים לכלבים. רק וטרינר מחליט אם צריך משתיק שיעול.` },
+      { q: `אפשר לתת לכלב סירופ לשיעול של ילדים?`, a: `לא. סירופים מכילים לפעמים חומרים להורדת חום, חומרים נגד גודש או קסיליטול, שמסוכנים לכלבים. רק וטרינר מחליט אם צריך משתיק שיעול.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `Merck Veterinary Manual: Kennel Cough`, url: 'https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/kennel-cough' },
       { label: `אוניברסיטת קורנל: Bordetellosis (2025)`, url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/bordetellosis' },
@@ -439,7 +441,7 @@ export const dailyGuides: Guide[] = [
         paragraphs: [
           `גרד קל במקום שבו מרחתם את האמפולה יכול לקרות, ולרוב עובר. אם הכלב סובל, מתקשרים לווטרינר. לפעמים הוא יגיד לרחוץ את המקום בסבון כלים עדין והרבה מים.`,
           `**רעד, חוסר שיווי משקל, הקאות, ריור חזק או פרכוסים: נוסעים עכשיו**, עם האריזה.`,
-          `**יש גם חתול בבית?** פרמתרין, חומר שנמצא בחלק מהאמפולות לכלבים, רעיל מאוד לחתולים. ארגון PDSA ממליץ לא להשתמש בו בבית עם חתול, ואם כבר השתמשתם, להרחיק ביניהם 72 שעות. בודקים מה כתוב על האריזה לפני שמורחים.`,
+          `**יש גם חתול בבית?** חלק מהאמפולות לכלבים רעילות מאוד לחתולים. ארגון PDSA ממליץ לא להשתמש בהן בבית עם חתול, ואם כבר השתמשתם, להרחיק ביניהם 72 שעות. בודקים מה כתוב על האריזה לפני שמורחים.`,
         ],
       },
       {
@@ -472,7 +474,7 @@ export const dailyGuides: Guide[] = [
       { q: `הכלב מתגרד בישבן. זה תולעים?`, a: `לפעמים, אבל בלוטות אנאליות סתומות, אלרגיה וגירוי הם סיבות נפוצות לא פחות. אם זה נמשך קובעים תור. לא סוחטים את הבלוטות לבד.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `Merck: Flea Allergy Dermatitis`, url: 'https://www.merckvetmanual.com/integumentary-system/fleas-and-flea-allergy-dermatitis/flea-allergy-dermatitis-in-dogs-and-cats' },
       { label: `Merck: Mange in Dogs and Cats`, url: 'https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats' },
@@ -481,7 +483,7 @@ export const dailyGuides: Guide[] = [
       { label: `PDSA: Blocked anal glands`, url: 'https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/blocked-anal-glands-in-dogs' },
       { label: `Clinician's Brief: דלקת עור אחרי טיפוח (2024)`, url: 'https://www.cliniciansbrief.com/article/postgrooming-furuncuosis-skin-lesions' },
       { label: `האוניברסיטה העברית, 2022: חיידקים בבקבוקי טיפוח`, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9542640/' },
-      { label: `PDSA: Permethrin toxicity in cats`, url: 'https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats' },
+      { label: `PDSA: חומר באמפולות לכלבים שרעיל לחתולים`, url: 'https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/permethrin-toxicity-in-cats' },
       { label: `FDA: שימוש בטוח בתכשירים נגד פרעושים`, url: 'https://www.fda.gov/consumers/consumer-updates/safe-use-flea-and-tick-products-pets' },
       { label: `Khan ואחרים, 2014: שמן עץ התה`, url: 'https://pubmed.ncbi.nlm.nih.gov/24344857/' },
       { label: `סקר לישמניה בכלבים בישראל, 2026`, url: 'https://pubmed.ncbi.nlm.nih.gov/42925975/' },
@@ -593,7 +595,7 @@ export const dailyGuides: Guide[] = [
       { q: `מתי נשימה מהירה היא חירום?`, a: `כשהכלב מתאמץ, נושם עם הבטן, לא מוכן לשכב, קורס, או כשהחניכיים כחולות, אפורות או לבנות. גם קושי פתאומי אצל כלב עם פנים שטוחות וחשד למכת חום הם חירום.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `Rishniw ואחרים, 2012: קצב נשימה בשינה אצל 114 כלבים`, url: 'https://pubmed.ncbi.nlm.nih.gov/22240295/' },
       { label: `אוניברסיטת טקסס A&M: איך סופרים נשימות בבית`, url: 'https://vetmed.tamu.edu/hospital/wp-content/uploads/sites/15/2018/01/cardiology-home-breathing.pdf' },
@@ -703,7 +705,7 @@ export const dailyGuides: Guide[] = [
       { q: `מותר לתת לכלב ללקק לי את הפנים אחרי זה?`, a: `עדיף לא. הוא יכול להעביר ביצי תולעים וחיידקים. נותנים לו לשתות, מחכים, ושוטפים ידיים אחרי שמלטפים.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `Hart ואחרים, 2018: סקר אכילת צואה בכלבים`, url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5980124/' },
       { label: `Nijsse ואחרים, 2014: אכילת צואה ובדיקות טפילים`, url: 'https://pubmed.ncbi.nlm.nih.gov/24880647/' },
@@ -989,8 +991,8 @@ export const dailyGuides: Guide[] = [
     icon: '🐾',
     readMinutes: 6,
     photo: 'photo-1605897472359-85e4b94d685d',
-    metaDescription: `כלב צולע פתאום או צולע ברגל אחורית? מה בודקים בכף, מתי מנוחה מספיקה ומתי נוסעים מיד. הסיבות לפי גיל, ולמה לא נותנים אקמול או נורופן.`,
-    quickAnswer: `**נוסעים מיד** אם הכלב לא דורך על הרגל בכלל, אם היא תלויה, עקומה, נפוחה או מדממת, אם הוא גורר אותה, או אם כואב לו מאוד. צליעה **קלה וחדשה** אצל כלב ערני: בודקים את הכף, נותנים מנוחה ורצועה קצרה. אם היא נמשכת **יותר מיום או יומיים**, או מחמירה, קובעים תור. **לא נותנים אקמול, נורופן או אספירין.**`,
+    metaDescription: `כלב צולע פתאום או צולע ברגל אחורית? מה בודקים בכף, מתי מנוחה מספיקה ומתי נוסעים מיד. הסיבות לפי גיל, ולמה לא נותנים משככי כאבים של בני אדם.`,
+    quickAnswer: `**נוסעים מיד** אם הכלב לא דורך על הרגל בכלל, אם היא תלויה, עקומה, נפוחה או מדממת, אם הוא גורר אותה, או אם כואב לו מאוד. צליעה **קלה וחדשה** אצל כלב ערני: בודקים את הכף, נותנים מנוחה ורצועה קצרה. אם היא נמשכת **יותר מיום או יומיים**, או מחמירה, קובעים תור. **לא נותנים משככי כאבים של בני אדם.**`,
     communityAsk: `הכלב שלכם צלע וגיליתם משהו מפתיע? ספרו בקבוצת הפייסבוק מה זה היה ואיך מצאתם. סרטון של ההליכה עוזר גם לאחרים לזהות.`,
     table: {
       caption: `מה רואים, ומה עושים`,
@@ -1064,7 +1066,7 @@ export const dailyGuides: Guide[] = [
       {
         heading: `מה לא לתת`,
         paragraphs: [
-          `**אקמול, נורופן, אדוויל, נרוסין או אספירין: לא נותנים בלי וטרינר.** ה-FDA, רשות המזון והתרופות האמריקאית, מזהירה שאצל כלבים הם מתנהגים אחרת בגוף ועלולים לפגוע בקיבה, בכליות ובכבד.`,
+          `**שום משכך כאבים של בני אדם, גם לא כזה שקונים בלי מרשם.** ה-FDA, רשות המזון והתרופות האמריקאית, מזהירה שאצל כלבים הם מתנהגים אחרת בגוף ועלולים לפגוע בקיבה, בכליות ובכבד.`,
           `גם משכך כאבים שנשאר מכלב אחר לא נותנים בלי לשאול. יש משככים שמיועדים לכלבים, והווטרינר יתאים מינון. אם כבר נתתם משהו, ספרו לו מה וכמה, לפני שהוא נותן תרופה נוספת.`,
         ],
       },
@@ -1080,10 +1082,10 @@ export const dailyGuides: Guide[] = [
       { q: `כלב צולע ברגל אחורית פתאום. מה זה יכול להיות?`, a: `אצל כלב מבוגר הסיבה הנפוצה היא קרע ברצועה הצולבת בברך. אצל כלב קטן וצעיר זו יכולה להיות פיקת ברך שזזה. אפשריים גם פצע בכף, נקע או שבר. אם הוא לא דורך על הרגל, נוסעים מיד.` },
       { q: `הכלב צולע אחרי מנוחה ואז זה עובר. צריך וטרינר?`, a: `כן, בתור רגיל. נוקשות אחרי שינה שמשתחררת בתנועה מתאימה לדלקת פרקים, ויש טיפול שמקל. לא מניחים שזה סתם גיל.` },
       { q: `כמה זמן מחכים עם כלב צולע?`, a: `צליעה קלה אצל כלב ערני: יום עד יומיים של מנוחה. צליעה חזקה, פתאומית, מחמירה, או כלב שלא דורך על הרגל: לא מחכים.` },
-      { q: `אפשר לתת לכלב אקמול או נורופן לכאב?`, a: `לא בלי וטרינר. הם עלולים לפגוע בכבד, בכליות ובקיבה של הכלב. אם הוא כבר אכל כדור כזה, מתקשרים לווטרינר מיד עם שם התרופה והכמות.` },
+      { q: `אפשר לתת לכלב משכך כאבים של בני אדם?`, a: `לא. גם כדורים שקונים בלי מרשם עלולים לפגוע בכבד, בכליות ובקיבה של הכלב. אם הוא כבר אכל כדור כזה, מתקשרים לווטרינר מיד עם שם התרופה והכמות.` },
     ],
     datePublished: DATE,
-    dateModified: DATE,
+    dateModified: UPDATED,
     sources: [
       { label: `אוניברסיטת קורנל: כלב צולע אצל הווטרינר`, url: 'https://www.vet.cornell.edu/departments-centers-and-institutes/riney-canine-health-center/canine-health-information/what-to-expect-when-taking-your-limping-dog-to-the-veterinarian' },
       { label: `PDSA: Limping and stiffness in dogs`, url: 'https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/symptoms/limping-and-stiffness-in-dogs' },
