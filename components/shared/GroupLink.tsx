@@ -1,6 +1,6 @@
 'use client'
 
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, MouseEvent, ReactNode } from 'react'
 import { FB_GROUP_URL } from '@/lib/social'
 import { getArrival } from '@/lib/arrival'
 
@@ -13,12 +13,18 @@ import { getArrival } from '@/lib/arrival'
 /** מפתח בזיכרון הדפדפן: מתי המבקר לחץ על קישור לקבוצה. משמש כדי לא להקפיץ לו שוב הזמנה. */
 export const GROUP_CLICKED_KEY = 'kv-group-clicked-at'
 
+/** לחיצה כפולה על אותו כפתור היא לחיצה אחת. */
+let lastClick = { src: '', at: 0 }
+
 export function trackGroupClick(src: string) {
   try {
     window.localStorage.setItem(GROUP_CLICKED_KEY, String(Date.now()))
   } catch {
     /* מצב גלישה פרטית - ממשיכים בלי זיכרון */
   }
+  const now = Date.now()
+  if (lastClick.src === src && now - lastClick.at < 2000) return
+  lastClick = { src, at: now }
   try {
     const body = JSON.stringify({ src, page: window.location.pathname, via: getArrival() })
     if (typeof navigator.sendBeacon === 'function') {
@@ -67,7 +73,7 @@ export function GroupLink({
       tabIndex={tabIndex}
       data-group-src={src}
       onClick={track}
-      onAuxClick={track}
+      onAuxClick={(e: MouseEvent) => { if (e.button === 1) track() }} // רק לחצן אמצעי, לא לחיצה ימנית
     >
       {children}
       {!ariaLabel && <span className="kv-sr-only"> (נפתח בחלון חדש)</span>}
