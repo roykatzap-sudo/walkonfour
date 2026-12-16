@@ -227,7 +227,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
           <Link
             href="/articles"
             className="article-back-link"
-            style={{ color: '#f0d49a', fontWeight: 700, fontSize: 15, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            style={{ color: '#f0d49a', fontWeight: 700, fontSize: 15, textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 6, minHeight: 44 }}
           >
             <span aria-hidden="true">→</span> חזרה לכל המדריכים
           </Link>
