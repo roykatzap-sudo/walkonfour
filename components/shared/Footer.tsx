@@ -103,6 +103,7 @@ export function Footer() {
           <Link href="/terms" className="kv-underline">תקנון</Link>
           <Link href="/cookies" className="kv-underline">מדיניות עוגיות</Link>
           <Link href="/accessibility" className="kv-underline">נגישות</Link>
+          <Link href="/credits" className="kv-underline">קרדיטים ורישיונות</Link>
           <Link href="/how-we-check#rights" className="kv-underline">דיווח על בעיית זכויות או פרטיות</Link>
         </nav>
       </div>

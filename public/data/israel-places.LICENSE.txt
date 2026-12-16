@@ -1,0 +1,3 @@
+israel-places.json: names and coordinates of places in Israel.
+Source: OpenStreetMap contributors, https://www.openstreetmap.org/copyright
+Licence: Open Database License (ODbL) 1.0, https://opendatacommons.org/licenses/odbl/1-0/

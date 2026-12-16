@@ -1,0 +1,6 @@
+.crd h2 { font-size: 24px; font-weight: 900; color: var(--ink); margin: 38px 0 10px; line-height: 1.35; scroll-margin-top: 96px; }
+.crd p, .crd li { font-size: 17px; line-height: 1.85; color: #3a3128; overflow-wrap: anywhere; }
+.crd p { margin: 0 0 12px; }
+.crd ul { margin: 0 0 14px; padding-inline-start: 22px; display: grid; gap: 10px; }
+.crd .crd-en { background: #fff; border: 1px solid rgba(201,154,91,.28); border-radius: 14px; padding: 14px 18px 14px 36px; gap: 6px; text-align: left; }
+.crd .crd-en li { font-size: 16px; line-height: 1.6; }

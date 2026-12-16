@@ -81,7 +81,8 @@ export function CityWeather({ slug, city }: { slug: string; city: string }) {
           </ul>
           <p style={{ margin: '10px 0 0', fontSize: 14.5, lineHeight: 1.6, color: '#5b4d3c' }}>
             בימים חמים המדרכה חמה בהרבה מהאוויר. בודקים אותה עם כף היד לפני שיוצאים. נתוני מזג האוויר:{' '}
-            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="link">Open-Meteo</a>.
+            <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="link">Open-Meteo</a>, מעוגלים למעלה שלמה, לפי{' '}
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.he" target="_blank" rel="noopener noreferrer" className="link">רישיון ייחוס 4.0</a>.
           </p>
         </>
       )}
