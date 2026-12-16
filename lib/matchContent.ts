@@ -88,6 +88,7 @@ const numOf = (n: number): string => HE_NUM_CONSTRUCT[n] ?? String(n)
    לשמות דרך המאגר, כך שלפחות השמות לעולם לא מתיישנים.        */
 
 const SMALL_SLUGS = breeds.filter((b) => b.size === 'קטן').map((b) => b.slug)
+const SMALL_ENERGETIC = breeds.filter((b) => b.size === 'קטן' && b.energy >= 4).map((b) => b.slug)
 const NOT_KID_SLUGS = breeds.filter((b) => !b.goodWithKids).map((b) => b.slug)
 const KID_COUNT = BREED_COUNT - NOT_KID_SLUGS.length
 const CALM_SLUGS = breeds.filter((b) => b.energy <= 2).map((b) => b.slug)
@@ -96,8 +97,7 @@ const HIGH_ENERGY_SLUGS = breeds.filter((b) => b.energy === 5).map((b) => b.slug
 /* הרשימות הבאות נגזרות ישירות מהקבוצות של matcher.ts ומסוננות מול
    מאגר הגזעים. אין כאן שכפול ידני: אם קבוצה בקוד המנוע משתנה,
    הטקסט בעמוד משתנה איתה, ואי אפשר להגיע למצב שהעמוד מתאר חידון
-   אחר מזה שרץ מעליו. הסינון מול breeds מסלק slug מת (למשל
-   'cavalier' ו-'pug' שנמצאים במערך easy אך אינם במאגר) כדי שלא
+   אחר מזה שרץ מעליו. הסינון מול breeds מסלק slug שאינו במאגר, כדי שלא
    נספור לקורא גזעים שלא קיימים באתר. */
 
 const inCatalog = (slug: string): boolean => breeds.some((b) => b.slug === slug)
@@ -139,23 +139,23 @@ export const MATCH_SECTIONS: MatchSection[] = [
     heading: 'איזה כלב מתאים לדירה?',
     paragraphs: [
       `לדירה בלי חצר מתאים גזע שצורך הפעילות שלו מתון ושגודלו מאפשר לו לנוע בנוחות בבית. מבין ${BREED_COUNT} הגזעים בחידון ${num(SMALL_SLUGS.length)} מסומנים כקטנים: ${listOf(SMALL_SLUGS)}.`,
-      `גודל הוא לא הכול. ${nameOf('corgi')} הוא הקטן היחיד ברשימה עם דירוג אנרגיה 4 מתוך 5, והוא כלב רועים שצריך פעילות יומית אמיתית. בכיוון ההפוך, ${nameOf('saint-bernard')} הוא גזע ענק עם דירוג אנרגיה 2. לכן החידון משקלל גם אנרגיה, זמן פנוי ואקלים, ולא רק סנטימטרים.`,
+      `גודל הוא לא הכול. ${num(SMALL_ENERGETIC.length)} מהקטנים קיבלו אצלנו דירוג אנרגיה 4 או 5 מתוך 5: ${listOf(SMALL_ENERGETIC)}. בכיוון ההפוך, ${nameOf('saint-bernard')} הוא גזע ענק עם דירוג 2. לכן החידון שואל גם על אנרגיה, על זמן פנוי ועל חום.`,
     ],
   },
   {
     id: 'kids',
     heading: 'איזה כלב מתאים למשפחה עם ילדים?',
     paragraphs: [
-      `עם ילדים קטנים בבית מחפשים כלב רגוע, ולא משאירים אותם לבד איתו, מכל גזע. ${KID_COUNT} מתוך ${BREED_COUNT} הגזעים בחידון מסומנים כמתאימים לילדים, ו${num(NOT_KID_SLUGS.length)} לא: ${listOf(NOT_KID_SLUGS)}.`,
-      `חשוב לומר את זה בכנות: הסימון הוא הכללה ברמת הגזע ולא נבואה על כלב מסוים. אילוף, סוציאליזציה והשגחה של מבוגר קובעים כאן לא פחות מהגזע, ואין להשאיר פעוט לבד עם כלב, גם כשהגזע ידוע כסבלן.`,
+      `עם ילדים קטנים בבית מחפשים כלב רגוע, ולא משאירים אותם לבד איתו, מכל גזע. ${KID_COUNT} מתוך ${BREED_COUNT} הגזעים בחידון מסומנים כגזעים שלרוב מסתדרים עם ילדים. ${num(NOT_KID_SLUGS.length)} מסומנים כפחות מומלצים לבית עם ילדים קטנים: ${listOf(NOT_KID_SLUGS)}.`,
+      `הסימון הוא נטייה של הגזע, ולא הבטחה על כלב מסוים. פוגשים את הכלב עצמו עם הילדים, יותר מפעם אחת. גם כלב סבלני יכול לנשוך כשכואב לו או כשמפריעים לו לאכול.`,
     ],
   },
   {
     id: 'first-dog',
     heading: 'איזה גזע כלב מתאים לכלב ראשון?',
     paragraphs: [
-      `לכלב ראשון עדיף גזע סלחני, שלומד בקלות ולא נשבר מטעויות אילוף. בחידון ${num(EASY_SLUGS.length)} גזעים מסומנים כידידותיים לבעלים מתחילים: ${listOf(EASY_SLUGS)}.`,
-      `${num(DEMANDING_SLUGS.length)} גזעים מסומנים כתובעניים ומקבלים ניקוד נמוך יותר לבעלים ראשון: ${listOf(DEMANDING_SLUGS)}. הם לא כלבים רעים, הם פשוט דורשים יד מנוסה ועקביות שקשה לספק בפעם הראשונה.`,
+      `לכלב ראשון קל יותר עם גזע שנוח לאלף אותו ושלא צריך שעות של עבודה ביום. בחידון ${num(EASY_SLUGS.length)} גזעים מסומנים כידידותיים לבעלים מתחילים: ${listOf(EASY_SLUGS)}.`,
+      `${num(DEMANDING_SLUGS.length)} גזעים מסומנים כתובעניים ומקבלים ניקוד נמוך יותר לבעלים ראשון: ${listOf(DEMANDING_SLUGS)}. אלה כלבים טובים, אבל הם צריכים הרבה תנועה ואילוף עקבי, וזה קשה יותר בפעם הראשונה.`,
     ],
   },
   {
@@ -179,15 +179,15 @@ export const MATCH_SECTIONS: MatchSection[] = [
     id: 'israeli-summer',
     heading: 'אילו כלבים מסתדרים עם הקיץ בישראל?',
     paragraphs: [
-      `[[הקיץ|/guides/summer-heat]] הישראלי הוא שיקול אמיתי בבחירת גזע, ולא פרט שולי. גזעים עם אף שטוח או עם פרווה כפולה מתקשים בחום ובלחות, ולכן ${num(HEAT_SENSITIVE_SLUGS.length)} גזעים בחידון מסומנים כרגישים לחום: ${listOf(HEAT_SENSITIVE_SLUGS)}.`,
-      `${num(HEAT_TOLERANT_SLUGS.length)} גזעים מסומנים כעמידים יחסית בחום: ${listOf(HEAT_TOLERANT_SLUGS)}. מי שמסמן בית ממוזג מקבל תוצאה אחרת ממי שמסמן חם ולח, וזו אחת מ-${QUESTION_COUNT} השאלות שמזיזות את הדירוג הכי הרבה.`,
+      `[[הקיץ|/guides/summer-heat]] הישראלי הוא שיקול אמיתי בבחירת גזע, ולא פרט שולי. גזעים עם פנים שטוחות, עם פרווה כבדה או עם גוף גדול מתקשים בחום ובלחות, ולכן ${num(HEAT_SENSITIVE_SLUGS.length)} גזעים בחידון מסומנים כרגישים לחום: ${listOf(HEAT_SENSITIVE_SLUGS)}.`,
+      `${num(HEAT_TOLERANT_SLUGS.length)} גזעים מסומנים כפחות רגישים: ${listOf(HEAT_TOLERANT_SLUGS)}. גם הם יכולים לקבל מכת חום, ובצהריים של קיץ כולם נשארים בבית. מי שמסמן בית ממוזג מקבל תוצאה אחרת ממי שמסמן חם ולח, וזו אחת מ-${QUESTION_COUNT} השאלות שמזיזות את הדירוג הכי הרבה.`,
     ],
   },
   {
     id: 'breeds-list',
     heading: `אילו ${BREED_COUNT} גזעים החידון בודק?`,
     paragraphs: [
-      `החידון מדרג ${BREED_COUNT} גזעים נפוצים בישראל, כולל הכלב הכנעני, הגזע הישראלי, וכולל גם כלב מעורב כאפשרות מלאה ולא כהערת שוליים.`,
+      `החידון מדרג ${BREED_COUNT} גזעים, ובהם הכלב הכנעני, הגזע הישראלי. גם כלב מעורב יכול לעלות בתוצאה, בדיוק כמו כל גזע.`,
     ],
   },
   {
@@ -215,7 +215,7 @@ export const MATCH_FAQ: FaqItem[] = [
   },
   {
     q: 'איזה כלב מתאים לדירה?',
-    a: `מבין ${BREED_COUNT} הגזעים בחידון ${num(SMALL_SLUGS.length)} מסומנים כקטנים ומתאימים לדירה: ${listOf(SMALL_SLUGS)}. גודל הוא רק חצי מהסיפור, כי גזע קטן ונמרץ כמו ${nameOf('corgi')} עדיין צריך פעילות יומית, וגזע גדול ורגוע יכול להתאים לדירה יותר ממנו.`,
+    a: `מבין ${BREED_COUNT} הגזעים בחידון ${num(SMALL_SLUGS.length)} מסומנים כקטנים, וקל יותר לגדל אותם בדירה: ${listOf(SMALL_SLUGS)}. גודל הוא רק חצי מהסיפור, כי גזע קטן ונמרץ כמו ${nameOf('corgi')} עדיין צריך לצאת בכל יום, וכלב בינוני ורגוע יכול להתאים לדירה לא פחות ממנו.`,
   },
   {
     q: 'איזה גזע כלב מתאים לכלב ראשון?',
@@ -223,7 +223,7 @@ export const MATCH_FAQ: FaqItem[] = [
   },
   {
     q: 'איזה כלב מתאים למשפחה עם ילדים קטנים?',
-    a: `${KID_COUNT} מתוך ${BREED_COUNT} הגזעים בחידון מסומנים כמתאימים לילדים, ו${num(NOT_KID_SLUGS.length)} לא: ${listOf(NOT_KID_SLUGS)}. הסימון הוא הכללה ברמת הגזע ולא הבטחה לגבי כלב מסוים, ואין להשאיר פעוט לבד עם כלב בלי השגחה של מבוגר, בלי קשר לגזע.`,
+    a: `${KID_COUNT} מתוך ${BREED_COUNT} הגזעים בחידון מסומנים כגזעים שלרוב מסתדרים עם ילדים. ${num(NOT_KID_SLUGS.length)} מסומנים כפחות מומלצים לבית עם ילדים קטנים: ${listOf(NOT_KID_SLUGS)}. הסימון הוא הכללה ברמת הגזע ולא הבטחה לגבי כלב מסוים, ואין להשאיר פעוט לבד עם כלב בלי השגחה של מבוגר, בלי קשר לגזע.`,
   },
   {
     q: 'איזה כלב מתאים למי שעובד מהבית?',
@@ -235,7 +235,7 @@ export const MATCH_FAQ: FaqItem[] = [
   },
   {
     q: 'איזה כלב הכי מתאים לקיץ הישראלי?',
-    a: `${num(HEAT_SENSITIVE_SLUGS.length)} גזעים בחידון מסומנים כרגישים לחום: ${listOf(HEAT_SENSITIVE_SLUGS)}. ${num(HEAT_TOLERANT_SLUGS.length)} מסומנים כעמידים יחסית: ${listOf(HEAT_TOLERANT_SLUGS)}.`,
+    a: `${num(HEAT_SENSITIVE_SLUGS.length)} גזעים בחידון מסומנים כרגישים לחום: ${listOf(HEAT_SENSITIVE_SLUGS)}. ${num(HEAT_TOLERANT_SLUGS.length)} מסומנים כפחות רגישים: ${listOf(HEAT_TOLERANT_SLUGS)}. גם הם יכולים לקבל מכת חום, ולכן כל כלב מטייל בקיץ בשעות הקרירות.`,
   },
 ]
 
@@ -262,7 +262,7 @@ export const MATCH_OUTBOUND: RelatedItem[] = [
   {
     href: '/canaan-dog',
     label: 'הכלב הכנעני',
-    reason: 'הגזע הישראלי, ואחד העמידים ביותר בחום',
+    reason: 'הגזע הישראלי, ואיך הוא פותח כאן',
   },
   {
     href: '/guides/puppy-first-week',
