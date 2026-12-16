@@ -297,7 +297,9 @@ export function DogParksMap() {
       const target = map.project([park.lat, park.lng], 15).subtract([0, (box?.offsetHeight ?? 0) / 2])
       return map.unproject(target, 15)
     }
-    map.flyTo(center(), 15, motion())
+    // מקישור ישיר לגינה: קפיצה ולא טיסה, כדי לא לטעון מאות אריחים של המפה הפתוחה בדרך
+    if (map.getZoom() < 13) map.setView(center(), 15, { animate: false })
+    else map.flyTo(center(), 15, motion())
     presentPopup(popup, content, parkTitle(park), park.id)
     box?.querySelector('.pp-fb')?.addEventListener('click', () => trackGroupClick('map-park'))
     box?.querySelector('.pp-copy')?.addEventListener('click', async () => {

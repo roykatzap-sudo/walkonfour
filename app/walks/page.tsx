@@ -49,6 +49,9 @@ export default function WalksPage() {
           <li>
             <strong>כלב שמוגדר בחוק כמסוכן</strong> לא נכנס לגנים ולשמורות.
           </li>
+          <li>
+            <strong>לפני שיוצאים בודקים שהמקום פתוח.</strong> אתרים ושבילים נסגרים בגלל גשם, שריפה ועבודות. ההודעות נמצאות ב<a href="https://www.parks.org.il/category/newsflash/" target="_blank" rel="noopener noreferrer">מבזקים של רשות הטבע והגנים</a>, ובקק״ל בראש הדף של כל אתר.
+          </li>
         </ul>
         <p>
           הפירוט במדריך <Link href="/guides/dog-national-parks-israel">כלב בגן לאומי ובשמורת טבע</Link> ובעמוד <Link href="/laws">חוקי הכלבים</Link>. כלבי שירות נכנסים לרוב האתרים גם כשהכניסה אסורה לכלבים אחרים.

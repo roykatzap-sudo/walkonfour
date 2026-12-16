@@ -286,7 +286,7 @@ export const manualParks: ManualPark[] = [
   { id: 1554218826, name: "גן השניים", city: "תל אביב-יפו", lat: 32.046718, lng: 34.753459, opening_hours: null, surface: null, website: null, src: 'tlv', address: "ארליך 1", osm: [1554218826] },
   { id: 960001, name: "עזה פינת באר שבע", city: "תל אביב-יפו", lat: 32.042552, lng: 34.760532, opening_hours: "07:00-22:00", surface: null, website: null, src: 'tlv', address: "עזה 55", pos: 'official' },
   { id: 960002, name: "התחנה המרכזית הישנה", city: "תל אביב-יפו", lat: 32.060952, lng: 34.778411, opening_hours: null, surface: null, website: null, src: 'tlv', address: "הגליל 6", pos: 'official' },
-  { id: 960003, name: "חוף העלייה הדרומי", city: "תל אביב-יפו", lat: 32.036875, lng: 34.744512, opening_hours: null, surface: null, website: null, src: 'tlv', pos: 'official' },
+  { id: 960003, name: "חוף גבעת עלייה", city: "תל אביב-יפו", lat: 32.036875, lng: 34.744512, opening_hours: null, surface: null, website: null, src: 'tlv', pos: 'official' },
   { id: 960004, name: "חוף הילטון", city: "תל אביב-יפו", lat: 32.091792, lng: 34.770709, opening_hours: null, surface: null, website: null, src: 'tlv', pos: 'official' },
   { id: 960005, name: "חוף תל ברוך הדרומי", city: "תל אביב-יפו", lat: 32.117805, lng: 34.781172, opening_hours: null, surface: null, website: null, src: 'tlv', pos: 'official' },
   { id: 960006, name: "קהילת ונציה", city: "תל אביב-יפו", lat: 32.114569, lng: 34.823416, opening_hours: "07:00-22:00", surface: null, website: null, src: 'tlv', address: "קהילת ונציה 14", pos: 'official', facts: { fence: true, light: true, water: true, sizeSqm: 450, entrances: "שתי כניסות" } },
