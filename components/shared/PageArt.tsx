@@ -1,5 +1,7 @@
-/* איור מונפש קטן לראש עמוד. האנימציה רצת פעם אחת, כארבע שניות, ונעצרת.
-   מי שביקש במכשיר להפחית תנועה מקבל את אותו איור בלי תנועה.
+import { ArtMotion } from './ArtMotion'
+
+/* איור מונפש קטן לראש עמוד. האנימציה רצה פעם אחת, כארבע שניות, כשהאיור נכנס למסך, ונעצרת.
+   מי שביקש להפחית תנועה, במכשיר או בתפריט הנגישות של האתר, מקבל את אותו איור בלי תנועה.
    האיור קישוטי בלבד, לכן alt ריק. הקבצים: public/wof. */
 
 export type ArtName =
@@ -11,11 +13,9 @@ export type ArtName =
 
 export function PageArt({ name, size = 'md', lazy = false }: { name: ArtName; size?: 'sm' | 'md'; lazy?: boolean }) {
   return (
-    <picture className={`page-art page-art-${size}`} aria-hidden="true">
-      <source media="(prefers-reduced-motion: reduce)" srcSet={`/wof/still/${name}.svg`} />
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/wof/svg/${name}.svg`} alt="" width={180} height={150} loading={lazy ? 'lazy' : 'eager'} decoding="async" />
-    </picture>
+    <span className={`page-art page-art-${size}`} aria-hidden="true">
+      <ArtMotion still={`/wof/still/${name}.svg`} moving={`/wof/svg/${name}.svg`} width={180} height={150} lazy={lazy} />
+    </span>
   )
 }
 

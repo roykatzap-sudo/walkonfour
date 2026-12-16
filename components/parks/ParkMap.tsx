@@ -1,5 +1,6 @@
 'use client'
 
+import { wantsStill } from '@/components/shared/ArtMotion'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef, useState } from 'react'
 import { OSM_TILES, OSM_CREDIT } from '@/lib/mapTiles'
@@ -24,7 +25,7 @@ export function ParkMap({ main, others }: { main: ParkPoint; others: ParkPoint[]
           if (cancelled) return
           const L = (mod.default ?? mod) as typeof import('leaflet')
           const touch = window.matchMedia('(pointer: coarse)').matches
-          const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+          const still = wantsStill()
           // במסך מגע אצבע אחת גוללת את העמוד, ושתי אצבעות מזיזות את המפה
           map = L.map(box, { scrollWheelZoom: false, dragging: !touch, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still })
           map.setView([main.lat, main.lng], 16)

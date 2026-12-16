@@ -12,6 +12,7 @@ import type { DogPark } from '@/types'
 import { MAP_CITIES, withCities } from '@/lib/dogParks'
 import { allDogParks, currentParkId } from '@/lib/dogParksAll'
 import { Icon } from '@/components/shared/Icon'
+import { wantsStill } from '@/components/shared/ArtMotion'
 import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '@/components/map/parkSearch'
 import { trackGroupClick } from '@/components/shared/GroupLink'
 import { FB_GROUP_URL } from '@/lib/social'
@@ -55,7 +56,7 @@ function otherCities(parks: DogPark[]): { key: string; label: string }[] {
 
 /** תנועת מפה, או קפיצה ישירה למי שביקש להפחית תנועה. */
 const motion = () =>
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches ? { animate: false } : { duration: 0.7 }
+  wantsStill() ? { animate: false } : { duration: 0.7 }
 
 const PAW =
   '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10.500" rx="2" ry="2.600"/><ellipse cx="10" cy="6.500" rx="2" ry="2.700"/><ellipse cx="14.500" cy="6.500" rx="2" ry="2.700"/><ellipse cx="18.500" cy="10.500" rx="2" ry="2.600"/><path d="M12.200 11.500c-2.700 0-5.200 3-5.200 5.300 0 1.700 1.300 2.500 2.700 2.500 1 0 1.700-.500 2.500-.500s1.500.500 2.500.500c1.400 0 2.700-.800 2.700-2.500 0-2.300-2.500-5.300-5.200-5.300z"/></svg>'
