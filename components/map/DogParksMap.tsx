@@ -154,7 +154,7 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
     const size = sel ? 38 : 32
     return L.divIcon({
       className: '',
-      html: `<div style="width:${size}px;height:${size}px;background:${bg};color:${sel ? '#2a2018' : '#f0d199'};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s" aria-hidden="true">${PAW}</div>`,
+      html: `<div class="${sel ? 'kv-pin-on' : ''}" style="width:${size}px;height:${size}px;background:${bg};color:${sel ? '#2a2018' : '#f0d199'};border:2px solid #e8c887;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:${sel ? 17 : 14}px;box-shadow:${sh};cursor:pointer;transition:background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s" aria-hidden="true">${PAW}</div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     })

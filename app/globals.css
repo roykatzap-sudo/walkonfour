@@ -853,6 +853,14 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 }
 @media (prefers-reduced-motion: reduce) { .map-side a, .map-toggle button { transition: none; } }
 
+/* משוב קצר: רשימה שהתחלפה, הצעות שנפתחו, וסמן שנבחר. פעם אחת, בלי לולאה */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.kv-a11y-reduce-motion) :is(.map-list, .hps ul:not([hidden])) { animation: kv-soft-in 160ms ease-out; }
+  html:not(.kv-a11y-reduce-motion) .kv-pin-on { animation: kv-pin-on 420ms cubic-bezier(.23,1,.32,1); }
+}
+@keyframes kv-soft-in { from { opacity: 0; transform: translateY(4px); } }
+@keyframes kv-pin-on { 40% { transform: scale(1.22); } }
+
 /* ───────────────── GENERIC PAGE (auth, forum, etc.) ───────────────── */
 .page { min-height: calc(100vh / var(--kv-z, 1)); padding: 110px 24px 80px; max-width: 1100px; margin: 0 auto; }
 /* בגובה נמוך (טלפון לרוחב) - מצמצמים את הריווח העליון כדי לא לבזבז מסך
