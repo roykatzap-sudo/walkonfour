@@ -796,6 +796,63 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   /* רוחב חיפוש המפה נשלט ע"י clamp(120px, 90vw, 260px) - מסתגל לבד לטלפונים */
 }
 
+/* המפה בדף הבית, ותיבת ההמתנה עד שהיא נטענת */
+.map-canvas-wrap { padding: 0 52px; max-width: 1200px; margin: 0 auto; }
+.map-wait { display: grid; place-items: center; color: rgba(255,255,255,.72); }
+@media (max-width: 720px) { .map-canvas-wrap { padding: 0 10px; } }
+
+/* עמוד /map: סרגל חיפוש, מפה ורשימה */
+.map-main { padding-top: 68px; }
+.map-head { max-width: 1320px; margin: 0 auto; padding: 16px 24px 12px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; }
+.map-head h1 { margin: 0; font-size: clamp(25px, 3.4vw, 34px); font-weight: 900; line-height: 1.2; color: var(--ink); }
+.map-head p { margin: 0; font-size: 17px; line-height: 1.5; color: #5b4d3c; }
+.map-foot { max-width: 1320px; margin: 0 auto; padding: 22px 24px 34px; font-size: 17px; line-height: 1.7; color: #453627; }
+.map-section.map-page { padding: 14px 0 16px; }
+.map-shell { position: relative; max-width: 1320px; margin: 0 auto; padding: 0 24px; display: grid; grid-template-columns: 360px minmax(0, 1fr); grid-template-rows: minmax(52px, auto) auto; grid-template-areas: "bar bar" "side map"; gap: 12px 16px; --map-h: clamp(460px, calc(100dvh - 236px), 760px); }
+.map-shell .map-toolbar { grid-area: bar; display: flex; gap: 10px; min-height: 52px; }
+.map-shell .map-toolbar .map-search, .map-shell .map-toolbar .map-city-select { width: auto; min-width: 0; min-height: 52px; box-sizing: border-box; font-size: 17px; border-radius: 14px; background-color: #fffaf1; color: #2a1d13; border: 2px solid #e8c887; backdrop-filter: none; }
+.map-shell .map-toolbar .map-search { flex: 2 1 260px; }
+.map-shell .map-toolbar .map-search::placeholder { color: #6f5f4c; }
+.map-shell .map-toolbar .map-city-select { flex: 1 1 180px; background-image: linear-gradient(45deg, transparent 50%, #7a5a2e 50%), linear-gradient(135deg, #7a5a2e 50%, transparent 50%); }
+.map-shell .map-toolbar .map-city-select option, .map-shell .map-toolbar .map-city-select optgroup { background: #fffaf1; color: #2a1d13; }
+.map-shell .map-toolbar .map-search:focus-visible, .map-shell .map-toolbar .map-city-select:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.map-shell .map-toolbar .locate-me-btn { flex: none; min-height: 52px; border-radius: 14px; font-size: 16.5px; box-shadow: none; }
+.map-shell .map-wrap { grid-area: map; height: var(--map-h); border-radius: 20px; border-bottom: 1px solid rgba(232,200,135,.15); box-shadow: none; }
+.map-shell .map-side, .map-shell .map-list { grid-area: side; height: var(--map-h); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; padding: 14px; border-radius: 20px; background: rgba(232,200,135,.06); border: 1px solid rgba(232,200,135,.22); color: #fff3df; scrollbar-color: rgba(232,200,135,.5) transparent; }
+.map-shell .map-side[hidden] { display: none; }
+.map-side h2 { margin: 0 0 10px; font-size: 20px; font-weight: 900; }
+.map-side ul { list-style: none; margin: 0; padding: 0; }
+.map-side a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 4px 12px; border-radius: 10px; font-size: 17px; font-weight: 700; color: #fff3df; text-decoration: none; border-bottom: 1px solid rgba(232,200,135,.14); transition: background-color 160ms ease; }
+.map-side a > span { color: #e8c887; font-variant-numeric: tabular-nums; }
+.map-side a:focus-visible, .map-toggle button:focus-visible, .map-ask a:focus-visible { outline: 3px solid var(--brand-light); outline-offset: -3px; }
+@media (hover: hover) and (pointer: fine) { .map-side a:hover { background: rgba(232,200,135,.14); } }
+.map-list .map-clear { width: auto; min-height: 44px; margin: 0 0 12px; padding: 6px 16px; font-size: 16px; font-weight: 800; }
+.map-shell .map-list ul { grid-template-columns: 1fr; }
+.map-shell .map-list li { flex-wrap: wrap; }
+.map-shell .map-list li > div { flex: 1 1 170px; }
+.map-ask { margin: 16px 0 0; font-size: 16.5px; line-height: 1.6; }
+.map-list .map-ask a { display: inline-flex; font-weight: 800; }
+.map-toggle { display: none; }
+@media (max-width: 900px) {
+  .map-head { padding: 10px 14px 8px; }
+  .map-foot { padding-inline: 14px; }
+  .map-section.map-page { padding: 10px 0; }
+  .map-shell { padding: 0 10px; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(112px, auto) minmax(52px, auto) auto auto; grid-template-areas: "bar" "tog" "map" "side"; gap: 8px; --map-h: clamp(380px, calc(100dvh - 336px), 640px); }
+  .map-shell .map-toolbar { flex-wrap: wrap; gap: 8px; min-height: 112px; }
+  .map-shell .map-toolbar .map-search { flex: 1 1 100%; }
+  .map-shell .map-toolbar .map-city-select { flex: 1 1 100px; padding-inline: 14px 30px; }
+  .map-shell .map-toolbar .locate-me-btn { padding: 6px 12px; font-size: 16px; }
+  .map-list h2 { scroll-margin-top: 92px; }
+  .map-shell.on .map-toggle { grid-area: tog; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: rgba(232,200,135,.12); }
+  .map-toggle button { min-height: 44px; border: 0; border-radius: 11px; background: none; color: #fff3df; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; transition: background-color 160ms ease, color 160ms ease; }
+  .map-toggle button[aria-pressed="true"] { background: #e8c887; color: #2a1d13; }
+  .map-shell .map-side, .map-shell .map-list { height: auto; min-height: var(--map-h); overflow: visible; }
+  .map-shell.on[data-view="map"] .map-side, .map-shell.on[data-view="map"] .map-list { display: none; }
+  /* המפה נשארת בגודל שלה, מוסתרת, כדי שתוכל לזוז לתוצאות גם מאחורי הרשימה */
+  .map-shell.on[data-view="list"] .map-wrap { position: absolute; inset-inline: 10px; top: 0; visibility: hidden; pointer-events: none; }
+}
+@media (prefers-reduced-motion: reduce) { .map-side a, .map-toggle button { transition: none; } }
+
 /* ───────────────── GENERIC PAGE (auth, forum, etc.) ───────────────── */
 .page { min-height: calc(100vh / var(--kv-z, 1)); padding: 110px 24px 80px; max-width: 1100px; margin: 0 auto; }
 /* בגובה נמוך (טלפון לרוחב) - מצמצמים את הריווח העליון כדי לא לבזבז מסך

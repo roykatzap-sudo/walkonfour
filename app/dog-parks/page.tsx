@@ -107,7 +107,8 @@ export default function DogParksPage() {
             .dp-bar { flex: 1; height: 10px; border-radius: 999px; background: rgba(201,154,91,.14); overflow: hidden; }
             .dp-bar i { display: block; height: 100%; border-radius: 999px; background: #c99a5b; }
             .dp-others { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-            .dp-others li { background: #fff; border: 1px solid rgba(201,154,91,.3); border-radius: 999px; padding: 6px 14px; font-size: 15.5px; color: #3a2e22; }
+            .dp-others a { display: flex; align-items: center; min-height: 44px; box-sizing: border-box; gap: 4px; background: #fff; border: 1px solid rgba(201,154,91,.45); border-radius: 999px; padding: 6px 16px; font-size: 16px; color: #5a3d1c; text-decoration: none; }
+            .dp-others a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .dp-btns { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 0; }
             @media (hover: hover) and (pointer: fine) { .dp-table tbody tr:hover { background: #fdfaf4; } }
           `,
@@ -175,9 +176,9 @@ export default function DogParksPage() {
 
       <section style={{ marginBottom: 32 }}>
         <h2 style={h2}>עוד יישובים עם גינות ממופות</h2>
-        <p style={p}>ביישובים האלה מיפינו מעט גינות, ולכן אין להם עדיין דף. הגינות עצמן מופיעות על <Link href="/map" className="link">המפה</Link>.</p>
+        <p style={p}>ביישובים האלה מיפינו מעט גינות. לוחצים על השם ורואים אותן, או מחפשים על <Link href="/map" className="link">המפה</Link>.</p>
         <ul className="dp-others">
-          {t.others.map((o) => <li key={o.city}>{o.city}: <strong>{o.count}</strong></li>)}
+          {t.others.map((o) => <li key={o.city}><Link href={o.href} prefetch={false}>{o.city}: <strong>{o.count}</strong></Link></li>)}
         </ul>
         {t.unassigned > 0 && (
           <p style={{ fontSize: 14.5, lineHeight: 1.7, margin: '12px 0 0', color: '#6b5d4a' }}>

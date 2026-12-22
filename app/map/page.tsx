@@ -1,8 +1,8 @@
 import Link from 'next/link'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
-import { MapSection } from '@/components/map/MapSection'
+import { MapExplorer } from '@/components/map/MapSection'
 import { DOG_PARK_COUNT } from '@/lib/siteStats'
-import { PageArt } from '@/components/shared/PageArt'
+import { dogParkTable } from '@/lib/dogParkTable'
 
 export const metadata = buildMetadata({
   title: 'מפת גינות כלבים',
@@ -13,24 +13,32 @@ export const metadata = buildMetadata({
 })
 
 export default function MapPage() {
+  const t = dogParkTable()
+  const cities = [...t.withPage.map((r) => ({ ...r, href: `/city/${r.slug}#parks` })), ...t.others]
+    .sort((a, b) => b.count - a.count || a.city.localeCompare(b.city, 'he'))
   return (
-    <main style={{ paddingTop: 92 }}>
+    <main className="map-main">
       {/* האריחים של המפה מגיעים מהשרת הזה. React מעביר את התגית ל-head */}
       <link rel="preconnect" href="https://tile.openstreetmap.org" />
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
-        <div className="page-art-center"><PageArt name="02-park-finder" /></div>
-        <span className="section-tag">המפה החיה</span>
-        <h1 className="page-title" style={{ marginTop: 12 }}>גינות הכלבים על מפה אחת</h1>
-        <p className="page-sub" style={{ marginBottom: 20 }}>
-          {DOG_PARK_COUNT} גינות כלבים בכל הארץ. חפשו לפי עיר או רחוב, או לחצו על "גינות קרובות אליי".
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, justifyContent: 'center', marginBottom: 28 }}>
-          <Link href="/dog-parks" prefetch={false} className="btn btn-ghost">רשימה לפי עיר</Link>
-          <Link href="/cities" prefetch={false} className="btn btn-ghost">למדריכי הערים</Link>
-        </div>
-      </div>
+      <header className="map-head">
+        <h1>מפת גינות כלבים בישראל</h1>
+        <p>{DOG_PARK_COUNT} גינות. בוחרים עיר, או מחפשים לפי רחוב.</p>
+      </header>
 
-      <MapSection showHeader={false} />
+      <MapExplorer>
+        <h2>בחרו עיר</h2>
+        <ul>
+          {cities.map((c) => (
+            <li key={c.city}>
+              <a href={c.href} data-city={c.city}>{c.city} <span>{c.count}<span className="kv-sr-only"> {c.count === 1 ? 'גינה' : 'גינות'}</span></span></a>
+            </li>
+          ))}
+        </ul>
+      </MapExplorer>
+
+      <p className="map-foot">
+        מעדיפים טבלה? <Link href="/dog-parks" prefetch={false} className="link">גינות כלבים לפי עיר</Link>. בכל עיר יש גם <Link href="/cities" prefetch={false} className="link">מדריך עם מרפאות ומקומות לטיול</Link>.
+      </p>
     </main>
   )
 }

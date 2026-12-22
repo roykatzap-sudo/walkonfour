@@ -7,6 +7,7 @@ import 'leaflet.markercluster/dist/MarkerCluster.css'
 import 'leaflet.markercluster/dist/MarkerCluster.Default.css'
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import type * as L from 'leaflet'
 import type { DogPark } from '@/types'
 import { MAP_CITIES, withCities } from '@/lib/dogParks'
@@ -14,8 +15,9 @@ import { allDogParks, currentParkId } from '@/lib/dogParksAll'
 import { Icon } from '@/components/shared/Icon'
 import { wantsStill } from '@/components/shared/ArtMotion'
 import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '@/components/map/parkSearch'
-import { trackGroupClick } from '@/components/shared/GroupLink'
-import { FB_GROUP_URL } from '@/lib/social'
+import { GroupLink, trackGroupClick } from '@/components/shared/GroupLink'
+import { FB_GROUP_URL, GROUP_INVITES_ON } from '@/lib/social'
+import type { MapPageControls } from '@/components/map/MapSection'
 
 /** מקודד תווים מסוכנים כדי למנוע שבירת HTML / XSS בתוכן הפופאפ. */
 function escapeHtml(text: string | number | null | undefined): string {
@@ -84,7 +86,8 @@ function askAbout(park: DogPark): { title: string; question: string } {
 /** עמוד הגינה, לפי מזהה: השרת מפנה לכתובת המלאה, ואין כאן טבלת כתובות. לגינה מדיווח (מזהה שלילי) אין עמוד. */
 const parkPagePath = (id: number): string | null => (id > 0 ? `/dog-parks/go/${id}` : null)
 
-export function DogParksMap() {
+/** page: בעמוד /map החיפוש יושב מעל המפה, והרשימה לצידה (או במקומה, בטלפון). בדף הבית הכול על המפה עצמה. */
+export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
   const mapEl = useRef<HTMLDivElement>(null)
   const mapRef = useRef<L.Map | null>(null)
   const LRef = useRef<typeof L | null>(null)
@@ -93,6 +96,7 @@ export function DogParksMap() {
   const openerRef = useRef<HTMLElement | null>(null)
   const searchRef = useRef<HTMLInputElement>(null)
   const cityRef = useRef<HTMLSelectElement>(null)
+  const listHeadRef = useRef<HTMLHeadingElement>(null)
   const reportBtnRef = useRef<HTMLButtonElement>(null)
   const lastFilter = useRef('|all|false')
   const reportModeRef = useRef(false)
@@ -616,8 +620,74 @@ export function DogParksMap() {
 
   const noResults = filtering && results.length === 0
 
+  // בחירת עיר מתוך רשימת הערים שבעמוד
+  const pick = page?.pick
+  useEffect(() => {
+    if (!pick) return
+    setSearch('')
+    changeCity(cityKey(pick.city))
+    window.setTimeout(() => {
+      const head = listHeadRef.current
+      head?.focus({ preventScroll: true })
+      // בטלפון בוחרים עיר מאמצע רשימה ארוכה, והתוצאות מתחילות למעלה
+      if (head && head.getBoundingClientRect().top < 80) head.scrollIntoView({ block: 'start' })
+    }, 60)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pick])
+
+  // רשימת הערים שבעמוד מפנה מקום לתוצאות, והודעה על המפה מחזירה בטלפון לתצוגת המפה
+  const onFiltering = page?.onFiltering
+  const setView = page?.setView
+  useEffect(() => { onFiltering?.(filtering && results.length > 0) }, [onFiltering, filtering, results.length])
+  useEffect(() => { if (noResults || notice) setView?.('map') }, [setView, noResults, notice])
+
+  const locateBtn = (
+    <button type="button" className={`locate-me-btn${nearMe ? ' on' : ''}`} aria-busy={locating} onClick={locateMe}>
+      <Icon name="pin" size={19} />
+      {locating ? 'מאתר מיקום...' : nearMe ? 'כל הגינות בארץ' : 'גינות קרובות אליי'}
+    </button>
+  )
+
+  const controls = (
+    <div className={page ? 'map-toolbar' : 'map-controls'}>
+      <input
+        className="map-search"
+        ref={searchRef}
+        type="search"
+        list="map-city-names"
+        autoComplete="off"
+        enterKeyHint="search"
+        aria-label="חיפוש גינת כלבים לפי עיר, שם או רחוב"
+        placeholder="עיר, רחוב או שם גינה"
+        value={search}
+        onChange={(e) => changeSearch(e.target.value)}
+        onKeyDown={(e) => { if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur() }}
+      />
+      <datalist id="map-city-names">
+        {[...COMMON_CITIES, ...cities].map((c) => <option key={c.key} value={c.label} />)}
+      </datalist>
+      <select
+        ref={cityRef}
+        className="map-city-select"
+        aria-label="סינון לפי עיר"
+        value={city}
+        onChange={(e) => changeCity(e.target.value)}
+      >
+        <option value="all">כל הערים</option>
+        <optgroup label="ערים נפוצות">
+          {COMMON_CITIES.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+        </optgroup>
+        <optgroup label="כל היישובים במפה">
+          {cities.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
+        </optgroup>
+      </select>
+      {page && locateBtn}
+    </div>
+  )
+
   return (
     <>
+      {page && controls}
     <div className="map-wrap">
       <div
         ref={mapEl}
@@ -626,50 +696,10 @@ export function DogParksMap() {
         style={{ width: '100%', height: '100%' }}
       />
 
-      <div className="map-controls">
-        <input
-          className="map-search"
-          ref={searchRef}
-          type="search"
-          list="map-city-names"
-          autoComplete="off"
-          enterKeyHint="search"
-          aria-label="חיפוש גינת כלבים לפי עיר, שם או רחוב"
-          placeholder="עיר, רחוב או שם גינה"
-          value={search}
-          onChange={(e) => changeSearch(e.target.value)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && window.matchMedia('(pointer: coarse)').matches) e.currentTarget.blur() }}
-        />
-        <datalist id="map-city-names">
-          {[...COMMON_CITIES, ...cities].map((c) => <option key={c.key} value={c.label} />)}
-        </datalist>
-        <select
-          ref={cityRef}
-          className="map-city-select"
-          aria-label="סינון לפי עיר"
-          value={city}
-          onChange={(e) => changeCity(e.target.value)}
-        >
-          <option value="all">כל הערים</option>
-          <optgroup label="ערים נפוצות">
-            {COMMON_CITIES.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
-          </optgroup>
-          <optgroup label="כל היישובים במפה">
-            {cities.map((c) => <option key={c.key} value={c.key}>{c.label}</option>)}
-          </optgroup>
-        </select>
-      </div>
+      {!page && controls}
 
       <div className="map-bottom-bar">
-        <button
-          type="button"
-          className={`locate-me-btn${nearMe ? ' on' : ''}`}
-          aria-busy={locating}
-          onClick={locateMe}
-        >
-          <Icon name="pin" size={19} />
-          {locating ? 'מאתר מיקום...' : nearMe ? 'כל הגינות בארץ' : 'גינות קרובות אליי'}
-        </button>
+        {!page && locateBtn}
         <button
           type="button"
           ref={reportBtnRef}
@@ -784,7 +814,7 @@ export function DogParksMap() {
         .map-panel-btns > :focus-visible { outline: 3px solid #c98a1e; outline-offset: 2px; }
 
         .map-list { padding: 22px 12px 30px; color: #fff3df; }
-        .map-list h3 { margin: 0 0 12px; font-size: 20px; font-weight: 900; }
+        .map-list h2 { outline: none; margin: 0 0 12px; font-size: 20px; font-weight: 900; }
         .map-list ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 10px; }
         .map-list button {
           width: 100%; min-height: 60px; padding: 11px 16px; text-align: start; font: inherit; color: inherit; cursor: pointer;
@@ -939,7 +969,8 @@ export function DogParksMap() {
 
     {filtering && results.length > 0 && (
       <section className="map-list" aria-label="הגינות שנמצאו">
-        <h3>{summary}</h3>
+        <h2 ref={listHeadRef} tabIndex={-1}>{summary}</h2>
+        {page && !nearMe && <button type="button" className="map-clear" onClick={showAll}>לכל הערים</button>}
         <ul>
           {results.slice(0, shown).map(({ p, d }) => {
             const where = [d !== null ? distLabel(d) : null, p.address, p.hood, p.city].filter((x, i, all) => x && all.indexOf(x) === i).join(' · ')
@@ -954,6 +985,8 @@ export function DogParksMap() {
                   type="button"
                   aria-label={`הצגה במפה: ${parkTitle(p)}`}
                   onClick={(e) => {
+                    // קודם מציגים את המפה, כדי שהחלון שנפתח בה יוכל לקבל פוקוס
+                    flushSync(() => setView?.('map'))
                     open(p, e.currentTarget)
                     mapEl.current?.scrollIntoView({ block: 'center', behavior: 'animate' in motion() ? 'auto' : 'smooth' })
                   }}
@@ -968,6 +1001,11 @@ export function DogParksMap() {
           <button type="button" className="map-more" onClick={() => setShown((n) => n + LIST_STEP)}>
             עוד גינות ({results.length - shown})
           </button>
+        )}
+        {page && GROUP_INVITES_ON && (
+          <p className="map-ask">
+            חסר לכם פרט על גינה, כמו צל או מים? <GroupLink src="map-list">שאלו בקבוצת הפייסבוק</GroupLink>
+          </p>
         )}
       </section>
     )}

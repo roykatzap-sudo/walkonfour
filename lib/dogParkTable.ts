@@ -6,6 +6,7 @@
 
 import { allDogParks } from './dogParksAll'
 import { allCityHubs } from './cityHubs'
+import { cityPath, parkPages } from './parkPages'
 
 /** מתי עודכנה הרשימה בפועל (לא תאריך build). */
 export const dogParksUpdated = '2026-12-16'
@@ -31,11 +32,13 @@ export function dogParkTable() {
   counts.delete('')
   const slugByName = new Map(allCityHubs().map((h) => [h.community.name, h.community.slug]))
   const withPage: CityRow[] = []
-  const others: { city: string; count: number }[] = []
+  // יישוב בלי מדריך עיר: עמוד קצר עם הגינות שלו
+  const townPath = new Map(parkPages.map((p) => [p.city, cityPath(p.citySlug)]))
+  const others: { city: string; count: number; href: string }[] = []
   counts.forEach((count, city) => {
     const slug = slugByName.get(city)
     if (slug) withPage.push({ city, count, slug })
-    else others.push({ city, count })
+    else others.push({ city, count, href: townPath.get(city) ?? '/dog-parks' })
   })
   return {
     total: allDogParks.length,
