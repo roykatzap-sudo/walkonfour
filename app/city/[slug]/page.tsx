@@ -16,7 +16,6 @@ import { CityParkFeatures } from '@/components/city/CityParkFeatures'
 import { CityQuickAnswer, CityFaqBlock } from '@/components/city/CitySeoBlock'
 import { CityPlacesList, CityVets } from '@/components/city/CityPlacesList'
 import { CityRabies } from '@/components/city/CityRabies'
-import { GroupLink } from '@/components/shared/GroupLink'
 import { CityLost } from '@/components/city/CityLost'
 import { CityPoll } from '@/components/city/CityPoll'
 import { Icon } from '@/components/shared/Icon'
@@ -120,6 +119,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
   const hub = getCityHub(params.slug)
   if (!hub) notFound()
   const { community, parks, inCityCount, walks, vets, municipalVets, petShops } = hub
+  const thread = cityThreadUrl(params.slug)
   const nearbyCount = parks.length - inCityCount
   const notices = CITY_NOTICES[community.slug] ?? []
   const statement = CITY_STATEMENTS[community.name]
@@ -218,11 +218,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             .city-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
             .city-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(201,154,91,.5); color: #5a4d3c; font-weight: 800; font-size: 15px; text-decoration: none; }
             .city-jumps a:hover { background: #fdf6ea; }
-            .city-jumps a:focus-visible, .city-fb:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
-            .city-fb { display: flex; align-items: center; gap: 14px; text-decoration: none; margin-top: 16px; background: #eef4ff; border: 1px solid rgba(24,119,242,.3); border-radius: 16px; padding: 16px 20px; }
-            .city-fb-ico { flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #1877f2; display: grid; place-items: center; }
-            .city-fb-text { font-size: 16.5px; line-height: 1.65; color: #1b2a44; }
-            .city-fb-go { color: #0f5fcc; font-weight: 800; }
+            .city-jumps a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .city-faq { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 14px; padding: 14px 18px; }
             .city-faq summary { cursor: pointer; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.5; }
             .city-faq summary:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; border-radius: 6px; }
@@ -272,17 +268,6 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       {/* תשובה קצרה בראש העמוד */}
       <CityQuickAnswer seo={seo} />
 
-      {/* הזמנה לקבוצת הפייסבוק שמותאמת לעיר - בשליש הראשון של העמוד */}
-      <GroupLink src={cityThreadUrl(params.slug) ? 'city-thread' : 'city-inline'} href={cityThreadUrl(params.slug) ?? undefined} className="kv-press city-fb">
-        <span aria-hidden="true" className="city-fb-ico">
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z" /></svg>
-        </span>
-        <span className="city-fb-text">
-          <strong>מכירים את הגינות ב{community.name}?</strong> ספרו בקבוצת הפייסבוק שלנו איפה יש צל ומים, איפה הגדר טובה, ומה כדאי לדעת לפני שמגיעים.{' '}
-          <span className="city-fb-go">לקבוצת הפייסבוק ←</span>
-        </span>
-      </GroupLink>
-
       {/* השאלה של היום, עם העיר מסומנת מראש */}
       <CityPoll slug={community.slug} name={community.name} />
 
@@ -310,7 +295,8 @@ export default function CityPage({ params }: { params: { slug: string } }) {
             </p>
           )}
           <ParkInvite
-            src="park-invite-city"
+            src={thread ? 'city-thread' : 'park-invite-city'}
+            href={thread ?? undefined}
             title={`מחפשים גינה טובה ב${community.name}?`}
             question={`מי מכיר גינת כלבים טובה ב${community.name}? חשוב לי צל, מים וגדר תקינה.`}
           />
@@ -336,6 +322,11 @@ export default function CityPage({ params }: { params: { slug: string } }) {
           <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: 0 }}>
             מכירים גינה ב{community.name}? <a href="#suggest" className="link">ספרו לנו בטופס</a>, ונוסיף אותה אחרי בדיקה.
           </p>
+          <ParkInvite
+            src="park-invite-city"
+            title={`מי יודע על גינה ב${community.name}?`}
+            question={`מי מכיר גינת כלבים ב${community.name} או קרוב אליה?`}
+          />
         </section>
       )}
 
@@ -445,7 +436,7 @@ export default function CityPage({ params }: { params: { slug: string } }) {
       )}
 
       {/* קישור לקהילה המקבילה - מחבר את "מדריך" ל"קהילה" */}
-      <JoinCommunityCard tone="parks" />
+      <JoinCommunityCard tone="parks" src="city-end" title={`מה חסר לכלבים ב${community.name}?`} sub="צל, ברזייה, גינה? כתבו בקבוצת הפייסבוק. שם העיר מספיק, בלי כתובת." />
 
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, marginTop: 8 }}>
         מיקומי הגינות, המרפאות והחנויות: ©{' '}

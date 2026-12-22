@@ -1,7 +1,7 @@
 'use client'
 
 import type { CSSProperties, MouseEvent, ReactNode } from 'react'
-import { FB_GROUP_URL } from '@/lib/social'
+import { groupHref } from '@/lib/social'
 import { getArrival } from '@/lib/arrival'
 
 /**
@@ -64,7 +64,7 @@ export function GroupLink({
 
   return (
     <a
-      href={href ?? FB_GROUP_URL}
+      href={groupHref(href)}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

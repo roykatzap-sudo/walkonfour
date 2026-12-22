@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { GroupLink, GROUP_CLICKED_KEY } from '@/components/shared/GroupLink'
 import { cameFromFacebook } from '@/lib/arrival'
 import { cityThreadUrl, citySlugFromPath } from '@/lib/cityThreads'
+import { GROUP_INVITES_ON } from '@/lib/social'
 import { groupInviteFor, isQuietPath } from '@/lib/groupInvite'
 
 /**
@@ -73,7 +74,7 @@ function blocked(box: HTMLElement): boolean {
 
 export function FacebookCTA() {
   const pathname = usePathname() || '/'
-  const quiet = isQuietPath(pathname)
+  const quiet = !GROUP_INVITES_ON || isQuietPath(pathname)
   // readyOn: העמוד שבו הגיע הזמן להזמין. החלונית קשורה אליו, ולכן לא עוברת לעמוד הבא.
   const [readyOn, setReadyOn] = useState<string | null>(null)
   const [visible, setVisible] = useState(false)

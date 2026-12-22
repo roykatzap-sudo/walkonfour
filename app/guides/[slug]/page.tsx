@@ -7,7 +7,7 @@ import type { Metadata } from 'next'
 import { guides, getGuide, guideImg, type GuideTable } from '@/lib/guides'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
-import { GroupLink } from '@/components/shared/GroupLink'
+import { GroupAsk } from '@/components/shared/GroupAsk'
 import { GuideShare } from '@/components/guides/GuideShare'
 import { GuideFeedback } from '@/components/guides/GuideFeedback'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema, howToSchema } from '@/components/seo/JsonLd'
@@ -24,8 +24,8 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 
 /** מדריכים שמופיעים בעמוד /emergency - מקבלים קישור חזרה אליו. */
 const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
-/** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן שם ההזמנה נשארת מוקדם. */
-const ASK_LAST = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
+/** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן רק שם יש הזמנה. */
+const NO_ASK = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
 
 import { BoardingEstimate } from '@/components/guides/BoardingEstimate'
 
@@ -277,26 +277,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                 {s.table && <GuideTableView table={s.table} />}
               </div>
               {i === 0 && guide.slug === 'dog-boarding-cost' && <BoardingEstimate />}
-              {/* הזמנה לקהילה שמותאמת לנושא, בשליש הראשון של המדריך. במצבי חירום ובאובדן: רק אחרי כל ההוראות */}
-              {i === (ASK_LAST.has(guide.slug) ? guide.sections.length - 1 : 0) && guide.communityAsk && (
-                <GroupLink
-                  src="guide-inline"
-                  className="kv-press no-print"
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', marginBottom: 34,
-                    background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 16, padding: '16px 20px',
-                  }}
-                >
-                  {GUIDE_ART[guide.slug] ? <PageArt name={GUIDE_ART[guide.slug]!} size="sm" lazy /> : (
-                  <span aria-hidden="true" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: '50%', background: '#1877f2', display: 'grid', placeItems: 'center' }}>
-                    <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z" /></svg>
-                  </span>
-                  )}
-                  <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
-                    {guide.communityAsk}{' '}
-                    <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
-                  </span>
-                </GroupLink>
+              {/* שאלה לקהילה לפי הנושא, אחרי התשובה הראשונה. במדריכי חירום ובאבל אין הזמנות בכלל */}
+              {i === 0 && guide.communityAsk && !NO_ASK.has(guide.slug) && (
+                <GroupAsk q={guide.communityAsk} src="guide-inline" art={GUIDE_ART[guide.slug] ? <PageArt name={GUIDE_ART[guide.slug]!} size="sm" lazy /> : undefined} />
               )}
             </Reveal3D>
           ))}
@@ -411,7 +394,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         </p>
 
         {/* CTA - קבוצת הפייסבוק (קהילה אמיתית) */}
-        <JoinCommunityCard tone="guides" />
+        {!NO_ASK.has(guide.slug) && <JoinCommunityCard tone="guides" />}
 
         {/* RELATED - קישורים סמנטיים בתוך אשכול העלויות */}
         <RelatedContentBlock heading={guide.category === 'עלויות' ? 'מדריכי עלויות שכדאי לקרוא לפני שמחליטים' : 'מדריכים קשורים'} items={related} />

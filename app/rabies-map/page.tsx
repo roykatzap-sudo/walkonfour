@@ -3,7 +3,6 @@ import deadRabiesLinks from '@/lib/deadRabiesLinks.json'
 import { buildMetadata, ogImageUrl, SITE_URL } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
-import { GroupLink } from '@/components/shared/GroupLink'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { LawStyles, LawFaq, LawUnchecked, hebrewDate } from '@/components/laws/LawParts'
 import { RabiesExplorer, type RabiesPoint } from '@/components/rabies/RabiesExplorer'
@@ -241,19 +240,6 @@ export default async function RabiesMapPage() {
       </section>
       </RabiesExplorer>
 
-      <GroupLink
-        src="rabies-map"
-        className="kv-press no-print"
-        style={{ display: 'flex', alignItems: 'center', gap: 14, textDecoration: 'none', margin: '0 0 32px', background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 16, padding: '16px 20px' }}
-      >
-        <span aria-hidden="true" style={{ flexShrink: 0, width: 40, height: 40, borderRadius: '50%', background: '#1877f2', display: 'grid', placeItems: 'center' }}>
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.79 8.43-4.94 8.43-9.94z" /></svg>
-        </span>
-        <span style={{ fontSize: 16, lineHeight: 1.6, color: '#1b2a44', fontWeight: 600 }}>
-          הרשות שלכם פרסמה הודעה על כלבת? שתפו אותה בקבוצה עם קישור, כדי שבעלי כלבים מהאזור יידעו.{' '}
-          <span style={{ color: '#0f5fcc', fontWeight: 800 }}>לקבוצת הפייסבוק ←</span>
-        </span>
-      </GroupLink>
 
       <section id="events" style={{ marginBottom: 32, scrollMarginTop: 80 }}>
         <h2 style={h2}>כל אירועי הכלבת של {s.year}</h2>
@@ -322,7 +308,7 @@ export default async function RabiesMapPage() {
         <a href="https://www.maariv.co.il/news/health/article-1390851" target="_blank" rel="noopener noreferrer" className="link">דברי מנהל השירותים הווטרינריים, מעריב 22.11.2026</a>;{' '}
         <a href="https://www.israelhayom.co.il/health/article/21885351" target="_blank" rel="noopener noreferrer" className="link">הודעת משרד הבריאות, ישראל היום 18.11.2026</a>. שמות היישובים בכלי החיפוש: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="link">תורמי OpenStreetMap</a>. המידע כללי ולא מחליף ייעוץ רפואי או וטרינרי.
       </p>
-      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="guides" src="rabies-map" /></div>
+      <div style={{ marginTop: 36 }}><JoinCommunityCard tone="guides" src="rabies-map" title="הרשות שלכם פרסמה הודעה על כלבת?" sub="שתפו אותה בקבוצת הפייסבוק עם קישור, כדי שבעלי כלבים מהאזור יידעו." cta="לקבוצת הפייסבוק" /></div>
     </main>
   )
 }

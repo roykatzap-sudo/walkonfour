@@ -312,7 +312,7 @@ export default function Home() {
           <Reveal3D as="span" className="section-tag">בקבוצת הפייסבוק</Reveal3D>
           <Reveal3D><h2 id="split-heading" className="split-title display">מה אפשר<br /><em>לעשות שם</em></h2></Reveal3D>
           <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
-          <Reveal3D><p className="split-sub">הקבוצה עוד קטנה, והיא ציבורית. אלה הדברים שאפשר לכתוב בה.</p></Reveal3D>
+          <Reveal3D><p className="split-sub">הקבוצה ציבורית, וכל אחד יכול לקרוא. אלה הדברים שאפשר לכתוב בה.</p></Reveal3D>
           <div className="features-list">
             {FEATURES.map((f) => (
               <Reveal3D as="div" delay={f.d} key={f.title} className="feat-row">

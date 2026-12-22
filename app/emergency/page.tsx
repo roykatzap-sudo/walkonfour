@@ -85,19 +85,6 @@ export default function EmergencyPage() {
         <Link href="/tools/lost-dog-poster" className="link" style={{ fontWeight: 800, fontSize: 16.5 }}>להכנת מודעה</Link>
       </section>
 
-      <section style={{ marginTop: 22, background: '#eef4ff', border: '1px solid rgba(24,119,242,.28)', borderRadius: 18, padding: '22px 24px' }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, color: '#1b2a44', margin: '0 0 8px' }}>אחרי שהכול נרגע</h2>
-        <p style={{ margin: '0 0 14px', fontSize: 16.5, lineHeight: 1.8, color: '#1b2a44' }}>
-          ספרו בקבוצת הפייסבוק שלנו מה קרה ומה עזר. הסיפור שלכם הוא מה שיעזור לבעל הכלב הבא לזהות את הסימנים בזמן.
-        </p>
-        <GroupLink
-          src="emergency"
-          className="kv-press"
-          style={{ display: 'inline-flex', alignItems: 'center', minHeight: 50, padding: '12px 26px', borderRadius: 999, background: '#1565d8', color: '#fff', fontWeight: 800, fontSize: 16.5, textDecoration: 'none' }}
-        >
-          לקבוצת הפייסבוק
-        </GroupLink>
-      </section>
     </main>
   )
 }

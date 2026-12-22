@@ -1,4 +1,5 @@
 import { GroupLink } from '@/components/shared/GroupLink'
+import { GROUP_INVITES_ON } from '@/lib/social'
 import { PageArt } from '@/components/shared/PageArt'
 
 /* כרטיס הזמנה inline לקבוצת הפייסבוק - מתאים להטמעה באמצע עמודי תוכן
@@ -6,7 +7,7 @@ import { PageArt } from '@/components/shared/PageArt'
 
 type Tone = 'walks' | 'parks' | 'guides' | 'general'
 
-/* הערה: הקבוצה קטנה וציבורית. לא מבקשים כתובת או שעות קבועות של טיולים. אין בקופי הזה שום טענה על מספר חברים, על זמני תגובה או על
+/* הערה: הקבוצה ציבורית. לא מבקשים כתובת או שעות קבועות של טיולים. אין בקופי הזה שום טענה על מספר חברים, על זמני תגובה או על
    דברים שכבר קורים בה. רק שאלה ומה אפשר לכתוב שם. אין להוסיף מספרים שלא נבדקו. */
 const COPY: Record<Tone, { title: string; sub: string; cta: string }> = {
   walks: {
@@ -33,6 +34,7 @@ const COPY: Record<Tone, { title: string; sub: string; cta: string }> = {
 
 
 export function JoinCommunityCard({ tone = 'general', src, title, sub, cta }: { tone?: Tone; src?: string; title?: string; sub?: string; cta?: string }) {
+  if (!GROUP_INVITES_ON) return null
   const c = { ...COPY[tone], ...(title && { title }), ...(sub && { sub }), ...(cta && { cta }) }
   return (
     <aside
