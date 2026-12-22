@@ -122,7 +122,7 @@ export function CityParksList({ parks, city, first = 8 }: { parks: DogPark[]; ci
       {rest.length > 0 && (
         <details className="cpl-more">
           <summary>
-            <span className="cpl-closed">הצגת עוד {rest.length} גינות ב{city}</span>
+            <span className="cpl-closed">הצגת עוד {rest.length === 1 ? 'גינה אחת' : `${rest.length} גינות`} ב{city}</span>
             <span className="cpl-open">הסתרת הגינות הנוספות</span>
           </summary>
           <ul className="cpl-grid">
