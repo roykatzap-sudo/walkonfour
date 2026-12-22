@@ -65,7 +65,7 @@ export function CityMiniMap({ points, city }: { points: MapPoint[]; city: string
           font: 'inherit', fontSize: 16, fontWeight: 800, background: '#fff', color: '#7a5a2e', border: '1.5px solid var(--brand)',
         }}
       >
-        {open ? 'הסתרת המפה' : `הצגת ${points.length} הגינות על מפה`}
+        {open ? 'הסתרת המפה' : points.length === 1 ? 'הצגת הגינה על מפה' : `הצגת ${points.length} הגינות על מפה`}
       </button>
       {open && (
         <div style={{ marginTop: 12 }}>

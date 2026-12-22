@@ -75,7 +75,11 @@ export function MapExplorer({ children }: { children: ReactNode }) {
   const [pick, setPick] = useState<MapPageControls['pick']>(null)
   const onFiltering = useCallback((v: boolean) => setFiltering(v), [])
   // עד שהסקריפט עולה מציגים גם את המפה וגם את הרשימה
-  useEffect(() => setOn(true), [])
+  useEffect(() => {
+    setOn(true)
+    // הספרייה יורדת במקביל לקוד המפה, ולא רק אחריו
+    void import('leaflet').catch(() => {})
+  }, [])
 
   function pickCity(e: MouseEvent) {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
