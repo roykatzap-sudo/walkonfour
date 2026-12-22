@@ -11,9 +11,9 @@ type NavLink = { href: string; label: string }
 
 /** קישורי הליבה - מוצגים תמיד בשורת הדסקטופ. (השקה: רק תוכן וכלים) */
 const PRIMARY_LINKS: NavLink[] = [
+  { href: '/map', label: 'מפת גינות' },
   { href: '/breeds', label: 'גזעים' },
   { href: '/articles', label: 'מדריכים' },
-  { href: '/vet', label: 'שאלות על בריאות הכלב' },
   { href: '/tools', label: 'כלים' },
   { href: '/search', label: 'חיפוש' },
 ]
@@ -22,11 +22,11 @@ const PRIMARY_LINKS: NavLink[] = [
 const MORE_LINKS: NavLink[] = [
   { href: '/facebook', label: 'הקהילה בפייסבוק' },
   { href: '/emergency', label: 'מצבי חירום' },
+  { href: '/vet', label: 'שאלות על בריאות הכלב' },
   { href: '/rabies-map', label: 'מפת הכלבת' },
   { href: '/near-me', label: 'הגינה הקרובה אליי' },
   { href: '/match', label: 'איזה כלב מתאים לי' },
   { href: '/cities', label: 'מדריכי ערים' },
-  { href: '/map', label: 'מפת גינות' },
   { href: '/walks', label: 'מסלולי טיול' },
   { href: '/canaan-dog', label: 'סיפור הכלב הכנעני' },
 ]

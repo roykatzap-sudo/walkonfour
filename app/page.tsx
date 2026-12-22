@@ -9,9 +9,11 @@ import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
 import { HomePoll } from '@/components/home/HomePoll'
 import { HeroParallax } from '@/components/home/HeroParallax'
-import { HomeParkSearch } from '@/components/home/HomeParkSearch'
+import { HomeParkSearch, type HomePlace } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
 import { communities, img } from '@/lib/communities'
+import { dogParkTable } from '@/lib/dogParkTable'
+import { cityHubSlugs } from '@/lib/cityHubs'
 import { DOG_PARK_COUNT, CITY_GUIDE_COUNT } from '@/lib/siteStats'
 import { breeds, getBreed, breedAlt, breedFace } from '@/lib/breeds'
 import { demoWalks } from '@/lib/walks'
@@ -61,6 +63,16 @@ const TOOLS: { href: string; icon: IconName; title: string; sub: string; d: 1 | 
 ]
 
 
+// כל היישובים שיש עליהם גינה במפה, ואחריהם ערים עם מדריך שעוד לא מיפינו בהן גינה
+const TABLE = dogParkTable()
+const PLACES: HomePlace[] = [
+  ...TABLE.withPage.map((r) => ({ city: r.city, href: `/city/${r.slug}#parks`, count: r.count })),
+  ...TABLE.others.map((r) => ({ city: r.city, href: r.href, count: r.count })),
+  ...cityHubSlugs().map((slug) => communities.find((c) => c.slug === slug)!)
+    .filter((c) => !TABLE.withPage.some((r) => r.slug === c.slug))
+    .map((c) => ({ city: c.name, href: `/city/${c.slug}#parks`, count: 0 })),
+]
+
 // ערים נבחרות לרצועת "קהילה בכל עיר"
 const CITY_SLUGS = ['tel-aviv', 'jerusalem', 'haifa', 'rishon', 'netanya', 'beer-sheva', 'herzliya', 'ramat-gan']
 const CITY_CARDS = CITY_SLUGS
@@ -104,7 +116,7 @@ export default function Home() {
           <p className="hero-sub hero-sub-s">
             גינות ליד הבית, מסלולי טיול ועצות מהקהילה.
           </p>
-          <HomeParkSearch />
+          <HomeParkSearch places={PLACES} />
           <nav aria-label="עוד כלים לבעלי כלבים" className={woQuick.actions}>
             <Link href="/walks" prefetch={false}><MicroArt name="trail" /><span>לאן מטיילים?</span></Link>
             <Link href="/calculator" prefetch={false}><MicroArt name="budget" /><span>כמה עולה כלב?</span></Link>

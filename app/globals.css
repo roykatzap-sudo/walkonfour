@@ -404,7 +404,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   .kv-fav, .kv-fav:hover { transition: none; transform: none; }
 }
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .kv-nav { padding: 0 20px; }
   .kv-nav-r { gap: 14px; }
   .kv-nav-r a:not(.kv-nav-btn) { display: none; }
