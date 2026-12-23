@@ -94,7 +94,7 @@ const REL = {
   rental: { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה החוזה קובע ומה החוק שותק עליו' },
   building: { href: '/laws/dog-in-building', label: 'כלב בבית משותף', reason: 'מה ועד הבית יכול ומה לא' },
   barking: { href: '/guides/dog-barking-neighbors-law', label: 'כלב נובח והשכנים מתלוננים', reason: 'מה התקנה דורשת ומי מטפל' },
-  rabies: { href: '/guides/rabies-israel-2026', label: 'כלבת בישראל 2026', reason: 'חיסון, נשיכה ומגע עם בעל חיים חשוד' },
+  rabies: { href: '/guides/rabies-israel-2026', label: 'כלבת בישראל', reason: 'חיסון, נשיכה ומגע עם בעל חיים חשוד' },
   nearMe: { href: '/near-me', label: 'גינת כלבים קרובה אליי', reason: 'לפי מיקום, עם מרחק וניווט' },
   adopt: { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'מה מקבלים ומה צריך להסדיר' },
   winter: { href: '/guides/dog-winter-israel', label: 'כלב בחורף', reason: 'קור, גשם ומחסה לכלב שבחוץ' },

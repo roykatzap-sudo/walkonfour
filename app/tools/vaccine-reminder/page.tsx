@@ -34,7 +34,7 @@ export default function VaccineReminderPage() {
 
       <p style={{ margin: '26px 0 0', fontSize: 16.500, lineHeight: 1.800, color: '#3a3128', maxWidth: 720 }}>
         להרחבה: <Link href="/guides/vaccinations-2026" className="link" style={{ fontWeight: 800 }}>חיסונים לכלב, מחירון ולוח זמנים</Link>,{' '}
-        <Link href="/guides/rabies-israel-2026" className="link" style={{ fontWeight: 800 }}>כלבת בישראל 2026</Link>, ו
+        <Link href="/guides/rabies-israel-2026" className="link" style={{ fontWeight: 800 }}>כלבת בישראל</Link>, ו
         <Link href="/glossary#rabies-vaccine" className="link" style={{ fontWeight: 800 }}>חיסון כלבת במילון</Link>.
       </p>
 

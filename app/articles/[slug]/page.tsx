@@ -51,7 +51,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   // ונחתך באמצע מילה; כאן כל ערך מגיע מ-lib/breeds ומופיע גם על העמוד עצמו.
   const description = breed
     ? clampDescription(
-        `מדריך ${breed.name} 2026: תוחלת חיים ${breed.lifespan} שנים, כלב ${breed.size}, ` +
+        `מדריך ${breed.name}: תוחלת חיים ${breed.lifespan} שנים, כלב ${breed.size}, ` +
           `${ENERGY_LABEL[breed.energy]}. אופי ומזג, ` +
           `${breed.goodWithKids ? 'איך הוא עם ילדים ובדירה' : 'למי הוא מתאים'}, בריאות, טיפוח ואילוף.`,
       )

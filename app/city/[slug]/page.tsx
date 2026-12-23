@@ -51,8 +51,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   const title = none
     ? `כלבים ב${community.name}: גינות קרובות, רצועה ורישיון`
     : one
-    ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה 2026`
-    : `גינות כלבים ב${community.name}: ${parkCountText(hub)}${parks.length > inCityCount ? '' : ' עם ניווט'} 2026`
+    ? `גינת כלבים ב${community.name}: מיקום, ניווט וכללי רצועה`
+    : `גינות כלבים ב${community.name}: ${parkCountText(hub)}${parks.length > inCityCount ? '' : ' עם ניווט'}`
   const walksClause = walks.length > 0 ? `${walks.length === 1 ? 'מקום לטיול' : `${walks.length} מקומות לטיול`} באזור, ` : ''
   const vetsClause = vets.length > 0 ? `${vets.length === 1 ? 'מרפאה וטרינרית' : `${vets.length} מרפאות וטרינריות`} באזור, ` : ''
   const description = none
