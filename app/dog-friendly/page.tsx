@@ -21,7 +21,7 @@ export function generateMetadata() {
     image: ogImageUrl({ title: 'לאן מותר להיכנס עם כלב?', subtitle: 'מה החוק אומר, ומה תלוי בבעל המקום', tag: 'חוק' }),
     type: 'article',
     rawTitle: true,
-    article: { section: 'לאן מותר להיכנס עם כלב', publishedTime: '2026-07-05', modifiedTime: '2026-07-05' },
+    article: { section: 'לאן מותר להיכנס עם כלב', publishedTime: '2026-07-05', modifiedTime: '2026-12-23' },
   })
 }
 
@@ -223,6 +223,7 @@ const GLANCE: Record<string, string> = {
   beaches: 'חופים',
   transport: 'אוטובוס ורכבת',
   car: 'רכב פרטי',
+  malls: 'קניונים',
   business: 'בתי עסק',
   'service-dogs': 'כלבי נחייה',
 }
@@ -235,7 +236,7 @@ const VERDICT: Record<'yes' | 'depends' | 'no', { bg: string; border: string; co
 
 /** אייקון לכל סוג מקום, לפי ה-id של הסעיף. */
 const PLACE_ICON: Partial<Record<string, IconName>> = {
-  parks: 'tree', walks: 'route', beaches: 'wave', transport: 'bus', car: 'car', business: 'home', 'service-dogs': 'paw', hotels: 'bed', eateries: 'cup',
+  parks: 'tree', walks: 'route', beaches: 'wave', transport: 'bus', car: 'car', malls: 'cart', business: 'home', 'service-dogs': 'paw', hotels: 'bed', eateries: 'cup',
 }
 
 export default function DogFriendlyPage() {
@@ -246,7 +247,7 @@ export default function DogFriendlyPage() {
       path: '/dog-friendly',
       section: 'לאן מותר להיכנס עם כלב',
       datePublished: '2026-07-05',
-      dateModified: '2026-07-05',
+      dateModified: '2026-12-23',
     }),
     breadcrumbSchema([
       { name: 'בית', path: '/' },
@@ -265,12 +266,12 @@ export default function DogFriendlyPage() {
       <header className="df-hero">
         <FloatingPaws />
         <div className="df-hero-inner kv-reveal">
-          <span className="df-hero-tag">המדריך המלא 2026</span>
+          <span className="df-hero-tag">המדריך המלא</span>
           <h1>
             לאן מותר להיכנס <em>עם כלב</em> בישראל?
           </h1>
           <p>
-            בתי קפה, מלונות, חופים, אוטובוס ורכבת. מה החוק באמת אומר, איפה זה תלוי בבעל העסק, ואיפה פשוט אסור.
+            קניונים, בתי קפה, מלונות, חופים, אוטובוס ורכבת. מה החוק באמת אומר, איפה זה תלוי בבעל העסק, ואיפה פשוט אסור.
           </p>
           <span className="df-hero-rule" aria-hidden="true" />
           <div className="df-legend" aria-hidden="true">
@@ -362,6 +363,14 @@ export default function DogFriendlyPage() {
                 )}
               </div>
               {s.paragraphs.map((p, j) => <p key={j} className="df-p">{p}</p>)}
+              {s.source && (
+                <p className="df-p">
+                  המקור:{' '}
+                  <a href={s.source.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-dark)', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                    {s.source.label}
+                  </a>
+                </p>
+              )}
             </section>
           )
         })}
