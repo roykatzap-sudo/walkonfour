@@ -8,6 +8,7 @@ import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Carousel } from '@/components/fx/Carousel'
 import { FounderNote } from '@/components/home/FounderNote'
 import { HomePoll } from '@/components/home/HomePoll'
+import { HomeGuides } from '@/components/home/HomeGuides'
 import { HeroParallax } from '@/components/home/HeroParallax'
 import { HomeParkSearch, type HomePlace } from '@/components/home/HomeParkSearch'
 import { CityBoard } from '@/components/polls/CityBoard'
@@ -273,6 +274,8 @@ export default function Home() {
           ))}
         </Carousel>
       </section>
+
+      <HomeGuides />
 
       {/* מפריד ממותג - כף זהב בין הערים לפוטו-גריד (מעבר רך, לא קו חד) */}
       <div className="kv-paw-divider kv-seam" data-kv-stagger aria-hidden="true" />

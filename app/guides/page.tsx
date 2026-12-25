@@ -1,43 +1,54 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import Link from 'next/link'
-import { guides, guideImg } from '@/lib/guides'
+import { guides } from '@/lib/guides'
+import { GuidesBrowser, type GuideCard } from '@/components/guides/GuidesBrowser'
+import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
+import { SITE_URL } from '@/lib/seo'
 import { breedArticles } from '@/lib/articles'
-import { Reveal3D } from '@/components/fx/Reveal3D'
-import { Tilt3D } from '@/components/fx/Tilt3D'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
-  title: 'מדריכי טיפול ואילוף',
+  title: 'מדריכים לבעלי כלבים: בריאות, אילוף, בטיחות ועלויות',
   description:
-    'המדריכים שבאמת עוזרים: גמילה, משיכה ברצועה, חרדת נטישה, חום בקיץ הישראלי וזיקוקים. בלי תיאוריה מנופחת, רק מה שעובד.',
+    `${guides.length} מדריכים קצרים בעברית לבעלי כלבים בישראל, עם מקורות: מה עושים כשהכלב חולה, איך מאלפים, כמה זה עולה ומה החוק אומר.`,
   path: '/guides',
   image: ogImageUrl({ title: 'מדריכים לבעלי כלבים', subtitle: 'אילוף, בריאות, עלויות וחוק, עם מקורות', tag: 'מדריכים' }),
 })
 
-/** גוון חם מובחן לכל קטגוריה - נגיעת צבע שקטה שעוזרת לזהות סוג מדריך במבט. */
-const CATEGORY_ACCENT: Record<string, string> = {
-  // צבעי טקסט על לבן, כולם 4.5:1 ומעלה
-  'אילוף': '#8a5f2e',
-  'בטיחות': '#9a4a24',
-  'גור חדש': '#7d5f22',
-  'התנהגות': '#7a5226',
-}
-const accentFor = (cat: string) => CATEGORY_ACCENT[cat] ?? '#8a5f2e'
-
 /** המדריכים החדשים, אלה שנכתבו עם מקורות, מוצגים ראשונים. הסדר בתוך כל קבוצה נשמר. */
 const ordered = [...guides.filter((g) => g.sources?.length), ...guides.filter((g) => !g.sources?.length)]
+
+const card = (g: (typeof guides)[number]): GuideCard => ({ slug: g.slug, title: g.title, excerpt: g.excerpt, category: g.category, readMinutes: g.readMinutes, photo: g.photo })
+
+/** נושאים שבחדשות, בסדר שנקבע ב-lib/guidesNews. */
+const NOW = ['rabies-north-december-2026', 'stray-dogs-2026', 'retired-service-dogs-law-2026', 'rabies-israel-2026']
+const now = NOW.map((slug) => guides.find((g) => g.slug === slug)).filter((g): g is (typeof guides)[number] => !!g)
+
+const listSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'מדריכים לבעלי כלבים',
+  url: `${SITE_URL}/guides`,
+  inLanguage: 'he-IL',
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: ordered.length,
+    itemListElement: ordered.map((g, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE_URL}/guides/${g.slug}`, name: g.title })),
+  },
+}
 
 export default function GuidesPage() {
   return (
     <main className="page" style={{ maxWidth: 1180 }}>
+      <JsonLd data={[breadcrumbSchema([{ name: 'דף הבית', path: '/' }, { name: 'מדריכים', path: '/guides' }]), listSchema]} />
       <div
         style={{
           position: 'relative',
           overflow: 'hidden',
           borderRadius: 28,
-          padding: '34px 28px',
+          padding: 'clamp(18px,3vw,34px) clamp(18px,3vw,28px)',
           marginBottom: 22,
           background:
             'radial-gradient(560px 280px at 50% 0%, rgba(232,200,135,.22), transparent 70%), linear-gradient(160deg, #fdf6e9, #fbf7ef)',
@@ -47,14 +58,12 @@ export default function GuidesPage() {
       >
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <PageArt name="03-guide-book" />
-          <span className="section-tag">מדריכי טיפול ואילוף</span>
-          <h1 className="page-title" style={{ fontSize: 46 }}>
-            הבעיות האמיתיות, בלי הרצאות
+          <PageArt name="03-guide-book" size="sm" />
+                    <h1 className="page-title" style={{ fontSize: 'clamp(32px,4.6vw,46px)' }}>
+            מדריכים לבעלי כלבים
           </h1>
           <p className="page-sub" style={{ maxWidth: 600 }}>
-            הכלב מושך, לא נגמל, מפחד מזיקוקים או נמס בחום של אוגוסט. את כל אלה כבר עברנו.
-            ריכזנו את מה שעובד - קצר ולעניין.
+            {guides.length} מדריכים קצרים. כותבים מה קורה עם הכלב, או בוחרים נושא. בכל מדריך התשובה מופיעה כבר בהתחלה.
           </p>
         </div>
       </div>
@@ -78,63 +87,7 @@ export default function GuidesPage() {
         <span style={{ fontWeight: 800, fontSize: 16, color: '#c62828', whiteSpace: 'nowrap' }}>לעמוד החירום ←</span>
       </Link>
 
-      <ul
-        style={{
-          listStyle: 'none',
-          margin: 0,
-          padding: 0,
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-          gap: 16,
-        }}
-      >
-        {ordered.map((g, i) => (
-          <Reveal3D key={g.slug} as="li" delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
-            <Link
-              href={`/guides/${g.slug}`}
-              style={{ textDecoration: 'none', color: 'inherit', display: 'block', borderRadius: 20 }}
-            >
-              <Tilt3D className="sweep" max={7} glare>
-                <article
-                  style={{
-                    background: '#fff',
-                    borderRadius: 20,
-                    overflow: 'hidden',
-                    border: '1px solid rgba(42,32,24,.08)',
-                    borderTop: `3px solid ${accentFor(g.category)}`,
-                    boxShadow: 'var(--shadow-sm)',
-                    height: '100%',
-                  }}
-                >
-                  <div style={{ position: 'relative', height: 168 }}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      loading="lazy"
-                      decoding="async"
-                      src={guideImg(g.photo, 600)}
-                      alt={g.title}
-                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                    />
-                    <span
-                      className="chip3d-dark"
-                      style={{ position: 'absolute', top: 12, insetInlineStart: 12, backdropFilter: 'blur(6px)', background: 'rgba(42,32,24,.62)', color: '#fff', border: '1px solid rgba(255,255,255,.3)' }}
-                    >
-                      {g.category}
-                    </span>
-                  </div>
-                  <div className="lift-3d-sm" style={{ padding: 18 }}>
-                    <h2 style={{ margin: 0, fontSize: 19, fontWeight: 800, lineHeight: 1.35 }}>{g.title}</h2>
-                    <p style={{ margin: '8px 0 14px', fontSize: 15, color: '#5f574c', lineHeight: 1.7 }}>{g.excerpt}</p>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: 13.5, fontWeight: 700, color: accentFor(g.category) }}>
-                      קריאה של {g.readMinutes} דקות <span aria-hidden="true">←</span>
-                    </span>
-                  </div>
-                </article>
-              </Tilt3D>
-            </Link>
-          </Reveal3D>
-        ))}
-      </ul>
+      <GuidesBrowser guides={ordered.map(card)} now={now.map(card)} />
 
       {/* ===== מחשבון עלויות מוטמע - לפי גזע ספציפי, משקל ושנים ===== */}
       <section style={{ marginTop: 48 }} aria-labelledby="cost-calc-heading">

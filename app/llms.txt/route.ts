@@ -1,7 +1,7 @@
 import { SITE_URL } from '@/lib/seo'
 import { breeds } from '@/lib/breeds'
 import { hasArticle } from '@/lib/articles'
-import { guides } from '@/lib/guides'
+import { guides, GUIDE_CATEGORIES } from '@/lib/guides'
 import { allCityHubs } from '@/lib/cityHubs'
 import { parkCountText } from '@/lib/cityCounts'
 import { allDogParks } from '@/lib/dogParksAll'
@@ -33,8 +33,11 @@ ${breeds.map((b) => hasArticle(b.slug)
   ? `- [${b.name} (${b.en})](${u(`/articles/${b.slug}`)}): מדריך מלא - אופי, התאמה למשפחה, בריאות, טיפוח ואילוף`
   : `- [${b.name} (${b.en})](${u(`/breeds/${b.slug}`)}): פרופיל הגזע - אופי, גודל, התאמה למשפחה, בריאות ועלות גידול`).join('\n')}
 
-## מדריכי טיפול ואילוף
-${guides.map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.excerpt}`).join('\n')}
+## מדריכים לבעלי כלבים (${guides.length})
+בכל מדריך יש תשובה קצרה בראש העמוד. ברובם יש גם רשימת מקורות ותאריך.
+${GUIDE_CATEGORIES.slice(1).map((c) => `
+### ${c}
+${guides.filter((g) => g.category === c).map((g) => `- [${g.title}](${u(`/guides/${g.slug}`)}): ${g.excerpt}`).join('\n')}`).join('\n')}
 
 ## כלבת בישראל: נתונים לפי יישוב
 מקור: מאגר "אירועי מחלת הכלבת בישראל" של משרד החקלאות וביטחון המזון. האירוע האחרון במאגר: ${rabies.lastDate}.

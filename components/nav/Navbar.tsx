@@ -13,7 +13,7 @@ type NavLink = { href: string; label: string }
 const PRIMARY_LINKS: NavLink[] = [
   { href: '/map', label: 'מפת גינות' },
   { href: '/breeds', label: 'גזעים' },
-  { href: '/articles', label: 'מדריכים' },
+  { href: '/guides', label: 'מדריכים' },
   { href: '/tools', label: 'כלים' },
   { href: '/search', label: 'חיפוש' },
 ]

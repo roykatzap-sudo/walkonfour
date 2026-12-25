@@ -112,6 +112,8 @@ export type ArticleSchemaInput = {
   dateModified?: string
   /** מדור/קטגוריה (למשל "מדריכי גזעים"). */
   section?: string
+  /** כתובות המקורות שמוצגים בעמוד */
+  citation?: string[]
 }
 
 /**
@@ -128,6 +130,7 @@ export function articleSchema(input: ArticleSchemaInput): JsonLdObject {
     datePublished,
     dateModified,
     section,
+    citation,
   } = input
 
   const schema: JsonLdObject = {
@@ -151,6 +154,7 @@ export function articleSchema(input: ArticleSchemaInput): JsonLdObject {
   if (dateModified ?? datePublished)
     schema.dateModified = dateModified ?? datePublished
   if (section) schema.articleSection = section
+  if (citation?.length) schema.citation = citation
 
   return schema
 }

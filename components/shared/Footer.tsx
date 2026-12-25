@@ -56,7 +56,7 @@ export function Footer() {
           <Link href="/waitlist" className="kv-underline">עדכון על אזור הקהילה</Link>
           <Link href="/breeds" className="kv-underline">גזעים</Link>
           <Link href="/articles" className="kv-underline">מדריכי גזעים</Link>
-          <Link href="/guides" className="kv-underline">אילוף וטיפול</Link>
+          <Link href="/guides" className="kv-underline">כל המדריכים</Link>
           <Link href="/vet" className="kv-underline">שאלות על בריאות הכלב</Link>
           <Link href="/faq" className="kv-underline">שאלות נפוצות</Link>
           <Link href="/how-we-check" className="kv-underline">איך אנחנו בודקים מידע</Link>

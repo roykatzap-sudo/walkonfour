@@ -12,7 +12,7 @@ export function GuideShare({ title, quickAnswer, path }: { title: string; quickA
   const [copied, setCopied] = useState(false)
   const [manual, setManual] = useState(false)
   const url = `https://walkonfour.org${path}?utm_source=share`
-  const plain = (quickAnswer ?? '').replace(/\*\*/g, '')
+  const plain = (quickAnswer ?? '').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
   const message = plain
     ? `${title}\n\n${plain}\n\nהמדריך המלא באתר קהילה על ארבע:\n${url}`
     : `${title}\n\nמדריך באתר קהילה על ארבע:\n${url}`

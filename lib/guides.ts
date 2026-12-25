@@ -9,6 +9,10 @@ import { lifeGuides } from './guidesLife'
 import { dailyGuides } from './guidesDaily'
 import { LIFESPAN_STUDY_URL } from './lifespan'
 import { puppyGuides } from './guidesPuppy'
+import { newsGuides } from './guidesNews'
+import { careGuides } from './guidesCare'
+import { careGuides2 } from './guidesCare2'
+import { behaveGuides } from './guidesBehave'
 
 /** compact: טבלת מספרים קצרה שנשארת טבלה גם בטלפון, במקום להפוך לכרטיסים. */
 export type GuideTable = { caption: string; head: string[]; rows: string[][]; note?: string; compact?: boolean }
@@ -4411,6 +4415,7 @@ export const guides: Guide[] = [
         heading: "כמה מקרי כלבת היו בישראל ב-2026?",
         paragraphs: [
           "במאגר של משרד החקלאות נרשמו **125 אירועי כלבת בבעלי חיים** מתחילת 2026 ועד 6 בדצמבר. ב-2025 כולה נרשמו 102, וב-2022 רק 29. זה המספר השנתי הגבוה ביותר במאגר, שמתחיל ב-2006. 66 מהאירועים היו בכלבים ו-38 בתנים.",
+          "המספר ממשיך לעלות. ב-24 בדצמבר 2026 דיווח משרד החקלאות על **המקרה ה-130** מתחילת השנה, לפי וואלה. המקומות והתאריכים מהשבועות האחרונים נמצאים ב[כלבת בגליל ובגולן, דצמבר 2026](/guides/rabies-north-december-2026).",
           "רוצים לדעת מה קרה ליד הבית? ב[מפת הכלבת](/rabies-map) כותבים שם של יישוב ורואים את האירועים שנרשמו עד 20 ק\"מ ממנו. המפה מתעדכנת מהמאגר הרשמי.",
           "השינוי הבולט: יותר ממחצית האירועים השנה היו בכלבים, לעומת כשליש ב-2025. בעבר עיקר התחלואה התרכזה בגליל וברמת הגולן. היום יש מקרים גם בשרון ובמרכז, וראש שירותי בריאות הציבור, פרופ' סיגל סדצקי, אמרה ש**כל ישראל נחשבת היום אזור אנדמי לכלבת**.",
           "בנובמבר 2026 מתה אישה מכלבת. לפי מעריב, משרד החקלאות העריך בסבירות כמעט ודאית שמקור ההדבקה היה כלבה משוטטת שנאספה באזור כפר רות, ליד מודיעין. לכן ההנחיה לפנות ללשכת הבריאות אחרי כל נשיכה או שריטה היא לא עניין טכני: הטיפול המונע יעיל רק לפני שמופיעים תסמינים.",
@@ -4479,6 +4484,7 @@ export const guides: Guide[] = [
       { q: "האם מותר להחזיק כלב בלי רישיון?", a: "לא, אם הוא מעל גיל שלושה חודשים. החוק להסדרת הפיקוח על כלבים מחייב רישיון בר תוקף, ורישיון תקף רק כשהכלב מסומן בשבב ומחוסן נגד כלבת." },
     ],
     sources: [
+      { label: "וואלה: המקרה ה-130 מתחילת השנה, 24.12.2026", url: "https://www.walla.co.il/news/israel/383967670" },
       { label: "משרד החקלאות וביטחון המזון: מאגר אירועי מחלת הכלבת בישראל (עודכן 9.12.2026)", url: "https://data.gov.il/he/datasets/ministry_of_agriculture/rabies-occurrence" },
       { label: "משרד הבריאות: ייעוץ וחיסון נגד כלבת לאחר נשיכה או שריטה", url: "https://www.gov.il/he/service/treatment_after_animal_bite" },
       { label: "תקנות הכלבת (חיסון), התשס\"ה-2005, נוסח בוויקיטקסט", url: "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%94%D7%9B%D7%9C%D7%91%D7%AA_(%D7%97%D7%99%D7%A1%D7%95%D7%9F)" },
@@ -4492,7 +4498,7 @@ export const guides: Guide[] = [
       { label: "וואלה: ועדת הכלכלה אישרה חיסון כלבת אחת לשנתיים (10.1.2024)", url: "https://finance.walla.co.il/item/3634687" },
     ],
     datePublished: '2026-11-15',
-    dateModified: '2026-12-14',
+    dateModified: '2026-12-25',
   },
   {
     slug: "dog-public-transport-israel",
@@ -4672,10 +4678,14 @@ export const guides: Guide[] = [
     dateModified: "2026-12-16",
     sources: [{"label": "תקנות צער בעלי חיים (החזקה שלא לצרכים חקלאיים), תקנות 3 ו-8 (נוסח בוויקיטקסט, לא רשמי)", "url": "https://he.wikisource.org/wiki/%D7%AA%D7%A7%D7%A0%D7%95%D7%AA_%D7%A6%D7%A2%D7%A8_%D7%91%D7%A2%D7%9C%D7%99_%D7%97%D7%99%D7%99%D7%9D_%28%D7%94%D7%92%D7%A0%D7%94_%D7%A2%D7%9C_%D7%91%D7%A2%D7%9C%D7%99_%D7%97%D7%99%D7%99%D7%9D%29_%28%D7%94%D7%97%D7%96%D7%A7%D7%94_%D7%A9%D7%9C%D7%90_%D7%9C%D7%A6%D7%A8%D7%9B%D7%99%D7%9D_%D7%97%D7%A7%D7%9C%D7%90%D7%99%D7%99%D7%9D%29"}, {"label": "PDSA: Hypothermia in Pets", "url": "https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/hypothermia-in-pets"}, {"label": "ASPCA: Cold Weather Safety Tips", "url": "https://www.aspca.org/pet-care/general-pet-care/cold-weather-safety-tips"}, {"label": "Merck Veterinary Manual: Anticoagulant Rodenticide Poisoning", "url": "https://www.merckvetmanual.com/toxicology/rodenticide-poisoning/anticoagulant-rodenticide-poisoning-in-animals"}],
   },
+  ...newsGuides,
   ...puppyGuides,
   ...healthGuides,
   ...lifeGuides,
   ...dailyGuides,
+  ...careGuides,
+  ...careGuides2,
+  ...behaveGuides,
 ]
 
 export const GUIDE_CATEGORIES = [

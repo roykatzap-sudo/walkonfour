@@ -15,6 +15,7 @@ import { ReadingProgress } from '@/components/articles/ReadingProgress'
 import { buildMetadata } from '@/lib/seo'
 import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'
 import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
+import { relatedByContent } from '@/lib/guideGraph'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
 import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
@@ -26,6 +27,9 @@ const FoodChecker = dynamic(() => import('@/components/guides/FoodChecker').then
 const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
 /** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן רק שם יש הזמנה. */
 const NO_ASK = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
+
+/** מי שקורא את אלה אולי צריך לנסוע עכשיו. ההזמנה לקבוצה נשארת רק בסוף העמוד, ולא באמצע ההוראות. */
+const NO_INLINE_ASK = new Set(['dog-bloat', 'rat-poison', 'xylitol', 'human-medicines', 'dog-seizure', 'onion-garlic', 'processionary-caterpillar-dogs'])
 
 import { BoardingEstimate } from '@/components/guides/BoardingEstimate'
 
@@ -50,6 +54,9 @@ function renderBold(text: string) {
     return <Fragment key={i}>{keepRanges(part)}</Fragment>
   })
 }
+
+/** אותו טקסט בלי סימוני markdown, לנתונים המובנים. */
+const plainText = (text: string) => text.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
 
 /** טבלה במדריך: בטלפון כל שורה מוצגת ככרטיס. */
 function GuideTableView({ table }: { table: GuideTable }) {
@@ -109,15 +116,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
   const guide = getGuide(params.slug)
   if (!guide) notFound()
 
-  // קישורים סמנטיים ידניים; אם המדריך עוד לא ממופה - נופלים לאשכול של אותה קטגוריה
-  // (ולא לשלושת הפריטים הראשונים במערך, כפי שהיה כאן קודם).
+  // קישורים שמופו ידנית קודם, ואחריהם קישורים לפי התוכן עצמו (lib/guideGraph).
   const mapped = getRelatedForGuide(guide.slug)
-  const related = mapped.length
-    ? mapped
-    : guides
-        .filter((g) => g.category === guide.category && g.slug !== guide.slug)
-        .slice(0, 4)
-        .map((g) => ({ href: `/guides/${g.slug}`, label: g.title, reason: g.excerpt.slice(0, 70) }))
+  const related = [...mapped, ...relatedByContent(guide.slug).filter((r) => !mapped.some((m) => m.href === r.href))].slice(0, 6)
 
   const updatedLabel = guide.dateModified ? hebrewMonthYear(guide.dateModified) : null
 
@@ -135,8 +136,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
       section: guide.category,
       datePublished: guide.datePublished,
       dateModified: guide.dateModified ?? guide.datePublished,
+      citation: guide.sources?.map((x) => x.url),
     }),
-    ...(guide.faq?.length ? [faqSchema(guide.faq)] : []),
+    ...(guide.faq?.length ? [faqSchema(guide.faq.map((f) => ({ q: f.q, a: plainText(f.a) })))] : []),
     // HowTo רק למדריכים שהם באמת רצף פעולות. במדריכי מחירון זו הצהרה שגויה.
     ...(guide.howTo
       ? [
@@ -147,7 +149,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             image: guideImg(guide.photo, 1200),
             steps: guide.sections.map((s) => ({
               name: s.heading,
-              text: [...s.paragraphs, ...(s.bullets ?? [])].join(' ').replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1'),
+              text: plainText([...s.paragraphs, ...(s.bullets ?? [])].join(' ')),
             })),
           }),
         ]
@@ -167,6 +169,13 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
               width: 52px; height: 3px; border-radius: 2px;
               background: linear-gradient(90deg,#c99a5b,#e8c887);
             }
+            .guide-toc { background: #fff; border: 1px solid rgba(201,154,91,.28); border-radius: 16px; padding: 16px 20px; margin: 0 0 34px; }
+            .guide-toc strong { display: block; font-size: 17px; font-weight: 900; color: #2a2018; margin-bottom: 4px; }
+            .guide-toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 20px; }
+            .guide-toc a { display: flex; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.45; font-weight: 700; color: #7a5226; text-decoration: none; border-bottom: 1px solid rgba(201,154,91,.18); }
+            .guide-toc a:active { opacity: .65; }
+            .guide-toc a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
+            @media (hover: hover) and (pointer: fine) { .guide-toc a:hover { text-decoration: underline; } }
             .guide-faq {
               background: #fff; border: 1px solid rgba(201,154,91,.22);
               border-radius: 14px; padding: 14px 18px;
@@ -258,12 +267,25 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
         {/* טבלת סיכום - עובדות בשליש הראשון של העמוד, בפורמט שקל לסרוק */}
         {guide.table && <GuideTableView table={guide.table} />}
 
+        {/* תוכן עניינים: רק כשיש מספיק פרקים כדי שיחסוך גלילה */}
+        {guide.sections.length >= 5 && (
+          <nav className="guide-toc no-print" aria-label="תוכן המדריך">
+            <strong>במדריך הזה</strong>
+            <ul>
+              {guide.sections.map((s, i) => (
+                <li key={i}><a href={`#s${i + 1}`}>{s.heading}</a></li>
+              ))}
+              {guide.faq && guide.faq.length > 0 && <li><a href="#faq">שאלות נפוצות</a></li>}
+            </ul>
+          </nav>
+        )}
+
         {/* SECTIONS */}
         <article>
           {guide.sections.map((s, i) => (
             <Reveal3D key={i} as="section">
               <div style={{ marginBottom: 34 }}>
-                <h2 className="guide-section-h" style={{ fontSize: 25, fontWeight: 900, marginBottom: 12, color: '#2a2018' }}>{s.heading}</h2>
+                <h2 id={`s${i + 1}`} className="guide-section-h" style={{ scrollMarginTop: 96, fontSize: 25, fontWeight: 900, marginBottom: 12, color: '#2a2018' }}>{s.heading}</h2>
                 {s.paragraphs.map((p, j) => (
                   <p key={j} style={{ fontSize: 16.5, lineHeight: 1.9, color: '#3a3128', marginBottom: 14, maxWidth: '66ch' }}>{renderBold(p)}</p>
                 ))}
@@ -278,7 +300,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
               </div>
               {i === 0 && guide.slug === 'dog-boarding-cost' && <BoardingEstimate />}
               {/* שאלה לקהילה לפי הנושא, אחרי התשובה הראשונה. במדריכי חירום ובאבל אין הזמנות בכלל */}
-              {i === 0 && guide.communityAsk && !NO_ASK.has(guide.slug) && (
+              {i === 0 && guide.communityAsk && !NO_ASK.has(guide.slug) && !NO_INLINE_ASK.has(guide.slug) && (
                 <GroupAsk q={guide.communityAsk} src="guide-inline" art={GUIDE_ART[guide.slug] ? <PageArt name={GUIDE_ART[guide.slug]!} size="sm" lazy /> : undefined} />
               )}
             </Reveal3D>
@@ -347,7 +369,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
         {/* FAQ - גלוי בעמוד. גוגל מכבד רק נתונים מובנים שגם נראים למשתמש. */}
         {guide.faq && guide.faq.length > 0 && (
-          <section className="kv-reveal" style={{ marginTop: 40 }}>
+          <section id="faq" className="kv-reveal" style={{ marginTop: 40, scrollMarginTop: 96 }}>
             <h2 style={{ fontSize: 25, fontWeight: 900, color: '#2a2018', margin: '0 0 14px' }}>שאלות נפוצות</h2>
             <div style={{ display: 'grid', gap: 10 }}>
               {guide.faq.map((f, i) => (
@@ -355,7 +377,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
                   <summary className="kv-press" style={{ cursor: 'pointer', fontWeight: 800, fontSize: 16.5, color: '#2a2018', lineHeight: 1.5 }}>
                     {f.q}
                   </summary>
-                  <p style={{ margin: '10px 0 0', fontSize: 16.5, lineHeight: 1.9, color: '#3a3128' }}>{keepRanges(f.a)}</p>
+                  <p style={{ margin: '10px 0 0', fontSize: 16.5, lineHeight: 1.9, color: '#3a3128' }}>{renderBold(f.a)}</p>
                 </details>
               ))}
             </div>
