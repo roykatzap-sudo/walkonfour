@@ -256,7 +256,7 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
           {comparisons.filter((x) => x.slug !== c.slug).map((x) => (
             <Link key={x.slug} href={`/compare/${x.slug}`} className="chip3d" style={{ textDecoration: 'none' }}>
-              {x.title.split(' - ')[0]}
+              {x.title.split(/ - |: /)[0]}
             </Link>
           ))}
         </div>

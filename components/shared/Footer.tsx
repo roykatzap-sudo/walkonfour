@@ -75,6 +75,7 @@ export function Footer() {
           <Link href="/dog-parks" className="kv-underline">גינות כלבים לפי עיר</Link>
           <Link href="/rabies-map" className="kv-underline">מפת הכלבת</Link>
           <Link href="/map" className="kv-underline">מפת גינות</Link>
+          <Link href="/for-sites" className="kv-underline">הגינות באתר שלכם</Link>
           <Link href="/walks" className="kv-underline">מסלולי טיול</Link>
           <Link href="/cities" className="kv-underline">מדריכי ערים</Link>
           <Link href="/laws" className="kv-underline">חוקים על כלבים</Link>

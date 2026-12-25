@@ -6,6 +6,7 @@ import './fx3d.css'
 import './signature.css'
 import './homepage.css'
 import { Navbar } from '@/components/nav/Navbar'
+import { PhoneBar } from '@/components/nav/PhoneBar'
 import { Footer } from '@/components/shared/Footer'
 import { ToastProvider } from '@/components/shared/Toast'
 import { SkipLink } from '@/components/a11y/SkipLink'
@@ -91,6 +92,7 @@ export default function RootLayout({
           {/* יעד הקישור "דלג לתוכן". ה-main עצמו נמצא בכל עמוד, כדי שלא יהיו שניים מקוננים. */}
           <div id="main" tabIndex={-1} style={{ outline: 'none' }}>{children}</div>
           <Footer />
+          <PhoneBar />
           <AccessibilityMenu />
           <FacebookCTA />
           <LazyFx />

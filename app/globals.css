@@ -1218,3 +1218,32 @@ html { scrollbar-color: #d3c5ab var(--cream); }
   .kv-nav .kv-logo { font-size: 16px; }
   .kv-nav-r .kv-nav-btn { padding-inline: 11px; font-size: 13px; }
 }
+
+/* ── סרגל קיצורים תחתון בטלפון (components/nav/PhoneBar) ── */
+.kv-bar { display: none; }
+@media (max-width: 720px) {
+  .kv-bar {
+    position: fixed; bottom: 0; inset-inline: 0; z-index: 480; /* מתחת להזמנה הצפה (490), לתפריט (500) ולמגירה (600) */
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fffdf9; border-top: 1px solid rgba(42,32,24,.14);
+  }
+  .kv-bar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 60px; padding: 6px 2px; color: #3a2e22; text-decoration: none;
+    font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap;
+    transition: background-color 140ms ease-out;
+  }
+  .kv-bar a[aria-current='page'] { color: #7a5522; box-shadow: inset 0 3px 0 #c99a5b; }
+  .kv-bar a:active { background: #f4e8d3; }
+  .kv-bar a:focus-visible { outline: 3px solid #0f5fcc; outline-offset: -4px; border-radius: 10px; }
+  /* מה שצף בתחתית עולה מעל הסרגל, והתוכן האחרון בעמוד לא נשאר מתחתיו */
+  body:has(.kv-bar) { padding-bottom: calc(61px + env(safe-area-inset-bottom)); }
+  html:has(.kv-bar) { scroll-padding-bottom: 76px; }
+  body:has(.kv-bar) .kv-a11y { bottom: calc(71px + env(safe-area-inset-bottom)); }
+  body:has(.kv-bar) .fbcta.fbcta { bottom: calc(71px + env(safe-area-inset-bottom)); }
+  body:has(.kv-bar) .gsug-fab.gsug-fab { bottom: calc(136px + env(safe-area-inset-bottom)); }
+  body:has(.kv-bar) .kv-toast { bottom: calc(80px + env(safe-area-inset-bottom)); }
+  body:has(.kv-bar) .kv-toast:not(.show) { transform: translateX(-50%) translateY(200px); } /* מוסתרת עד הסוף, גם אחרי שהורמה */
+}
+@media print { .kv-bar { display: none !important; } }

@@ -35,6 +35,12 @@ const securityHeaders = [
   { key: 'X-DNS-Prefetch-Control', value: 'on' },
 ]
 
+const embedHeaders = [
+  { key: 'Content-Security-Policy', value: "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors *" },
+  { key: 'X-Robots-Tag', value: 'noindex' },
+  ...securityHeaders.filter((h) => !['Content-Security-Policy', 'X-Frame-Options'].includes(h.key)),
+]
+
 const nextConfig = {
   poweredByHeader: false, // לא לחשוף X-Powered-By: Next.js
   images: {
@@ -46,7 +52,13 @@ const nextConfig = {
     ],
   },
   async headers() {
-    return [{ source: '/:path*', headers: securityHeaders }]
+    // /embed/* הוא הדבר היחיד שמותר להציג בתוך אתר אחר: רשימת גינות סטטית, בלי סקריפטים, עוגיות או טפסים.
+    // כל שאר האתר נשאר חסום להטמעה.
+    return [
+      { source: '/', headers: securityHeaders },
+      { source: '/:path((?!embed/).*)', headers: securityHeaders },
+      { source: '/embed/:path*', headers: embedHeaders },
+    ]
   },
   async redirects() {
     return [

@@ -13,6 +13,7 @@ import { CityParksList, isNamedPark, parkTitle, CITY_LIST_CSS } from '@/componen
 import { CityMiniMap } from '@/components/city/CityMiniMap'
 import { CityWeather } from '@/components/city/CityWeather'
 import { CityParkFeatures } from '@/components/city/CityParkFeatures'
+import { embedCities } from '@/lib/embedParks'
 import { CityQuickAnswer, CityFaqBlock } from '@/components/city/CitySeoBlock'
 import { CityPlacesList, CityVets } from '@/components/city/CityPlacesList'
 import { CityRabies } from '@/components/city/CityRabies'
@@ -423,6 +424,11 @@ export default function CityPage({ params }: { params: { slug: string } }) {
 
       {/* הצעה למשהו חסר - בכל מדריכי הערים */}
       <div id="suggest" style={{ scrollMarginTop: 96 }}><SuggestMissing city={community.name} /></div>
+      {embedCities.some((c) => c.slug === community.slug) && (
+        <p style={{ margin: '0 0 28px', fontSize: 16.5, lineHeight: 1.8, color: '#3a3128' }}>
+          יש לכם אתר של מרפאה, של מאלף או של השכונה? <Link href="/for-sites" className="link">אפשר להוסיף אליו את רשימת הגינות הזאת</Link>.
+        </p>
+      )}
 
       {/* ערים נוספות - קישור פנימי */}
       {others.length > 0 && (

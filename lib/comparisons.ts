@@ -317,7 +317,7 @@ export const comparisons: Comparison[] = [
   },
   {
     slug: "german-shepherd-vs-malinois",
-    title: "רועה גרמני או מלינואה בלגי - איזה כלב עבודה מתאים לך",
+    title: "ההבדל בין רועה גרמני למלינואה: גודל, אופי ולמי כל אחד מתאים",
     excerpt: "רועה גרמני או מלינואה: תנועה, אופי, חום, ילדים, בריאות ומחיר. למי כל אחד מתאים, ולמי אף אחד מהם.",
     breedA: "german-shepherd",
     breedB: "malinois",

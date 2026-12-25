@@ -60,6 +60,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/cities', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/walks', priority: 0.85, changeFrequency: 'weekly' },
     { path: '/dog-parks', priority: 0.9, changeFrequency: 'monthly' },
+    { path: '/for-sites', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/rabies-map', priority: 0.95, changeFrequency: 'daily' },
     { path: '/map', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/vet', priority: 0.8, changeFrequency: 'monthly' },
