@@ -9,7 +9,7 @@ import { OfflineSave } from '@/components/emergency/OfflineSave'
 
 const TITLE = 'כלב במצב חירום: מה עושים עכשיו'
 const DESC =
-  'תשובות קצרות למצבי חירום עם כלב בישראל: כלב שאבד, הכשת נחש, חשש לכלבת, שוקולד, הקאות, מכת חום ואזעקות. לכל מצב תשובה של כמה שורות וקישור למדריך המלא.'
+  'תשובות קצרות למצבי חירום עם כלב בישראל: כלב שאבד, הכשת נחש, חשש לכלבת, רעל, שוקולד, פרכוס, מכת חום ואזעקות. לכל מצב תשובה של כמה שורות וקישור למדריך המלא.'
 const OG = ogImageUrl({ title: 'כלב במצב חירום', subtitle: 'מה עושים עכשיו, בכמה שורות', tag: 'חירום' })
 
 export const metadata: Metadata = {
@@ -60,7 +60,7 @@ export default function EmergencyPage() {
       {items.map((c) => (
         <section key={c.slug} id={c.slug} style={{ marginBottom: 26, scrollMarginTop: 96 }}>
           <h2 style={{ fontSize: 24, fontWeight: 900, color: '#2a2018', margin: '0 0 8px' }}>{c.q}</h2>
-          <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.85, color: '#3a3128' }}>{c.guide!.quickAnswer!.replace(/\*\*/g, '')}</p>
+          <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.85, color: '#3a3128' }}>{c.guide!.quickAnswer!.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}</p>
           <Link href={`/guides/${c.slug}`} className="link" style={{ fontWeight: 800, fontSize: 16 }}>
             למדריך המלא: {c.guide!.title}
           </Link>

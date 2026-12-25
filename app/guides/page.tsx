@@ -81,7 +81,7 @@ export default function GuidesPage() {
         <span>
           <strong style={{ display: 'block', fontSize: 19, fontWeight: 900, color: '#3a1a16' }}>כלב במצב חירום: מה עושים עכשיו</strong>
           <span style={{ fontSize: 15.5, color: '#5a3a35', lineHeight: 1.6 }}>
-            כלב שאבד, הכשת נחש, חשש לכלבת, שוקולד, מכת חום ואזעקות. תשובה של כמה שורות לכל מצב.
+            כלב שאבד, רעל, שוקולד, פרכוס, הכשת נחש, חשש לכלבת ומכת חום. תשובה של כמה שורות לכל מצב.
           </span>
         </span>
         <span style={{ fontWeight: 800, fontSize: 16, color: '#c62828', whiteSpace: 'nowrap' }}>לעמוד החירום ←</span>

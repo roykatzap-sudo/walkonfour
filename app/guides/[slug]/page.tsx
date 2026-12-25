@@ -28,9 +28,6 @@ const EMERGENCY_SLUGS = new Set(EMERGENCY_CASES.map((c) => c.slug))
 /** בכלב אבד או נמצא הפרסום הוא חלק ממה שעושים עכשיו, ולכן רק שם יש הזמנה. */
 const NO_ASK = new Set([...EMERGENCY_CASES.map((c) => c.slug).filter((s) => !/^(lost|found)-/.test(s)), 'dog-died-what-to-do'])
 
-/** מי שקורא את אלה אולי צריך לנסוע עכשיו. ההזמנה לקבוצה נשארת רק בסוף העמוד, ולא באמצע ההוראות. */
-const NO_INLINE_ASK = new Set(['dog-bloat', 'rat-poison', 'xylitol', 'human-medicines', 'dog-seizure', 'onion-garlic', 'processionary-caterpillar-dogs'])
-
 import { BoardingEstimate } from '@/components/guides/BoardingEstimate'
 
 export function generateStaticParams() {
@@ -300,7 +297,7 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
               </div>
               {i === 0 && guide.slug === 'dog-boarding-cost' && <BoardingEstimate />}
               {/* שאלה לקהילה לפי הנושא, אחרי התשובה הראשונה. במדריכי חירום ובאבל אין הזמנות בכלל */}
-              {i === 0 && guide.communityAsk && !NO_ASK.has(guide.slug) && !NO_INLINE_ASK.has(guide.slug) && (
+              {i === 0 && guide.communityAsk && !NO_ASK.has(guide.slug) && (
                 <GroupAsk q={guide.communityAsk} src="guide-inline" art={GUIDE_ART[guide.slug] ? <PageArt name={GUIDE_ART[guide.slug]!} size="sm" lazy /> : undefined} />
               )}
             </Reveal3D>
