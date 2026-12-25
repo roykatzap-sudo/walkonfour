@@ -6,6 +6,7 @@ import { getBreed, breedAlt, breedImg, breedFace, breeds, type Breed } from '@/l
 import { BreedPhotoCredit } from '@/components/shared/BreedPhotoCredit'
 import { getRelatedBreeds } from '@/lib/relatedBreeds'
 import { getGuidesForBreed } from '@/lib/relatedContent'
+import { careGuidesForBreed } from '@/lib/guideGraph'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { Tilt3D } from '@/components/fx/Tilt3D'
@@ -366,6 +367,9 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
             </div>
           </section>
         )}
+
+        {/* טיפול, אילוף ובריאות: מדריכים שהגזע מוזכר בהם, ואחריהם מדריכים לכל כלב */}
+        {breed && <RelatedContentBlock heading={`מדריכים לבעלי ${breed.name}`} items={careGuidesForBreed(breed.slug, breed.name)} />}
 
         {/* אשכול העלויות - חיבור בין דף הגזע למחירונים שבאמת מדורגים */}
         <RelatedContentBlock heading="כמה עולה לגדל את הגזע הזה" items={getGuidesForBreed(article.slug)} />

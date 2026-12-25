@@ -46,3 +46,19 @@ export function relatedByContent(slug: string, max = 6): RelatedItem[] {
     .sort((a, b) => b.score - a.score || a.i - b.i)
   return scored.slice(0, max).map((s) => item(s.g))
 }
+
+const bySlug = (slugs: string[]) => slugs.map((s) => guides.find((g) => g.slug === s)).filter((g): g is Guide => !!g)
+
+/** מדריכי טיפול לדף גזע: קודם מדריכים שהגזע מוזכר בהם בשמו, ואז מדריכים שנוגעים לכל כלב.
+ *  לא מסיקים כאן נטייה למחלה: מה שלא כתוב במדריך עצמו לא מופיע.
+ *  dog-lifespan כבר מופיע בבלוק העלויות באותו עמוד. */
+export function careGuidesForBreed(slug: string, name: string): RelatedItem[] {
+  const named = guides.filter((g) => g.category !== 'עלויות' && g.slug !== 'dog-lifespan' && g.sources?.length && (textOf(g).includes(name) || textOf(g).includes(`/breeds/${slug})`)))
+  const all = [...named.slice(0, 3), ...bySlug(['home-grooming', 'recall', 'overweight-dog', 'teach-calm', 'dog-sleep-hours'])]
+  return all.filter((g, i) => all.findIndex((x) => x.slug === g.slug) === i).slice(0, 6).map(item)
+}
+
+/** מדריכים לדף עיר: מה שצריך בגינה וברחוב. בצפון גם הכלבת, כי שם היו המקרים האחרונים. */
+export function walkGuidesForCity(north: boolean): RelatedItem[] {
+  return bySlug([...(north ? ['rabies-north-december-2026'] : []), 'recall', 'leash-reactivity', 'signs-of-stress', 'jumping-on-guests', 'stray-dogs-2026']).map(item)
+}

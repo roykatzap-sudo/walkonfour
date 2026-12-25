@@ -27,6 +27,7 @@ import { forbiddenNear } from '@/lib/forbiddenNear'
 import { SuggestMissing } from '@/components/city/SuggestMissing'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { getGuidesForCity } from '@/lib/relatedContent'
+import { walkGuidesForCity } from '@/lib/guideGraph'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { ParkInvite } from '@/components/parks/ParkInvite'
 
@@ -410,6 +411,8 @@ export default function CityPage({ params }: { params: { slug: string } }) {
 
       {/* שאלות נפוצות - אחרי הרשימות, לא לפניהן */}
       <CityFaqBlock city={community.name} seo={seo} />
+
+      <RelatedContentBlock heading="לפני שיוצאים לגינה" items={walkGuidesForCity(community.lat > 32.6)} />
 
       {/* אשכול העלויות - עמודי הערים לא קישרו עד היום לאף מדריך מחירון */}
       <RelatedContentBlock
