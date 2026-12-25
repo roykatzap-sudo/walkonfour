@@ -290,6 +290,13 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: 'בודקים שהרתמה יושבת נכון',
+        paragraphs: [
+          'ארגון הכלבנות האמריקאי AKC מציע מבחן אצבעות: בין הרתמה לעור נכנסת **אצבע אחת** בכלב קטן, ו**שתי אצבעות** בכלב מגזע גדול. רתמה גדולה מדי מאפשרת לכלב להשתחרר ממנה ולברוח, ורתמה צמודה מדי כואבת, בעיקר בחום.',
+          'כלב שנוטה לרוץ פתאום? מודדים בבית לפני שיוצאים, ומוודאים שהוא לא מצליח לצאת מהרתמה כשהוא הולך לאחור.',
+        ],
+      },
+      {
         heading: 'יודעים מה אומר החוק',
         paragraphs: [
           'מחוץ לבית או לחצר הכלב חייב להיות ברצועה, ובידי אדם שמסוגל לשלוט בו. אורך הרצועה הוא עד 5 מטרים. אסור לקשור כלב בקולר חנק ולהשאיר אותו כך.',
@@ -314,8 +321,9 @@ export const guides: Guide[] = [
       { q: 'מה אורך הרצועה המותר בישראל?', a: 'עד 5 מטרים, לפי תקנה 18 לתקנות להסדרת הפיקוח על כלבים. לכלב מגזע מסוכן יש כללים מחמירים יותר.' },
     ],
     datePublished: '2026-06-26',
-    dateModified: '2026-12-16',
+    dateModified: '2026-12-25',
     sources: [
+      { label: 'AKC, ארגון הכלבנות האמריקאי: קולר או רתמה', url: 'https://www.akc.org/expert-advice/training/dog-harness-vs-collar/' },
       { label: 'Dogs Trust, ארגון כלבים בריטי: כלב שמושך ברצועה', url: 'https://www.dogstrust.org.uk/dog-advice/training/unwanted-behaviours/pulling-on-lead' },
       { label: 'PDSA, ארגון וטרינרי בריטי: איך מלמדים כלב לא למשוך', url: 'https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/training-dogs-not-to-pull' },
       { label: 'RSPCA אוסטרליה, ארגון צער בעלי חיים: ציוד להליכה ברצועה', url: 'https://kb.rspca.org.au/categories/companion-animals/dogs/training/what-equipment-should-i-use-when-teaching-my-dog-or-puppy-to-walk-on-a-leash' },
