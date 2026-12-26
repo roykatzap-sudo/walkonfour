@@ -1800,6 +1800,23 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: "כמה בננה וכמה תפוח, לפי המשקל של הכלב?",
+        paragraphs: ["פרוסת בננה היא בעובי של כחצי ס\"מ. חתיכת תפוח היא ברוחב של 2.5 ס\"מ ובעובי דומה. אלה הכמויות המרביות ביום לכלב בוגר ובריא. בפעם הראשונה נותנים חתיכה אחת.", "מחפשים מאכל אחר? יש עמוד נפרד ל[אבטיח](/food/watermelon), [תותים](/food/strawberries), [מלפפון](/food/cucumber), [ביצה](/food/eggs) ו[גבינה](/food/cheese), וכל השאר [בטבלה המלאה](/guides/what-dogs-can-eat)."],
+        table: {
+          caption: "כמות מרבית ביום",
+          head: ["משקל הכלב", "בננה", "תפוח"],
+          rows: [
+            ["עד 4.5 ק\"ג", "1-2 פרוסות", "1-2 חתיכות"],
+            ["5-9 ק\"ג", "2-3 פרוסות", "2-3 חתיכות"],
+            ["10-22 ק\"ג", "3-6 פרוסות", "3-4 חתיכות"],
+            ["23-41 ק\"ג", "חופן פרוסות", "4-5 חתיכות"],
+            ["מעל 41 ק\"ג", "עד חצי בננה", "5-6 חתיכות"],
+          ],
+          note: "לפי PetMD. המשקלים הומרו מפאונד ועוגלו.",
+          compact: true,
+        },
+      },
+      {
         heading: "אילו פירות וירקות אסורים בהחלט לכלבים?",
         paragraphs: [
           "הרשימה הקצרה והקריטית: ענבים וצימוקים (גם כמות קטנה יכולה לגרום לאי-ספיקת כליות), בצל ושום (פוגעים בכדוריות הדם), ופירות עם חרצן גדול כמו אפרסק, נקטרינה ושזיף בלי שמוציאים את החרצן.",
@@ -1842,8 +1859,9 @@ export const guides: Guide[] = [
       "פרי חדש - חתיכה אחת בלבד ומחכים 24 שעות לראות תגובה",
     ],
     datePublished: '2026-06-30',
-    dateModified: '2026-12-16',
+    dateModified: '2026-12-26',
     sources: [
+      { label: 'PetMD: תפוח לכלבים, כמות לפי משקל', url: 'https://www.petmd.com/dog/nutrition/can-dogs-eat-apples' },
       { label: 'PetMD: Can Dogs Eat Bananas?', url: 'https://www.petmd.com/dog/nutrition/can-dogs-eat-bananas' },
       { label: 'PetMD: גזר לכלבים, חיתוך וסכנת חנק', url: 'https://www.petmd.com/dog/nutrition/can-dogs-eat-carrots' },
       { label: 'PetMD: קרח ושיניים שבורות', url: 'https://www.petmd.com/dog/general-health/ice-bad-dogs' },

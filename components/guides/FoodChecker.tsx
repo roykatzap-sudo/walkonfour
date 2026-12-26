@@ -1,7 +1,9 @@
 'use client'
 
 import { useMemo, useState } from 'react'
+import Link from 'next/link'
 import { FOODS, VERDICTS, type Food, type Verdict } from '@/lib/foodSafety'
+import { FOOD_HREFS } from '@/lib/foodLinks'
 
 /** משווה בלי גרשיים, מקפים ורווחים כפולים, כדי ש"חמאת-בוטנים" ו"חמאת בוטנים" ייתפסו שניהם. */
 const norm = (s: string) => s.replace(/["'׳״\-־]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
@@ -67,7 +69,9 @@ export function FoodChecker() {
           <tbody role="rowgroup">
             {shown.map((f) => (
               <tr key={f.slug} id={`food-${f.slug}`} role="row">
-                <th scope="row" role="rowheader">{f.name}</th>
+                <th scope="row" role="rowheader">
+                  {FOOD_HREFS[f.slug] ? <Link href={FOOD_HREFS[f.slug]} className="link fc-name">{f.name}</Link> : f.name}
+                </th>
                 <td role="cell">
                   <span className={`fc-badge fc-${f.verdict}`}>
                     <VerdictIcon verdict={f.verdict} />
@@ -120,6 +124,7 @@ const CSS = `
 .fc-table tbody tr { scroll-margin-top: 110px; }
 .fc-table tbody tr:target { background: #fff7e2; }
 .fc-src { font-size: 14px; white-space: nowrap; }
+.fc-name { display: inline-block; padding: 4px 0; font-weight: 800; }
 .fc-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; white-space: nowrap; border-radius: 999px; padding: 4px 12px; border: 1.5px solid currentColor; }
 .fc-ok { color: #1f6b3a; background: #eef8f1; }
 .fc-care { color: #7a5200; background: #fff6df; }

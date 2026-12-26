@@ -6,6 +6,8 @@
    ════════════════════════════════════════════════════════════ */
 
 import { guides } from './guides'
+import { FOOD_PAGES } from './foodPages'
+import { FOODS } from './foodSafety'
 import { breeds } from './breeds'
 import { hasArticle } from './articles'
 import { allCityHubs } from './cityHubs'
@@ -38,6 +40,7 @@ const PAGES: SearchEntry[] = [
   { t: 'מודעת כלב אבד', d: 'מודעה להדפסה ותמונה לשיתוף, מוכנה בדקה.', u: '/tools/lost-dog-poster', k: 'כלי', x: 'נמצא כלב אבוד פוסטר' },
   { t: 'תעודת זהות לכלב', d: 'כרטיס עם תמונה, מספר שבב וטלפון של הווטרינר.', u: '/tools/dog-id-card', k: 'כלי', x: 'כרטיס שבב פרטים' },
   { t: 'חידון: כמה אתם מכירים את חוקי הכלבים?', d: 'עשר שאלות קצרות על רצועה, רישיון, שבב ותחבורה ציבורית.', u: '/quiz', k: 'כלי', x: 'מבחן חוק שאלות' },
+  { t: 'חידון: מה מותר לכלב לאכול?', d: 'עשר שאלות קצרות על ענבים, ביצה, תירס, חלב ועוד.', u: '/quiz/food', k: 'כלי', x: 'משחק שאלות אוכל מותר אסור' },
   { t: 'השאלה של היום: סקרים על כלבים', d: 'מצביעים בלחיצה אחת ורואים את התוצאות בזמן אמת.', u: '/polls', k: 'עמוד', x: 'סקר הצבעה דעה' },
   { t: 'צ\'קליסטים להדפסה', d: 'תיק חירום לכלב, ושבוע ראשון עם גור.', u: '/checklists', k: 'כלי', x: 'רשימה תיק חירום גור ציוד' },
   { t: 'מילון לבעלי כלבים', d: 'הגדרות קצרות: שבב, רישיון, משושה, עיקור ועוד.', u: '/glossary', k: 'עמוד', x: 'מושגים הגדרות מה זה' },
@@ -66,6 +69,10 @@ export function buildSearchIndex(): SearchEntry[] {
   const out: SearchEntry[] = [...PAGES]
   for (const g of guides) {
     out.push({ t: g.title, d: g.excerpt.slice(0, 120), u: `/guides/${g.slug}`, k: 'מדריך', x: g.category })
+  }
+  for (const p of FOOD_PAGES) {
+    const f = FOODS.find((x) => x.slug === p.slug)
+    out.push({ t: p.q, d: p.quick.slice(0, 120), u: `/food/${p.slug}`, k: 'מדריך', x: ['אוכל', f?.name, ...(f?.aka ?? [])].filter(Boolean).join(' ') })
   }
   for (const b of breeds) {
     out.push({

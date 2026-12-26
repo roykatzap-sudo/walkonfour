@@ -32,7 +32,7 @@ export default function QuizPage() {
 
       <p className="muted" style={{ marginTop: 18, fontSize: 14.5, lineHeight: 1.7 }}>
         השאלות מבוססות על נוסח החוק להסדרת הפיקוח על כלבים, התשס&quot;ג-2002, ועל תקנות התעבורה, כפי שנבדקו בנובמבר 2026. החידון הוא מידע כללי ואינו ייעוץ משפטי.
-        להרחבה: <Link href="/laws" className="link">חוקים על כלבים בישראל</Link> ו<Link href="/glossary" className="link">המילון</Link>.
+        להרחבה: <Link href="/laws" className="link">חוקים על כלבים בישראל</Link> ו<Link href="/glossary" className="link">המילון</Link>. יש גם <Link href="/quiz/food" className="link">חידון על אוכל לכלבים</Link>.
       </p>
     </main>
   )

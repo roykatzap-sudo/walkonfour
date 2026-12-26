@@ -3,6 +3,8 @@ import { SITE_URL } from '@/lib/seo'
 import { breeds } from '@/lib/breeds'
 import { breedArticles } from '@/lib/articles'
 import { guides } from '@/lib/guides'
+import { FOOD_PAGES, FOOD_PAGES_UPDATED } from '@/lib/foodPages'
+import { FOOD_PAGE_SLUGS } from '@/lib/foodLinks'
 import { cityHubSlugs } from '@/lib/cityHubs'
 import { allDogParks } from '@/lib/dogParksAll'
 import { dogParksUpdated } from '@/lib/dogParkTable'
@@ -69,6 +71,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/near-me', priority: 0.85, changeFrequency: 'monthly' },
     { path: '/glossary', priority: 0.8, changeFrequency: 'monthly' },
     { path: '/quiz', priority: 0.7, changeFrequency: 'monthly' },
+    { path: '/quiz/food', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/polls', priority: 0.7, changeFrequency: 'weekly' },
     ...polls.map((p) => ({ path: `/polls/${p.slug}`, priority: 0.6, changeFrequency: 'weekly' as ChangeFrequency })),
     { path: '/checklists', priority: 0.7, changeFrequency: 'monthly' },
@@ -135,6 +138,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.9,
   }))
 
+  // עמוד לכל מאכל - /food/[slug]. הקישורים בטבלה באים מרשימה נפרדת, ולכן בודקים ששתיהן זהות.
+  if (FOOD_PAGES.map((p) => p.slug).join() !== FOOD_PAGE_SLUGS.join()) throw new Error('FOOD_PAGE_SLUGS לא תואם ל-FOOD_PAGES')
+  const foodEntries: MetadataRoute.Sitemap = FOOD_PAGES.map((p) => ({
+    url: join(`/food/${p.slug}`),
+    ...day(FOOD_PAGES_UPDATED),
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }))
+
   // מדריכי ערים - /city/[slug] (41 דפים עם תכולה אמיתית)
   const cityEntries: MetadataRoute.Sitemap = cityHubSlugs().map((slug) => ({
     url: join(`/city/${slug}`),
@@ -161,6 +173,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...breedEntries,
     ...articleEntries,
     ...guideEntries,
+    ...foodEntries,
     ...cityEntries,
     ...compareEntries,
     ...lawSpokeEntries,

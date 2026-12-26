@@ -7,7 +7,7 @@ import { Icon, type IconName } from '@/components/shared/Icon'
 /* סרגל תחתון בטלפון, בעמודי תוכן. רוב מי שמגיע מגוגל נוחת ישר על מדריך או על עיר,
    ובלי הסרגל כל שאר האתר מחכה מאחורי תפריט סגור.
    לא מופיע בסקרים, במפה ובכלים: שם המסך התחתון שייך לכפתורים של העמוד עצמו. */
-const SHOW = ['/guides', '/articles', '/breeds', '/compare', '/city', '/cities', '/dog-parks', '/laws', '/walks', '/dog-friendly', '/glossary', '/faq', '/questions', '/canaan-dog', '/dog-food-prices', '/whats-new', '/how-we-check', '/for-sites']
+const SHOW = ['/guides', '/food', '/articles', '/breeds', '/compare', '/city', '/cities', '/dog-parks', '/laws', '/walks', '/dog-friendly', '/glossary', '/faq', '/questions', '/canaan-dog', '/dog-food-prices', '/whats-new', '/how-we-check', '/for-sites']
 
 const ITEMS: { href: string; label: string; icon: IconName }[] = [
   { href: '/near-me', label: 'גינה קרובה', icon: 'pin' },

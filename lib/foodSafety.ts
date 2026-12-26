@@ -47,7 +47,7 @@ export const FOODS: Food[] = [
   { slug: 'kiwi', name: `קיווי`, verdict: 'care', text: `קלוף וחתוך, בערך כפית לכלב עד 9 ק"ג. לא שלם, כי אפשר להיחנק ממנו.`, source: petmd('can-dogs-eat-kiwi') },
   { slug: 'blueberries', name: `אוכמניות`, verdict: 'ok', text: `כמה גרגירים. לכלב קטן חוצים אותם.`, source: petmd('can-dogs-eat-blueberries') },
   { slug: 'strawberries', name: `תותים`, aka: [`תות`], verdict: 'ok', text: `כן, חתוכים ובלי העלים.`, source: petmd('can-dogs-eat-strawberries') },
-  { slug: 'dates', name: `תמרים`, aka: [`תמר`], verdict: 'care', text: `חצי תמר לכלב קטן או תמר אחד לכלב גדול, בלי הגלעין ולא כל יום. הרבה סוכר.`, source: akc('can-dogs-eat-dates') },
+  { slug: 'dates', name: `תמרים`, aka: [`תמר`], verdict: 'care', text: `חצי תמר לכלב קטן ועד שניים לכלב גדול, פעם או פעמיים בשבוע ובלי הגלעין. הרבה סוכר.`, source: akc('can-dogs-eat-dates') },
   { slug: 'figs', name: `תאנים`, aka: [`תאנה`], verdict: 'care', text: `רק מעט מהפרי הטרי, לא תאנה מיובשת. העלים והגבעולים רעילים.`, source: petmd('can-dogs-eat-figs') },
   // ── ירקות ──
   { slug: 'cucumber', name: `מלפפון`, aka: [`מלפפונים`, `חמוצים`], verdict: 'ok', text: `פרוסות של מלפפון טרי. לא מלפפון חמוץ.`, source: petmd('can-dogs-eat-cucumbers') },
@@ -72,7 +72,7 @@ export const FOODS: Food[] = [
   { slug: 'bamba', name: `במבה וחטיפים מלוחים`, aka: [`במבה`, `ביסלי`, `חטיף`, `צ'יפס בשקית`], verdict: 'no', text: `לא מצאנו מקור וטרינרי שבדק במבה. ידוע שעודף מלח מזיק לכלבים ושמותרים להם רק בוטנים בלי מלח. במבה אחת שנפלה היא לא הרעלה, שקית שלמה היא הרבה מלח ושומן.`, source: ASPCA },
   { slug: 'tahini', name: `טחינה גולמית ושומשום`, aka: [`טחינה`, `שומשום`, `חלבה`], verdict: 'care', text: `ליקוק של טחינה גולמית. לא טחינה מוכנה, שיש בה לרוב שום, לימון ומלח. המקורות שמצאנו כאן חלשים יחסית.`, source: { label: `Dial A Vet`, url: `https://www.dialavet.com/blog/can-dogs-eat-sesame-seeds` } },
   { slug: 'hummus', name: `ממרח חומוס`, aka: [`חומוס`], verdict: 'no', text: `יש בו שום, לימון, מלח ושמן. גרגירי חומוס מבושלים בלי מלח הם בסדר.`, source: { label: `Dial A Vet`, url: `https://www.dialavet.com/blog/can-dogs-eat-hummus` } },
-  { slug: 'honey', name: `דבש`, verdict: 'care', text: `רבע כפית לכלב עד 9 ק"ג. לא לגורים עד גיל שנה, לא לכלבים עם סוכרת, ודבש לא מפוסטר לא לכלבים עם מערכת חיסון חלשה.`, source: petmd('can-dogs-eat-honey') },
+  { slug: 'honey', name: `דבש`, verdict: 'care', text: `שמינית עד רבע כפית לכלב עד 9 ק"ג, פעם או פעמיים בשבוע. לא לגורים עד גיל שנה, לא לכלבים עם סוכרת, ודבש לא מפוסטר לא לכלבים עם מערכת חיסון חלשה.`, source: petmd('can-dogs-eat-honey') },
   // ── פחמימות ומאפים ──
   { slug: 'rice', name: `אורז`, verdict: 'ok', text: `מבושל ובלי תיבול, כף או שתיים לכלב קטן.`, source: petmd('can-dogs-eat-rice') },
   { slug: 'pasta', name: `פסטה`, aka: [`ספגטי`, `מקרוני`], verdict: 'care', text: `מבושלת ובלי רוטב, מעט. ברוטב יש לרוב שום, בצל ומלח.`, source: petmd('can-dogs-eat-pasta') },

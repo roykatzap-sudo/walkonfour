@@ -5,17 +5,41 @@ import type { QuizQuestion } from '@/lib/lawQuiz'
 import { ShareResult } from '@/components/shared/ShareResult'
 import { GroupAsk } from '@/components/shared/GroupAsk'
 
-/* חידון חוקי הכלבים: שאלה אחת בכל פעם, הסבר ומקור אחרי כל תשובה, וציון לשיתוף בסוף. */
+/* חידון (חוקי הכלבים או אוכל לכלבים): שאלה אחת בכל פעם, הסבר ומקור אחרי כל תשובה, וציון לשיתוף בסוף. */
 
-function verdict(score: number, total: number): string {
-  const r = score / total
-  if (r === 1) return 'מושלם. אתם יכולים ללמד את הפקח.'
-  if (r >= 0.8) return 'יפה מאוד. אתם מכירים את החוק יותר טוב מרוב בעלי הכלבים.'
-  if (r >= 0.5) return 'לא רע. כמה סעיפים עוד שווה להכיר.'
-  return 'הרבה הפתעות, נכון? עכשיו אתם יודעים יותר.'
+type Copy = { perfect: string; great: string; ok: string; low: string; ask: string; share: (score: number, total: number) => string; url: string }
+
+const COPY: Record<'law' | 'food', Copy> = {
+  law: {
+    perfect: 'מושלם. אתם יכולים ללמד את הפקח.',
+    great: 'יפה מאוד. אתם מכירים את החוק יותר טוב מרוב בעלי הכלבים.',
+    ok: 'לא רע. כמה סעיפים עוד שווה להכיר.',
+    low: 'הרבה הפתעות, נכון? עכשיו אתם יודעים יותר.',
+    ask: 'איזו תשובה הכי הפתיעה אתכם? ספרו בקבוצה.',
+    share: (s, t) => `עניתי נכון על ${s} מתוך ${t} שאלות בחידון חוקי הכלבים של קהילה על ארבע. כמה אתם יודעים?`,
+    url: 'https://walkonfour.org/quiz?utm_source=share',
+  },
+  food: {
+    perfect: 'מושלם. הכלב שלכם בידיים טובות.',
+    great: 'יפה מאוד. נשארה רק הפתעה קטנה או שתיים.',
+    ok: 'לא רע. שווה להציץ בטבלה לפני שמשתפים את הכלב בצלחת.',
+    low: 'הרבה הפתעות, נכון? עכשיו אתם יודעים ממה להיזהר.',
+    ask: 'מה הדבר הכי מוזר שהכלב שלכם אכל? ספרו בקבוצה.',
+    share: (s, t) => `עניתי נכון על ${s} מתוך ${t} שאלות בחידון "מה מותר לכלב לאכול" של קהילה על ארבע. כמה אתם יודעים?`,
+    url: 'https://walkonfour.org/quiz/food?utm_source=share',
+  },
 }
 
-export function LawQuiz({ questions }: { questions: QuizQuestion[] }) {
+function verdict(score: number, total: number, c: Copy): string {
+  const r = score / total
+  if (r === 1) return c.perfect
+  if (r >= 0.8) return c.great
+  if (r >= 0.5) return c.ok
+  return c.low
+}
+
+export function LawQuiz({ questions, kind = 'law' }: { questions: QuizQuestion[]; kind?: 'law' | 'food' }) {
+  const copy = COPY[kind]
   const [i, setI] = useState(0)
   const [picked, setPicked] = useState<number | null>(null)
   const [checked, setChecked] = useState(false)
@@ -49,11 +73,11 @@ export function LawQuiz({ questions }: { questions: QuizQuestion[] }) {
     return (
       <div className="lq">
         <h2 ref={headRef} tabIndex={-1} className="lq-score">עניתם נכון על {score} מתוך {total}</h2>
-        <p className="lq-verdict">{verdict(score, total)}</p>
-        <GroupAsk q="איזו תשובה הכי הפתיעה אתכם? ספרו בקבוצה." src="quiz" />
+        <p className="lq-verdict">{verdict(score, total, copy)}</p>
+        <GroupAsk q={copy.ask} src="quiz" />
         <ShareResult
-          text={`עניתי נכון על ${score} מתוך ${total} שאלות בחידון חוקי הכלבים של קהילה על ארבע. כמה אתם יודעים?`}
-          url="https://walkonfour.org/quiz?utm_source=share"
+          text={copy.share(score, total)}
+          url={copy.url}
           label="אתגרו חבר עם כלב"
         />
         <button type="button" className="lq-btn lq-ghost" onClick={restart}>לנסות שוב</button>

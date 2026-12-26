@@ -249,6 +249,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'כשצריך ליווי מקצועי' },
   ],
   'what-dogs-can-eat': [
+    { href: '/food/eggs', label: 'מותר לכלב לאכול ביצה?', reason: 'כמה ביצים בשבוע, לפי משקל' },
+    { href: '/food/cheese', label: 'מותר לכלב לאכול גבינה?', reason: "קוטג', צהובה ובולגרית" },
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
     { href: '/guides/dog-ate-chocolate', label: 'הכלב אכל שוקולד', reason: 'מה עושים ומתי זה מסוכן' },
     { href: '/guides/dog-diarrhea', label: 'כלב משלשל', reason: 'מה עושים ביממה הראשונה ומתי נוסעים' },
@@ -387,6 +389,9 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dogs-eat-bananas', label: 'מותר לכלב לאכול בננה?', reason: 'כמה ומתי לא' },
   ],
   'dogs-eat-bananas': [
+    { href: '/food/watermelon', label: 'מותר לכלב לאכול אבטיח?', reason: 'כמה חתיכות, ומה עם הגרעינים' },
+    { href: '/food/strawberries', label: 'מותר לכלב לאכול תותים?', reason: 'כמה פרוסות לפי משקל' },
+    { href: '/food/cucumber', label: 'מותר לכלב לאכול מלפפון?', reason: 'כמה פרוסות, ולמה לא חמוץ' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
     { href: '/guides/dog-ate-chocolate', label: 'הכלב אכל שוקולד', reason: 'מה עושים ומתי זה מסוכן' },
