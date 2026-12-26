@@ -4,6 +4,7 @@
      city   - גינות הכלבים בעיר (לקבוצות מקומיות)
      quiz   - שאלה מחידון החוקים (מזמינה תגובות)
      food   - שאלה מחידון האוכל (מזמינה תגובות)
+     price  - טבלת מחירים לפי נושא (פוסט ששומרים, ומזמין אנשים לספר כמה שילמו)
      answer - תשובה קצרה למצב חירום (פוסט ששומרים)
      poll   - תוצאות של סקר. התמונה ותיאורה נבנים מההצבעות ברגע הפתיחה, ולכן אין מספרים בטקסט הפוסט.
    הטקסט והתמונה נבנים מאותו מקור, כדי שלא יהיה פער בין הפוסט לאתר.
@@ -18,13 +19,14 @@ import { foodQuiz } from '@/lib/foodQuiz'
 import { getGuide } from '@/lib/guides'
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { polls } from '@/lib/polls'
+import { PRICE_GROUPS, type PriceRow } from '@/lib/priceList'
 
 const SITE = 'https://walkonfour.org'
 const LETTERS = ['א', 'ב', 'ג', 'ד']
 
 export type KitPost = {
   id: string
-  kind: 'city' | 'quiz' | 'food' | 'answer' | 'poll'
+  kind: 'city' | 'quiz' | 'food' | 'price' | 'answer' | 'poll'
   /** כותרת קצרה לרשימה בעמוד הערכה. */
   label: string
   /** נתיב התמונה (1080x1350). */
@@ -132,6 +134,39 @@ export function foodPosts(): KitPost[] {
         'מה הייתם עונים? ומה הדבר הכי מוזר שהכלב שלכם אכל?',
       ].join('\n'),
       linkLine: `התשובה, עם הסבר ומקור, נמצאת בחידון (עשר שאלות, שתי דקות):\n${link}`,
+    }
+  })
+}
+
+/** שאלת הפתיחה של כל פוסט מחירים. הטקסט פונה לניסיון של הקוראים, כי זה מה שמביא תגובות. */
+const PRICE_ASK: Record<string, { title: string; open: string; ask: string }> = {
+  must: { title: 'מה חובה לשלם לפי החוק?', open: 'רישיון, חיסון כלבת ושבב. אלה המחירים:', ask: 'איפה חיסנתם השנה, אצל הווטרינר העירוני או אצל וטרינר פרטי?' },
+  vet: { title: 'כמה עולה וטרינר?', open: 'לפני שמאשרים בדיקה, טוב לדעת מה המחיר הסביר:', ask: 'כמה שילמתם בפעם האחרונה, ובאיזו עיר?' },
+  away: { title: 'כמה עולה שמירה על כלב?', open: 'פנסיון, דוגיסיטר או דוגווקר. המחירים לכלב אחד, מחוץ לחגים:', ask: 'מי שומר על הכלב שלכם כשאתם נוסעים, וכמה זה עולה לכם?' },
+  daily: { title: 'כמה עולים אוכל, מספרה ואילוף?', open: 'כמה עולה הכלב ביום יום, עוד לפני הווטרינר:', ask: 'על מה אתם מוציאים הכי הרבה, ועל מה ויתרתם?' },
+  'new-dog': { title: 'כמה עולה להביא כלב?', open: 'אימוץ, ומחירי גורים עם תעודות יוחסין:', ask: 'איך הגיע אליכם הכלב, אימוץ או קנייה? ומה ההוצאה שהכי הפתיעה אתכם אחר כך?' },
+}
+
+export function priceCard(id: string): { title: string; rows: PriceRow[] } | null {
+  const g = PRICE_GROUPS.find((x) => x.id === id)
+  const a = PRICE_ASK[id]
+  return g && a ? { title: a.title, rows: g.rows.slice(0, 7) } : null
+}
+
+export function pricePosts(): KitPost[] {
+  return PRICE_GROUPS.filter((g) => PRICE_ASK[g.id]).map((g) => {
+    const a = PRICE_ASK[g.id]!
+    const rows = priceCard(g.id)!.rows
+    const link = tagged('/prices', `price-${g.id}`)
+    return {
+      id: `price-${g.id}`,
+      kind: 'price' as const,
+      label: a.title,
+      image: `/og/post?k=price&s=${g.id}`,
+      alt: `טבלת מחירים: ${rows.map((r) => `${r.label} ${r.price}`).join('; ')}.`,
+      link,
+      body: [a.open, '', ...rows.map((r) => `${r.label}: ${r.price}`), '', a.ask].join('\n'),
+      linkLine: `כל המחירים בעמוד אחד, עם המקורות:\n${link}`,
     }
   })
 }

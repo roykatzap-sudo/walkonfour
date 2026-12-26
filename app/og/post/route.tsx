@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { heeboFonts, vis, wrap, wrapBalanced } from '@/lib/ogText'
-import { answerCard, cityCard, quizCard } from '@/lib/postKit'
+import { answerCard, cityCard, priceCard, quizCard } from '@/lib/postKit'
 import { CARD_MIN_VOTES, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { pollResults } from '@/lib/pollVotes'
 
@@ -9,6 +9,7 @@ import { pollResults } from '@/lib/pollVotes'
  *   GET /og/post?k=city&s=haifa      -> גינות הכלבים בעיר
  *   GET /og/post?k=quiz&n=3          -> שאלה מחידון החוקים
  *   GET /og/post?k=food&n=3          -> שאלה מחידון האוכל
+ *   GET /og/post?k=price&s=vet       -> טבלת מחירים לפי נושא
  *   GET /og/post?k=answer&s=<slug>   -> תשובה קצרה למצב חירום
  *   GET /og/post?k=poll&s=beach      -> תוצאות של סקר, ישר ממסד הנתונים (רק מ-CARD_MIN_VOTES הצבעות)
  * התמונה מעלים לפייסבוק כתמונה רגילה (לא כקישור). כתובת האתר כתובה עליה.
@@ -158,6 +159,33 @@ function Quiz({ n, kind = 'law' }: { n: number; kind?: 'law' | 'food' }) {
   )
 }
 
+function Prices({ id }: { id: string }) {
+  const c = priceCard(id)
+  if (!c) return null
+  const lines = wrapBalanced(c.title, 22)
+  return (
+    <Frame tag="מחירון 2026" footLabel="כל המחירים, עם המקורות:" footUrl="walkonfour.org/prices">
+      <Lines lines={lines} size={78} weight={900} color="#fff" lh={1.14} ls="-1px" />
+      <Bar />
+      <div style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', alignSelf: 'stretch' }}>
+        {c.rows.map((r, i) => (
+          <div
+            key={i}
+            style={{
+              display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', height: '86px',
+              borderTop: i ? '2px solid rgba(232,200,135,.28)' : 'none',
+            }}
+          >
+            <T size={r.label.length > 24 ? 34 : 39} weight={700} color="#fff">{vis(r.label)}</T>
+            <T size={r.price.length > 15 ? 34 : 40} weight={900} color={GOLD}>{vis(r.price)}</T>
+          </div>
+        ))}
+      </div>
+      <T size={46} weight={900} color={GOLD} mt={22}>{vis('כמה שילמתם אתם?')}</T>
+    </Frame>
+  )
+}
+
 function Answer({ slug }: { slug: string }) {
   const a = answerCard(slug)
   if (!a) return null
@@ -228,6 +256,7 @@ export async function GET(req: Request) {
   if (k === 'city' && cityCard(s)) el = <City slug={s} />
   else if (k === 'quiz' && quizCard(n)) el = <Quiz n={n} />
   else if (k === 'food' && quizCard(n, 'food')) el = <Quiz n={n} kind="food" />
+  else if (k === 'price' && priceCard(s)) el = <Prices id={s} />
   else if (k === 'answer' && answerCard(s)) el = <Answer slug={s} />
 
   const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }
