@@ -4,6 +4,7 @@ import { breedAlt, breedFace, breedImg } from '@/lib/breeds'
 import { BreedPhotoCredit } from '@/components/shared/BreedPhotoCredit'
 import { getBreedDetail, type BreedDetail } from '@/lib/breedDetails'
 import { hasArticle } from '@/lib/articles'
+import { priceGuideForBreed } from '@/lib/relatedContent'
 import { Tilt3D } from '@/components/fx/Tilt3D'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { MagneticButton } from '@/components/fx/MagneticButton'
@@ -72,6 +73,7 @@ function Chip({ children, dark = false }: { children: React.ReactNode; dark?: bo
 
 export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; titleAs?: 'h1' | 'h2' }) {
   const detail = getBreedDetail(breed.slug)
+  const priceGuide = priceGuideForBreed(breed.slug)
   const fit = fitText(breed, detail)
 
   return (
@@ -717,6 +719,14 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             המחשבון כבר מכוון לגודל של {breed.name}. משנים את סוג המזון, את הווטרינר ואת מספר השנים,
             ורואים את הסכום לחודש ולכל השנים.
           </p>
+          {priceGuide && (
+            <p style={{ fontSize: 17, lineHeight: 1.7, margin: '-8px 0 22px', maxWidth: 640 }}>
+              והמחיר של הגור עצמו?{' '}
+              <a href={priceGuide.href} className="link" style={{ fontWeight: 800, display: 'inline-block', padding: '6px 0' }}>
+                {priceGuide.own ? `כמה עולה גור ${breed.name}` : `כמה עולה גור, טבלה לפי גזע`} ←
+              </a>
+            </p>
+          )}
           <CostCalculator presetBreed={breed.slug} />
         </div>
       </Reveal3D>
