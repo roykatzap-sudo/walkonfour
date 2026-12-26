@@ -135,7 +135,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, לפני שבוחרים' },
   ],
   'labrador-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'ההשוואה הכי נפוצה, 5,000-12,000 ש"ח לגור' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה קורה אחרי הקנייה, 330-670 ש"ח לחודש' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-130-340 ש"ח לחודש' },
@@ -143,7 +143,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'רלוונטי לגזע עם נטייה לבעיות מפרקים' },
   ],
   'golden-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/labrador-price', label: 'כמה עולה גור לברדור', reason: 'הגזע המתחרה, 4,000-12,000 ש"ח לגור' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאה השוטפת אחרי הקנייה' },
     { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'פרווה ארוכה מייקרת את הטיפוח, 280-500 ש"ח' },
@@ -196,7 +196,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-died-what-to-do', label: 'הכלב מת: מה עושים', reason: 'למי מדווחים, איפה מותר לקבור וכמה זה עולה' },
   ],
   'german-shepherd-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'בגזע עבודה זו לא הוצאה אופציונלית' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההחזקה השוטפת של כלב גדול' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'כלב גדול אוכל ב-130-340 ש"ח לחודש' },
@@ -204,7 +204,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: 'האגרה השנתית וחובות הרישוי' },
   ],
   'pomeranian-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'הוצאה קבועה בגזע פרווה כפולה, 280-500 ש"ח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההוצאות הבסיסיות לכלב קטן, 155-320 ש"ח לחודש' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'גזעים קטנים סובלים יותר מאבנית' },
@@ -224,36 +224,36 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   ],
   'small-dog-breeds': [
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: 'הקטנים מהם, וכמה סירוק כל אחד צריך' },
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
   ],
   'border-collie-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'גזע שלומד מהר וצריך עבודה לראש' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'למי שמחוץ לבית רוב היום' },
   ],
   'shih-tzu-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
     { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'הוצאה קבועה בגזע הזה, כל 6-8 שבועות' },
   ],
   'chihuahua-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מחלת חניכיים נפוצה מאוד בגזע' },
   ],
   'chow-chow-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
     { href: '/guides/summer-heat', label: 'כלב בקיץ הישראלי', reason: 'הנושא החשוב ביותר בגזע הזה' },
   ],
   'husky-price': [
-    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 25 גזעים, עם תעודות ובלי' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההחזקה השוטפת של כלב גדול ואנרגטי' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'גזע בורח שדורש עבודה מסודרת' },
     { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'נשירה עונתית שדורשת טיפוח מקצועי' },
@@ -867,7 +867,7 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
 const puppyPricesGuide: RelatedItem = {
   href: '/guides/puppy-prices',
   label: 'כמה עולה גור, לפי גזע',
-  reason: 'טבלה של 23 גזעים, עם תעודות ובלי',
+  reason: 'טבלה של 25 גזעים, עם תעודות ובלי',
 }
 /* גזעים עם מדריך מחיר משלהם, ב-lib/guidesPrices.ts. */
 const ownPriceGuides: Record<string, RelatedItem> = {

@@ -111,6 +111,12 @@ const REF_EXTRA: Record<string, BreedSource[]> = {
   'schnauzer-mini': [{ label: 'פט-אם-די: שנאוצר ננסי, תזונה, מספרה ונביחות', url: 'https://www.petmd.com/dog/breeds/miniature-schnauzer' }],
   cavalier: [{ label: 'פט-אם-די: קאבליר, לב, תנועה וחברה', url: 'https://www.petmd.com/dog/breeds/cavalier-king-charles-spaniel' }],
   staffy: [{ label: 'פט-אם-די: סטאפי, חום ובדיקות גנטיות', url: 'https://www.petmd.com/dog/breeds/staffordshire-bull-terrier' }],
+  malamute: [{ label: 'פט-אם-די: מלמיוט אלסקי, חום, סירוק ויצר מרדף', url: 'https://www.petmd.com/dog/breeds/alaskan-malamute' }],
+  papillon: [{ label: 'פט-אם-די: פפיון, נביחות, טיפוח וחברה', url: 'https://www.petmd.com/dog/breeds/papillon' }],
+  samoyed: [{ label: 'פט-אם-די: סמוייד, חום, פעילות וטיפוח', url: 'https://www.petmd.com/dog/breeds/samoyed' }],
+  akita: [{ label: 'פט-אם-די: אקיטה, אופי, ילדים וחום', url: 'https://www.petmd.com/dog/breeds/akita' }],
+  'great-dane': [{ label: 'פט-אם-די: דני ענק, היפוך קיבה ותזונה לגור', url: 'https://www.petmd.com/dog/breeds/great-dane' }],
+  westie: [{ label: 'פט-אם-די: וסטי, טיפוח, נביחות וילדים', url: 'https://www.petmd.com/dog/breeds/west-highland-white-terrier' }],
   newfoundland: [{ label: 'מחקר נורווגי על גורים גדולים, מדרגות ודיספלזיה, 2012 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/22620698/' }],
   whippet: [{ label: 'ויקיפדיה באנגלית: וויפט, מהירות וקור', url: 'https://en.wikipedia.org/wiki/Whippet' }],
   'chow-chow': [{ label: 'מועדון הכלבים האמריקאי: עובדות על צ\'או צ\'או', url: 'https://www.akc.org/expert-advice/lifestyle/chow-chow-facts/' }],
@@ -150,6 +156,8 @@ const GURLI = (name: string, path: string, when: string): BreedSource => ({
 const NONE = ' (לא נמצא מחיר)'
 
 export const MARKET: Record<string, BreedSource[]> = {
+  samoyed: [PF('סמוייד', 'סמויד')],
+  akita: [PF('אקיטה', 'אקיטה')],
   pug: [PF('פאג', 'פאג')],
   bichon: [PF('בישון פריזה', 'בישון-פריזה')],
   'jack-russell': [PF("ג'ק ראסל", 'גק-ראסל-טרייר')],
