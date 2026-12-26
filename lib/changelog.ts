@@ -7,6 +7,7 @@
 export type ChangeEntry = { date: string; title: string; text: string; href?: string; cta?: string }
 
 export const changelog: ChangeEntry[] = [
+  { date: '2026-12-26', title: 'איזה כלב מתאים לדירה', text: 'טבלה של גזעים לפי תנועה ורעש, ומה בודקים בבניין לפני שמביאים כלב.', href: '/guides/best-dogs-for-apartment', cta: 'למדריך' },
   { date: '2026-12-26', title: 'כלבים קטנים: 21 גזעים לפי משקל', text: 'כמה כל אחד שוקל, כמה תנועה הוא צריך, מי לא משיר ומי פחות מתאים לילדים קטנים.', href: '/guides/small-dog-breeds', cta: 'לרשימה' },
   { date: '2026-12-26', title: 'מסלולי טיול עם כלבים, לפי אזור', text: 'צפון וכרמל, מרכז ושרון, ירושלים ודרום: איפה מותר, איפה אסור, ואיפה צריך מחסום פה.', href: '/walks', cta: 'לכל המקומות' },
   { date: '2026-12-26', title: `כמה עולה בורדר קולי, שיצו, צ'יוואווה וצ'או צ'או`, text: 'ארבעה מדריכי מחיר חדשים: מה מצאנו במודעות, כמה עולה לגדל, ומה בודקים לפני שקונים.', href: '/guides/puppy-prices', cta: 'למחירי הגורים' },

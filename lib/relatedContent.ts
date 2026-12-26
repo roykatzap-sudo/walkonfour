@@ -210,6 +210,12 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'גזעים קטנים סובלים יותר מאבנית' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'שק אחד מחזיק הרבה זמן בגזע קטן' },
   ],
+  'best-dogs-for-apartment': [
+    { href: '/guides/small-dog-breeds', label: 'כלבים קטנים, לפי משקל', reason: '21 גזעים, ומי פחות מתאים לילדים קטנים' },
+    { href: '/guides/how-often-pee', label: 'כמה פעמים ביום מוציאים כלב', reason: 'לפי גיל, ומה עושים ביום עבודה ארוך' },
+    { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'למי שמחוץ לבית רוב היום' },
+    { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כלב שמיילל כשהדירה ריקה' },
+  ],
   'small-dog-breeds': [
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: 'הקטנים מהם, וכמה סירוק כל אחד צריך' },
     { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
@@ -802,6 +808,12 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/yorkshire', label: 'יורקשייר טרייר: כל מה שצריך לדעת', reason: 'גזע זעיר נוסף עם פרווה תובענית' },
     { href: '/breeds/maltese', label: 'מלטז: כל מה שצריך לדעת', reason: 'חלופה עדינה בגודל דומה' },
     { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הקטן ביותר, אופי גדול בהרבה' },
+  ],
+  'best-dogs-for-apartment': [
+    { href: '/breeds/bichon', label: 'בישון פריזה: כל מה שצריך לדעת', reason: 'מהמתאימים ביותר לדירה' },
+    { href: '/breeds/cavalier', label: 'קאבליר: כל מה שצריך לדעת', reason: 'שני טיולים קצרים ביום מספיקים' },
+    { href: '/breeds/whippet', label: 'וויפט: כל מה שצריך לדעת', reason: 'לא נובח הרבה ונח רוב היום' },
+    { href: '/breeds/greyhound', label: 'גרייהאונד: כל מה שצריך לדעת', reason: 'גדול, רגוע ושקט בבית' },
   ],
   'small-dog-breeds': [
     { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הגזע הקטן בעולם' },
