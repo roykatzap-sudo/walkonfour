@@ -25,13 +25,13 @@ import {
 import { PageArt } from '@/components/shared/PageArt'
 
 export const metadata = buildMetadata({
-  title: 'איזה כלב מתאים לי? חידון התאמת גזע',
-  description: `עונים על ${QUESTION_COUNT} שאלות על הבית, הילדים, הזמן והקיץ הישראלי, ומקבלים 3 גזעים מתוך ${BREED_COUNT} עם הסבר למה דווקא הם. חינם, בלי הרשמה, התוצאה מופיעה מיד על המסך.`,
+  title: 'איזה כלב מתאים לי? שאלון התאמה לגזע',
+  description: `עונים על ${QUESTION_COUNT} שאלות על הבית, הילדים, הזמן והקיץ הישראלי, ומקבלים 3 גזעים מתוך ${BREED_COUNT} עם הסבר למה דווקא הם. התוצאה מופיעה מיד על המסך.`,
   path: '/match',
   image: ogImageUrl({
     title: 'איזה כלב מתאים לי?',
     subtitle: `${QUESTION_COUNT} שאלות, 3 גזעים מתוך ${BREED_COUNT}`,
-    tag: 'חידון חינמי',
+    tag: 'שאלון התאמה',
   }),
 })
 
@@ -85,7 +85,7 @@ export default function MatchPage() {
         `שלוש התאמות מדורגות מתוך ${BREED_COUNT} גזעים`,
         'הסבר קצר לכל התאמה, ולא רק אחוז',
         'שקלול החום הישראלי בבחירת הגזע',
-        'חישוב מקומי בדפדפן, בלי הרשמה ובלי שליחת התשובות לשרת',
+        'חישוב מקומי בדפדפן, בלי שליחת התשובות לשרת',
       ],
     }),
     breedListSchema({

@@ -33,6 +33,22 @@ export const FOOD_PAGE_SLUGS = [
   'honey',
   'peanut-butter',
   'cat-food',
+  'pineapple',
+  'peach',
+  'cherries',
+  'lemon',
+  'pumpkin',
+  'cabbage',
+  'lettuce',
+  'bell-pepper',
+  'olives',
+  'mushrooms',
+  'peanuts',
+  'popcorn',
+  'pasta',
+  'tuna',
+  'sausage',
+  'ice-cream',
 ] as const
 
 export const FOOD_HREFS: Record<string, string> = {
@@ -48,6 +64,7 @@ export const FOOD_HREFS: Record<string, string> = {
   xylitol: '/guides/xylitol',
   // מכוסים בעמוד של המאכל הקרוב
   'corn-cob': '/food/corn',
+  'wild-mushrooms': '/food/mushrooms',
   bones: '/food/chicken',
   dough: '/food/bread',
   'raw-salmon': '/food/salmon',

@@ -160,7 +160,7 @@ export default function Home() {
           <span className="hero-ai-note">תמונה להמחשה, נוצרה בבינה מלאכותית</span>
         </div>
         <div className="hero-stats">
-          <div className="hero-stats-lead">כבר עכשיו באתר, בלי הרשמה:</div>
+          <div className="hero-stats-lead">כבר עכשיו באתר:</div>
           <div className="hs"><div className="hs-val"><Counter to={breeds.length} /></div><div className="hs-lbl">גזעים</div></div>
           <div className="hs"><div className="hs-val"><Counter to={DOG_PARK_COUNT} /></div><div className="hs-lbl">גינות על המפה</div></div>
           <div className="hs"><div className="hs-val"><Counter to={demoWalks.length} /></div><div className="hs-lbl">מקומות לטיול</div></div>
@@ -408,7 +408,7 @@ export default function Home() {
       <section className="tools-home-section kv-section" aria-labelledby="tools-home-heading">
         <Reveal3D className="ev-head">
           <div>
-            <span className="section-tag">בלי הרשמה</span>
+            <span className="section-tag">ארגז הכלים</span>
             <h2 id="tools-home-heading" className="section-title display">כלים <em>שימושיים</em></h2>
             <span className="kv-shimmer-line" data-kv-stagger aria-hidden="true" />
           </div>
