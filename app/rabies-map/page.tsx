@@ -297,7 +297,7 @@ export default async function RabiesMapPage() {
           ].map((t, i) => <li key={i} style={{ fontSize: 16.5, lineHeight: 1.8, marginBottom: 8, color: '#3a2e22' }}>{t}</li>)}
         </ul>
         <p style={p}>
-          מה החוק מחייב, ומה קורה לכלב שנשך: <Link href="/guides/rabies-israel-2026" className="link">המדריך המלא לכלבת</Link>, <Link href="/guides/rabies-north-december-2026" className="link">המקרים בגליל ובגולן בדצמבר</Link>, <Link href="/guides/stray-dogs-2026" className="link">מה עושים כשפוגשים כלב משוטט</Link> ו<Link href="/laws/dog-bite" className="link">כלב שנשך, לפי החוק</Link>.
+          מה החוק מחייב, ומה קורה לכלב שנשך: <Link href="/guides/rabies-israel-2026" className="link">המדריך המלא לכלבת</Link>, <Link href="/guides/rabies-north-december-2026" className="link">המקרים בגליל ובגולן בדצמבר</Link>, <Link href="/guides/stray-dogs-2026" className="link">מה עושים כשפוגשים כלב משוטט</Link>, <Link href="/guides/dog-lick-rabies" className="link">כלב זר ליקק אתכם</Link> ו<Link href="/laws/dog-bite" className="link">כלב שנשך, לפי החוק</Link>.
         </p>
       </section>
 

@@ -23,7 +23,7 @@ const ordered = [...guides.filter((g) => g.sources?.length), ...guides.filter((g
 const card = (g: (typeof guides)[number]): GuideCard => ({ slug: g.slug, title: g.title, excerpt: g.excerpt, category: g.category, readMinutes: g.readMinutes, photo: g.photo })
 
 /** נושאים שבחדשות, בסדר שנקבע ב-lib/guidesNews. */
-const NOW = ['rabies-north-december-2026', 'stray-dogs-2026', 'retired-service-dogs-law-2026', 'rabies-israel-2026']
+const NOW = ['rabies-north-december-2026', 'dog-lick-rabies', 'stray-dogs-2026', 'retired-service-dogs-law-2026', 'rabies-israel-2026']
 const now = NOW.map((slug) => guides.find((g) => g.slug === slug)).filter((g): g is (typeof guides)[number] => !!g)
 
 const listSchema = {
