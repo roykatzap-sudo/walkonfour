@@ -118,7 +118,16 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך פורסים את עלות השנה הראשונה' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
+  'puppy-scams-israel': [
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'כדי לזהות מחיר נמוך מדי' },
+    { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים, ומה הכלב מקבל לפני המסירה' },
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה מכינים, ומה עושים בלילה הראשון' },
+    { href: '/guides/parvo-puppy', label: 'פרוו אצל גורים', reason: 'למה גור לא מחוסן נמצא בסכנה' },
+    { href: '/guides/report-animal-abuse', label: 'איך מדווחים על התעללות', reason: 'למי מתקשרים, ומה מצרפים' },
+    { href: '/match', label: 'איזה כלב מתאים לכם', reason: 'שאלון קצר לפני שמחפשים מודעות' },
+  ],
   'puppy-prices': [
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה', reason: 'חמש שאלות בטלפון, ומה התקנות מחייבות' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'מה קורה אחרי הקנייה, 330-670 ש"ח לחודש' },
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איפה מאמצים, ומה הכלב מקבל לפני המסירה' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה מכינים, ומה עושים בלילה הראשון' },
@@ -511,6 +520,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-limping', label: 'כלב צולע', reason: 'מה בודקים בכף, ומתי נוסעים מיד' },
   ],
   'dog-adoption-israel': [
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה', reason: 'כשמבקשים "רק דמי משלוח" על כלב למסירה' },
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/laws/dangerous-breeds', label: 'גזעים מסוכנים: הרשימה בחוק', reason: 'לבדוק לפני שמאמצים כלב מהגזעים האלה' },
     { href: '/laws/dog-in-rental', label: 'כלב בדירה שכורה', reason: 'מה לסגור עם בעל הדירה לפני האימוץ' },

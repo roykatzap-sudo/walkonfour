@@ -110,5 +110,6 @@ export const UNSPLASH_PHOTOS: { id: string; author: string; url: string }[] = [
   { id: 'photo-1789823896021-0480b13ad1a1', author: 'Josh Marty', url: 'https://unsplash.com/photos/white-dog-on-quiet-residential-road-M5z1r4vVNqA' },
   { id: 'photo-1789995377311-fd6212eff953', author: 'MrDuck Tail', url: 'https://unsplash.com/photos/fluffy-brown-dog-on-asphalt-O-22Kkg1DjE' },
   { id: 'photo-1791209135232-0be355f15c69', author: 'Barney Goodman', url: 'https://unsplash.com/photos/brown-dog-with-rope-toy-Ft9X4jvJCuc' },
+  { id: 'photo-1597662942557-4087865bf476', author: 'Elena Mozhvilo', url: 'https://unsplash.com/photos/black-and-white-short-coated-puppy-UspYqrVBsIo' },
   { id: 'photo-1639029187205-8fc7e01b1a97', author: 'Taylor Sondgeroth', url: 'https://unsplash.com/photos/a-brown-dog-laying-on-top-of-a-bed-next-to-a-red-toy-KiGNhec8ni4' },
 ]
