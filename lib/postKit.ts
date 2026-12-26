@@ -16,7 +16,7 @@ import { allCityHubs, getCityHub } from '@/lib/cityHubs'
 import { parkCountText } from '@/lib/cityCounts'
 import { isNamedPark, parkTitle } from '@/components/city/CityParksList'
 import { lawQuiz } from '@/lib/lawQuiz'
-import { foodQuiz } from '@/lib/foodQuiz'
+import { foodAsk, foodQuiz } from '@/lib/foodQuiz'
 import { getGuide } from '@/lib/guides'
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { polls } from '@/lib/polls'
@@ -119,8 +119,9 @@ export function quizPosts(): KitPost[] {
 }
 
 export function foodPosts(): KitPost[] {
-  return foodQuiz.map((q, i) => {
-    const link = tagged('/quiz/food', `food-${i + 1}`)
+  const all: { q: string; options: string[]; slug?: string }[] = [...foodQuiz, ...foodAsk]
+  return all.map((q, i) => {
+    const link = tagged(q.slug ? `/food/${q.slug}` : '/quiz/food', `food-${i + 1}`)
     return {
       id: `food-${i + 1}`,
       kind: 'food' as const,
@@ -135,7 +136,7 @@ export function foodPosts(): KitPost[] {
         '',
         'מה הייתם עונים? ומה הדבר הכי מוזר שהכלב שלכם אכל?',
       ].join('\n'),
-      linkLine: `התשובה, עם הסבר ומקור, נמצאת בחידון (עשר שאלות, שתי דקות):\n${link}`,
+      linkLine: q.slug ? `התשובה, עם הסבר ומקור:\n${link}` : `התשובה, עם הסבר ומקור, נמצאת בחידון (עשר שאלות, שתי דקות):\n${link}`,
     }
   })
 }
@@ -231,7 +232,8 @@ export function answerCard(slug: string): { q: string; a: string } | null {
   return c && g?.quickAnswer ? { q: c.q, a: g.quickAnswer } : null
 }
 
-export function quizCard(n: number, kind: 'law' | 'food' = 'law'): { q: string; options: string[] } | null {
-  const q = (kind === 'food' ? foodQuiz : lawQuiz)[n - 1]
-  return q ? { q: q.q, options: q.options } : null
+export function quizCard(n: number, kind: 'law' | 'food' = 'law'): { q: string; options: string[]; slug?: string } | null {
+  const list: { q: string; options: string[]; slug?: string }[] = kind === 'food' ? [...foodQuiz, ...foodAsk] : lawQuiz
+  const q = list[n - 1]
+  return q ? { q: q.q, options: q.options, slug: q.slug } : null
 }

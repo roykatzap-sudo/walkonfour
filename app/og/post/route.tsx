@@ -136,7 +136,7 @@ function Quiz({ n, kind = 'law' }: { n: number; kind?: 'law' | 'food' }) {
     <Frame
       tag={kind === 'food' ? 'מה מותר לכלב לאכול?' : 'חידון חוקי הכלבים'}
       footLabel={kind === 'food' ? 'התשובה, עם ההסבר:' : 'התשובה, עם הסעיף בחוק:'}
-      footUrl={kind === 'food' ? 'walkonfour.org/quiz/food' : 'walkonfour.org/quiz'}
+      footUrl={q?.slug ? `walkonfour.org/food/${q.slug}` : kind === 'food' ? 'walkonfour.org/quiz/food' : 'walkonfour.org/quiz'}
     >
       <Lines lines={wrap(q.q, qChars)} size={qSize} weight={900} color="#fff" lh={1.16} ls="-1px" />
       <Bar />
