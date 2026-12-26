@@ -113,6 +113,7 @@ export const UNSPLASH_PHOTOS: { id: string; author: string; url: string }[] = [
   { id: 'photo-1597662942557-4087865bf476', author: 'Elena Mozhvilo', url: 'https://unsplash.com/photos/black-and-white-short-coated-puppy-UspYqrVBsIo' },
   { id: 'photo-1608228028188-acdf9ebd3044', author: 'Jairo Alzate', url: 'https://unsplash.com/photos/brown-chihuahua-on-green-grass-during-daytime-AjD4LorPIWc' },
   { id: 'photo-1655112827479-3f5eeadd1860', author: 'Lana Graves', url: 'https://unsplash.com/photos/a-small-dog-on-a-couch-ikokZJMfRt4' },
+  { id: 'photo-1628234506867-b9b1af67bc06', author: 'Jakub Dziubak', url: 'https://unsplash.com/photos/golden-retriever-lying-on-white-floor-lO3CxluZk94' },
   { id: 'photo-1562054438-f127502ea154', author: 'Andrea Lightfoot', url: 'https://unsplash.com/photos/black-and-white-long-coat-dog-FdFxAsNtpjk' },
   { id: 'photo-1610385874395-e75e493098b7', author: 'Varun Kumar e.k', url: 'https://unsplash.com/photos/white-and-brown-shih-tzu-puppy-z3QxarNFCBo' },
   { id: 'photo-1610041518868-f9284e7eecfe', author: 'David Vives', url: 'https://unsplash.com/photos/brown-chihuahua-puppy-on-brown-textile-ASZX50HNskE' },

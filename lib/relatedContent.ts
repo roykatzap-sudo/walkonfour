@@ -216,6 +216,12 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'למי שמחוץ לבית רוב היום' },
     { href: '/guides/separation-anxiety', label: 'חרדת נטישה', reason: 'כלב שמיילל כשהדירה ריקה' },
   ],
+  'best-dogs-for-kids': [
+    { href: '/guides/kids-and-unfamiliar-dogs', label: 'איך ילד ניגש לכלב שהוא לא מכיר', reason: 'ארבעה צעדים שמלמדים בבית' },
+    { href: '/guides/baby-and-dog', label: 'תינוק בדרך ויש כלב בבית', reason: 'איך מכינים את הכלב' },
+    { href: '/guides/small-dog-breeds', label: 'כלבים קטנים, לפי משקל', reason: 'מי שביר ומי פחות' },
+    { href: '/guides/best-dogs-for-apartment', label: 'איזה כלב מתאים לדירה', reason: 'לפי תנועה, רעש וחום' },
+  ],
   'small-dog-breeds': [
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: 'הקטנים מהם, וכמה סירוק כל אחד צריך' },
     { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
@@ -814,6 +820,12 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/cavalier', label: 'קאבליר: כל מה שצריך לדעת', reason: 'שני טיולים קצרים ביום מספיקים' },
     { href: '/breeds/whippet', label: 'וויפט: כל מה שצריך לדעת', reason: 'לא נובח הרבה ונח רוב היום' },
     { href: '/breeds/greyhound', label: 'גרייהאונד: כל מה שצריך לדעת', reason: 'גדול, רגוע ושקט בבית' },
+  ],
+  'best-dogs-for-kids': [
+    { href: '/breeds/labrador', label: 'לברדור: כל מה שצריך לדעת', reason: 'חברותי, ודורש הרבה תנועה' },
+    { href: '/breeds/golden', label: 'גולדן רטריבר: כל מה שצריך לדעת', reason: 'רגוע וסבלני לרוב, ומשיר הרבה' },
+    { href: '/breeds/cavalier', label: 'קאבליר: כל מה שצריך לדעת', reason: 'קטן, סבלני ומתאים גם לדירה' },
+    { href: '/breeds/beagle', label: 'ביגל: כל מה שצריך לדעת', reason: 'חברותי, נמרץ ורועש' },
   ],
   'small-dog-breeds': [
     { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הגזע הקטן בעולם' },
