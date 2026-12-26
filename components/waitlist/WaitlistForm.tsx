@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Icon } from '@/components/shared/Icon'
 import { GroupLink } from '@/components/shared/GroupLink'
 
 const CITIES = [
@@ -49,7 +50,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number | null }) 
   if (state === 'done') {
     return (
       <div style={{ background: 'linear-gradient(135deg, #fffaf0, #fdf6e9)', border: '2px solid var(--brand)', borderRadius: 18, padding: '24px 22px', textAlign: 'center' }}>
-        <div style={{ fontSize: 40, marginBottom: 6 }}>🐾</div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 8, color: 'var(--brand-dark)' }}><Icon name="paw" size={42} /></div>
         <div style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)' }}>
           אתם ברשימה!
         </div>

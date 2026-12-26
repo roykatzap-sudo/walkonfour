@@ -12,7 +12,6 @@ import {
   DOG_NAMES,
   GENDER_LABELS,
   STYLE_LABELS,
-  STYLE_EMOJI,
   pickRandomName,
   type DogGender,
   type DogName,
@@ -150,7 +149,7 @@ export function NameGenerator() {
 
   const shareName = useCallback(
     async (n: DogName) => {
-      const text = `מצאתי שם מושלם לכלב: ${n.name} - ${n.meaning} 🐾 (דרך מחולל השמות של קהילה על ארבע)`
+      const text = `מצאתי שם מושלם לכלב: ${n.name} - ${n.meaning} (דרך מחולל השמות של קהילה על ארבע)`
       // Web Share API איפה שיש; אחרת נופלים להעתקה ללוח.
       if (typeof navigator !== 'undefined' && 'share' in navigator) {
         try {
@@ -202,11 +201,7 @@ export function NameGenerator() {
               <FilterChip
                 key={s}
                 active={style === s}
-                label={
-                  s === 'any'
-                    ? STYLE_LABELS[s]
-                    : `${STYLE_EMOJI[s as DogNameStyle]} ${STYLE_LABELS[s]}`
-                }
+                label={STYLE_LABELS[s]}
                 onClick={() => setStyle(s)}
               />
             ))}
@@ -241,7 +236,7 @@ export function NameGenerator() {
               style={{ width: '100%' }}
             >
               <span className="chip3d" style={{ marginBottom: 14 }}>
-                {STYLE_EMOJI[current.style]} {STYLE_LABELS[current.style]} ·{' '}
+                {STYLE_LABELS[current.style]} ·{' '}
                 {GENDER_LABELS[current.gender]}
               </span>
               <h2
@@ -409,7 +404,7 @@ export function NameGenerator() {
                         {f.name}
                       </span>
                       <span className="chip3d" style={{ flexShrink: 0 }}>
-                        {STYLE_EMOJI[f.style]} {STYLE_LABELS[f.style]}
+                        {STYLE_LABELS[f.style]}
                       </span>
                     </div>
                     <p style={{ fontSize: 14, color: 'var(--text-muted)', margin: 0, flex: 1 }}>

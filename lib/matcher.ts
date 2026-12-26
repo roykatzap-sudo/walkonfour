@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/shared/Icon'
 import { breeds, type Breed, type BreedSize } from '@/lib/breeds'
 import { LOW_SHEDDING_SLUGS } from '@/lib/shedding'
 
@@ -33,7 +34,7 @@ export type Question = {
   title: string
   subtitle: string
   /** אימוג'י לכותרת השאלה בלבד - לא בתוך משפט, לעיצוב הכרטיס. */
-  icon: string
+  icon: IconName
   options: Option[]
 }
 
@@ -43,7 +44,7 @@ export const QUESTIONS: Question[] = [
     id: 'home',
     title: 'איפה הכלב יגדל?',
     subtitle: 'גודל הבית קובע כמה מקום יש לגזעים הגדולים.',
-    icon: '🏠',
+    icon: 'home',
     options: [
       { value: 'apartment', label: 'דירה קטנה', hint: 'בלי חצר, מרחב מוגבל' },
       { value: 'mid', label: 'דירה גדולה', hint: 'מרווח, אולי מרפסת' },
@@ -54,7 +55,7 @@ export const QUESTIONS: Question[] = [
     id: 'activity',
     title: 'כמה אתם פעילים?',
     subtitle: 'גזע אנרגטי זקוק לפורקן יומי כדי להיות מאושר ורגוע.',
-    icon: '🏃',
+    icon: 'bolt',
     options: [
       { value: 'low', label: 'אוהבים נחת', hint: 'טיולים קצרים ורגועים' },
       { value: 'medium', label: 'פעילות מתונה', hint: 'הליכה יומית קבועה' },
@@ -65,7 +66,7 @@ export const QUESTIONS: Question[] = [
     id: 'kids',
     title: 'יש ילדים בבית?',
     subtitle: 'לא משאירים ילד קטן לבד עם כלב, מכל גזע.',
-    icon: '🧒',
+    icon: 'child',
     options: [
       { value: 'young', label: 'כן, ילדים קטנים', hint: 'חשובה סבלנות ועדינות' },
       { value: 'older', label: 'ילדים גדולים', hint: 'יודעים להתנהל עם כלב' },
@@ -76,7 +77,7 @@ export const QUESTIONS: Question[] = [
     id: 'experience',
     title: 'מה הניסיון שלכם?',
     subtitle: 'גזעים מסוימים זקוקים לבעלים מנוסה ולהכוונה עקבית.',
-    icon: '🎓',
+    icon: 'checklist',
     options: [
       { value: 'first', label: 'כלב ראשון', hint: 'מחפשים גזע סלחני וקל' },
       { value: 'some', label: 'גידלתי בעבר', hint: 'מכירים את הבסיס' },
@@ -87,7 +88,7 @@ export const QUESTIONS: Question[] = [
     id: 'time',
     title: 'כמה זמן פנוי יש לכם?',
     subtitle: 'זמן לאילוף, לטיול ולחברה - או שגרה עמוסה.',
-    icon: '⏰',
+    icon: 'clock',
     options: [
       { value: 'little', label: 'מעט זמן', hint: 'שגרה עמוסה' },
       { value: 'moderate', label: 'זמן סביר', hint: 'בוקר וערב פנויים' },
@@ -98,7 +99,7 @@ export const QUESTIONS: Question[] = [
     id: 'shedding',
     title: 'כמה מפריע לכם שיער בבית?',
     subtitle: 'יש גזעים שכמעט אינם נושרים. זה פחות ניקיון, אבל לא פתרון לאלרגיה.',
-    icon: '🧶',
+    icon: 'brush',
     options: [
       { value: 'sensitive', label: 'מפריע מאוד', hint: 'עדיף גזע שכמעט לא נושר' },
       { value: 'okay', label: 'לא מפריע לי', hint: 'שיער זה חלק מהחבילה' },
@@ -109,7 +110,7 @@ export const QUESTIONS: Question[] = [
     id: 'climate',
     title: 'איך הקיץ אצלכם?',
     subtitle: 'בחום הישראלי גזעים עם פרווה כבדה או אף שטוח סובלים מאוד.',
-    icon: '☀️',
+    icon: 'sun',
     options: [
       { value: 'hot', label: 'חם ולח', hint: 'שרב וחמסין רוב הקיץ' },
       { value: 'ac', label: 'בית ממוזג', hint: 'מיזוג רוב שעות היום' },
@@ -120,7 +121,7 @@ export const QUESTIONS: Question[] = [
     id: 'purpose',
     title: 'מה אתם מחפשים בכלב?',
     subtitle: 'התפקיד שאתם מדמיינים משפיע מאוד על הגזע שיתאים.',
-    icon: '🎯',
+    icon: 'compass',
     options: [
       { value: 'companion', label: 'חבר רגוע לבית', hint: 'חברה, חיבוקים ושקט' },
       { value: 'watchdog', label: 'שמירה והתראה', hint: 'כלב ערני שמגונן על הבית' },

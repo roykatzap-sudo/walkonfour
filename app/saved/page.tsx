@@ -19,7 +19,7 @@ import { useFavorites } from '@/lib/useFavorites'
 import { breeds, breedFace, breedAlt, type Breed } from '@/lib/breeds'
 import { demoListings, type Listing } from '@/lib/market'
 import { adoptDogs, type AdoptDog } from '@/lib/adopt'
-import { DOG_NAMES, STYLE_LABELS, STYLE_EMOJI, type DogName } from '@/lib/dogNames'
+import { DOG_NAMES, STYLE_LABELS, type DogName } from '@/lib/dogNames'
 
 export default function SavedPage() {
   const { ready, list, count } = useFavorites()
@@ -327,7 +327,7 @@ function SavedNameCard({ dogName }: { dogName: DogName }) {
         className="chip3d"
         style={{ alignSelf: 'flex-start', fontWeight: 700 }}
       >
-        {STYLE_EMOJI[dogName.style]} {STYLE_LABELS[dogName.style]}
+        {STYLE_LABELS[dogName.style]}
       </span>
       <h3 className="grad-text" style={{ margin: '4px 0 0', fontSize: 28, fontWeight: 900, letterSpacing: '-0.5px' }}>
         {dogName.name}

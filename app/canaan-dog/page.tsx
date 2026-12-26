@@ -184,7 +184,7 @@ export default function CanaanDogPage() {
 
       {/* ── קופסת עובדות ── */}
       <section style={{ marginTop: 52, background: 'linear-gradient(135deg, rgba(201,154,91,.1), rgba(232,200,135,.06))', border: '1px solid var(--brand-light, #e8c887)', borderRadius: 22, padding: '24px 26px' }}>
-        <h2 style={{ fontSize: 22, fontWeight: 900, color: 'var(--ink)', margin: '0 0 16px' }}>🐕 הכנעני בקצרה</h2>
+        <h2 style={{ fontSize: 22, fontWeight: 900, color: 'var(--ink)', margin: '0 0 16px' }}>הכנעני בקצרה</h2>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16 }}>
           {[
             ['מוצא', 'ארץ ישראל - הגזע הלאומי'],

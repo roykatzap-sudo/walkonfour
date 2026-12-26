@@ -1,3 +1,4 @@
+import { Icon } from '@/components/shared/Icon'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { buildMetadata, absoluteUrl } from '@/lib/seo'
@@ -93,7 +94,7 @@ export default async function BusinessDetailPage({ params }: Props) {
   if (!result) notFound()
 
   const { business, reviews } = result
-  const icon = BIZ_CATEGORY_ICON[business.category as BizCategory] ?? '🐾'
+  const icon = BIZ_CATEGORY_ICON[business.category as BizCategory] ?? 'paw'
   const path = `/businesses/${slug}`
 
   return (
@@ -146,7 +147,7 @@ export default async function BusinessDetailPage({ params }: Props) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
           <span className="chip3d" style={{ fontSize: 13, fontWeight: 700 }}>
-            <span aria-hidden>{icon}</span> {business.category}
+            <Icon name={icon} size={15} style={{ verticalAlign: '-2px', display: 'inline-block' }} /> {business.category}
           </span>
           <span style={{ fontSize: 14, color: 'var(--text-muted)' }}>
             {business.city}

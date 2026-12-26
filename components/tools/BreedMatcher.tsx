@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { breedAlt, breedFace } from '@/lib/breeds'
@@ -313,13 +314,14 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
               <div
                 aria-hidden="true"
                 style={{
-                  fontSize: 46,
-                  lineHeight: 1,
+                  display: 'flex',
+                  justifyContent: 'center',
+                  color: 'var(--brand-dark)',
                   marginBottom: 12,
                   filter: 'drop-shadow(0 6px 12px rgba(201,154,91,.3))',
                 }}
               >
-                {current.icon}
+                <Icon name={current.icon} size={46} />
               </div>
               <h2 className="grad-text" style={{ fontSize: 30, fontWeight: 900, margin: '0 0 8px' }}>
                 {current.title}

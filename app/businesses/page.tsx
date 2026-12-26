@@ -1,5 +1,6 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { BizCard } from '@/components/businesses/BizCard'
@@ -148,7 +149,7 @@ export default function BusinessesPage() {
           >
             {CAT_FILTERS.map((c) => {
               const active = category === c
-              const icon = c === 'הכל' ? '🐾' : BIZ_CATEGORY_ICON[c]
+              const icon = c === 'הכל' ? 'paw' : BIZ_CATEGORY_ICON[c]
               return (
                 <button
                   key={c}
@@ -166,7 +167,7 @@ export default function BusinessesPage() {
                     transition: 'background-color .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease, transform .2s ease, opacity .2s ease',
                   }}
                 >
-                  <span aria-hidden>{icon}</span> {c}
+                  <Icon name={icon} size={18} style={{ verticalAlign: '-3px', display: 'inline-block' }} /> {c}
                 </button>
               )
             })}

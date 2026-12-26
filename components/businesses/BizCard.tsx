@@ -1,12 +1,13 @@
 'use client'
 
+import { Icon } from '@/components/shared/Icon'
 import Link from 'next/link'
 import { Stars } from '@/components/shared/Stars'
 import { BIZ_CATEGORY_ICON, type BizCategory } from '@/lib/businesses'
 import type { PublicBusiness } from '@/lib/directory/types'
 
 export function BizCard({ business }: { business: PublicBusiness }) {
-  const icon = BIZ_CATEGORY_ICON[business.category as BizCategory] ?? '🐾'
+  const icon = BIZ_CATEGORY_ICON[business.category as BizCategory] ?? 'paw'
 
   return (
     <Link
@@ -42,7 +43,7 @@ export function BizCard({ business }: { business: PublicBusiness }) {
               className="chip3d"
               style={{ fontSize: 12, fontWeight: 700 }}
             >
-              <span aria-hidden>{icon}</span> {business.category}
+              <Icon name={icon} size={15} style={{ verticalAlign: '-2px', display: 'inline-block' }} /> {business.category}
             </span>
             <span style={{ color: 'var(--text-muted)', fontSize: 14 }}>
               {business.city}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Icon } from '@/components/shared/Icon'
 
 const TYPES: { key: string; label: string }[] = [
   { key: 'park', label: 'גינת כלבים' },
@@ -37,7 +38,7 @@ export function SuggestMissing({ city }: { city: string }) {
   if (state === 'done') {
     return (
       <div style={{ background: 'linear-gradient(135deg, #fffaf0, #fdf6e9)', border: '2px solid var(--brand)', borderRadius: 18, padding: '22px', textAlign: 'center' }}>
-        <div style={{ fontSize: 34 }}>🐾</div>
+        <div style={{ display: 'flex', justifyContent: 'center', color: 'var(--brand-dark)' }}><Icon name="paw" size={36} /></div>
         <div style={{ fontSize: 18, fontWeight: 900, color: 'var(--ink)', marginTop: 4 }}>תודה! ההצעה נשלחה</div>
         <p style={{ fontSize: 14.5, color: 'var(--text-muted)', marginTop: 6, lineHeight: 1.6 }}>
           נבדוק אותה ונוסיף אותה למדריך של {city} אם היא מתאימה.
@@ -56,7 +57,7 @@ export function SuggestMissing({ city }: { city: string }) {
         textAlign: 'center',
         boxShadow: '0 12px 36px rgba(201,154,91,.22)',
       }}>
-        <div style={{ fontSize: 42, marginBottom: 2 }} aria-hidden="true">🐾</div>
+        <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 6, color: 'var(--brand-dark)' }}><Icon name="paw" size={42} /></div>
         <h2 style={{ fontSize: 25, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px', letterSpacing: '-.5px' }}>
           חסר משהו ב{city}?
         </h2>
@@ -104,7 +105,7 @@ export function SuggestMissing({ city }: { city: string }) {
             </button>
             {state === 'soon' && (
               <div role="status" style={{ fontSize: 14, color: '#8a6d3b', textAlign: 'center', lineHeight: 1.5 }}>
-                התכונה נפתחת ממש בקרוב. בינתיים אפשר לשתף בקבוצת הפייסבוק שלנו 🐾
+                התכונה נפתחת ממש בקרוב. בינתיים אפשר לשתף בקבוצת הפייסבוק שלנו.
               </div>
             )}
             {state === 'error' && (

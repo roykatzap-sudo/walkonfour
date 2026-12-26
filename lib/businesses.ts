@@ -1,3 +1,4 @@
+import type { IconName } from '@/components/shared/Icon'
 /* ════════════════════════════════════════════════════════════
    ספריית עסקים לבעלי כלבים - נתוני דמו.
    זהו הבסיס למודל ההכנסה: עסקים משלמים על נוכחות בספרייה,
@@ -18,15 +19,15 @@ export const BIZ_CATEGORIES = [
 
 export type BizCategory = (typeof BIZ_CATEGORIES)[number]
 
-/** אימוג'י מייצג לכל קטגוריה - לקישוט בלבד (aria-hidden). */
-export const BIZ_CATEGORY_ICON: Record<BizCategory, string> = {
-  'וטרינר': '🩺',
-  'מספרת כלבים': '✂️',
-  'מאלף כלבים': '🎓',
-  'דוגווקר': '🦮',
-  'פנסיון': '🏠',
-  'חנות וציוד': '🛍️',
-  'מקום ידידותי לכלבים': '☕',
+/** אייקון לכל קטגוריה מסט האייקונים של האתר. לקישוט בלבד (aria-hidden). */
+export const BIZ_CATEGORY_ICON: Record<BizCategory, IconName> = {
+  'וטרינר': 'health',
+  'מספרת כלבים': 'brush',
+  'מאלף כלבים': 'checklist',
+  'דוגווקר': 'route',
+  'פנסיון': 'home',
+  'חנות וציוד': 'cart',
+  'מקום ידידותי לכלבים': 'cup',
 }
 
 export type Business = {

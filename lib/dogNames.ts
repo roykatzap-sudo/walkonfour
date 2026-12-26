@@ -32,14 +32,6 @@ export const STYLE_LABELS: Record<DogNameStyle | 'any', string> = {
   classic: 'קלאסי',
 }
 
-/** אימוג'י עדין לכל סגנון - לקישוט הצ'יפים בלבד (לא בתוך משפטים). */
-export const STYLE_EMOJI: Record<DogNameStyle, string> = {
-  cute: '🐾',
-  tough: '🦴',
-  funny: '🎉',
-  classic: '🏛️',
-}
-
 export const DOG_NAMES: DogName[] = [
   // ───────────────────────── זכר · חמוד ─────────────────────────
   { name: 'בּוּבָּה', meaning: 'חיבה ישראלית קלאסית לכל גור מתוק', gender: 'male', style: 'cute' },
