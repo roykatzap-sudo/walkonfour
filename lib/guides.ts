@@ -11,6 +11,7 @@ import { dailyGuides } from './guidesDaily'
 import { LIFESPAN_STUDY_URL } from './lifespan'
 import { puppyGuides } from './guidesPuppy'
 import { priceGuides } from './guidesPrices'
+import { smallGuides } from './guidesSmall'
 import { newsGuides } from './guidesNews'
 import { costGuides } from './guidesCosts'
 import { careGuides } from './guidesCare'
@@ -4793,6 +4794,7 @@ export const guides: Guide[] = [
   ...costGuides,
   ...puppyGuides,
   ...priceGuides,
+  ...smallGuides,
   ...healthGuides,
   ...lifeGuides,
   ...dailyGuides,

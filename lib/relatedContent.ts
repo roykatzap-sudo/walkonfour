@@ -210,6 +210,11 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'גזעים קטנים סובלים יותר מאבנית' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'שק אחד מחזיק הרבה זמן בגזע קטן' },
   ],
+  'small-dog-breeds': [
+    { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: 'הקטנים מהם, וכמה סירוק כל אחד צריך' },
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
+  ],
   'border-collie-price': [
     { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
     { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
@@ -797,6 +802,13 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/yorkshire', label: 'יורקשייר טרייר: כל מה שצריך לדעת', reason: 'גזע זעיר נוסף עם פרווה תובענית' },
     { href: '/breeds/maltese', label: 'מלטז: כל מה שצריך לדעת', reason: 'חלופה עדינה בגודל דומה' },
     { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הקטן ביותר, אופי גדול בהרבה' },
+  ],
+  'small-dog-breeds': [
+    { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הגזע הקטן בעולם' },
+    { href: '/breeds/maltese', label: 'מלטז: כל מה שצריך לדעת', reason: 'קטן, לבן וכמעט לא משיר' },
+    { href: '/breeds/shih-tzu', label: 'שיצו: כל מה שצריך לדעת', reason: 'קטן אבל פחות שביר' },
+    { href: '/breeds/cavalier', label: "קאבליר: כל מה שצריך לדעת", reason: 'רגוע וידידותי' },
+    { href: '/breeds/jack-russell', label: "ג'ק ראסל: כל מה שצריך לדעת", reason: 'קטן עם הרבה אנרגיה' },
   ],
   'border-collie-price': [
     { href: '/breeds/border-collie', label: `בורדר קולי: כל מה שצריך לדעת`, reason: 'אופי, בריאות והתאמה לבית' },
