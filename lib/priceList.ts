@@ -81,7 +81,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
     lead: 'מחירי הגורים הם מה שמבקשים במודעות, לגור עם תעודות יוחסין.',
     rows: [
       { label: 'אימוץ מעמותה', price: '700-1,200 ש"ח', href: '/guides/labrador-price' },
-      { label: 'גור עם תעודות, רוב הגזעים', price: '6,000-12,000 ש"ח', note: 'הטבלה המלאה: 19 גזעים', href: '/guides/puppy-prices' },
+      { label: 'גור עם תעודות, רוב הגזעים', price: '6,000-12,000 ש"ח', note: 'הטבלה המלאה: 23 גזעים', href: '/guides/puppy-prices' },
       { label: 'גור לברדור, עם תעודות', price: '9,000-12,000 ש"ח', href: '/guides/labrador-price' },
       { label: 'גור גולדן רטריבר, עם תעודות', price: '11,000-12,000 ש"ח', href: '/guides/golden-price' },
       { label: 'גור רועה גרמני, עם תעודות', price: '4,500-7,500 ש"ח', href: '/guides/german-shepherd-price' },
