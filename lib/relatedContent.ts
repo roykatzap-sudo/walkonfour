@@ -84,10 +84,12 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 50-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה חופשה אחת מזיזה את התקציב השנתי' },
+    { href: '/guides/dog-sitter-cost', label: 'כמה עולה דוגיסיטר', reason: 'הכלב נשאר בבית, 139-166 ש"ח בממוצע ללילה' },
     { href: '/guides/dog-daycare-cost', label: 'מעון יום לכלבים', reason: 'בלי לינה, 80-90 ש"ח ליום' },
     { href: '/guides/board-and-train-cost', label: 'כמה עולה אילוף בפנסיון', reason: 'לינה יחד עם אילוף, 4,000-6,500 ש"ח' },
   ],
   'dog-walker-cost': [
+    { href: '/guides/dog-sitter-cost', label: 'כמה עולה דוגיסיטר', reason: 'כשנוסעים והכלב נשאר בבית' },
     { href: '/guides/dog-daycare-cost', label: 'מעון יום לכלבים', reason: 'יום שלם במקום טיול, 80-90 ש"ח' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 95-150 ש"ח ללילה בכלבייה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'משיכה ברצועה מייקרת כל הליכה מלווה' },
@@ -132,6 +134,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
 
   /* ── שמונת מדריכי העלויות החדשים ── */
   'vet-visit-cost': [
+    { href: '/guides/dog-tests-cost', label: 'בדיקת דם, צילום ואולטרסאונד', reason: 'כמה עולה כל בדיקה, ומה היא מראה' },
     { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
     { href: '/guides/park-worm', label: 'תולעת הפארק: חיסון, אמפולה או כדור', reason: 'מה ההבדל, כמה זה עולה ולמי זה מסוכן' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'החיסונים שנעשים בביקור השגרתי' },
@@ -166,6 +169,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה לפי גזע, וכמה שנים נשארו' },
   ],
   'dog-surgery-cost': [
+    { href: '/guides/dog-tests-cost', label: 'בדיקת דם, צילום ואולטרסאונד', reason: 'הבדיקות שעושים לפני שמחליטים על ניתוח' },
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'ההבדל בין 60-150 ש"ח לחודש לחשבון של אלפים' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור החירום שלפני הניתוח' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'למה כדאי קרן חירום בתוך התקציב' },
