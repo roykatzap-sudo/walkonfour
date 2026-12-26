@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { DogOfWeek } from '@/components/shared/DogOfWeek'
 import { JoinBar } from '@/components/facebook/JoinBar'
 import { Icon, type IconName } from '@/components/shared/Icon'
 
@@ -96,6 +97,8 @@ export default function FacebookCommunityPage() {
         <div id="fbp-join"><FbButton /></div>
         <p className="fbp-public">הקבוצה ציבורית: כל אחד יכול לראות מי חבר בה ומה נכתב בה.</p>
       </section>
+
+      <DogOfWeek src="dog-week-facebook" />
 
       <section className="fbp-sec" aria-labelledby="fb-uses-h">
         <h2 id="fb-uses-h" className="section-title display">מידע יש באתר. <em>אנשים יש בקבוצה.</em></h2>

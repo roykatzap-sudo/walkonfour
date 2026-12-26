@@ -8,3 +8,9 @@ export const GROUP_INVITES_ON = true
 export function groupHref(href?: string | null): string {
   return href && /^\/(posts|permalink)\/\d+\/?$/.test(href.startsWith(FB_GROUP_URL) ? href.slice(FB_GROUP_URL.length) : '') ? href : FB_GROUP_URL
 }
+
+/**
+ * "הכלב של השבוע": התוכנית השבועית בקבוצה. on=false מוריד את הכרטיס מכל האתר.
+ * post: הפוסט שבו מעלים מועמדים. כשפותחים שבוע חדש בפוסט אחר, מחליפים כאן.
+ */
+export const WEEKLY_DOG = { on: true, post: `${FB_GROUP_URL}/posts/2602233336938196/` }

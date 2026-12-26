@@ -18,6 +18,7 @@ import { CityQuickAnswer, CityFaqBlock } from '@/components/city/CitySeoBlock'
 import { CityPlacesList, CityVets } from '@/components/city/CityPlacesList'
 import { CityRabies } from '@/components/city/CityRabies'
 import { CityLost } from '@/components/city/CityLost'
+import { CitySpay } from '@/components/city/CitySpay'
 import { CityPoll } from '@/components/city/CityPoll'
 import { Icon } from '@/components/shared/Icon'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
@@ -334,6 +335,9 @@ export default function CityPage({ params }: { params: { slug: string } }) {
 
       {/* וטרינרים: מרפאות פרטיות בנפרד מהשירות העירוני */}
       <CityVets name={community.name} vets={vets} municipal={municipalVets} nearCities={citiesWithVets} />
+
+      {/* עיקור מסובסד, רק בערים שיש לגביהן פרסום */}
+      <CitySpay slug={community.slug} name={community.name} />
 
       {/* כלב אבד או נמצא בעיר */}
       <CityLost slug={community.slug} name={community.name} />

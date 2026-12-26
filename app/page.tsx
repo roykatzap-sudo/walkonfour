@@ -23,6 +23,7 @@ import { MicroArt } from '@/components/shared/MicroArt'
 import { CompactQuestion } from '@/components/home/CompactQuestion'
 import woQuick from '@/components/home/CompactQuestion.module.css'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { DogOfWeek } from '@/components/shared/DogOfWeek'
 import { Icon, type IconName } from '@/components/shared/Icon'
 
 const MARQUEE = [
@@ -230,6 +231,11 @@ export default function Home() {
           </div>
         </Reveal3D>
       </section>
+
+      {/* הכלב של השבוע - סיבה ברורה להיכנס לקבוצה */}
+      <div className="kv-section" style={{ paddingBottom: 0 }}>
+        <DogOfWeek src="dog-week-home" />
+      </div>
 
       {/* קהילה בכל עיר */}
       <section className="cities-section kv-section" aria-labelledby="cities-heading">
