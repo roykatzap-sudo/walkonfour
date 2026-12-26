@@ -40,6 +40,12 @@ export type RelatedItem = { href: string; label: string; reason: string }
    מדריך ← מדריכים. חיבור האשכול הפנימי.
    ───────────────────────────────────────────── */
 const guideToGuides: Record<string, RelatedItem[]> = {
+  'tu-bishvat-dogs': [
+    { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים או צימוקים', reason: 'מה עושים עכשיו, לפי שעות' },
+    { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
+    { href: '/quiz/food', label: 'חידון: מה מותר לכלב לאכול?', reason: 'משחק קצר לכל המשפחה' },
+    { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
+  ],
   /* ── ליבת אשכול העלויות ── */
   'monthly-dog-cost': [
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'ההוצאה החודשית הגדולה, 135-475 ש"ח לשק' },
@@ -318,6 +324,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'כשצריך ליווי מקצועי' },
   ],
   'what-dogs-can-eat': [
+    { href: '/guides/tu-bishvat-dogs', label: 'ט"ו בשבט עם כלב', reason: 'אילו פירות יבשים ואגוזים מסוכנים' },
     { href: '/food/eggs', label: 'מותר לכלב לאכול ביצה?', reason: 'כמה ביצים בשבוע, לפי משקל' },
     { href: '/food/cheese', label: 'מותר לכלב לאכול גבינה?', reason: "קוטג', צהובה ובולגרית" },
     { href: '/guides/dog-ate-grapes', label: 'הכלב אכל ענבים', reason: 'למה גם ענב אחד הוא סיבה להתקשר' },
@@ -329,6 +336,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'dog-ate-grapes': [
+    { href: '/guides/tu-bishvat-dogs', label: 'ט"ו בשבט עם כלב', reason: 'אילו פירות יבשים ואגוזים מסוכנים' },
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'טבלה עם חיפוש ומקור לכל מאכל' },
     { href: '/guides/dog-ate-chocolate', label: 'הכלב אכל שוקולד', reason: 'מה עושים ומתי זה מסוכן' },
