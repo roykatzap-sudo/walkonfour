@@ -71,6 +71,7 @@ export const PRICE_GROUPS: PriceGroup[] = [
       { label: 'מספרה, חבילה לכלב גדול', price: '350-500 ש"ח', href: '/guides/dog-grooming-cost' },
       { label: 'מפגש אילוף פרטי', price: '300-500 ש"ח', href: '/guides/dog-training-cost' },
       { label: 'סדרה של עד 6 מפגשי אילוף', price: '1,800-2,500 ש"ח', href: '/guides/dog-training-cost' },
+      { label: 'קורס אילוף קבוצתי', price: '1,500-3,900 ש"ח', note: '6-10 מפגשים', href: '/guides/dog-training-cost' },
       { label: 'אילוף בפנסיון', price: '4,000-6,500 ש"ח', note: 'שלושה עד שישה שבועות', href: '/guides/board-and-train-cost' },
     ],
   },

@@ -571,7 +571,16 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-adoption-israel', label: 'אימוץ כלב בישראל', reason: 'איך בוחרים, ומה שואלים' },
     { href: '/breeds', label: 'כל הגזעים', reason: 'אופי, בריאות והתאמה, גזע אחרי גזע' },
   ],
+  'safe-chews-for-dogs': [
+    { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'ארבעה צעדים שעובדים' },
+    { href: '/guides/brushing-teeth', label: 'צחצוח שיניים לכלב', reason: 'איך מתחילים, צעד אחר צעד' },
+    { href: '/guides/digging-and-destroying', label: 'כלב שחופר והורס', reason: 'למה זה קורה, ומה עושים' },
+    { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה עושים מהיום הראשון' },
+    { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'הרשימה המלאה' },
+    { href: '/emergency', label: 'מצבי חירום', reason: 'מה עושים עכשיו' },
+  ],
   'puppy-biting': [
+    { href: '/guides/safe-chews-for-dogs', label: 'מה מותר לגור ללעוס', reason: 'טבלה, ובדיקת הציפורן' },
     { href: '/guides/puppy-crying-at-night', label: 'הגור בוכה בלילה', reason: 'מה עושים בלילות הראשונים' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה עושים מהיום הראשון' },
     { href: '/guides/house-training', label: 'חינוך גור לצרכים', reason: 'צעד אחר צעד' },
