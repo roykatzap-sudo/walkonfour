@@ -80,6 +80,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/german-shepherd-price', label: 'כמה עולה רועה גרמני', reason: 'גזע שהאילוף בו הוא חלק מהעלות האמיתית' },
   ],
   'dog-boarding-cost': [
+    { href: '/guides/long-term-dog-boarding', label: 'פנסיון לטווח ארוך', reason: 'חודש 2,400-4,350 ש"ח, ומה כותבים בהסכם' },
     { href: '/guides/dog-coughing', label: 'כלב משתעל', reason: 'טבלה לפי סוג השיעול, ומתי נוסעים' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 50-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },

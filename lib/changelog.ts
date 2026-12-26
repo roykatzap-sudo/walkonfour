@@ -7,6 +7,7 @@
 export type ChangeEntry = { date: string; title: string; text: string; href?: string; cta?: string }
 
 export const changelog: ChangeEntry[] = [
+  { date: '2026-12-26', title: 'הכלב נשאר לחודש או יותר', text: 'כמה עולה שהות ארוכה בשישה פנסיונים, מתי עדיף בית ולא תא, ומה כותבים בהסכם לפני הנסיעה.', href: '/guides/long-term-dog-boarding', cta: 'למדריך' },
   { date: '2026-12-26', title: 'כמה עולה דוגיסיטר, וכמה עולות בדיקות לכלב', text: 'שני מדריכי מחירים חדשים: דוגיסיטר בעשר ערים, ובדיקת דם, צילום ואולטרסאונד לפי ארבע מרפאות.', href: '/guides/dog-tests-cost', cta: 'למדריך' },
   { date: '2026-12-26', title: 'זיקוקים ב-31 בדצמבר: מה מספיקים להכין', text: 'רשימה קצרה לימים שלפני ערב השנה האזרחית, למי שהכלב שלו מפחד מרעש.', href: '/guides/fireworks-and-thunder', cta: 'למדריך' },
   { date: '2026-12-26', title: 'הכלב של השבוע', text: 'מעלים בקבוצת הפייסבוק תמונה, שם ומשפט אחד על הכלב. חברי הקבוצה בוחרים, והנבחר מקבל פוסט משלו.', href: '/facebook', cta: 'לפרטים' },
