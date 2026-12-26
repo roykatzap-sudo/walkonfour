@@ -14,6 +14,7 @@ import { polls } from '@/lib/polls'
 import { lawSpokes } from '@/lib/lawSpokes'
 import { lawsUpdated } from '@/lib/lawsContent'
 import { parkSitemap } from '@/lib/parkPages'
+import { RU_NAV, RU_UPDATED } from '@/lib/ruPages'
 import { getRabiesEvents, rabiesStats, RABIES_PUBLISHED } from '@/lib/rabies'
 
 /**
@@ -181,6 +182,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cityEntries,
     ...compareEntries,
     ...lawSpokeEntries,
+    ...RU_NAV.map((n) => ({ url: join(n.href), ...day(RU_UPDATED), changeFrequency: 'monthly' as ChangeFrequency, priority: 0.85 })),
     ...parkSitemap.map((p) => ({ url: join(p.path), ...day(p.updated), changeFrequency: 'monthly' as ChangeFrequency, priority: 0.6 })),
   ]
 }

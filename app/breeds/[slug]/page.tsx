@@ -13,6 +13,7 @@ import { RelatedBreedsBlock } from '@/components/breeds/RelatedBreedsBlock'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { comparisons } from '@/lib/comparisons'
 import Link from 'next/link'
+import { RuLink } from '@/components/shared/RuLink'
 import {
   JsonLd,
   articleSchema,
@@ -102,6 +103,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
           <BreedSeoBlock breed={b} detail={detail} seo={seo} faq={faq} />
         </div>
       )}
+      <RuLink path={`/breeds/${b.slug}`} />
       <BreedProfile breed={b} titleAs={seo || detail ? 'h2' : 'h1'} />
       <div className="page" style={{ paddingTop: 0, paddingBottom: 60, maxWidth: 860 }}>
         {/* קישור לדף החוק: לגזעים שברשימה לתנאי ההחזקה, ולכל השאר לחובות הכלליות */}

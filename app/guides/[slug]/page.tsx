@@ -8,6 +8,7 @@ import { guides, getGuide, guideImg, type GuideTable } from '@/lib/guides'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { GroupAsk } from '@/components/shared/GroupAsk'
+import { RuLink } from '@/components/shared/RuLink'
 import { GuideShare } from '@/components/guides/GuideShare'
 import { GuideFeedback } from '@/components/guides/GuideFeedback'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema, howToSchema } from '@/components/seo/JsonLd'
@@ -258,6 +259,8 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
             )}
           </div>
         )}
+
+        <RuLink path={`/guides/${guide.slug}`} />
 
         {guide.slug === 'what-dogs-can-eat' && <FoodChecker />}
 

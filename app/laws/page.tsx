@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RuLink } from '@/components/shared/RuLink'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
@@ -73,6 +74,7 @@ export default function LawsPage() {
       </div>
 
       <QuickAnswer text={lawsContent.quickAnswer} updated={lawsUpdated} />
+      <RuLink path="/laws" />
 
       {/* הדפים הממוקדים - גבוה בעמוד, כי רוב המבקרים מגיעים עם שאלה אחת */}
       <section style={{ marginTop: 28 }}>

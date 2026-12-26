@@ -114,6 +114,8 @@ export type ArticleSchemaInput = {
   section?: string
   /** כתובות המקורות שמוצגים בעמוד */
   citation?: string[]
+  /** שפת העמוד. ברירת מחדל: עברית. */
+  inLanguage?: string
 }
 
 /**
@@ -131,6 +133,7 @@ export function articleSchema(input: ArticleSchemaInput): JsonLdObject {
     dateModified,
     section,
     citation,
+    inLanguage = 'he-IL',
   } = input
 
   const schema: JsonLdObject = {
@@ -138,7 +141,7 @@ export function articleSchema(input: ArticleSchemaInput): JsonLdObject {
     '@type': 'Article',
     headline: title,
     description,
-    inLanguage: 'he-IL',
+    inLanguage,
     mainEntityOfPage: { '@type': 'WebPage', '@id': absoluteUrl(path) },
     author: { '@type': 'Organization', name: author, url: absoluteUrl('/how-we-check') },
     publisher: {

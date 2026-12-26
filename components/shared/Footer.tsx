@@ -61,6 +61,7 @@ export function Footer() {
           <Link href="/faq" className="kv-underline">שאלות נפוצות</Link>
           <Link href="/how-we-check" className="kv-underline">איך אנחנו בודקים מידע</Link>
           <Link href="/contact" className="kv-underline">צרו קשר</Link>
+          <Link href="/ru" className="kv-underline" lang="ru" hrefLang="ru">По-русски</Link>
           <SuggestButton className="kv-underline kv-footer-suggest" />
         </nav>
       </div>

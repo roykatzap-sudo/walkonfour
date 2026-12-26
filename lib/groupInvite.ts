@@ -20,6 +20,7 @@ const QUIET_SECTIONS = [
   '/tools', '/calculator', '/food-calculator', '/dog-age', '/match', '/names', '/quiz', '/polls', '/checklists',
   '/search', '/near-me', '/map', '/waitlist', '/businesses', '/contact', '/how-we-check',
   '/facebook', '/welcome', '/soon', '/community', '/admin', '/post-kit', '/unsubscribe', '/privacy', '/terms', '/cookies', '/accessibility',
+  '/ru', // ההזמנה הצפה בעברית. בעמודים ברוסית יש הזמנה ברוסית בתוך העמוד
 ]
 
 export function isQuietPath(path: string): boolean {
