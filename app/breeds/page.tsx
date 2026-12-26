@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { breeds } from '@/lib/breeds'
 import { JsonLd, breedListSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'
@@ -67,6 +68,14 @@ export default function BreedsPage() {
           </div>
         </div>
       </section>
+
+      <nav className="pick-links" aria-label="קיצורי דרך לבחירת כלב">
+        <Link href="/match">איזה כלב מתאים לי?</Link>
+        <Link href="/guides/best-dogs-for-apartment">כלב לדירה</Link>
+        <Link href="/guides/small-dog-breeds">כלבים קטנים</Link>
+        <Link href="/guides/dogs-that-dont-shed">לא משירים שיער</Link>
+        <Link href="/guides/puppy-prices">כמה עולה גור</Link>
+      </nav>
 
       {/* ── הגלריה ── */}
       <BreedGallery breeds={breeds} />

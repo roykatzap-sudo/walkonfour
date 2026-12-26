@@ -1247,3 +1247,10 @@ html { scrollbar-color: #d3c5ab var(--cream); }
   body:has(.kv-bar) .kv-toast:not(.show) { transform: translateX(-50%) translateY(200px); } /* מוסתרת עד הסוף, גם אחרי שהורמה */
 }
 @media print { .kv-bar { display: none !important; } }
+
+/* קיצורי דרך בראש עמוד: שורת קישורים שנשברת לשורות */
+.pick-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 auto 26px; max-width: 900px; }
+.pick-links a { display: inline-flex; align-items: center; min-height: 48px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid #a87b3f; background: #fff; color: var(--ink); font-size: 17px; font-weight: 700; text-decoration: none; transition: background-color .15s ease, transform .15s ease; }
+.pick-links a:active { transform: scale(.98); }
+@media (hover: hover) { .pick-links a:hover { background: #fdf6e9; } }
+@media (prefers-reduced-motion: reduce) { .pick-links a { transition: none; } .pick-links a:active { transform: none; } }
