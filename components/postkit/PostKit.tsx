@@ -42,21 +42,23 @@ type Tab = KitPost['kind']
 const HINT: Record<Tab, string> = {
   city: 'לקבוצות מקומיות: קבוצת השכונה, קבוצת העיר, קבוצת בעלי הכלבים של העיר. פוסט על העיר של מי שקורא אותו מקבל הרבה יותר תשומת לב מפוסט כללי. לפני שמפרסמים בקבוצה שאינה שלכם, בדקו בכללים שלה שמותר לשים קישור.',
   quiz: 'לקבוצה שלנו ולעמוד. שאלה עם אפשרויות מזמינה תגובות, ותגובות הן מה שגורם לפייסבוק להראות את הפוסט לעוד אנשים. אחרי יום אפשר לכתוב בתגובה את התשובה הנכונה.',
+  food: 'לקבוצה שלנו, ולקבוצות שמותר בהן לפרסם. שאלה על אוכל היא הפוסט הכי קל להגיב עליו, כי לכל אחד יש סיפור על משהו שהכלב גנב. עונים לכל מי שהגיב, ואחרי יום כותבים בתגובה את התשובה הנכונה.',
   answer: 'פוסטים ששומרים ומשתפים. התשובה כולה כתובה בפוסט עצמו, כך שהוא שווה משהו גם למי שלא לוחץ על הקישור. מתאים גם כתגובה כשמישהו שואל בדיוק את השאלה הזאת בקבוצה אחרת.',
   poll: 'פוסט המשך לסקר: מראים מה ענו עד עכשיו, ומזמינים את מי שעוד לא הצביע. המספרים בתמונה נלקחים מההצבעות ברגע שהעמוד נפתח. אם עבר זמן, רעננו את העמוד והורידו שוב.',
 }
 
-export function PostKit({ cities, quiz, answers, polls }: { cities: KitPost[]; quiz: KitPost[]; answers: KitPost[]; polls: KitPost[] }) {
+export function PostKit({ cities, quiz, food, answers, polls }: { cities: KitPost[]; quiz: KitPost[]; food: KitPost[]; answers: KitPost[]; polls: KitPost[] }) {
   const [tab, setTab] = useState<Tab>('city')
   const [city, setCity] = useState(cities[0]?.id ?? '')
 
   const tabs: { key: Tab; label: string }[] = [
     { key: 'city', label: `גינות לפי עיר (${cities.length})` },
     { key: 'quiz', label: `שאלות מהחידון (${quiz.length})` },
+    { key: 'food', label: `שאלות על אוכל (${food.length})` },
     { key: 'answer', label: `תשובות למצבי חירום (${answers.length})` },
     { key: 'poll', label: 'תוצאות סקרים' },
   ]
-  const shown = tab === 'city' ? cities.filter((c) => c.id === city) : tab === 'quiz' ? quiz : tab === 'answer' ? answers : []
+  const shown = tab === 'city' ? cities.filter((c) => c.id === city) : tab === 'quiz' ? quiz : tab === 'food' ? food : tab === 'answer' ? answers : []
 
   return (
     <div>

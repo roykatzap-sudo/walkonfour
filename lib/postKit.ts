@@ -3,6 +3,7 @@
    ארבעה סוגים:
      city   - גינות הכלבים בעיר (לקבוצות מקומיות)
      quiz   - שאלה מחידון החוקים (מזמינה תגובות)
+     food   - שאלה מחידון האוכל (מזמינה תגובות)
      answer - תשובה קצרה למצב חירום (פוסט ששומרים)
      poll   - תוצאות של סקר. התמונה ותיאורה נבנים מההצבעות ברגע הפתיחה, ולכן אין מספרים בטקסט הפוסט.
    הטקסט והתמונה נבנים מאותו מקור, כדי שלא יהיה פער בין הפוסט לאתר.
@@ -13,6 +14,7 @@ import { allCityHubs, getCityHub } from '@/lib/cityHubs'
 import { parkCountText } from '@/lib/cityCounts'
 import { isNamedPark, parkTitle } from '@/components/city/CityParksList'
 import { lawQuiz } from '@/lib/lawQuiz'
+import { foodQuiz } from '@/lib/foodQuiz'
 import { getGuide } from '@/lib/guides'
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { polls } from '@/lib/polls'
@@ -22,7 +24,7 @@ const LETTERS = ['א', 'ב', 'ג', 'ד']
 
 export type KitPost = {
   id: string
-  kind: 'city' | 'quiz' | 'answer' | 'poll'
+  kind: 'city' | 'quiz' | 'food' | 'answer' | 'poll'
   /** כותרת קצרה לרשימה בעמוד הערכה. */
   label: string
   /** נתיב התמונה (1080x1350). */
@@ -112,6 +114,28 @@ export function quizPosts(): KitPost[] {
   })
 }
 
+export function foodPosts(): KitPost[] {
+  return foodQuiz.map((q, i) => {
+    const link = tagged('/quiz/food', `food-${i + 1}`)
+    return {
+      id: `food-${i + 1}`,
+      kind: 'food' as const,
+      label: q.q,
+      image: `/og/post?k=food&n=${i + 1}`,
+      alt: `שאלה מחידון האוכל לכלבים: ${q.q} האפשרויות: ${q.options.map((o, j) => `${LETTERS[j]}. ${o}`).join('; ')}.`,
+      link,
+      body: [
+        q.q,
+        '',
+        ...q.options.map((o, j) => `${LETTERS[j]}. ${o}`),
+        '',
+        'מה הייתם עונים? ומה הדבר הכי מוזר שהכלב שלכם אכל?',
+      ].join('\n'),
+      linkLine: `התשובה, עם הסבר ומקור, נמצאת בחידון (עשר שאלות, שתי דקות):\n${link}`,
+    }
+  })
+}
+
 export function answerPosts(): KitPost[] {
   const out: KitPost[] = []
   for (const c of EMERGENCY_CASES) {
@@ -154,7 +178,7 @@ export function answerCard(slug: string): { q: string; a: string } | null {
   return c && g?.quickAnswer ? { q: c.q, a: g.quickAnswer } : null
 }
 
-export function quizCard(n: number): { q: string; options: string[] } | null {
-  const q = lawQuiz[n - 1]
+export function quizCard(n: number, kind: 'law' | 'food' = 'law'): { q: string; options: string[] } | null {
+  const q = (kind === 'food' ? foodQuiz : lawQuiz)[n - 1]
   return q ? { q: q.q, options: q.options } : null
 }

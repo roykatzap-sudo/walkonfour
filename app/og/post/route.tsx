@@ -8,6 +8,7 @@ import { pollResults } from '@/lib/pollVotes'
  * תמונות לפוסטים בפייסבוק, בפורמט לאורך (1080x1350) שתופס הכי הרבה מסך בנייד.
  *   GET /og/post?k=city&s=haifa      -> גינות הכלבים בעיר
  *   GET /og/post?k=quiz&n=3          -> שאלה מחידון החוקים
+ *   GET /og/post?k=food&n=3          -> שאלה מחידון האוכל
  *   GET /og/post?k=answer&s=<slug>   -> תשובה קצרה למצב חירום
  *   GET /og/post?k=poll&s=beach      -> תוצאות של סקר, ישר ממסד הנתונים (רק מ-CARD_MIN_VOTES הצבעות)
  * התמונה מעלים לפייסבוק כתמונה רגילה (לא כקישור). כתובת האתר כתובה עליה.
@@ -121,15 +122,19 @@ function City({ slug }: { slug: string }) {
   )
 }
 
-function Quiz({ n }: { n: number }) {
-  const q = quizCard(n)
+function Quiz({ n, kind = 'law' }: { n: number; kind?: 'law' | 'food' }) {
+  const q = quizCard(n, kind)
   if (!q) return null
   const qSize = q.q.length > 60 ? 60 : q.q.length > 40 ? 68 : 78
   const qChars = q.q.length > 60 ? 28 : q.q.length > 40 ? 25 : 22
   const long = q.options.some((o) => o.length > 30)
   const oSize = long ? 40 : 46
   return (
-    <Frame tag="חידון חוקי הכלבים" footLabel="התשובה, עם הסעיף בחוק:" footUrl="walkonfour.org/quiz">
+    <Frame
+      tag={kind === 'food' ? 'מה מותר לכלב לאכול?' : 'חידון חוקי הכלבים'}
+      footLabel={kind === 'food' ? 'התשובה, עם ההסבר:' : 'התשובה, עם הסעיף בחוק:'}
+      footUrl={kind === 'food' ? 'walkonfour.org/quiz/food' : 'walkonfour.org/quiz'}
+    >
       <Lines lines={wrap(q.q, qChars)} size={qSize} weight={900} color="#fff" lh={1.16} ls="-1px" />
       <Bar />
       <div style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', alignSelf: 'stretch' }}>
@@ -222,6 +227,7 @@ export async function GET(req: Request) {
   let el: React.ReactElement | null = null
   if (k === 'city' && cityCard(s)) el = <City slug={s} />
   else if (k === 'quiz' && quizCard(n)) el = <Quiz n={n} />
+  else if (k === 'food' && quizCard(n, 'food')) el = <Quiz n={n} kind="food" />
   else if (k === 'answer' && answerCard(s)) el = <Answer slug={s} />
 
   const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }
