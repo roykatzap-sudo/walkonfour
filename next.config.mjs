@@ -64,6 +64,8 @@ const nextConfig = {
     return [
       ...parkRedirects.map((r) => ({ ...r, permanent: true })),
       // עמוד האודות הוסר. העמוד שעונה היום על "מי כותב כאן ואיך בודקים" הוא /how-we-check.
+      // לעמודי /food/<מזון> אין אינדקס משלהם: הרשימה המלאה היא במדריך.
+      { source: '/food', destination: '/guides/what-dogs-can-eat', permanent: true },
       { source: '/about', destination: '/how-we-check', permanent: true },
     ]
   },
