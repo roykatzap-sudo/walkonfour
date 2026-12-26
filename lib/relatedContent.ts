@@ -178,6 +178,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/golden-price', label: 'כמה עולה גולדן רטריבר', reason: 'גזע ארוך פרווה עם עלות טיפוח גבוהה' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בעיות עור וכפות מגיעות לקליניקה' },
     { href: '/guides/dog-itching', label: 'כלב מתגרד בלי הפסקה', reason: 'הסיבות לפי המקום שמגרד' },
+    { href: '/guides/anal-glands', label: 'הכלב גורר את הישבן', reason: 'לפעמים אלה בלוטות פי הטבעת' },
   ],
   'dog-dental-cost': [
     { href: '/guides/why-dogs-do-that', label: 'למה כלבים עושים את זה', reason: '13 שאלות, ומה המדע באמת יודע' },
@@ -352,6 +353,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'אילו חיסונים צריך ומתי' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'לדעת מראש מה המחיר' },
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
+    { href: '/guides/anal-glands', label: 'הכלב גורר את הישבן', reason: 'צואה רכה לאורך זמן קשורה לזה' },
   ],
   'dog-in-heat': [
     { href: '/guides/spay-neuter-cost', label: 'כמה עולה עיקור וסירוס', reason: 'מחירים לפי גודל, ומה לשאול את העירייה' },
@@ -655,6 +657,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/why-dog-licks', label: 'למה כלבים מלקקים', reason: 'מתי זה הרגל ומתי זה סימן' },
     { href: '/guides/dogs-that-dont-shed', label: 'כלבים שלא משירים שיער', reason: '40 גזעים לפי גודל, וכמה סירוק כל אחד דורש' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'ביקור שגרתי, חירום ומה מייקר' },
+    { href: '/guides/anal-glands', label: 'הכלב גורר את הישבן', reason: 'גירוד מתחת לזנב, ומתי הולכים לווטרינר' },
   ],
   'dog-fast-breathing': [
     { href: '/emergency', label: 'כלב במצב חירום', reason: 'מה עושים עכשיו, בכמה שורות' },

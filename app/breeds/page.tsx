@@ -76,6 +76,7 @@ export default function BreedsPage() {
         <Link href="/guides/small-dog-breeds">כלבים קטנים</Link>
         <Link href="/guides/dogs-that-dont-shed">לא משירים שיער</Link>
         <Link href="/guides/puppy-prices">כמה עולה גור</Link>
+        <Link href="/compare">השוואה בין גזעים</Link>
       </nav>
 
       {/* ── הגלריה ── */}

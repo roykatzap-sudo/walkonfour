@@ -48,6 +48,13 @@ export default function FoodPage({ params }: { params: { slug: string } }) {
   const { food } = p
   const path = `/food/${p.slug}`
   const related = p.related.map((s) => getFoodPage(s)).filter((x): x is NonNullable<typeof x> => !!x)
+  // ששת המאכלים הבאים ברשימה, במעגל: ככה לכל עמוד מגיעים קישורים מכמה עמודים אחרים.
+  const at = FOOD_PAGES.findIndex((x) => x.slug === p.slug)
+  const more = Array.from({ length: FOOD_PAGES.length - 1 }, (_, i) => FOOD_PAGES[(at + 1 + i) % FOOD_PAGES.length].slug)
+    .filter((s) => !p.related.includes(s))
+    .slice(0, 6)
+    .map((s) => getFoodPage(s))
+    .filter((x): x is NonNullable<typeof x> => !!x)
 
   return (
     <main className="page page-narrow fp" style={{ maxWidth: 820 }}>
@@ -139,6 +146,10 @@ export default function FoodPage({ params }: { params: { slug: string } }) {
             </li>
           ))}
         </ul>
+        <p className="fp-more">
+          עוד מאכלים:{' '}
+          {more.map((r) => <Link key={r.slug} href={`/food/${r.slug}`}>{r.food.name}</Link>)}
+        </p>
         <Link href="/quiz/food" className="fp-quiz kv-press">חידון: מה מותר לכלב לאכול?</Link>
       </section>
 
@@ -191,6 +202,8 @@ a.fp-quiz { display: inline-flex; align-items: center; min-height: 48px; padding
 .fp ul.fp-rel { list-style: none; padding: 0; margin: 0 0 24px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
 .fp-rel a { display: flex; flex-direction: column; min-height: 48px; padding: 12px 16px; background: #fff; border: 1.5px solid rgba(138,100,49,.45); border-radius: 14px; color: #2a2018; text-decoration: none; }
 .fp-rel span { font-size: 15.5px; color: #5a4b3a; }
+.fp .fp-more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin: 0 0 20px; }
+.fp-more a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; color: #7a5200; text-decoration: underline; }
 .fp a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 @media (hover: hover) { .fp-rel a:hover { border-color: #5c3d17; } }
 .fp-src { margin-top: 24px; font-size: 15.5px; color: #5a4b3a; }
