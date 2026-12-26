@@ -626,6 +626,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   'safe-chews-for-dogs': [
     { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'ארבעה צעדים שעובדים' },
     { href: '/guides/brushing-teeth', label: 'צחצוח שיניים לכלב', reason: 'איך מתחילים, צעד אחר צעד' },
+    { href: '/food/bones', label: 'מותר לכלב עצמות?', reason: 'ומה עושים אם הוא בלע' },
     { href: '/guides/digging-and-destroying', label: 'כלב שחופר והורס', reason: 'למה זה קורה, ומה עושים' },
     { href: '/guides/puppy-first-week', label: 'השבוע הראשון עם גור', reason: 'מה עושים מהיום הראשון' },
     { href: '/guides/what-dogs-can-eat', label: 'מה מותר לכלב לאכול', reason: 'הרשימה המלאה' },

@@ -73,6 +73,9 @@ export default function FoodPage({ params }: { params: { slug: string } }) {
       <div className={`fp-answer fp-${food.verdict}`}>
         <span className="fp-badge">{VERDICTS[food.verdict].label}</span>
         <p>{p.quick}</p>
+        {p.accident.urgent && (
+          <a href="#acc-h" className="fp-jump kv-press"><Icon name="alert" size={20} />כבר קרה? מה עושים עכשיו</a>
+        )}
       </div>
 
       {p.amount && (
@@ -162,6 +165,8 @@ const CSS = `
 .fp li::marker { color: #7a5200; font-weight: 800; }
 .fp-answer { background: #fdf6e9; border: 1px solid rgba(201,154,91,.3); border-inline-start: 6px solid #7a5200; border-radius: 16px; padding: 18px 22px; }
 .fp-answer p { margin: 10px 0 0; font-size: 18.5px; font-weight: 600; color: #2a2018; }
+.fp-jump { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin-top: 14px; padding: 8px 18px; border-radius: 12px; background: #a81f1f; color: #fff; font-weight: 800; text-decoration: none; }
+#acc-h { scroll-margin-top: 90px; }
 .fp-badge { display: inline-block; font-weight: 800; font-size: 16.5px; border-radius: 999px; padding: 4px 16px; color: #fff; background: #7a5200; }
 .fp-ok { border-inline-start-color: #1f6b3a; } .fp-ok .fp-badge { background: #1f6b3a; }
 .fp-no { border-inline-start-color: #9c2f1c; } .fp-no .fp-badge { background: #9c2f1c; }

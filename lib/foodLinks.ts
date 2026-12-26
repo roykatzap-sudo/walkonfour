@@ -49,6 +49,14 @@ export const FOOD_PAGE_SLUGS = [
   'tuna',
   'sausage',
   'ice-cream',
+  'bones',
+  'turkey',
+  'green-beans',
+  'peas',
+  'cauliflower',
+  'plum',
+  'beets',
+  'coconut',
 ] as const
 
 export const FOOD_HREFS: Record<string, string> = {
@@ -65,7 +73,6 @@ export const FOOD_HREFS: Record<string, string> = {
   // מכוסים בעמוד של המאכל הקרוב
   'corn-cob': '/food/corn',
   'wild-mushrooms': '/food/mushrooms',
-  bones: '/food/chicken',
   dough: '/food/bread',
   'raw-salmon': '/food/salmon',
 }

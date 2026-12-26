@@ -53,6 +53,8 @@ export const FOODS: Food[] = [
   { slug: 'peach', name: `אפרסק`, aka: [`אפרסקים`], verdict: 'care', text: `בלי הגלעין, הגבעול והעלים. הגלעין עלול לחנוק או לחסום.`, source: petmd('can-dogs-eat-peaches') },
   { slug: 'cherries', name: `דובדבנים`, aka: [`דובדבן`], verdict: 'care', text: `רק בשר הפרי, מעט. בגרעין, בגבעול ובעלים יש חומר שמתפרק לציאניד.`, source: petmd('can-dogs-eat-cherries') },
   { slug: 'lemon', name: `לימון`, aka: [`לימונדה`], verdict: 'no', text: `חומצי ועלול לגרום להקאות. הקליפה רעילה לכלבים.`, source: petmd('can-dogs-eat-lemons') },
+  { slug: 'plum', name: `שזיף`, aka: [`שזיפים`], verdict: 'care', text: `רק בשר הפרי, מעט. הגלעין והגבעול רעילים, והגלעין עלול לחסום.`, source: petmd('can-dogs-eat-plums') },
+  { slug: 'coconut', name: `קוקוס`, aka: [`שמן קוקוס`, `חלב קוקוס`], verdict: 'care', text: `מעט מאוד מהבשר הלבן. לא חלב קוקוס ולא קליפה.`, source: petmd('can-dogs-eat-coconut') },
   // ── ירקות ──
   { slug: 'cucumber', name: `מלפפון`, aka: [`מלפפונים`, `חמוצים`], verdict: 'ok', text: `פרוסות של מלפפון טרי. לא מלפפון חמוץ.`, source: petmd('can-dogs-eat-cucumbers') },
   { slug: 'carrot', name: `גזר`, verdict: 'ok', text: `כן, חתוך לפי גודל הכלב כדי שלא ייחנק.`, source: petmd('can-dogs-eat-carrots') },
@@ -72,6 +74,10 @@ export const FOODS: Food[] = [
   { slug: 'lettuce', name: `חסה`, aka: [`סלט ירוק`, `סלט`], verdict: 'ok', text: `שטופה וקצוצה. לא סלט עם בצל, שום או רוטב.`, source: petmd('can-dogs-eat-lettuce') },
   { slug: 'bell-pepper', name: `פלפל מתוק`, aka: [`גמבה`, `פלפל`, `פלפל חריף`], verdict: 'ok', text: `בלי גרעינים וגבעול, חתוך קטן. פלפל חריף אסור.`, source: petmd('can-dogs-eat-bell-peppers') },
   { slug: 'olives', name: `זיתים`, aka: [`זית`], verdict: 'no', text: `מלוחים ושומניים. הגלעין עלול לחנוק, וזית ממולא בשום מסוכן.`, source: petmd('can-dogs-eat-olives') },
+  { slug: 'green-beans', name: `שעועית ירוקה`, aka: [`שעועית`], verdict: 'ok', text: `מבושלת וחתוכה, בלי תיבול. דלת קלוריות.`, source: petmd('can-dogs-eat-green-beans') },
+  { slug: 'peas', name: `אפונה`, verdict: 'ok', text: `מבושלת או קפואה, בלי תוספות. לא מקופסה, בגלל המלח.`, source: petmd('can-dogs-eat-peas') },
+  { slug: 'cauliflower', name: `כרובית`, verdict: 'ok', text: `חיה או מבושלת, חתוכה קטן ובלי תיבול. עושה גזים.`, source: petmd('can-dogs-eat-cauliflower') },
+  { slug: 'beets', name: `סלק`, aka: [`סלק כבוש`], verdict: 'care', text: `מעט, מבושל ובלי תיבול. צובע את השתן. לא לכלב עם אבני אוקסלט.`, source: petmd('can-dogs-eat-beets') },
   // ── אגוזים, ממרחים וחטיפים ──
   { slug: 'popcorn', name: `פופקורן`, verdict: 'care', text: `רק בלי שמן, מלח וסוכר, ובלי גרעינים שלא נפתחו.`, source: petmd('can-dogs-eat-popcorn') },
   { slug: 'peanut-butter', name: `חמאת בוטנים`, verdict: 'care', text: `עד חצי כפית לכלב קטן וכפית לגדול, רק אחרי שבדקתם ברשימת הרכיבים שאין קסיליטול.`, source: petmd('can-dogs-eat-peanut-butter') },
@@ -99,7 +105,8 @@ export const FOODS: Food[] = [
   // ── בשר ודגים ──
   { slug: 'sausage', name: `נקניקיות ונקניק`, aka: [`נקניקייה`, `נקניק`, `סלמי`, `פסטרמה`], verdict: 'no', text: `הרבה מלח ושומן, ולרוב גם שום או בצל.`, source: petmd('can-dogs-eat-sausage') },
   { slug: 'chicken', name: `עוף מבושל`, aka: [`עוף`, `חזה עוף`, `פרגית`], verdict: 'care', text: `בלי עצמות, בלי עור ובלי תיבול, שום ובצל.`, source: petmd('can-dogs-eat-chicken') },
-  { slug: 'bones', name: `עצמות מבושלות`, aka: [`עצם`, `עצמות עוף`, `כנפיים`], verdict: 'danger', text: `מתפצלות לרסיסים שעלולים לחנוק, לפצוע או לחסום את המעי. כלב שבלע עצם: מתקשרים לווטרינר.`, source: LSU },
+  { slug: 'turkey', name: `הודו מבושל`, aka: [`הודו`, `הודו טחון`], verdict: 'care', text: `בשר לבן מבושל, בלי עצמות, עור ותיבול. לא פסטרמה.`, source: petmd('can-dogs-eat-turkey') },
+  { slug: 'bones', name: `עצמות`, aka: [`עצם`, `עצמות עוף`, `עצמות מבושלות`, `כנפיים`, `צלעות`], verdict: 'danger', text: `מבושלות מתפצלות לרסיסים. גם נאות עלולות לחנוק, לשבור שן או לחסום את המעי. כלב שבלע עצם: מתקשרים לווטרינר.`, source: petmd('can-dogs-eat-bones') },
   { slug: 'tuna', name: `טונה`, aka: [`טונה בקופסה`], verdict: 'care', text: `מעט, לעיתים רחוקות, במים ובלי מלח. לא לגורים. PetMD ממליץ לוותר לגמרי.`, source: AKC_HUMAN },
   { slug: 'salmon', name: `סלמון מבושל`, aka: [`סלמון`], verdict: 'care', text: `מבושל עד הסוף, בלי עצמות ותיבול.`, source: akc('can-dogs-eat-salmon') },
   { slug: 'raw-salmon', name: `סלמון נא או מעושן`, aka: [`סושי`, `לקס`], verdict: 'no', text: `סלמון נא לא בטוח לכלבים, ומעושן מלוח מדי ולא מבושל מספיק. אכל סלמון נא? מתקשרים לווטרינר.`, source: akc('can-dogs-eat-salmon') },
