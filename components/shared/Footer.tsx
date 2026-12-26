@@ -69,6 +69,7 @@ export function Footer() {
         <nav className="kv-footer-links" aria-label="כלים ושירותים" style={footerColStyle}>
           <Link href="/tools" className="kv-underline">כלים</Link>
           <Link href="/match" className="kv-underline">איזה כלב מתאים לי</Link>
+          <Link href="/prices" className="kv-underline">מחירון כלבים</Link>
           <Link href="/calculator" className="kv-underline">מחשבון עלויות</Link>
           <Link href="/food-calculator" className="kv-underline">מחשבון מזון</Link>
           <Link href="/dog-food-prices" className="kv-underline">מחירון מזון</Link>

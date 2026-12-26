@@ -52,6 +52,7 @@ export function groupInviteFor(path: string): Invite {
   }
   if (path.startsWith('/laws')) return { title: 'קרה לכם משהו דומה?', sub: 'ספרו בקבוצת הפייסבוק מה קרה ואיך זה נגמר, בלי שמות וכתובות.' }
   if (path.startsWith('/walks') || path.startsWith('/dog-friendly')) return { title: 'הייתם שם עם הכלב?', sub: 'ספרו בקבוצת הפייסבוק איך היה ומה כדאי לדעת לפני שמגיעים.' }
+  if (path === '/prices') return { title: 'שילמתם מחיר אחר?', sub: 'כתבו בקבוצת הפייסבוק מה עשיתם, באיזו עיר וכמה זה עלה.' }
   if (path.startsWith('/dog-food-prices')) return { title: 'מצאתם מחיר אחר?', sub: 'כתבו בקבוצת הפייסבוק איזה שק, באיזה משקל וכמה שילמתם.' }
   if (path === '/cities') return { title: 'מה חסר לכלבים בעיר שלכם?', sub: 'צל, ברזייה, גינה? כתבו בקבוצת הפייסבוק שלנו.' }
   if (path === '/') return { title: 'יש לכם שאלה על הכלב?', sub: 'בקבוצת הפייסבוק שלנו שואלים בעלי כלבים אחרים. לא צריך להירשם לאתר.' }

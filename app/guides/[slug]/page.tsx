@@ -263,6 +263,9 @@ export default function GuidePage({ params }: { params: { slug: string } }) {
 
         {/* טבלת סיכום - עובדות בשליש הראשון של העמוד, בפורמט שקל לסרוק */}
         {guide.table && <GuideTableView table={guide.table} />}
+        {guide.category === 'עלויות' && (
+          <p style={{ margin: '0 0 18px' }}><Link href="/prices" className="link" style={{ display: 'inline-block', padding: '10px 0', fontWeight: 700 }}>כמה עולה כל דבר לכלב, בעמוד אחד ←</Link></p>
+        )}
 
         {/* תוכן עניינים: רק כשיש מספיק פרקים כדי שיחסוך גלילה */}
         {guide.sections.length >= 5 && (

@@ -91,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: '/food-calculator', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/dog-age', priority: 0.6, changeFrequency: 'monthly' },
     { path: '/health', priority: 0.8, changeFrequency: 'monthly' },
+    { path: '/prices', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/dog-food-prices', priority: 0.85, changeFrequency: 'weekly' },
     // pillar SEO חדש - תוכן שאף מתחרה לא בנה ברצינות
     { path: '/laws', priority: 0.9, changeFrequency: 'monthly' },
