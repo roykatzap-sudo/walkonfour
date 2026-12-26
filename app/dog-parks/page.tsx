@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { RuLink } from '@/components/shared/RuLink'
 import { buildMetadata, SITE_URL, ogImageUrl } from '@/lib/seo'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'
@@ -145,6 +146,8 @@ export default function DogParksPage() {
           עודכן ב-<time dateTime={dogParksUpdated}>{hebrewDate(dogParksUpdated)}</time>.
         </p>
       </section>
+
+      <RuLink path="/dog-parks" />
 
       <section id="table" style={{ marginBottom: 32, scrollMarginTop: 80 }}>
         <h2 style={h2}>כמה גינות מיפינו בכל עיר</h2>

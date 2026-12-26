@@ -42,6 +42,16 @@
 .ru-cards a:active { background: #fdf6e9; }
 @media (hover: hover) { .ru-cards a:hover, .ru-nav a:hover, .ru-jump a:hover { border-color: #5c3d17; } }
 
+/* רשימת הערים בעמוד הגינות */
+.ru-near { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.ru-near span { flex: 1 1 260px; font-size: 16.5px; line-height: 1.5; color: #5a4b3a; }
+.ru-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 24px; border-radius: 999px; background: #2a2018; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; }
+.ru ul.ru-cities { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.ru-cities a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 16px; background: #fff; border: 1.5px solid rgba(201,154,91,.4); border-radius: 12px; text-decoration: none; color: #2a2018; font-weight: 700; font-size: 17px; }
+.ru-cities b { color: #7a5200; font-variant-numeric: tabular-nums; }
+.ru-cities a:active { background: #fdf6e9; }
+@media (hover: hover) { .ru-cities a:hover { border-color: #5c3d17; } }
+
 /* טבלת המאכלים */
 .ruf-label { display: block; font-weight: 800; color: #2a2018; margin-bottom: 6px; }
 .ruf-input { width: 100%; min-height: 54px; padding: 10px 18px; font: inherit; font-size: 18px; color: #2a2018; background: #fff; border: 2px solid rgba(138,100,49,.5); border-radius: 14px; }
