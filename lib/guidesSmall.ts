@@ -72,7 +72,7 @@ export const smallGuides: Guide[] = [
       {
         heading: `כמה עולה כלב קטן?`,
         paragraphs: [
-          `המחיר תלוי בגזע ובתעודות. יש מדריך מחיר ל[צ'יוואווה](/guides/chihuahua-price), ל[שיצו](/guides/shih-tzu-price) ול[פומרניאן](/guides/pomeranian-price), ו[טבלה של 23 גזעים](/guides/puppy-prices). באימוץ מעמותה משלמים לרוב כ-700-1,200 ש"ח.`,
+          `המחיר תלוי בגזע ובתעודות. יש מדריך מחיר ל[צ'יוואווה](/guides/chihuahua-price), ל[שיצו](/guides/shih-tzu-price) ול[פומרניאן](/guides/pomeranian-price), ו[טבלה של 25 גזעים](/guides/puppy-prices). באימוץ מעמותה משלמים לרוב כ-700-1,200 ש"ח.`,
           `אחרי הקנייה, כלב קטן עולה כ-155-320 ש"ח בחודש לאוכל, טיפול נגד קרציות, בדיקה שנתית, חיסונים ורישיון. מספרה וביטוח בנפרד.`,
         ],
       },
