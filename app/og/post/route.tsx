@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 import { heeboFonts, vis, wrap, wrapBalanced } from '@/lib/ogText'
 import { answerCard, cityCard, priceCard, quizCard } from '@/lib/postKit'
+import { getCheckCard } from '@/lib/checkCards'
 import { CARD_MIN_VOTES, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { pollResults } from '@/lib/pollVotes'
 
@@ -10,6 +11,7 @@ import { pollResults } from '@/lib/pollVotes'
  *   GET /og/post?k=quiz&n=3          -> שאלה מחידון החוקים
  *   GET /og/post?k=food&n=3          -> שאלה מחידון האוכל
  *   GET /og/post?k=price&s=vet       -> טבלת מחירים לפי נושא
+ *   GET /og/post?k=check&s=fireworks -> רשימה קצרה לשמירה
  *   GET /og/post?k=answer&s=<slug>   -> תשובה קצרה למצב חירום
  *   GET /og/post?k=poll&s=beach      -> תוצאות של סקר, ישר ממסד הנתונים (רק מ-CARD_MIN_VOTES הצבעות)
  * התמונה מעלים לפייסבוק כתמונה רגילה (לא כקישור). כתובת האתר כתובה עליה.
@@ -186,6 +188,29 @@ function Prices({ id }: { id: string }) {
   )
 }
 
+function Check({ id }: { id: string }) {
+  const c = getCheckCard(id)
+  if (!c) return null
+  const longest = Math.max(...c.rows.map((r) => r.length))
+  const size = Math.min(47, Math.floor(830 / (longest * 0.52)))
+  return (
+    <Frame tag={c.tag} footLabel="ההסבר המלא, עם המקורות:" footUrl="walkonfour.org">
+      <Lines lines={wrapBalanced(c.title, 21)} size={74} weight={900} color="#fff" lh={1.14} ls="-1px" />
+      <Bar />
+      <div style={{ display: 'flex', flexShrink: 0, flexDirection: 'column', alignSelf: 'stretch' }}>
+        {c.rows.map((r, i) => (
+          <div key={i} style={{ display: 'flex', flexDirection: 'row-reverse', alignItems: 'center', height: '98px', borderTop: i ? '2px solid rgba(232,200,135,.28)' : 'none' }}>
+            <div style={{ display: 'flex', flexShrink: 0, alignItems: 'center', justifyContent: 'center', width: '60px', height: '60px', borderRadius: '60px', background: GOLD, color: DARK, fontSize: '36px', fontWeight: 900, marginLeft: '24px' }}>
+              {String(i + 1)}
+            </div>
+            <T size={size} weight={700} color="#fff">{vis(r)}</T>
+          </div>
+        ))}
+      </div>
+    </Frame>
+  )
+}
+
 function Answer({ slug }: { slug: string }) {
   const a = answerCard(slug)
   if (!a) return null
@@ -257,6 +282,7 @@ export async function GET(req: Request) {
   else if (k === 'quiz' && quizCard(n)) el = <Quiz n={n} />
   else if (k === 'food' && quizCard(n, 'food')) el = <Quiz n={n} kind="food" />
   else if (k === 'price' && priceCard(s)) el = <Prices id={s} />
+  else if (k === 'check' && getCheckCard(s)) el = <Check id={s} />
   else if (k === 'answer' && answerCard(s)) el = <Answer slug={s} />
 
   const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }

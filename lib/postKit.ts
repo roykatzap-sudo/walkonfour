@@ -5,6 +5,7 @@
      quiz   - שאלה מחידון החוקים (מזמינה תגובות)
      food   - שאלה מחידון האוכל (מזמינה תגובות)
      price  - טבלת מחירים לפי נושא (פוסט ששומרים, ומזמין אנשים לספר כמה שילמו)
+     check  - רשימה קצרה לשמירה (מה בודקים, מה שואלים), עם שאלה בסוף
      answer - תשובה קצרה למצב חירום (פוסט ששומרים)
      poll   - תוצאות של סקר. התמונה ותיאורה נבנים מההצבעות ברגע הפתיחה, ולכן אין מספרים בטקסט הפוסט.
    הטקסט והתמונה נבנים מאותו מקור, כדי שלא יהיה פער בין הפוסט לאתר.
@@ -19,6 +20,7 @@ import { foodQuiz } from '@/lib/foodQuiz'
 import { getGuide } from '@/lib/guides'
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { polls } from '@/lib/polls'
+import { CHECK_CARDS } from '@/lib/checkCards'
 import { PRICE_GROUPS, type PriceRow } from '@/lib/priceList'
 
 const SITE = 'https://walkonfour.org'
@@ -26,7 +28,7 @@ const LETTERS = ['א', 'ב', 'ג', 'ד']
 
 export type KitPost = {
   id: string
-  kind: 'city' | 'quiz' | 'food' | 'price' | 'answer' | 'poll'
+  kind: 'city' | 'quiz' | 'food' | 'price' | 'check' | 'answer' | 'poll'
   /** כותרת קצרה לרשימה בעמוד הערכה. */
   label: string
   /** נתיב התמונה (1080x1350). */
@@ -167,6 +169,22 @@ export function pricePosts(): KitPost[] {
       link,
       body: [a.open, '', ...rows.map((r) => `${r.label}: ${r.price}`), '', a.ask].join('\n'),
       linkLine: `כל המחירים בעמוד אחד, עם המקורות:\n${link}`,
+    }
+  })
+}
+
+export function checkPosts(): KitPost[] {
+  return CHECK_CARDS.map((c) => {
+    const link = tagged(c.href, `check-${c.id}`)
+    return {
+      id: `check-${c.id}`,
+      kind: 'check' as const,
+      label: c.title,
+      image: `/og/post?k=check&s=${c.id}`,
+      alt: `${c.title} ${c.rows.map((r, i) => `${i + 1}. ${r}`).join('; ')}.`,
+      link,
+      body: [c.open, '', ...c.rows.map((r) => `• ${r}`), '', c.ask].join('\n'),
+      linkLine: `המדריך המלא, עם המקורות:\n${link}`,
     }
   })
 }

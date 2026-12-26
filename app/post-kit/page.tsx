@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { answerPosts, cityPosts, foodPosts, pollPosts, pricePosts, quizPosts } from '@/lib/postKit'
+import { answerPosts, checkPosts, cityPosts, foodPosts, pollPosts, pricePosts, quizPosts } from '@/lib/postKit'
 import { PostKit } from '@/components/postkit/PostKit'
 
 export const metadata: Metadata = {
@@ -32,7 +32,7 @@ export default function PostKitPage() {
         <li>מעתיקים גם את תיאור התמונה לשדה &quot;טקסט חלופי&quot;, בשביל מי שלא רואה את התמונה.</li>
       </ol>
 
-      <PostKit cities={cities} quiz={quiz} food={foodPosts()} prices={pricePosts()} answers={answers} polls={pollPosts()} />
+      <PostKit cities={cities} quiz={quiz} food={foodPosts()} prices={pricePosts()} checks={checkPosts()} answers={answers} polls={pollPosts()} />
     </main>
   )
 }
