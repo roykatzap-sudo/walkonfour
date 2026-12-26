@@ -4,13 +4,14 @@ import { WalkBoard } from '@/components/walks/WalkCard'
 import '@/components/walks/walks.css'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { allWalks, demoWalks, WALKS_CHECKED_AT, walkDate } from '@/lib/walks'
+import { walkAreas } from '@/lib/walkAreas'
 import { PageArt } from '@/components/shared/PageArt'
 
 const DESCRIPTION =
   'לאן מותר לטייל עם כלב, ולאן אסור: גנים לאומיים, שמורות, פארקים וחוף. לכל מקום כתוב אם צריך רצועה ומחסום פה, עם קישור למקור הרשמי ותאריך הבדיקה.'
 
 export const metadata = buildMetadata({
-  title: 'איפה מטיילים עם הכלב: לאן מותר ולאן אסור · קהילה על ארבע',
+  title: `מסלולי טיול עם כלבים: ${demoWalks.length} מקומות שמותר, ולאן אסור`,
   rawTitle: true,
   description: DESCRIPTION,
   path: '/walks',
@@ -24,7 +25,7 @@ export default function WalksPage() {
         <PageArt name="04-trail-trot" />
         <span className="section-tag">יוצאים החוצה</span>
         <h1 className="page-title" style={{ marginTop: 8 }}>
-          לאן מותר לטייל עם הכלב?
+          מסלולי טיול עם כלבים: לאן מותר?
         </h1>
         <p className="page-sub">
           חיפשנו כלל רשמי ל-{allWalks.length} מקומות. ב-{demoWalks.length} מהם כתוב שמותר להיכנס עם כלב. ליד כל מקום יש קישור למקור. הבדיקה האחרונה: {walkDate(WALKS_CHECKED_AT)}.
@@ -57,6 +58,14 @@ export default function WalksPage() {
           הפירוט במדריך <Link href="/guides/dog-national-parks-israel">כלב בגן לאומי ובשמורת טבע</Link> ובעמוד <Link href="/laws">חוקי הכלבים</Link>. כלבי שירות נכנסים לרוב האתרים גם כשהכניסה אסורה לכלבים אחרים.
         </p>
       </section>
+
+      <nav className="wk-areas" aria-label="מסלולים לפי אזור">
+        {walkAreas.map((a) => (
+          <Link key={a.slug} href={`/walks/${a.slug}`}>
+            {a.short}
+          </Link>
+        ))}
+      </nav>
 
       <WalkBoard walks={allWalks} />
 
