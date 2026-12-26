@@ -765,6 +765,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
         .cc-select:hover { border-color: var(--brand); }
         .cc-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
         .cc-breed-info {
+          display: inline-flex; align-items: center; gap: 8px;
           font-size: 14px;
           font-weight: 800;
           color: #8a5a2b;
