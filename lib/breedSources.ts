@@ -95,6 +95,16 @@ const REF_EXTRA: Record<string, BreedSource[]> = {
   labradoodle: [DOODLE, ALLERGY],
   maltipoo: [DOODLE],
   poodle: [ALLERGY],
+  shiba: [{ label: 'פט-אם-די: שיבה אינו, קול, חרדה ותנועה', url: 'https://www.petmd.com/dog/breeds/shiba-inu' }],
+  dalmatian: [
+    { label: 'חירשות אצל דלמטיים, מחקר בריטי מ-1997 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/9308399/' },
+    { label: 'חירשות אצל דלמטיים, מחקר שווייצרי מ-2002 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/12090774/' },
+    { label: 'חירשות אצל דלמטיים, מחקר אמריקאי מ-1992 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/1619594/' },
+    { label: 'המדריך הווטרינרי של מרק: גידולי עור ונזקי שמש', url: 'https://www.merckvetmanual.com/integumentary-system/tumors-of-the-skin-and-soft-tissues/epidermal-and-hair-follicle-tumors-in-animals' },
+  ],
+  newfoundland: [{ label: 'מחקר נורווגי על גורים גדולים, מדרגות ודיספלזיה, 2012 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/22620698/' }],
+  whippet: [{ label: 'ויקיפדיה באנגלית: וויפט, מהירות וקור', url: 'https://en.wikipedia.org/wiki/Whippet' }],
+  'chow-chow': [{ label: 'מועדון הכלבים האמריקאי: עובדות על צ\'או צ\'או', url: 'https://www.akc.org/expert-advice/lifestyle/chow-chow-facts/' }],
 }
 
 /** מקורות למידות, לאופי, לתנועה, לטיפוח ולבריאות של הגזע. */
@@ -131,6 +141,9 @@ const GURLI = (name: string, path: string, when: string): BreedSource => ({
 const NONE = ' (לא נמצא מחיר)'
 
 const MARKET: Record<string, BreedSource[]> = {
+  'chow-chow': [PF("צ'או צ'או", 'צאו-צאו'), AD("צ'או צ'או", 23972)],
+  newfoundland: [PF('ניופאונדלנד', 'ניופאונדלנד')],
+  whippet: [PF('וויפט', 'וויפט')],
   labrador: [PF('לברדור', 'לברדור-רטריבר'), AD('לברדור', 19013), GURLI('לברדור', 'labrador-retriever', 'דצמבר 2026')],
   golden: [PF('גולדן רטריבר', 'גולדן-רטריבר'), AD('גולדן רטריבר', 19180)],
   'german-shepherd': [PF('רועה גרמני', 'רועה-גרמני-קצר-שיער'), AD('רועה גרמני', 19037)],
