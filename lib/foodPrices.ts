@@ -26,11 +26,15 @@ const SHUFERSAL = 'https://www.shufersal.co.il/online/he/c/A370201'
 const ACANA = 'https://petplanet.co.il/brand/%D7%90%D7%A7%D7%90%D7%A0%D7%94'
 const HILLS = 'https://petplanet.co.il/brand/%D7%94%D7%99%D7%9C%D7%A1'
 const petbuy = (group: number) => `https://www.petbuy.co.il/SearchProduct.aspx?op=search&group_id=${group}&mini_store_id=`
-const D = '2026-12-16'
+const D = '2026-12-26'
 
 export const foodPrices: FoodPrice[] = [
   { brand: 'בונזו', product: 'לכלב בוגר, בשר', weightKg: 20, price: 189, before: 199, shop: 'פטביי', url: petbuy(242), checked: D },
   { brand: 'בונזו', product: 'לכלבים', weightKg: 10.2, price: 135, shop: 'שופרסל', url: SHUFERSAL, checked: D },
+  { brand: 'בונזו', product: 'לכלבים, בשר, שק קטן', weightKg: 3, price: 48, before: 54.9, shop: 'שופרסל', url: SHUFERSAL, checked: D },
+  { brand: 'Furacao', product: 'עוף והודו', weightKg: 10, price: 119.9, shop: 'שופרסל', url: SHUFERSAL, checked: D },
+  { brand: 'בריט', product: 'לכלב בוגר בינוני, עוף', weightKg: 15, price: 225, before: 279, shop: `ג'ונגל בעיר`, url: JUNGLE, checked: D },
+  { brand: 'דוגלי', product: 'לכלב בוגר, עוף, שק קטן', weightKg: 3, price: 52.9, shop: 'שופרסל', url: SHUFERSAL, checked: D },
   { brand: 'פרו פלאן', product: 'לכלב בוגר, עוף', weightKg: 14, price: 239, before: 299, shop: `ג'ונגל בעיר`, url: JUNGLE, checked: D },
   { brand: 'פרו פלאן', product: 'לכלב בוגר בינוני, עוף', weightKg: 14, price: 269, before: 280, shop: 'פטביי', url: petbuy(240), checked: D },
   { brand: 'רויאל קנין', product: 'לכלב בוגר בינוני', weightKg: 15, price: 340, before: 350, shop: 'פטביי', url: petbuy(241), checked: D },

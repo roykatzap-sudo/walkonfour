@@ -11,6 +11,7 @@
    ════════════════════════════════════════════════════════════ */
 
 import { Icon, type IconName } from '@/components/shared/Icon'
+import { breedAliases } from '@/lib/breedAliases'
 import { GroupAsk } from '@/components/shared/GroupAsk'
 import type { Breed } from '@/lib/breeds'
 import type { BreedDetail } from '@/lib/breedDetails'
@@ -27,6 +28,7 @@ type Props = {
 export function BreedSeoBlock({ breed, detail, seo, faq: faqProp }: Props) {
   if (!seo && !detail) return null
   const faq = faqProp ?? seo?.faq ?? []
+  const also = breedAliases(breed.slug)
 
   return (
     <div style={{ display: 'grid', gap: 24, margin: '28px 0' }}>
@@ -82,6 +84,7 @@ export function BreedSeoBlock({ breed, detail, seo, faq: faqProp }: Props) {
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 15 }}>
             <caption className="sr-only">טבלת עובדות מפתח על {breed.name}</caption>
             <tbody>
+              {also.length > 0 && <InfoRow label="נכתב גם" value={also.join(', ')} />}
               <InfoRow label="גובה" value={`${detail.heightCm} ס"מ`} />
               <InfoRow label="משקל" value={`${detail.weightKg} ק"ג`} />
               <InfoRow label="תוחלת חיים" value={`${breed.lifespan} שנים`} />

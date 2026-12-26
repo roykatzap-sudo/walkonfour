@@ -1,5 +1,6 @@
 'use client'
 
+import { breedAliases } from '@/lib/breedAliases'
 import { Icon } from '@/components/shared/Icon'
 import { memo, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -40,7 +41,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
     const q = query.trim().toLowerCase()
     return breeds.filter((b) => {
       const matchesQuery =
-        !q || b.name.toLowerCase().includes(q) || b.en.toLowerCase().includes(q)
+        !q || b.name.toLowerCase().includes(q) || b.en.toLowerCase().includes(q) || breedAliases(b.slug).some((a) => a.includes(q))
       const matchesSize = size === 'הכל' || b.size === size
       const matchesKids = !kidsOnly || b.goodWithKids
       const matchesApartment = !apartmentOnly || b.size === 'קטן' || b.size === 'בינוני'

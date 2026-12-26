@@ -9,6 +9,7 @@ import { guides } from './guides'
 import { FOOD_PAGES } from './foodPages'
 import { FOODS } from './foodSafety'
 import { breeds } from './breeds'
+import { breedAliases } from './breedAliases'
 import { hasArticle } from './articles'
 import { allCityHubs } from './cityHubs'
 import { parkCountText } from './cityCounts'
@@ -81,7 +82,7 @@ export function buildSearchIndex(): SearchEntry[] {
       d: `${b.group} · ${b.size} · ${b.temperament.join(', ')}`,
       u: hasArticle(b.slug) ? `/articles/${b.slug}` : `/breeds/${b.slug}`,
       k: 'גזע',
-      x: b.en,
+      x: [b.en, ...breedAliases(b.slug)].join(' '),
     })
   }
   for (const h of allCityHubs()) {

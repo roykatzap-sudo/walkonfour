@@ -1,3 +1,4 @@
+import { breedAliases } from '@/lib/breedAliases'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { breeds, getBreed } from '@/lib/breeds'
@@ -37,8 +38,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const kids = b.goodWithKids ? 'איך הוא עם ילדים' : 'פחות מתאים לילדים קטנים'
   // השם באנגלית בכותרת: רבים מחפשים אותו כך (chow chow הוא החיפוש הנפוץ ביותר שמציג אותנו בלי לחיצה)
   const title = `${b.name} (${b.en}): אופי, גודל והתאמה לבית`
+  const also = breedAliases(b.slug)[0]
   const description = clampDescription(
-    `כל המידע על ${b.name} (${b.en}): אופי ומזג, ${apt}, ${kids}, גודל ${b.size}, ` +
+    `כל המידע על ${b.name}${also ? `, או ${also}` : ''} (${b.en}): אופי ומזג, ${apt}, ${kids}, גודל ${b.size}, ` +
       `בריאות, טיפוח, מחיר ומקורות. תוחלת חיים ${b.lifespan} שנים.`,
   )
   const url = absoluteUrl(`/breeds/${b.slug}`)
@@ -46,7 +48,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   return {
     title,
     description,
-    keywords: [b.name, b.en, `${b.name} אופי`, `${b.name} גזע`, `${b.name} מתאים לדירה`, 'גזעי כלבים'],
+    keywords: [b.name, b.en, ...breedAliases(b.slug), `${b.name} אופי`, `${b.name} גזע`, `${b.name} מתאים לדירה`, 'גזעי כלבים'],
     alternates: { canonical: url },
     openGraph: { title, description, url, type: 'article', locale: 'he_IL', images: [{ url: ogImage, width: 1200, height: 630, alt: title }] },
     twitter: { card: 'summary_large_image', title, description, images: [ogImage] },
@@ -79,7 +81,7 @@ export default function BreedPage({ params }: { params: { slug: string } }) {
     breedThingSchema({
       slug: b.slug,
       name: b.name,
-      alternateNames: [b.en],
+      alternateNames: [b.en, ...breedAliases(b.slug)],
       description: b.blurb,
       wikipediaHeSlug: seo?.wikipediaSlug,
       wikipediaEnSlug: seo?.wikipediaEnSlug,
