@@ -73,7 +73,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
   ],
   'dog-training-cost': [
     { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
-    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'אילוף בפנסיון מתומחר אחרת, 95-150 ש"ח ללילה בכלבייה' },
+    { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'לינה בלי אילוף, 95-150 ש"ח ללילה בכלבייה' },
+    { href: '/guides/board-and-train-cost', label: 'כמה עולה אילוף בפנסיון', reason: 'שלושה מחירונים, ומה שואלים לפני' },
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'חלופה יומיומית זולה יותר, 35-75 ש"ח לחצי שעה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איך סדרת אילוף נראית בתקציב השנתי' },
     { href: '/guides/german-shepherd-price', label: 'כמה עולה רועה גרמני', reason: 'גזע שהאילוף בו הוא חלק מהעלות האמיתית' },
@@ -83,9 +84,11 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'החלופה כשלא נוסעים, 50-125 ש"ח להליכה ארוכה' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'פנסיון דורש חיסונים בתוקף לפני הקבלה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כמה חופשה אחת מזיזה את התקציב השנתי' },
-    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'מה שואלים לפני אילוף בפנסיון' },
+    { href: '/guides/dog-daycare-cost', label: 'מעון יום לכלבים', reason: 'בלי לינה, 80-90 ש"ח ליום' },
+    { href: '/guides/board-and-train-cost', label: 'כמה עולה אילוף בפנסיון', reason: 'לינה יחד עם אילוף, 4,000-6,500 ש"ח' },
   ],
   'dog-walker-cost': [
+    { href: '/guides/dog-daycare-cost', label: 'מעון יום לכלבים', reason: 'יום שלם במקום טיול, 80-90 ש"ח' },
     { href: '/guides/dog-boarding-cost', label: 'כמה עולה פנסיון לכלבים', reason: 'מה עושים כשנוסעים, 95-150 ש"ח ללילה בכלבייה' },
     { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'משיכה ברצועה מייקרת כל הליכה מלווה' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'איפה ההליכות נכנסות בתקציב החודשי' },
