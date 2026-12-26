@@ -92,8 +92,8 @@ const DOODLE: BreedSource = { label: 'מחקר בריטי על בריאות של
 const ALLERGY: BreedSource = { label: 'מחקר הולנדי על אלרגנים בפרווה של פודל ולברדודל, 2012 (תקציר)', url: 'https://pubmed.ncbi.nlm.nih.gov/22728082/' }
 const REF_EXTRA: Record<string, BreedSource[]> = {
   goldendoodle: [DOODLE, ALLERGY],
-  labradoodle: [DOODLE, ALLERGY],
-  maltipoo: [DOODLE],
+  labradoodle: [DOODLE, ALLERGY, { label: 'פט-אם-די: לברדודל, גודל, תנועה וטיפוח', url: 'https://www.petmd.com/dog/breeds/labradoodle' }],
+  maltipoo: [DOODLE, { label: 'פט-אם-די: מלטיפו, גודל, נביחות וחרדת נטישה', url: 'https://www.petmd.com/dog/breeds/maltipoo' }],
   poodle: [ALLERGY],
   shiba: [{ label: 'פט-אם-די: שיבה אינו, קול, חרדה ותנועה', url: 'https://www.petmd.com/dog/breeds/shiba-inu' }],
   dalmatian: [
@@ -156,6 +156,7 @@ const GURLI = (name: string, path: string, when: string): BreedSource => ({
 const NONE = ' (לא נמצא מחיר)'
 
 export const MARKET: Record<string, BreedSource[]> = {
+  maltipoo: [GURLI('מלטיפו', 'מלטיפו', 'דצמבר 2026')],
   samoyed: [PF('סמוייד', 'סמויד')],
   akita: [PF('אקיטה', 'אקיטה')],
   pug: [PF('פאג', 'פאג')],
