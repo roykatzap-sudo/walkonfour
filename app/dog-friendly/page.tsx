@@ -371,6 +371,13 @@ export default function DogFriendlyPage() {
                   </a>
                 </p>
               )}
+              {s.more && (
+                <p className="df-p">
+                  <Link href={s.more.href} style={{ display: 'inline-block', padding: '8px 0', color: 'var(--brand-dark)', fontWeight: 800, textDecoration: 'underline', textUnderlineOffset: 3 }}>
+                    {s.more.label}
+                  </Link>
+                </p>
+              )}
             </section>
           )
         })}

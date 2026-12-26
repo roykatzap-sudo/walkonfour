@@ -17,6 +17,8 @@ export type DfSection = {
   verdict?: { label: string; tone: 'yes' | 'depends' | 'no' }
   /** מקור שמוצג כקישור בסוף הסעיף. */
   source?: { label: string; url: string }
+  /** מדריך שלנו שמרחיב על הנושא. */
+  more?: { label: string; href: string }
 }
 
 export const dogFriendlyContent = {
@@ -90,6 +92,7 @@ export const dogFriendlyContent = {
         'גם בקניון שמרשה, כלב לא נכנס לתוך בתי הקפה והמסעדות, חוץ מכלב נחייה וחיית סיוע. בחנויות שואלים בכניסה.',
       ],
       source: { label: 'דיווח באתר ynet מינואר 2013', url: 'https://www.ynet.co.il/articles/0,7340,L-4328097,00.html' },
+      more: { label: 'מה פורסם על דיזנגוף סנטר ועל קניוני עזריאלי, ומה שואלים בטלפון', href: '/guides/dogs-in-malls-israel' },
     },
     {
       id: 'business',
