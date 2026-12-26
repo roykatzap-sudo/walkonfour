@@ -1,19 +1,19 @@
 'use client'
 
 import { useState } from 'react'
-import { communities } from '@/lib/communities'
+import { pollCities, pollCityName } from '@/lib/pollCities'
 import { COMPARE_MIN_VOTES, cityCompare, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 
 /* העיר שלי מול כל הארץ. בלי מספיק הצבעות (cityCompare) לא מציגים אחוזים ולא פער,
    אלא כמה הצבעות יש וכמה צריך: הפרש של הצבעה או שתיים הוא מקרה, לא דעה של עיר. */
 
-const CITIES = [...communities].sort((a, b) => a.name.localeCompare(b.name, 'he'))
+const CITIES = [...pollCities].sort((a, b) => a.name.localeCompare(b.name, 'he'))
 
 export function PollDuel({ poll, results, city, onCity }: { poll: Poll; results: PollResults | null; city: string | null; onCity: (slug: string | null) => Promise<boolean> }) {
   const [picking, setPicking] = useState(false)
   const [saving, setSaving] = useState(false)
   const [failed, setFailed] = useState(false)
-  const name = communities.find((c) => c.slug === city)?.name ?? null
+  const name = pollCityName(city)
   const mine = city ? results?.cities[city] : undefined
   const total = results?.total ?? 0
 

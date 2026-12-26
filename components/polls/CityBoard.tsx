@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { communities } from '@/lib/communities'
+import { pollCities } from '@/lib/pollCities'
 import { CITY_BOARD_MIN, TOTAL_SHOW_MIN, votesLabel } from '@/lib/polls'
 import { lastCity } from './pollStore'
 
@@ -9,7 +9,7 @@ import { lastCity } from './pollStore'
    הצבעות (השרת לא שולח פחות), והלוח כולו רק כשיש בו לפחות שתי ערים. אחרת לא מוצג כלום:
    מספר קטן שמוצג בגדול נראה כמו פעילות שאין. */
 
-const NAME = new Map(communities.map((c) => [c.slug, c.name]))
+const NAME = new Map(pollCities.map((c) => [c.slug, c.name]))
 const SHOW = 8
 
 type Data = { totals: Record<string, number>; cities: Record<string, number> }

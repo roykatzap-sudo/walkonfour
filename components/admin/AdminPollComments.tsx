@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useState } from 'react'
-import { communities } from '@/lib/communities'
+import { pollCityName as cityName } from '@/lib/pollCities'
 import { getPoll } from '@/lib/polls'
 import type { AdminComment, CommentStatus } from '@/lib/pollComments'
 
@@ -10,7 +10,6 @@ const TABS: { key: CommentStatus; label: string; empty: string }[] = [
   { key: 'live', label: 'מוצגות באתר', empty: 'אין תגובות באתר.' },
   { key: 'hidden', label: 'מוסתרות', empty: 'אין תגובות מוסתרות.' },
 ]
-const cityName = (slug: string | null) => communities.find((c) => c.slug === slug)?.name
 
 /** תגובות בסקרים: אישור, הסתרה ומחיקה. תגובות שדווחו מופיעות ראשונות. */
 export function AdminPollComments({ onPendingCount }: { onPendingCount?: (n: number) => void }) {

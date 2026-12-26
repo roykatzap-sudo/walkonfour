@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server'
 import { getPoll } from '@/lib/polls'
-import { communities } from '@/lib/communities'
+import { resolvePollCity } from '@/lib/pollCities'
 
 export const dynamic = 'force-dynamic'
 
@@ -15,8 +15,7 @@ export function GET(req: Request, { params }: { params: { slug: string; city?: s
   const poll = getPoll(params.slug.toLowerCase())
   const to = new URL(poll ? `/polls/${poll.slug}` : '/polls', req.url)
   if (poll) {
-    const wanted = params.city?.[0]?.toLowerCase()
-    const city = communities.find((c) => c.slug === wanted)?.slug
+    const city = resolvePollCity(params.city?.[0])?.slug
     if (city) to.searchParams.set('city', city)
     // ?s= מגיע מכפתורי השיתוף שאחרי ההצבעה. בלעדיו זה קישור מפוסט בקבוצה, כמו קודם.
     const shared = SHARE_SOURCE.get(new URL(req.url).searchParams.get('s') ?? '')

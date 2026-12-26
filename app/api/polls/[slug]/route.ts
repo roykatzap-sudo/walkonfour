@@ -1,6 +1,6 @@
 import { QA_POLL, castVote, isVoterKey, optionCount, pollResults, removeQaVote } from '@/lib/pollVotes'
 import { guardWrite, pollFail, pollOk } from '@/lib/pollGuard'
-import { communities } from '@/lib/communities'
+import { getPollCity } from '@/lib/pollCities'
 
 export const dynamic = 'force-dynamic'
 
@@ -23,7 +23,7 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
   const city = body?.city
   if (typeof opt !== 'number' || !Number.isInteger(opt) || opt < 0 || opt >= optionCount(slug)) return pollFail('opt', 400)
   if (!isVoterKey(body?.voter)) return pollFail('voter', 400)
-  if (city !== undefined && city !== null && !communities.some((c) => c.slug === city)) return pollFail('city', 400)
+  if (city !== undefined && city !== null && !getPollCity(city)) return pollFail('city', 400)
 
   const results = await castVote({ slug, opt, city: city as string | null | undefined, voter: body.voter })
   return results ? pollOk({ results }) : pollFail('unavailable', 503)

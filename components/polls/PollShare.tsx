@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { communities } from '@/lib/communities'
+import { pollCityName } from '@/lib/pollCities'
 import { cityCompare, type Poll, type PollResults } from '@/lib/polls'
 
 /* אחרי ההצבעה: התמונה של העיר מול כל הארץ (מהנתונים האמיתיים, /og/duel), ושליחה
@@ -12,7 +12,7 @@ const SITE = 'https://walkonfour.org'
 
 export function PollShare({ poll, results, city }: { poll: Poll; results: PollResults | null; city: string }) {
   const [copied, setCopied] = useState(false)
-  const name = communities.find((c) => c.slug === city)?.name
+  const name = pollCityName(city)
   if (!name) return null
 
   const { n, ready, missing } = cityCompare(results, city)

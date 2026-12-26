@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Link from 'next/link'
-import { communities } from '@/lib/communities'
+import { pollCityName as cityName } from '@/lib/pollCities'
 import { PCT_MIN_VOTES, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { ShareResult } from '@/components/shared/ShareResult'
@@ -19,7 +19,6 @@ import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
 const REFRESH_MS = 5000
 /** בעמוד הבית הסקר הוא חלק מהעמוד ולא כולו: מרעננים לאט יותר. */
 const REFRESH_COMPACT_MS = 15_000
-const cityName = (slug: string | null | undefined) => communities.find((c) => c.slug === slug)?.name ?? null
 
 type Phase = 'vote' | 'results'
 type Problem = null | 'vote' | 'rate'

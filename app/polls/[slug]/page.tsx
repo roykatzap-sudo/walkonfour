@@ -5,7 +5,7 @@ import { PollNote } from '@/components/polls/PollNote'
 import { PollList } from '@/components/polls/PollList'
 import { PollVote } from '@/components/polls/PollVote'
 import { getPoll, nextPoll } from '@/lib/polls'
-import { communities } from '@/lib/communities'
+import { getPollCity } from '@/lib/pollCities'
 import { SITE_URL, buildMetadata, ogImageUrl } from '@/lib/seo'
 import '../polls.css'
 
@@ -18,7 +18,7 @@ export const dynamic = 'force-dynamic'
 export function generateMetadata({ params, searchParams }: { params: { slug: string }; searchParams: { city?: string | string[] } }) {
   const poll = getPoll(params.slug)
   if (!poll) return {}
-  const city = communities.find((c) => c.slug === searchParams.city)
+  const city = getPollCity(searchParams.city)
   const meta = buildMetadata({
     title: city ? `${poll.q} מה עונים ב${city.name}?` : poll.q,
     description: `${poll.options.filter((o) => o !== 'אין לי כלב').join(' / ')}. לוחצים על תשובה, רואים מיד מה ענו כולם בכל הארץ ובעיר שלכם, ואפשר גם להגיב.`,

@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import Link from 'next/link'
-import { communities } from '@/lib/communities'
+import { pollCityName as cityName } from '@/lib/pollCities'
 import { COMMENT_MAX, NICK_MAX, type Poll, type PollComment } from '@/lib/polls'
 import { Paw } from './PollScene'
 import type { MyVote } from './pollStore'
@@ -11,7 +11,6 @@ import type { MyVote } from './pollStore'
    הטקסט מוצג כטקסט רגיל בלבד (React), בלי קישורים ובלי HTML. */
 
 const REFRESH_MS = 15_000
-const cityName = (slug: string | null) => communities.find((c) => c.slug === slug)?.name ?? null
 const PROBLEMS: Record<string, string> = {
   rate: 'כתבתם כמה תגובות ברצף. חכו דקה ונסו שוב.',
   limit: 'אפשר לכתוב עד שלוש תגובות בכל שאלה.',

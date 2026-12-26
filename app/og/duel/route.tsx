@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { heeboFonts, vis, wrapBalanced } from '@/lib/ogText'
-import { communities } from '@/lib/communities'
+import { resolvePollCity } from '@/lib/pollCities'
 import { COMPARE_MIN_VOTES, cityCompare, getPoll, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { pollResults } from '@/lib/pollVotes'
 
@@ -148,7 +148,7 @@ export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams
   const poll = getPoll((sp.get('s') || '').toLowerCase())
   if (!poll) return new Response('not found', { status: 404 })
-  const city = communities.find((c) => c.slug === (sp.get('c') || '').toLowerCase())
+  const city = resolvePollCity(sp.get('c'))
 
   let el: React.ReactElement = <Ask poll={poll} />
   let cache = 'public, max-age=3600'
