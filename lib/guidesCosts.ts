@@ -428,7 +428,7 @@ export const costGuides: Guide[] = [
       {
         heading: `רוצים פירוט על גזע אחד?`,
         paragraphs: [
-          `יש מדריך מחיר מלא ל[לברדור](/guides/labrador-price), ל[גולדן רטריבר](/guides/golden-price), ל[רועה גרמני](/guides/german-shepherd-price), ל[פומרניאן](/guides/pomeranian-price) ול[האסקי](/guides/husky-price). על שאר הגזעים כתוב בעמוד של כל גזע, למשל [שיצו](/breeds/shih-tzu), [בורדר קולי](/breeds/border-collie), [פודל](/breeds/poodle) ו[בולדוג צרפתי](/breeds/french-bulldog).`,
+          `יש מדריך מחיר מלא ל[לברדור](/guides/labrador-price), ל[גולדן רטריבר](/guides/golden-price), ל[רועה גרמני](/guides/german-shepherd-price), ל[פומרניאן](/guides/pomeranian-price), ל[האסקי](/guides/husky-price), ל[בורדר קולי](/guides/border-collie-price), ל[שיצו](/guides/shih-tzu-price), ל[צ'יוואווה](/guides/chihuahua-price) ול[צ'או צ'או](/guides/chow-chow-price). על שאר הגזעים כתוב בעמוד של כל גזע, למשל [פודל](/breeds/poodle) ו[בולדוג צרפתי](/breeds/french-bulldog).`,
           `לא בטוחים שצריך גור? בעמותות יש כלבים מכל הגילים, ולפעמים גם גזעיים. ככה זה עובד: [אימוץ כלב בישראל](/guides/dog-adoption-israel).`,
         ],
       },

@@ -210,6 +210,31 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'גזעים קטנים סובלים יותר מאבנית' },
     { href: '/guides/dog-food-prices', label: 'כמה עולה אוכל לכלבים', reason: 'שק אחד מחזיק הרבה זמן בגזע קטן' },
   ],
+  'border-collie-price': [
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
+    { href: '/guides/dog-training-cost', label: 'כמה עולה אילוף כלבים', reason: 'גזע שלומד מהר וצריך עבודה לראש' },
+    { href: '/guides/dog-walker-cost', label: 'כמה עולה דוגווקר', reason: 'למי שמחוץ לבית רוב היום' },
+  ],
+  'shih-tzu-price': [
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
+    { href: '/guides/dog-grooming-cost', label: 'כמה עולה מספרה לכלב', reason: 'הוצאה קבועה בגזע הזה, כל 6-8 שבועות' },
+  ],
+  'chihuahua-price': [
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
+    { href: '/guides/dog-dental-cost', label: 'כמה עולה ניקוי אבנית לכלב', reason: 'מחלת חניכיים נפוצה מאוד בגזע' },
+  ],
+  'chow-chow-price': [
+    { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
+    { href: '/guides/puppy-scams-israel', label: 'איך מזהים הונאה במודעה על גור', reason: 'הסימנים, ומה שואלים לפני שמשלמים' },
+    { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'כל ההוצאות הקבועות, אחרי הקנייה' },
+    { href: '/guides/summer-heat', label: 'כלב בקיץ הישראלי', reason: 'הנושא החשוב ביותר בגזע הזה' },
+  ],
   'husky-price': [
     { href: '/guides/puppy-prices', label: 'כמה עולה גור, לפי גזע', reason: 'טבלה של 23 גזעים, עם תעודות ובלי' },
     { href: '/guides/monthly-dog-cost', label: 'כמה עולה כלב בחודש', reason: 'ההחזקה השוטפת של כלב גדול ואנרגטי' },
@@ -773,6 +798,24 @@ const guideToBreeds: Record<string, RelatedItem[]> = {
     { href: '/breeds/maltese', label: 'מלטז: כל מה שצריך לדעת', reason: 'חלופה עדינה בגודל דומה' },
     { href: '/breeds/chihuahua', label: "צ'יוואווה: כל מה שצריך לדעת", reason: 'הקטן ביותר, אופי גדול בהרבה' },
   ],
+  'border-collie-price': [
+    { href: '/breeds/border-collie', label: `בורדר קולי: כל מה שצריך לדעת`, reason: 'אופי, בריאות והתאמה לבית' },
+    { href: '/breeds/australian-shepherd', label: 'רועה אוסטרלי: כל מה שצריך לדעת', reason: 'כלב רועים נוסף עם הרבה אנרגיה' },
+  ],
+  'shih-tzu-price': [
+    { href: '/breeds/shih-tzu', label: `שיצו: כל מה שצריך לדעת`, reason: 'אופי, בריאות והתאמה לבית' },
+    { href: '/breeds/maltese', label: 'מלטז: כל מה שצריך לדעת', reason: 'כלב קטן נוסף עם שיער ארוך' },
+    { href: '/breeds/bichon', label: 'בישון פריזה: כל מה שצריך לדעת', reason: 'קטן, מתולתל וזקוק למספרה' },
+  ],
+  'chihuahua-price': [
+    { href: '/breeds/chihuahua', label: `צ'יוואווה: כל מה שצריך לדעת`, reason: 'אופי, בריאות והתאמה לבית' },
+    { href: '/breeds/yorkshire', label: 'יורקשייר טרייר: כל מה שצריך לדעת', reason: 'קטן ואמיץ, עם שיער ארוך' },
+    { href: '/breeds/pomeranian', label: 'פומרניאן: כל מה שצריך לדעת', reason: 'קטן ופרוותי' },
+  ],
+  'chow-chow-price': [
+    { href: '/breeds/chow-chow', label: `צ'או צ'או: כל מה שצריך לדעת`, reason: 'אופי, בריאות והתאמה לבית' },
+    { href: '/breeds/shiba', label: 'שיבה אינו: כל מה שצריך לדעת', reason: 'עצמאי, מאסיה, וקטן יותר' },
+  ],
   'husky-price': [
     { href: '/breeds/husky', label: 'האסקי סיבירי: כל מה שצריך לדעת', reason: 'למה החום הישראלי מאתגר אותו' },
     { href: '/breeds/malinois', label: 'מלינואה בלגי: כל מה שצריך לדעת', reason: 'כלב עבודה אנרגטי בגודל דומה' },
@@ -789,6 +832,13 @@ const puppyPricesGuide: RelatedItem = {
   href: '/guides/puppy-prices',
   label: 'כמה עולה גור, לפי גזע',
   reason: 'טבלה של 23 גזעים, עם תעודות ובלי',
+}
+/* גזעים עם מדריך מחיר משלהם, ב-lib/guidesPrices.ts. */
+const ownPriceGuides: Record<string, RelatedItem> = {
+  'border-collie': { href: '/guides/border-collie-price', label: `כמה עולה גור בורדר קולי`, reason: 'גור עם תעודות 5,800-8,500 ש"ח, ומה בודקים אצל ההורים' },
+  'shih-tzu': { href: '/guides/shih-tzu-price', label: `כמה עולה גור שיצו`, reason: 'עם תעודות 6,000-8,000 ש"ח, בלוח מודעות 1,500-4,000' },
+  'chihuahua': { href: '/guides/chihuahua-price', label: `כמה עולה גור צ'יוואווה`, reason: 'רוב המודעות ב-1,500-3,500 ש"ח, ולמה לא משלמים יותר על "ננסי"' },
+  'chow-chow': { href: '/guides/chow-chow-price', label: `כמה עולה גור צ'או צ'או`, reason: 'סביב 6,000 ש"ח, ומה הקיץ מוסיף לחשבון' },
 }
 const PRICED_BREEDS = new Set([
   'beagle', 'french-bulldog', 'border-collie', 'doberman', 'vizsla', 'yorkshire', 'maltese', 'poodle',
@@ -994,12 +1044,12 @@ export const getBreedsForGuide = (slug: string): RelatedItem[] => {
 
 /** כמה עולה גור מהגזע הזה: מדריך משלו אם יש, אחרת הטבלה לפי גזע. null כשאין לנו מחיר. */
 export const priceGuideForBreed = (slug: string): { href: string; own: boolean } | null => {
-  if (['labrador', 'golden', 'german-shepherd', 'pomeranian', 'husky'].includes(slug)) return { href: `/guides/${slug}-price`, own: true }
+  if (['labrador', 'golden', 'german-shepherd', 'pomeranian', 'husky'].includes(slug) || slug in ownPriceGuides) return { href: `/guides/${slug}-price`, own: true }
   return PRICED_BREEDS.has(slug) ? { href: '/guides/puppy-prices', own: false } : null
 }
 
 export const getGuidesForBreed = (slug: string): RelatedItem[] => [
-  ...(PRICED_BREEDS.has(slug) ? [puppyPricesGuide] : []),
+  ...(slug in ownPriceGuides ? [ownPriceGuides[slug]] : PRICED_BREEDS.has(slug) ? [puppyPricesGuide] : []),
   ...(breedToGuides[slug] ?? breedDefaultGuides),
   { href: '/guides/dog-lifespan', label: 'כמה זמן כלבים חיים', reason: 'טבלה של יותר מ-60 גזעים ממחקר אחד' },
   matchGeneric,

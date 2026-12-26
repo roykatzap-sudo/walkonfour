@@ -111,5 +111,9 @@ export const UNSPLASH_PHOTOS: { id: string; author: string; url: string }[] = [
   { id: 'photo-1789995377311-fd6212eff953', author: 'MrDuck Tail', url: 'https://unsplash.com/photos/fluffy-brown-dog-on-asphalt-O-22Kkg1DjE' },
   { id: 'photo-1791209135232-0be355f15c69', author: 'Barney Goodman', url: 'https://unsplash.com/photos/brown-dog-with-rope-toy-Ft9X4jvJCuc' },
   { id: 'photo-1597662942557-4087865bf476', author: 'Elena Mozhvilo', url: 'https://unsplash.com/photos/black-and-white-short-coated-puppy-UspYqrVBsIo' },
+  { id: 'photo-1562054438-f127502ea154', author: 'Andrea Lightfoot', url: 'https://unsplash.com/photos/black-and-white-long-coat-dog-FdFxAsNtpjk' },
+  { id: 'photo-1610385874395-e75e493098b7', author: 'Varun Kumar e.k', url: 'https://unsplash.com/photos/white-and-brown-shih-tzu-puppy-z3QxarNFCBo' },
+  { id: 'photo-1610041518868-f9284e7eecfe', author: 'David Vives', url: 'https://unsplash.com/photos/brown-chihuahua-puppy-on-brown-textile-ASZX50HNskE' },
+  { id: 'photo-1510074170509-3958bcb8ab3d', author: 'Annie Spratt', url: 'https://unsplash.com/photos/adult-red-chow-chow-on-floor-87BNvL-au90' },
   { id: 'photo-1639029187205-8fc7e01b1a97', author: 'Taylor Sondgeroth', url: 'https://unsplash.com/photos/a-brown-dog-laying-on-top-of-a-bed-next-to-a-red-toy-KiGNhec8ni4' },
 ]

@@ -149,7 +149,7 @@ const GURLI = (name: string, path: string, when: string): BreedSource => ({
 })
 const NONE = ' (לא נמצא מחיר)'
 
-const MARKET: Record<string, BreedSource[]> = {
+export const MARKET: Record<string, BreedSource[]> = {
   pug: [PF('פאג', 'פאג')],
   bichon: [PF('בישון פריזה', 'בישון-פריזה')],
   'jack-russell': [PF("ג'ק ראסל", 'גק-ראסל-טרייר')],
