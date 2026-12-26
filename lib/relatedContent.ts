@@ -467,6 +467,8 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dogs-eat-bananas', label: 'מותר לכלב לאכול בננה?', reason: 'כמה ומתי לא' },
   ],
   'dogs-eat-bananas': [
+    { href: '/food/apple', label: 'האם מותר לכלב לאכול תפוח?', reason: 'כמה חתיכות, לפי משקל' },
+    { href: '/food/carrot', label: 'האם מותר לכלב לאכול גזר?', reason: 'חי או מבושל, וגם לגורים' },
     { href: '/food/watermelon', label: 'מותר לכלב לאכול אבטיח?', reason: 'כמה חתיכות, ומה עם הגרעינים' },
     { href: '/food/strawberries', label: 'מותר לכלב לאכול תותים?', reason: 'כמה פרוסות לפי משקל' },
     { href: '/food/cucumber', label: 'מותר לכלב לאכול מלפפון?', reason: 'כמה פרוסות, ולמה לא חמוץ' },

@@ -57,14 +57,20 @@ export const FOOD_PAGE_SLUGS = [
   'plum',
   'beets',
   'coconut',
+  'apple',
+  'carrot',
+  'almonds',
+  'chips',
+  'pizza',
+  'shrimp',
+  'spinach',
+  'chickpeas',
 ] as const
 
 export const FOOD_HREFS: Record<string, string> = {
   ...Object.fromEntries(FOOD_PAGE_SLUGS.map((s) => [s, `/food/${s}`])),
   // יש להם מדריך משלהם
   banana: '/guides/dogs-eat-bananas',
-  apple: '/guides/dogs-eat-bananas',
-  carrot: '/guides/dogs-eat-bananas',
   grapes: '/guides/dog-ate-grapes',
   chocolate: '/guides/dog-ate-chocolate',
   onion: '/guides/onion-garlic',
@@ -75,4 +81,7 @@ export const FOOD_HREFS: Record<string, string> = {
   'wild-mushrooms': '/food/mushrooms',
   dough: '/food/bread',
   'raw-salmon': '/food/salmon',
+  hummus: '/food/chickpeas',
+  walnuts: '/food/almonds',
+  macadamia: '/food/almonds',
 }
