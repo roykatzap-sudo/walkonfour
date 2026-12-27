@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic'
  * - park_messages מעל CHAT_TTL_HOURS → DELETE קשיח
  * - community_otp שעברו expires_at → DELETE קשיח
  * - community_audit_log מעל AUDIT_TTL_MONTHS → DELETE קשיח
- * - כל טבלה של השרת שעדיין פתוחה ל-API הציבורי נסגרת (RLS, כבוי עד אישור)
+ * - כל טבלה של השרת שעדיין פתוחה ל-API הציבורי נסגרת (RLS)
  * ובסוף: תזכורת במייל אם תגובות בסקרים עדיין מחכות לאישור.
  *
  * אבטחה: מוגן ע"י CRON_SECRET (Vercel automatic injection ב-cron jobs).
