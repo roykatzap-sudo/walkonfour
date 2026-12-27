@@ -53,7 +53,7 @@ export default async function ForumPage() {
 
       <div
         style={{
-          display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+          display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))',
           gap: 12, marginBottom: 48,
         }}
       >

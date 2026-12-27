@@ -35,7 +35,7 @@ export function UpcomingReminders({ reminders }: { reminders: Reminder[] }) {
         margin: 0,
         padding: 0,
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fill, minmax(min(260px, 100%), 1fr))',
         gap: 14,
       }}
     >

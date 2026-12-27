@@ -79,7 +79,7 @@ export default function LawsPage() {
       {/* הדפים הממוקדים - גבוה בעמוד, כי רוב המבקרים מגיעים עם שאלה אחת */}
       <section style={{ marginTop: 28 }}>
         <h2 style={{ fontSize: 21, fontWeight: 900, color: 'var(--ink)', margin: '0 0 12px' }}>מה אתם צריכים לדעת?</h2>
-        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))' }}>
+        <div style={{ display: 'grid', gap: 10, gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))' }}>
           {lawSpokes.map((s) => (
             <Link key={s.slug} href={`/laws/${s.slug}`} className="law-spoke">
               <span style={{ fontWeight: 800, fontSize: 16.5, lineHeight: 1.4 }}>{s.label}</span>

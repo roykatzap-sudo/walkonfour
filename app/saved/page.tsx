@@ -108,7 +108,7 @@ export default function SavedPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))',
                   gap: 16,
                 }}
               >
@@ -127,7 +127,7 @@ export default function SavedPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(220px, 100%), 1fr))',
                   gap: 16,
                 }}
               >
@@ -146,7 +146,7 @@ export default function SavedPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
                   gap: 24,
                 }}
               >
@@ -165,7 +165,7 @@ export default function SavedPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(290px, 100%), 1fr))',
                   gap: 24,
                 }}
               >

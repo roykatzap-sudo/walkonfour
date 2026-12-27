@@ -291,7 +291,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
             data-kv-stagger
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))',
               gap: 14,
               marginBottom: 56,
             }}
@@ -351,7 +351,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))',
             gap: 20,
             marginBottom: 64,
           }}
@@ -556,7 +556,7 @@ export function BreedProfile({ breed, titleAs: Title = 'h1' }: { breed: Breed; t
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))',
               gap: 20,
               marginBottom: 64,
             }}

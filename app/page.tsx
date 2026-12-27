@@ -119,7 +119,7 @@ export default function Home() {
             גינות ליד הבית, מסלולי טיול ועצות מהקהילה.
           </p>
           <HomeParkSearch places={PLACES} />
-          <nav aria-label="עוד כלים לבעלי כלבים" className={woQuick.actions}>
+          <nav aria-label="עוד כלים לבעלי כלבים" className={`${woQuick.actions} kv-bigtext-1col`}>
             <Link href="/walks" prefetch={false}><MicroArt name="trail" /><span>לאן מטיילים?</span></Link>
             <Link href="/calculator" prefetch={false}><MicroArt name="budget" /><span>כמה עולה כלב?</span></Link>
             <Link href="/vet" prefetch={false}><MicroArt name="welcome" /><span>בריאות הכלב</span></Link>

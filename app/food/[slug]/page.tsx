@@ -201,7 +201,7 @@ a.fp-quiz { display: inline-flex; align-items: center; min-height: 48px; padding
 .fp-faq { padding: 12px 0; border-bottom: 1px solid rgba(201,154,91,.25); }
 .fp-group { margin-top: 30px; background: #eef4ff; border: 1px solid rgba(24,119,242,.28); border-radius: 18px; padding: 20px 22px; color: #1b2a44; }
 .fp-groupbtn { background: #1565d8; color: #fff; }
-.fp ul.fp-rel { list-style: none; padding: 0; margin: 0 0 24px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+.fp ul.fp-rel { list-style: none; padding: 0; margin: 0 0 24px; grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr)); gap: 10px; }
 .fp-rel a { display: flex; flex-direction: column; min-height: 48px; padding: 12px 16px; background: #fff; border: 1.5px solid rgba(138,100,49,.45); border-radius: 14px; color: #2a2018; text-decoration: none; }
 .fp-rel span { font-size: 15.5px; color: #5a4b3a; }
 .fp .fp-more { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 18px; margin: 0 0 20px; }

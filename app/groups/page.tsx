@@ -49,7 +49,7 @@ export default async function GroupsPage() {
 
       {isDemo && <DemoBanner />}
 
-      <div className="gr-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))' }}>
+      <div className="gr-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))' }}>
         {list.map((g) => (
           <GroupCard key={g.id} group={g} demo={isDemo} />
         ))}

@@ -68,7 +68,7 @@ export function DigestHero() {
             padding: 0,
             maxWidth: 640,
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(130px, 100%), 1fr))',
             gap: 14,
           }}
         >

@@ -99,7 +99,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="חפשו גזע - בעברית או באנגלית…"
           aria-label="חיפוש גזע"
-          style={{ flex: '1 1 260px', minWidth: 220 }}
+          style={{ flex: '1 1 260px', minWidth: 0 }}
         />
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {SIZE_FILTERS.map((s) => {
@@ -255,7 +255,7 @@ export function BreedGallery({ breeds }: { breeds: Breed[] }) {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fill, minmax(min(250px, 100%), 1fr))',
             gap: 18,
           }}
         >

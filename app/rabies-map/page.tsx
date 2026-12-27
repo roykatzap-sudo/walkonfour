@@ -160,7 +160,7 @@ export default async function RabiesMapPage() {
             .rb-h { font-size: 23px; font-weight: 900; color: var(--ink); margin: 0 0 14px; line-height: 1.35; }
             .rb-label { display: block; font-size: 16px; font-weight: 800; color: #3a2e22; margin: 0 0 6px; }
             .rb-row { display: flex; gap: 10px; flex-wrap: wrap; }
-            .rb-input { flex: 1 1 220px; min-height: 52px; padding: 0 16px; font: inherit; font-size: 18px; color: #2a2018; background: #fffdf9; border: 1.5px solid #a9854f; border-radius: 12px; }
+            .rb-input { flex: 1 1 220px; min-width: 0; min-height: 52px; padding: 0 16px; font: inherit; font-size: 18px; color: #2a2018; background: #fffdf9; border: 1.5px solid #a9854f; border-radius: 12px; }
             .rb-input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .rb-btn { min-height: 52px; padding-inline: 28px; }
             .rb-locate { margin-top: 8px; min-height: 44px; padding: 0 4px; background: none; border: none; font: inherit; font-size: 16px; font-weight: 700; color: #7a5a2e; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }

@@ -31,7 +31,7 @@
 .ru-share span { font-weight: 800; color: #2a2018; flex: 1 1 240px; }
 .ru-share a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 20px; border-radius: 999px; color: #fff; font-weight: 800; font-size: 16.5px; text-decoration: none; }
 .ru-wa { background: #17804a; } .ru-tg { background: #1b6fa8; }
-.ru ul.ru-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.ru ul.ru-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
 .ru-cards a { display: block; height: 100%; padding: 16px 18px; background: #fff; border: 1.5px solid rgba(201,154,91,.4); border-radius: 16px; text-decoration: none; color: #3a3128; }
 .ru-cards b { display: block; font-size: 19px; color: #7a5200; }
 .ru-cards span { font-size: 16.5px; line-height: 1.5; }
@@ -46,7 +46,7 @@
 .ru-near { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
 .ru-near span { flex: 1 1 260px; font-size: 16.5px; line-height: 1.5; color: #5a4b3a; }
 .ru-dark { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 24px; border-radius: 999px; background: #2a2018; color: #fff; font-weight: 800; font-size: 17px; text-decoration: none; }
-.ru ul.ru-cities { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); }
+.ru ul.ru-cities { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(min(215px, 100%), 1fr)); }
 .ru-cities a { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 16px; background: #fff; border: 1.5px solid rgba(201,154,91,.4); border-radius: 12px; text-decoration: none; color: #2a2018; font-weight: 700; font-size: 17px; }
 .ru-cities b { color: #7a5200; font-variant-numeric: tabular-nums; }
 .ru-cities a:active { background: #fdf6e9; }

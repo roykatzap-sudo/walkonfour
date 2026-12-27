@@ -61,7 +61,7 @@ export default async function CommunityHome() {
         )}
 
         {/* כרטיסי פעולה - תיאומים פעיל, צ'אט בקרוב */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14, marginTop: 22 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 14, marginTop: 22 }}>
           <Link href="/community/plans" className="card" style={{ padding: '20px 20px', textDecoration: 'none', color: 'inherit', display: 'block' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
               <div style={{ fontSize: 28 }} aria-hidden="true">⏰</div>

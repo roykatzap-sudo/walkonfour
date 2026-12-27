@@ -58,7 +58,7 @@ export default function LostDogPosterPage() {
 
       <section className="no-print" style={{ marginTop: 44 }}>
         <h2 style={{ fontSize: 26, fontWeight: 900, color: '#2a2018', margin: '0 0 14px' }}>מה הופך מודעה ליעילה?</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))', gap: 14 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(230px, 100%), 1fr))', gap: 14 }}>
           {STEPS.map((s) => (
             <div key={s.h} style={{ background: '#fff', border: '1px solid rgba(201,154,91,.25)', borderRadius: 16, padding: '16px 18px' }}>
               <h3 style={{ margin: '0 0 6px', fontSize: 18, fontWeight: 900, color: '#2a2018' }}>{s.h}</h3>

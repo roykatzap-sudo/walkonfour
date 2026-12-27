@@ -272,7 +272,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
         {/* BREED STATS - מדדים + עובדות מהירות (אחיד עם עמוד הגזע) */}
         {breed ? (
           <div className="card kv-reveal" style={{ padding: 22, marginBottom: 40 }}>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 24 }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(220px, 100%), 1fr))', gap: 24 }}>
               {/* אנרגיה */}
               <div>
                 <div style={{ fontSize: 13.5, fontWeight: 800, color: '#8a5f2e', marginBottom: 6 }}>רמת אנרגיה</div>
@@ -309,7 +309,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
             data-kv-stagger
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))',
               gap: 10,
               marginBottom: 40,
             }}
@@ -393,7 +393,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
         {/* RELATED */}
         <section style={{ marginTop: 48 }}>
           <h2 className="display" style={{ fontSize: 22, fontWeight: 800, marginBottom: 16 }}>מדריכים נוספים</h2>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 12 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
             {related.map((b) => (
               <Link
                 key={b.slug}

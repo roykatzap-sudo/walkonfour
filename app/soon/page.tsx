@@ -45,7 +45,7 @@ export default function SoonPage() {
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(180px, 100%), 1fr))',
           gap: 12,
           maxWidth: 560,
           margin: '0 auto 32px',

@@ -62,7 +62,7 @@ export default function CommunitiesPage() {
         aria-label={`רשימת קהילות לפי עיר · ${communities.length} ערים`}
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
           gap: 14,
           listStyle: 'none',
           margin: 0,

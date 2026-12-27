@@ -172,7 +172,7 @@ export default async function GuidePage(props: { params: Promise<{ slug: string 
             }
             .guide-toc { background: #fff; border: 1px solid rgba(201,154,91,.28); border-radius: 16px; padding: 16px 20px; margin: 0 0 34px; }
             .guide-toc strong { display: block; font-size: 17px; font-weight: 900; color: #2a2018; margin-bottom: 4px; }
-            .guide-toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); column-gap: 20px; }
+            .guide-toc ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); column-gap: 20px; }
             .guide-toc a { display: flex; align-items: center; min-height: 44px; font-size: 16px; line-height: 1.45; font-weight: 700; color: #7a5226; text-decoration: none; border-bottom: 1px solid rgba(201,154,91,.18); }
             .guide-toc a:active { opacity: .65; }
             .guide-toc a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }

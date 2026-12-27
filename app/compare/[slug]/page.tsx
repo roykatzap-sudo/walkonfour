@@ -209,7 +209,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
       {/* פסיקה */}
       <section className="kv-reveal" style={{ marginTop: 28, padding: '24px 22px', background: '#fff', border: '1px solid rgba(201,154,91,.4)', borderRadius: 18, boxShadow: 'var(--shadow-sm)' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, color: 'var(--ink)', margin: '0 0 14px' }}>אז במי לבחור?</h2>
-        <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))' }}>
+        <div style={{ display: 'grid', gap: 14, gridTemplateColumns: 'repeat(auto-fit, minmax(min(260px, 100%), 1fr))' }}>
           <div style={{ padding: 16, background: '#fbf7ef', borderRadius: 12 }}>
             <div style={{ fontWeight: 900, color: 'var(--brand-dark)', marginBottom: 6 }}>בחרו ב-{nameA}</div>
             <p style={{ margin: 0, fontSize: 14.5, color: '#5b4d3c', lineHeight: 1.7 }}>{c.verdict.chooseAIfYou}</p>

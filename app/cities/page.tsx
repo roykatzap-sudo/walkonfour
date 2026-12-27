@@ -49,7 +49,7 @@ export default function CitiesPage() {
       {/* dangerouslySetInnerHTML - חובה: string child רגיל ב-<style> עם גרשיים
           נכתב בצד השרת כ-&#x27; ולא מפוענח בתוך style => hydration mismatch */}
       <style dangerouslySetInnerHTML={{ __html: `
-        .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+        .city-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 14px; }
         .city-card {
           position: relative;
           padding: 20px 22px;

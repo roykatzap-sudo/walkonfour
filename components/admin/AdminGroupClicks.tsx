@@ -122,7 +122,7 @@ export function AdminGroupClicks() {
         בנתוני הקבוצה, ובתשובות לשאלה &quot;איך שמעתם עלינו?&quot;. בוטים לא נספרים.
       </p>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(150px,1fr))', gap: 12, margin: '16px 0 24px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(150px, 100%), 1fr))', gap: 12, margin: '16px 0 24px' }}>
         {[
           { label: '7 ימים אחרונים', v: stats.last7 },
           { label: '30 ימים אחרונים', v: stats.last30 },

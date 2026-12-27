@@ -42,7 +42,7 @@ export function ArticleSearch({ articles }: { articles: ArticleCard[] }) {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="חפשו מדריך - שם גזע, בעברית או באנגלית…"
           aria-label="חיפוש מדריך גזע"
-          style={{ flex: 1, minWidth: 220, padding: '13px 16px', borderRadius: 14, border: '1.5px solid rgba(201,154,91,.35)', fontSize: 16, background: '#fbf7f1', color: '#2a2018' }}
+          style={{ flex: '1 1 220px', minWidth: 0, padding: '13px 16px', borderRadius: 14, border: '1.5px solid rgba(201,154,91,.35)', fontSize: 16, background: '#fbf7f1', color: '#2a2018' }}
         />
         <span role="status" style={{ fontSize: 15, fontWeight: 700, color: '#6b5d48', whiteSpace: 'nowrap' }}>
           {filtered.length} מדריכים
@@ -54,7 +54,7 @@ export function ArticleSearch({ articles }: { articles: ArticleCard[] }) {
           לא נמצא מדריך ל״{query}״. נסו שם גזע אחר.
         </p>
       ) : (
-        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))', gap: 16 }}>
+        <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(280px, 100%), 1fr))', gap: 16 }}>
           {filtered.map((a, i) => {
             return (
               <Reveal3D key={a.slug} as="li" delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>

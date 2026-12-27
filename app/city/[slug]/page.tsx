@@ -98,8 +98,7 @@ function WalkBadge({ label, icon, bg, fg, bd }: { label: string; icon: React.Rea
         padding: '5px 12px',
         fontSize: 14.5,
         fontWeight: 800,
-        lineHeight: 1.2,
-        whiteSpace: 'nowrap',
+        lineHeight: 1.3,
       }}
     >
       {icon} {label}
@@ -366,7 +365,7 @@ export default async function CityPage(props: { params: Promise<{ slug: string }
           <p style={{ color: '#5b4d3c', fontSize: 16, lineHeight: 1.7, margin: '0 0 4px' }}>
             מקומות שמצאנו להם היתר רשמי לכניסה עם כלב, מהקרוב לרחוק. ברוב הגנים הלאומיים חובה גם רצועה וגם מחסום פה. לפני שיוצאים בודקים שהאתר פתוח ואם צריך להירשם מראש.
           </p>
-          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gap: 12, marginTop: 12 }}>
+          <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'grid', gridTemplateColumns: 'minmax(0, 1fr)', gap: 12, marginTop: 12 }}>
             {walks.slice(0, 8).map((w) => {
               return (
                 <li key={w.id} style={{ background: '#fff', border: '1px solid rgba(201,154,91,.18)', borderRadius: 14, padding: '15px 18px', boxShadow: 'var(--shadow-xs)' }}>

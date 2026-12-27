@@ -45,14 +45,8 @@ const nextConfig = {
   poweredByHeader: false, // לא לחשוף X-Powered-By: Next.js
   // בלי זה, Next 15 שולח את <title> ותגי השיתוף של עמודים דינמיים (סקרים) בתוך ה-body, אחרי התוכן.
   htmlLimitedBots: /.*/,
-  images: {
-    // העדפת פורמטים מודרניים וקלים (AVIF→WebP) כשמשתמשים ב-next/image.
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      { protocol: 'https', hostname: 'images.unsplash.com' },
-      { protocol: 'https', hostname: '*.supabase.co' },
-    ],
-  },
+  // האתר לא משתמש ב-next/image. unoptimized סוגר את /_next/image, שאחרת כל אחד יכול להקטין דרכו תמונות של אחרים.
+  images: { unoptimized: true },
   async headers() {
     // /embed/* הוא הדבר היחיד שמותר להציג בתוך אתר אחר: רשימת גינות סטטית, בלי סקריפטים, עוגיות או טפסים.
     // כל שאר האתר נשאר חסום להטמעה.

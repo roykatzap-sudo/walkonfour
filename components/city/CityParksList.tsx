@@ -15,7 +15,7 @@ const GENERIC = new Set(['גינת כלבים', 'גן כלבים', 'גינת ה�
 
 /** ה-CSS של כרטיסי הרשימות בעמוד העיר (גינות, מרפאות, חנויות, מסלולים). מוזרק פעם אחת בעמוד. */
 export const CITY_LIST_CSS = `
-            .cpl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+            .cpl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
             .cpl-card { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 16px; padding: 16px 16px 14px; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; }
             .cpl-name { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
             .cpl-where { margin: 4px 0 0; font-size: 15px; color: #5b4d3c; line-height: 1.5; }

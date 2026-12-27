@@ -171,7 +171,7 @@ export default function CanaanDogPage() {
         <ol style={{ listStyle: 'none', margin: 0, padding: 0, position: 'relative' }}>
           {TIMELINE.map((t, i) => (
             <li key={i} style={{ display: 'flex', gap: 16, paddingBottom: i === TIMELINE.length - 1 ? 0 : 22, position: 'relative' }}>
-              <div style={{ flexShrink: 0, width: 92, textAlign: 'end', fontWeight: 900, color: 'var(--brand-dark)', fontSize: 15, paddingTop: 2 }}>{t.year}</div>
+              <div style={{ flexShrink: 0, width: 'min(92px, 26%)', textAlign: 'end', fontWeight: 900, color: 'var(--brand-dark)', fontSize: 15, paddingTop: 2 }}>{t.year}</div>
               <div style={{ flexShrink: 0, width: 14, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <span style={{ width: 13, height: 13, borderRadius: '50%', background: 'var(--brand)', boxShadow: '0 0 0 4px rgba(201,154,91,.18)' }} />
                 {i !== TIMELINE.length - 1 && <span style={{ flex: 1, width: 2, background: 'rgba(201,154,91,.3)', marginTop: 4 }} />}
@@ -185,7 +185,7 @@ export default function CanaanDogPage() {
       {/* ── קופסת עובדות ── */}
       <section style={{ marginTop: 52, background: 'linear-gradient(135deg, rgba(201,154,91,.1), rgba(232,200,135,.06))', border: '1px solid var(--brand-light, #e8c887)', borderRadius: 22, padding: '24px 26px' }}>
         <h2 style={{ fontSize: 22, fontWeight: 900, color: 'var(--ink)', margin: '0 0 16px' }}>הכנעני בקצרה</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(150px, 100%), 1fr))', gap: 16 }}>
           {[
             ['מוצא', 'ארץ ישראל - הגזע הלאומי'],
             ['גובה', '50-60 ס״מ (זכר)'],

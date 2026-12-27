@@ -149,8 +149,8 @@ const CSS = `
 .gb-chips button[aria-pressed="true"] small { color: #f0d49a; }
 .gb-chips button:active, .gb-more:active, .gb-card:active { transform: scale(.98); }
 .gb-count { min-height: 26px; margin: 12px 0 8px; font-size: 16px; font-weight: 700; color: #5f574c; }
-.gb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
-.gb-now .gb-grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); }
+.gb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 14px; }
+.gb-now .gb-grid { grid-template-columns: repeat(auto-fill, minmax(min(236px, 100%), 1fr)); }
 .gb-sec, .gb-now { margin: 0 0 40px; }
 .gb-sec h2, .gb-now h2 { font-size: 27px; font-weight: 900; color: #2a2018; margin: 0 0 14px; }
 .gb-sec h2 small { font-size: 16px; font-weight: 700; color: #6d5f4e; margin-inline-start: 6px; }

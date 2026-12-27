@@ -121,7 +121,7 @@ export function NearestParks({ count = 6 }: { count?: number }) {
         .np-note { margin: 10px 0 0; font-size: 15px; color: #5b4d3c; line-height: 1.6; }
         .np-msg { margin: 14px 0 0; font-size: 16.5px; line-height: 1.7; color: #7a2e1e; font-weight: 700; }
         .np-ok { margin: 16px 0 0; font-size: 17px; font-weight: 800; color: var(--ink); }
-        .np-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .np-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
         .np-card { background: #fff; border: 1px solid rgba(201, 154, 91, 0.3); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; }
         .np-dist { align-self: flex-start; font-size: 15px; font-weight: 900; color: #2f6a33; background: rgba(76, 145, 80, 0.13); border-radius: 999px; padding: 3px 12px; margin-bottom: 8px; }
         .np-name { margin: 0; font-size: 17.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }

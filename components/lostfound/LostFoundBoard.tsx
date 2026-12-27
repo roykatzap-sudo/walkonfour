@@ -131,7 +131,7 @@ export function LostFoundBoard() {
           אין כרגע דיווחים שתואמים לסינון. נסו עיר אחרת או הציגו את הכל.
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 16 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 16 }}>
           {filtered.map((r, i) => (
             <Reveal3D key={r.id} delay={((i % 4) + 1) as 1 | 2 | 3 | 4}>
               <ReportCard report={r} now={now} onContact={() => toast(`פרטי הקשר של ${r.contactName} נשלחו אליכם`)} />

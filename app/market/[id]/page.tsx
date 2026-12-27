@@ -145,7 +145,7 @@ export default async function ListingPage(props: { params: Promise<{ id: string 
         .ml-safety-note { margin: 0; font-size: 13px; line-height: 1.7; color: #7a6c58; border-top: 1px solid rgba(201,154,91,.3); padding-top: 14px; }
         .ml-related { margin-top: 40px; }
         .ml-related h2 { font-size: 20px; font-weight: 900; margin: 0 0 16px; }
-        .ml-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+        .ml-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; }
         .ml-related-card { display: block; background: #fff; border: 1px solid rgba(42,32,24,.08); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
         .ml-related-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(42,32,24,.1); }
         .ml-related-card img { width: 100%; height: 130px; object-fit: cover; display: block; }

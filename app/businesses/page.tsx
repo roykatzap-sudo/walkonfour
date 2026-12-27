@@ -212,7 +212,7 @@ export default function BusinessesPage() {
 
       {/* ── תוכן ── */}
       {loading ? (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: 24 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))', gap: 24 }}>
           {[1, 2, 3].map((i) => (
             <div key={i} className="kv-skel-card" style={{ height: 220 }}>
               <div className="kv-skel" style={{ height: '100%' }} />
@@ -244,7 +244,7 @@ export default function BusinessesPage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fill, minmax(min(300px, 100%), 1fr))',
                 gap: 24,
               }}
             >

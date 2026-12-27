@@ -126,7 +126,7 @@ export default function MatchPage() {
             .match-faq summary::-webkit-details-marker { display: none; }
             .match-breed-grid {
               display: grid; gap: 10px; margin-top: 16px;
-              grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+              grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
             }
             .match-breed-grid a {
               display: block; padding: 12px 14px; border-radius: 12px;

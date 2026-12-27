@@ -89,7 +89,7 @@ const PAGE_CSS = `
   .df-qa-p { margin: 0; font-size: 16.4px; line-height: 1.78; color: var(--ink); max-width: 68ch; }
 
   /* ── רשת "מבט מהיר" ── */
-  .df-glance { display: grid; gap: 9px; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); }
+  .df-glance { display: grid; gap: 9px; grid-template-columns: repeat(auto-fill, minmax(min(158px, 100%), 1fr)); }
   .df-glance-i {
     display: flex; align-items: center; gap: 9px;
     padding: 12px 14px; border-radius: 13px; text-decoration: none;
@@ -102,7 +102,7 @@ const PAGE_CSS = `
   .df-glance-l { font-size: 14.6px; font-weight: 800; flex: 1; line-height: 1.25; }
 
   /* ── כרטיסי נכסים ── */
-  .df-assets { display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(258px, 1fr)); margin-top: 30px; }
+  .df-assets { display: grid; gap: 13px; grid-template-columns: repeat(auto-fit, minmax(min(258px, 100%), 1fr)); margin-top: 30px; }
   .df-asset {
     display: flex; align-items: center; gap: 14px;
     padding: 18px 20px; border-radius: 18px; text-decoration: none;

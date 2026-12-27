@@ -38,7 +38,7 @@ export function HomeGuides() {
 
 const CSS = `
 .hg-in { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
-.hg ul { list-style: none; margin: 22px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(262px, 1fr)); gap: 12px; }
+.hg ul { list-style: none; margin: 22px 0 24px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(262px, 100%), 1fr)); gap: 12px; }
 .hg li a { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 18px; background: #fff; border: 1px solid rgba(201,154,91,.35); border-radius: 16px; font-size: 18px; font-weight: 800; line-height: 1.35; color: #2a2018; text-decoration: none; transition: transform .14s ease-out, border-color .14s ease-out; }
 .hg li a svg { flex: none; color: #8a5f2e; }
 .hg li a:active { transform: scale(.98); }
