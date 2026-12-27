@@ -752,7 +752,7 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
       <style dangerouslySetInnerHTML={{ __html: `
         .map-city-select {
           background: rgba(42,32,24,.92);
-          backdrop-filter: blur(10px);
+          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
           border: 1px solid rgba(232,200,135,.35);
           color: var(--brand-light);
           padding: 12px 16px;
@@ -770,11 +770,15 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
           min-width: 160px;
           transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s;
         }
-        .map-city-select:hover, .map-city-select:focus {
+        .map-city-select:focus {
           border-color: var(--brand-light);
           background-color: rgba(232,200,135,.12);
           outline: none;
-        }
+        } @media (hover: hover) and (pointer: fine) { .map-city-select:hover {
+          border-color: var(--brand-light);
+          background-color: rgba(232,200,135,.12);
+          outline: none;
+        } }
         .map-city-select:focus-visible {
           outline: 2px solid var(--brand-light);
           outline-offset: 2px;
@@ -833,7 +837,7 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
         .map-list .map-more { width: auto; min-height: 48px; margin-top: 14px; font-size: 16px; font-weight: 800; }
         @media (hover: hover) { .map-list button:hover { background: rgba(232,200,135,.18); } }
 
-        .report-park-btn:hover { filter: brightness(1.12); }
+        @media (hover: hover) and (pointer: fine) { .report-park-btn:hover { filter: brightness(1.12); } }
         .report-park-btn:active { transform: scale(.97); }
         .report-park-btn:focus-visible {
           outline: 2px solid var(--brand-light);

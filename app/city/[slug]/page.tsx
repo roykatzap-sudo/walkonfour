@@ -221,7 +221,7 @@ export default async function CityPage(props: { params: Promise<{ slug: string }
             ${CITY_LIST_CSS}
             .city-jumps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
             .city-jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 15px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(201,154,91,.5); color: #5a4d3c; font-weight: 800; font-size: 15px; text-decoration: none; }
-            .city-jumps a:hover { background: #fdf6ea; }
+            @media (hover: hover) and (pointer: fine) { .city-jumps a:hover { background: #fdf6ea; } }
             .city-jumps a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
             .city-faq { background: #fff; border: 1px solid rgba(201,154,91,.25); border-radius: 14px; padding: 14px 18px; }
             .city-faq summary { cursor: pointer; font-size: 17px; font-weight: 800; color: var(--ink); line-height: 1.5; }

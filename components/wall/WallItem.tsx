@@ -122,7 +122,7 @@ export function WallItem({
               padding: 'var(--chip-md-pad)',
               color: '#fff',
               background: 'rgba(42,32,24,.62)',
-              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)', backdropFilter: 'blur(6px)',
             }}
           >
             <span style={{ color: liked ? '#e8c887' : '#fff' }}>♥</span>

@@ -60,11 +60,11 @@ export function StartSteps({ steps }: { steps: StartStep[] }) {
           position: relative;
           transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
         }
-        .mkt-step:hover {
+        @media (hover: hover) and (pointer: fine) { .mkt-step:hover {
           transform: translateY(-2px);
           box-shadow: 0 10px 28px rgba(201,154,91,.16);
           border-color: var(--brand-light);
-        }
+        } }
         .mkt-step-num {
           flex: 0 0 auto;
           width: 56px;
@@ -112,7 +112,7 @@ export function StartSteps({ steps }: { steps: StartStep[] }) {
         }
         @media (prefers-reduced-motion: reduce) {
           .mkt-step { transition: none; }
-          .mkt-step:hover { transform: none; }
+          @media (hover: hover) and (pointer: fine) { .mkt-step:hover { transform: none; } }
         }
       ` }} />
     </ol>

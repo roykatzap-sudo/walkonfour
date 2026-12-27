@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { FREDOKA, HEEBO } from './fonts'
 import './globals.css'
 import './fx3d.css'
@@ -69,6 +69,9 @@ export const metadata: Metadata = {
     images: [DEFAULT_OG_IMAGE],
   },
 }
+
+/** הצבע של סרגל הדפדפן בטלפון: אותו קרם של ראש העמוד. האתר בהיר בלבד. */
+export const viewport: Viewport = { themeColor: '#fbf7ef', colorScheme: 'light' }
 
 export default function RootLayout({
   children,

@@ -747,7 +747,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           flex: 1;
           min-width: min(200px, 100%);
           font-family: inherit;
-          font-size: 15px;
+          font-size: 16px;
           font-weight: 700;
           color: var(--ink);
           background: #fff;
@@ -762,7 +762,7 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           background-repeat: no-repeat;
           background-position: left 15px center;
         }
-        .cc-select:hover { border-color: var(--brand); }
+        @media (hover: hover) and (pointer: fine) { .cc-select:hover { border-color: var(--brand); } }
         .cc-select:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
         .cc-breed-info {
           display: inline-flex; align-items: center; gap: 8px;
@@ -837,9 +837,9 @@ export function CostCalculator({ presetBreed, breeds }: { presetBreed?: string; 
           font-family: inherit;
           transition: border-color 0.18s, background 0.18s, color 0.18s;
         }
-        .cc-preset:hover {
+        @media (hover: hover) and (pointer: fine) { .cc-preset:hover {
           border-color: var(--brand);
-        }
+        } }
         .cc-preset.on {
           border-color: var(--brand-dark);
           background: var(--brand-dark);

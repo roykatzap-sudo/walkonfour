@@ -126,11 +126,11 @@
     transform 0.2s,
     box-shadow 0.2s;
 }
-.ht-dog-chip:hover {
+@media (hover: hover) and (pointer: fine) { .ht-dog-chip:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--brand);
-}
+} }
 .ht-dog-chip.is-active {
   background: linear-gradient(160deg, #fdf6e9, #fbf7ef);
   border-color: var(--brand);
@@ -221,10 +221,10 @@
     border-color 0.2s,
     background 0.2s;
 }
-.ht-tl-del:hover {
+@media (hover: hover) and (pointer: fine) { .ht-tl-del:hover {
   border-color: var(--brand-dark);
   background: #fdf6e9;
-}
+} }
 .ht-tl-note {
   margin: 10px 0 0;
   font-size: 14.5px;
@@ -269,9 +269,12 @@
 
 /* כיבוד הפחתת תנועה - ביטול הזחות hover */
 @media (prefers-reduced-motion: reduce) {
-  .ht-dog-chip,
-  .ht-dog-chip:hover {
+  .ht-dog-chip {
     transform: none;
     transition: none;
   }
+  @media (hover: hover) and (pointer: fine) { .ht-dog-chip:hover {
+    transform: none;
+    transition: none;
+  } }
 }

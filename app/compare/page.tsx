@@ -42,18 +42,18 @@ export default function CompareHubPage() {
               width: 4px; height: 100%; background: linear-gradient(180deg,#c99a5b,#e8c887);
               transform: scaleY(0); transform-origin: top; transition: transform .25s ease;
             }
-            .cmp-hub-card:hover {
+            @media (hover: hover) and (pointer: fine) { .cmp-hub-card:hover {
               transform: translateY(-3px);
               box-shadow: var(--hover-shadow-md, 0 12px 30px rgba(42,32,24,.1));
               border-color: rgba(201,154,91,.45);
-            }
-            .cmp-hub-card:hover::before { transform: scaleY(1); }
+            } }
+            @media (hover: hover) and (pointer: fine) { .cmp-hub-card:hover::before { transform: scaleY(1); } }
             .cmp-hub-card:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
             .cmp-hub-arrow { transition: gap .2s ease; }
-            .cmp-hub-card:hover .cmp-hub-arrow { gap: 10px; }
+            @media (hover: hover) and (pointer: fine) { .cmp-hub-card:hover .cmp-hub-arrow { gap: 10px; } }
             @media (prefers-reduced-motion: reduce) {
               .cmp-hub-card, .cmp-hub-card::before, .cmp-hub-arrow { transition: none; }
-              .cmp-hub-card:hover { transform: none; }
+              @media (hover: hover) and (pointer: fine) { .cmp-hub-card:hover { transform: none; } }
             }
           `,
         }}

@@ -75,10 +75,10 @@ export function CtaBanner({ title, text, primary, secondary }: CtaBannerProps) {
           color: #fff;
           border: 1.5px solid rgba(255,255,255,.45);
         }
-        .mkt-cta-ghost:hover {
+        @media (hover: hover) and (pointer: fine) { .mkt-cta-ghost:hover {
           border-color: var(--brand-light);
           color: var(--brand-light);
-        }
+        } }
         .mkt-cta-btn:focus-visible,
         .mkt-cta-ghost:focus-visible {
           outline: 3px solid var(--brand-light);

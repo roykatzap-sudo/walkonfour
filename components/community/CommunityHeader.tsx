@@ -22,7 +22,7 @@ export function CommunityHeader({ nickname }: { nickname: string }) {
   }
 
   return (
-    <div style={{ position: 'fixed', top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: 64, background: 'rgba(251,247,239,.92)', backdropFilter: 'blur(10px)', borderBottom: '1px solid rgba(201,154,91,.2)', zIndex: 100, display: 'flex', alignItems: 'center', padding: '0 20px' }}>
+    <div style={{ position: 'fixed', top: 0, insetInlineStart: 0, insetInlineEnd: 0, height: 64, background: 'rgba(251,247,239,.92)', WebkitBackdropFilter: 'blur(10px)', backdropFilter: 'blur(10px)', borderBottom: '1px solid rgba(201,154,91,.2)', zIndex: 100, display: 'flex', alignItems: 'center', padding: '0 20px' }}>
       <Link href="/community" style={{ display: 'flex', alignItems: 'center', gap: 8, textDecoration: 'none' }}>
         <span style={{ fontSize: 22 }} aria-hidden="true">🐾</span>
         <span style={{ fontSize: 17, fontWeight: 900, color: 'var(--ink)' }}>קהילה על ארבע</span>

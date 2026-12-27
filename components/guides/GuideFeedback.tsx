@@ -49,7 +49,7 @@ export function GuideFeedback({ slug }: { slug: string }) {
         .gfb-q { font-size: 16.5px; font-weight: 800; color: var(--ink); }
         .gfb-btns { display: flex; gap: 9px; }
         .gfb-b { min-height: 46px; min-width: 84px; padding: 0 18px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800; background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201,154,91,.55); transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 160ms ease; }
-        .gfb-b:hover { background: #fdf6ea; }
+        @media (hover: hover) and (pointer: fine) { .gfb-b:hover { background: #fdf6ea; } }
         .gfb-b:active { transform: scale(.97); }
         .gfb-b:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .gfb-thanks { margin: 0; font-size: 16.5px; line-height: 1.7; color: #3a3128; }

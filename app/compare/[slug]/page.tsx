@@ -59,7 +59,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
           __html: `
             /* ── אקורדיון שאלות נפוצות (פתיחה קפיצית חתומה) ── */
             .cmp-faq { transition: border-color var(--kv-dur-2, .34s) var(--kv-ease-warm, ease), box-shadow var(--kv-dur-2, .34s) var(--kv-ease-warm, ease), background var(--kv-dur-2, .34s) var(--kv-ease-warm, ease); }
-            .cmp-faq:hover { border-color: rgba(201,154,91,.5); box-shadow: var(--hover-shadow-sm, 0 4px 16px rgba(42,32,24,.06)); }
+            @media (hover: hover) and (pointer: fine) { .cmp-faq:hover { border-color: rgba(201,154,91,.5); box-shadow: var(--hover-shadow-sm, 0 4px 16px rgba(42,32,24,.06)); } }
             .cmp-faq[open] { border-color: rgba(201,154,91,.55); box-shadow: var(--hover-shadow-sm, 0 6px 20px rgba(42,32,24,.07)); }
             .cmp-faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
             .cmp-faq summary::-webkit-details-marker { display: none; }
@@ -81,7 +81,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
             .cmp-table thead th { position: sticky; top: 0; z-index: 2; background: #fbf7ef; box-shadow: inset 0 -2px 0 rgba(201,154,91,.3); }
             .cmp-table tbody tr:nth-child(even) { background: rgba(201,154,91,.045); }
             .cmp-table tbody tr { transition: background .15s ease; }
-            .cmp-table tbody tr:hover { background: rgba(201,154,91,.09); }
+            @media (hover: hover) and (pointer: fine) { .cmp-table tbody tr:hover { background: rgba(201,154,91,.09); } }
             .cmp-scroll-hint {
               display: none; font-size: 14.5px; color: #8a5f2e; font-weight: 700;
               margin-top: 8px; text-align: center;

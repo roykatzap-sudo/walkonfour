@@ -96,7 +96,7 @@ const PAGE_CSS = `
     background: #fff; border: 1.5px solid; color: var(--ink);
     transition: transform .22s var(--kv-ease-warm, ease), box-shadow .22s ease;
   }
-  .df-glance-i:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(42,32,24,.11); }
+  @media (hover: hover) and (pointer: fine) { .df-glance-i:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(42,32,24,.11); } }
   .df-glance-i:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-glance-ico { font-size: 20px; flex: none; }
   .df-glance-l { font-size: 14.6px; font-weight: 800; flex: 1; line-height: 1.25; }
@@ -116,7 +116,7 @@ const PAGE_CSS = `
     width: 96px; height: 96px; border-radius: 50%;
     background: radial-gradient(circle, rgba(201,154,91,.16), transparent 70%);
   }
-  .df-asset:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(42,32,24,.13); border-color: rgba(201,154,91,.55); }
+  @media (hover: hover) and (pointer: fine) { .df-asset:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(42,32,24,.13); border-color: rgba(201,154,91,.55); } }
   .df-asset:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-asset-ico {
     flex: none; width: 52px; height: 52px; border-radius: 15px;
@@ -124,7 +124,7 @@ const PAGE_CSS = `
     background: #fff; border: 1.5px solid rgba(201,154,91,.3);
     transition: transform .3s var(--kv-ease-spring, ease);
   }
-  .df-asset:hover .df-asset-ico { transform: scale(1.09) rotate(-6deg); }
+  @media (hover: hover) and (pointer: fine) { .df-asset:hover .df-asset-ico { transform: scale(1.09) rotate(-6deg); } }
   .df-asset-t { font-weight: 900; font-size: 16.5px; line-height: 1.3; }
   .df-asset-s { display: block; font-size: 13.5px; font-weight: 600; color: #6a6155; margin-top: 4px; }
 
@@ -142,8 +142,8 @@ const PAGE_CSS = `
     background: linear-gradient(90deg, #c99a5b, #e8c887);
     transition: transform .5s var(--kv-ease-warm, ease);
   }
-  .df-card:hover { box-shadow: 0 14px 38px rgba(42,32,24,.09); border-color: rgba(201,154,91,.45); transform: translateY(-2px); }
-  .df-card:hover::before, .df-card[data-kv-reveal="in"]::before { transform: scaleX(1); }
+  @media (hover: hover) and (pointer: fine) { .df-card:hover { box-shadow: 0 14px 38px rgba(42,32,24,.09); border-color: rgba(201,154,91,.45); transform: translateY(-2px); } }
+  .df-card[data-kv-reveal="in"]::before { transform: scaleX(1); } @media (hover: hover) and (pointer: fine) { .df-card:hover::before { transform: scaleX(1); } }
   .df-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
   .df-title { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; color: var(--ink); margin: 0; }
   .df-ico {
@@ -153,7 +153,7 @@ const PAGE_CSS = `
     border: 1px solid rgba(201,154,91,.26);
     transition: transform .32s var(--kv-ease-spring, ease);
   }
-  .df-card:hover .df-ico { transform: rotate(-8deg) scale(1.07); }
+  @media (hover: hover) and (pointer: fine) { .df-card:hover .df-ico { transform: rotate(-8deg) scale(1.07); } }
   .df-p { font-size: 16.2px; color: #3a2e22; line-height: 1.88; margin: 0 0 11px; max-width: 66ch; }
 
   /* ── רשימת מלונות ── */
@@ -162,7 +162,7 @@ const PAGE_CSS = `
     background: #fff; border: 1px solid rgba(201,154,91,.24); color: var(--ink);
     transition: transform .25s var(--kv-ease-warm, ease), box-shadow .25s ease, border-color .2s ease;
   }
-  .df-hotel:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(42,32,24,.1); border-color: rgba(201,154,91,.5); }
+  @media (hover: hover) and (pointer: fine) { .df-hotel:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(42,32,24,.1); border-color: rgba(201,154,91,.5); } }
   .df-hotel:focus-visible { outline: 3px solid #5c3d17; outline-offset: 3px; }
   .df-hotel-n { font-weight: 900; font-size: 17px; display: flex; align-items: center; gap: 8px; }
   .df-hotel-w { font-size: 13.5px; font-weight: 700; color: var(--brand-dark); margin-top: 3px; }
@@ -179,7 +179,7 @@ const PAGE_CSS = `
 
   /* ── תוכן עניינים ── */
   .df-toc a { color: var(--brand-dark); text-decoration: none; font-weight: 700; }
-  .df-toc a:hover { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .df-toc a:hover { text-decoration: underline; } }
 
   /* ── FAQ ── */
   .df-faq {
@@ -187,7 +187,7 @@ const PAGE_CSS = `
     border-radius: 14px; padding: 15px 19px;
     transition: box-shadow .28s ease, border-color .2s ease;
   }
-  .df-faq:hover { border-color: rgba(201,154,91,.46); }
+  @media (hover: hover) and (pointer: fine) { .df-faq:hover { border-color: rgba(201,154,91,.46); } }
   .df-faq[open] { box-shadow: 0 8px 22px rgba(42,32,24,.08); border-color: rgba(201,154,91,.5); }
   .df-faq summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
   .df-faq summary::-webkit-details-marker { display: none; }
@@ -207,10 +207,10 @@ const PAGE_CSS = `
   }
   @media (prefers-reduced-motion: reduce) {
     .df-asset, .df-asset-ico, .df-card, .df-card::before, .df-ico, .df-hotel, .df-faq, .df-faq summary::after, .df-glance-i { transition: none; }
-    .df-asset:hover, .df-card:hover, .df-hotel:hover, .df-glance-i:hover { transform: none; }
+    @media (hover: hover) and (pointer: fine) { .df-asset:hover, .df-card:hover, .df-hotel:hover, .df-glance-i:hover { transform: none; } }
     .df-card::before { transform: scaleX(1); }
     .df-faq[open] .df-faq-b { animation: none; }
-    .df-asset:hover .df-asset-ico, .df-card:hover .df-ico { transform: none; }
+    @media (hover: hover) and (pointer: fine) { .df-asset:hover .df-asset-ico, .df-card:hover .df-ico { transform: none; } }
   }
   html.kv-a11y-reduce-motion .df-card::before,
   html[data-reduce-motion="1"] .df-card::before { transform: scaleX(1) !important; transition: none !important; }

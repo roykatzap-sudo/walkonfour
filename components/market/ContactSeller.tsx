@@ -46,7 +46,7 @@ export function ContactSeller({ seller }: { seller: string }) {
           align-self: center;
           transition: color 0.2s;
         }
-        .cs-report:hover { color: #b4502e; }
+        @media (hover: hover) and (pointer: fine) { .cs-report:hover { color: #b4502e; } }
       `}</style>
     </div>
   )

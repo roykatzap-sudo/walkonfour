@@ -67,7 +67,7 @@ export function Checklist({ id, groups }: { id: string; groups: ChecklistGroup[]
         .ckl-group h3 { margin: 14px 0 6px; font-size: 19px; font-weight: 900; color: var(--ink); }
         .ckl-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
         .ckl label { display: flex; align-items: flex-start; gap: 12px; min-height: 46px; padding: 9px 8px; border-radius: 10px; cursor: pointer; font-size: 17px; line-height: 1.6; color: #2a2018; }
-        .ckl label:hover { background: #fbf7ef; }
+        @media (hover: hover) and (pointer: fine) { .ckl label:hover { background: #fbf7ef; } }
         .ckl label:focus-within { outline: 3px solid #5c3d17; outline-offset: 1px; }
         .ckl input { width: 22px; height: 22px; flex: none; margin-top: 3px; }
         .ckl .is-done span { color: #5b4d3c; text-decoration: line-through; }

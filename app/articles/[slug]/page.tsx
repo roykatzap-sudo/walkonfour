@@ -118,7 +118,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
               border-radius: 6px;
             }
             .article-faq { transition: border-color var(--kv-dur-2,.34s) var(--kv-ease-warm,ease), box-shadow var(--kv-dur-2,.34s) var(--kv-ease-warm,ease); }
-            .article-faq:hover { box-shadow: 0 4px 16px rgba(42,32,24,.07); }
+            @media (hover: hover) and (pointer: fine) { .article-faq:hover { box-shadow: 0 4px 16px rgba(42,32,24,.07); } }
             .article-faq[open] { box-shadow: 0 6px 20px rgba(42,32,24,.08); }
             .article-faq:focus-within {
               outline: 3px solid #5c3d17;

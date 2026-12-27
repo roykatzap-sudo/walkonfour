@@ -84,7 +84,7 @@ export function ListingCard({ listing }: { listing: Listing }) {
               border: `1px solid ${cond.border}`,
               borderRadius: 'var(--pill-radius)',
               padding: 'var(--chip-md-pad)',
-              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)', backdropFilter: 'blur(6px)',
             }}
           >
             {listing.condition}

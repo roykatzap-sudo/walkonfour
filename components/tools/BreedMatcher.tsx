@@ -146,11 +146,11 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
 
             /* ── כפתור בחירה: ריחוף רך + לחיצה קפיצית (DNA חתום) ── */
             .bm-opt { transition: transform var(--kv-dur-2,.34s) var(--kv-ease-warm,cubic-bezier(.22,1,.36,1)), box-shadow var(--kv-dur-2,.34s) var(--kv-ease-warm,cubic-bezier(.22,1,.36,1)), border-color var(--kv-dur-2,.34s) var(--kv-ease-warm,cubic-bezier(.22,1,.36,1)), background var(--kv-dur-2,.34s) var(--kv-ease-warm,cubic-bezier(.22,1,.36,1)); }
-            .bm-opt:hover { transform: translateY(-3px); border-color: ${PRIMARY}; box-shadow: 0 14px 30px rgba(201,154,91,.22); }
+            @media (hover: hover) and (pointer: fine) { .bm-opt:hover { transform: translateY(-3px); border-color: ${PRIMARY}; box-shadow: 0 14px 30px rgba(201,154,91,.22); } }
             .bm-opt:active { transform: scale(.975); transition-duration: var(--kv-dur-1,.18s); }
             .bm-opt:focus-visible { outline: 3px solid ${DARK}; outline-offset: 3px; }
             .bm-opt .bm-opt-arrow { opacity: 0; transform: translateX(6px); transition: opacity var(--kv-dur-1,.18s), transform var(--kv-dur-1,.18s); }
-            .bm-opt:hover .bm-opt-arrow, .bm-opt:focus-visible .bm-opt-arrow { opacity: 1; transform: translateX(0); }
+            .bm-opt:focus-visible .bm-opt-arrow { opacity: 1; transform: translateX(0); } @media (hover: hover) and (pointer: fine) { .bm-opt:hover .bm-opt-arrow { opacity: 1; transform: translateX(0); } }
 
             /* ── מצב "נבחר!": הכפתור נדלק בקפיצה עדינה, השאר עמעום ── */
             .bm-opt.bm-chosen {
@@ -203,7 +203,7 @@ export function BreedMatcher({ articleSlugs }: { articleSlugs: string[] }) {
 
             @media (prefers-reduced-motion: reduce) {
               .bm-stage { animation: none; }
-              .bm-opt:hover, .bm-opt:active { transform: none; }
+              .bm-opt:active { transform: none; } @media (hover: hover) and (pointer: fine) { .bm-opt:hover { transform: none; } }
               .bm-opt.bm-chosen { animation: none; }
               .bm-chosen .bm-check { animation: none; transform: scale(1); opacity: 1; }
               .bm-progress-paw, .bm-meter-fill { transition: none; }

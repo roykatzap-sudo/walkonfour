@@ -186,12 +186,12 @@ export function CommunitiesMap() {
           font-weight: 600;
           cursor: pointer;
           transition: background-color .2s, border-color .2s, color .2s, box-shadow .2s, transform .2s, opacity .2s;
-          backdrop-filter: blur(6px);
+          -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
         }
-        .cm-chip:hover:not(:disabled) {
+        @media (hover: hover) and (pointer: fine) { .cm-chip:hover:not(:disabled) {
           transform: translateY(-2px);
           background: rgba(42,32,24,.8);
-        }
+        } }
         .cm-chip:disabled { opacity: .5; cursor: default; }
       ` }} />
     </div>

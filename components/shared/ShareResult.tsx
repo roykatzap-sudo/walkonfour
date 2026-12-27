@@ -111,9 +111,9 @@ export function ShareResult({
           border: 1.5px solid transparent;
           transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease;
         }
-        .shr-b:hover {
+        @media (hover: hover) and (pointer: fine) { .shr-b:hover {
           transform: translateY(-2px);
-        }
+        } }
         .shr-b:focus-visible {
           outline: 3px solid #5c3d17;
           outline-offset: 3px;
@@ -122,17 +122,17 @@ export function ShareResult({
           background: #17804a;
           color: #fff;
         }
-        .shr-wa:hover {
+        @media (hover: hover) and (pointer: fine) { .shr-wa:hover {
           filter: brightness(1.06);
-        }
+        } }
         .shr-cp {
           background: #fff;
           color: var(--brand-dark);
           border-color: rgba(201, 154, 91, 0.45);
         }
-        .shr-cp:hover {
+        @media (hover: hover) and (pointer: fine) { .shr-cp:hover {
           background: #fdf6ea;
-        }
+        } }
         @media (max-width: 560px) {
           .shr {
             flex-direction: column;
@@ -150,9 +150,9 @@ export function ShareResult({
           .shr-b {
             transition: none;
           }
-          .shr-b:hover {
+          @media (hover: hover) and (pointer: fine) { .shr-b:hover {
             transform: none;
-          }
+          } }
         }
       `}</style>
     </div>

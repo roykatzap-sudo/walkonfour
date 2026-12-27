@@ -79,7 +79,7 @@ export function FaqAccordion({ groups }: { groups: FaqGroup[] }) {
           line-height: 1.45;
         }
         .mkt-faq-q::-webkit-details-marker { display: none; }
-        .mkt-faq-q:hover { color: var(--brand-dark); }
+        @media (hover: hover) and (pointer: fine) { .mkt-faq-q:hover { color: var(--brand-dark); } }
         .mkt-faq-q-text { flex: 1; }
         .mkt-faq-chevron {
           flex: 0 0 auto;
@@ -99,7 +99,7 @@ export function FaqAccordion({ groups }: { groups: FaqGroup[] }) {
           color: var(--text);
         }
         .mkt-faq-a a { color: var(--brand-dark); font-weight: 700; text-underline-offset: 2px; }
-        .mkt-faq-a a:hover { color: var(--ink); }
+        @media (hover: hover) and (pointer: fine) { .mkt-faq-a a:hover { color: var(--ink); } }
         .mkt-faq-a p { margin: 0 0 10px; }
         .mkt-faq-a p:last-child { margin-bottom: 0; }
         @media (max-width: 560px) {

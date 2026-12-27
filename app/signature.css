@@ -175,9 +175,9 @@
   }
   /* מקדמים לשכבה נפרדת רק ברגע האינטראקציה - .kv-press יושב על כמעט כל
      כפתור/קישור באתר, אז will-change קבוע = יותר מדי שכבות קבועות בזיכרון. */
-  .kv-press:hover,
   .kv-press:active { will-change: transform; }
-  .kv-press:hover { filter: brightness(1.03); }
+  @media (hover: hover) and (pointer: fine) { .kv-press:hover { will-change: transform; } }
+  @media (hover: hover) and (pointer: fine) { .kv-press:hover { filter: brightness(1.03); } }
   .kv-press:active { transform: scale(.955); }
   /* לחצן-מגנט: המגנט מזיז ב-translate, וה-scale של הלחיצה נשמר דרך משתנה
      כדי לא לדרוס את ה-translate של ה-JS. השתמשו ב-.kv-press-mag על .magnetic. */
@@ -281,8 +281,8 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .kv-underline { transition: background-size var(--kv-dur-2) var(--kv-ease-warm); }
-  .kv-underline:hover,
   .kv-underline:focus-visible { background-size: 100% 2px; }
+  @media (hover: hover) and (pointer: fine) { .kv-underline:hover { background-size: 100% 2px; } }
 }
 @media (prefers-reduced-motion: reduce) {
   /* בלי אנימציה - הקו פשוט נוכח כדי לשמור על אפורדנס */
@@ -308,10 +308,8 @@
   .kv-shimmer-line { background-position: 0 0 !important; transition: none !important; }
   .kv-paw-divider::after { transform: none !important; opacity: 1 !important; transition: none !important; }
   .kv-paw-trail i { opacity: .85 !important; transition: none !important; }
-  .kv-press,
-  .kv-press:hover,
-  .kv-press:active,
-  .kv-press-mag:active { transform: none; filter: none; transition: none; }
+  .kv-press, .kv-press:active, .kv-press-mag:active { transform: none; filter: none; transition: none; }
+  @media (hover: hover) and (pointer: fine) { .kv-press:hover { transform: none; filter: none; transition: none; } }
   .kv-glow::after { display: none; }
 }
 

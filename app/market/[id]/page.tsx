@@ -127,7 +127,7 @@ export default async function ListingPage(props: { params: Promise<{ id: string 
         @media (min-width: 820px) { .ml-grid { grid-template-columns: 1.1fr 0.9fr; gap: 32px; align-items: start; } }
         .ml-photo { position: relative; border-radius: 22px; overflow: hidden; background: #f0eadd; aspect-ratio: 4 / 3; }
         .ml-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .ml-promoted { position: absolute; top: 14px; inset-inline-start: 14px; background: rgba(42,32,24,.72); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: 100px; backdrop-filter: blur(6px); }
+        .ml-promoted { position: absolute; top: 14px; inset-inline-start: 14px; background: rgba(42,32,24,.72); color: #fff; font-size: 13px; font-weight: 700; padding: 6px 13px; border-radius: 100px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
         .ml-cond { display: inline-block; font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 100px; }
         .ml-title { font-size: 30px; font-weight: 900; line-height: 1.25; letter-spacing: -1px; margin: 12px 0 8px; color: var(--ink); }
         .ml-price { font-size: 32px; font-weight: 900; color: var(--brand-dark, #8a5a2b); margin-bottom: 22px; }
@@ -147,7 +147,7 @@ export default async function ListingPage(props: { params: Promise<{ id: string 
         .ml-related h2 { font-size: 20px; font-weight: 900; margin: 0 0 16px; }
         .ml-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr)); gap: 14px; }
         .ml-related-card { display: block; background: #fff; border: 1px solid rgba(42,32,24,.08); border-radius: 16px; overflow: hidden; text-decoration: none; color: inherit; transition: transform .2s, box-shadow .2s; }
-        .ml-related-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(42,32,24,.1); }
+        @media (hover: hover) and (pointer: fine) { .ml-related-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px rgba(42,32,24,.1); } }
         .ml-related-card img { width: 100%; height: 130px; object-fit: cover; display: block; }
         .ml-related-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; }
         .ml-related-title { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }

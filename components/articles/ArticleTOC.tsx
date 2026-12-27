@@ -65,7 +65,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
               border-inline-start: 2px solid transparent;
               transition: background .15s, color .15s, border-color .15s;
             }
-            .article-toc-rail a:hover { background: rgba(201,154,91,.1); color: #2a2018; }
+            @media (hover: hover) and (pointer: fine) { .article-toc-rail a:hover { background: rgba(201,154,91,.1); color: #2a2018; } }
             .article-toc-rail a.is-active {
               background: rgba(201,154,91,.14); color: #2a2018; font-weight: 800;
               border-inline-start-color: #c99a5b;

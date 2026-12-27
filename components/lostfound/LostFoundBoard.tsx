@@ -171,7 +171,7 @@ function ReportCard({ report: r, now, onContact }: { report: LostFoundReport; no
             {LF_STATUS_LABEL[r.status]}
           </span>
           {now != null && (
-            <span style={{ position: 'absolute', top: 12, insetInlineEnd: 12, background: 'rgba(42,32,24,.62)', backdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, padding: '5px 11px', borderRadius: 999 }}>
+            <span style={{ position: 'absolute', top: 12, insetInlineEnd: 12, background: 'rgba(42,32,24,.62)', WebkitBackdropFilter: 'blur(6px)', backdropFilter: 'blur(6px)', color: '#fff', fontSize: 12, fontWeight: 700, padding: '5px 11px', borderRadius: 999 }}>
               {lfTimeAgo(r.date, now)}
             </span>
           )}

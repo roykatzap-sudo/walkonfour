@@ -69,12 +69,16 @@ export default function CitiesPage() {
           transform-origin: inline-end;
           transition: transform .3s cubic-bezier(.2,.8,.2,1);
         }
-        .city-card:hover, .city-card:focus-visible {
+        .city-card:focus-visible {
           transform: translateY(-4px);
           box-shadow: 0 16px 34px rgba(201,154,91,.22);
           border-color: rgba(201,154,91,.5);
-        }
-        .city-card:hover::before, .city-card:focus-visible::before { transform: scaleX(1); }
+        } @media (hover: hover) and (pointer: fine) { .city-card:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 16px 34px rgba(201,154,91,.22);
+          border-color: rgba(201,154,91,.5);
+        } }
+        .city-card:focus-visible::before { transform: scaleX(1); } @media (hover: hover) and (pointer: fine) { .city-card:hover::before { transform: scaleX(1); } }
         .city-card .city-name { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .city-card .city-go {
           color: var(--brand);
@@ -83,10 +87,10 @@ export default function CitiesPage() {
           transform: translateX(6px);
           transition: opacity .28s, transform .28s;
         }
-        .city-card:hover .city-go, .city-card:focus-visible .city-go { opacity: 1; transform: translateX(0); }
+        .city-card:focus-visible .city-go { opacity: 1; transform: translateX(0); } @media (hover: hover) and (pointer: fine) { .city-card:hover .city-go { opacity: 1; transform: translateX(0); } }
         @media (prefers-reduced-motion: reduce) {
           .city-card, .city-card::before, .city-card .city-go { transition: none; }
-          .city-card:hover, .city-card:focus-visible { transform: none; }
+          .city-card:focus-visible { transform: none; } @media (hover: hover) and (pointer: fine) { .city-card:hover { transform: none; } }
         }
       ` }} />
       {/* קיצור דרך: מי שרוצה פשוט את הגינה הקרובה */}

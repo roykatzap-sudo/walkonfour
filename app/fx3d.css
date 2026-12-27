@@ -81,26 +81,26 @@
 .breed-flip {
   transition: transform 300ms ease-in-out;
 }
-.breed-flip:hover { transform: translateY(-4px); }
+@media (hover: hover) and (pointer: fine) { .breed-flip:hover { transform: translateY(-4px); } }
 .breed-flip .flip-face { transition: box-shadow 300ms ease-in-out; }
-.breed-flip:hover .flip-face {
+@media (hover: hover) and (pointer: fine) { .breed-flip:hover .flip-face {
   box-shadow:
     0 0 0 1px rgba(216,176,106,.55),
     0 0 24px rgba(216,176,106,.22),
     0 20px 48px rgba(42,32,24,.2);
-}
+} }
 .breed-flip .flip-face > img {
   transition: transform 600ms ease-in-out;
   will-change: transform;
 }
-.breed-flip:hover .flip-face > img { transform: scale(1.04); }
+@media (hover: hover) and (pointer: fine) { .breed-flip:hover .flip-face > img { transform: scale(1.04); } }
 /* glow פנימי עדין בתחתית התמונה - כמו ה-gradient-sections של upwind */
 .breed-flip .flip-face:not(.flip-back)::after {
   content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 2;
   background: radial-gradient(120% 60% at 50% 110%, rgba(216,176,106,.22), transparent 60%);
   opacity: 0; transition: opacity 300ms ease-in-out;
 }
-.breed-flip:hover .flip-face:not(.flip-back)::after { opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .breed-flip:hover .flip-face:not(.flip-back)::after { opacity: 1; } }
 
 /* ── 3D pill chip ── */
 .chip3d {
@@ -111,10 +111,10 @@
 /* צ'יפים לחיצים - מעבר חלק בסגנון upwind (בלי קפיצת ספרינג) */
 /* צ'יפים שהם קישורים: טקסט כהה וגדול מספיק לקריאה (ניגודיות 5.6:1) ושטח לחיצה נוח */
 a.chip3d { color: #7a5a2e; font-size: 15px; min-height: 44px; border-color: rgba(201,154,91,.45); }
-a.chip3d:hover { background: rgba(232,200,135,.28); }
+@media (hover: hover) and (pointer: fine) { a.chip3d:hover { background: rgba(232,200,135,.28); } }
 a.chip3d:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 button.chip3d { transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out, box-shadow .2s ease-out, transform .2s ease-out, opacity .2s ease-out; }
-button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px rgba(216,176,106,.25); background: rgba(232,200,135,.2); }
+@media (hover: hover) and (pointer: fine) { button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px rgba(216,176,106,.25); background: rgba(232,200,135,.2); } }
 .chip3d-dark { display: inline-flex; align-items: center; padding: var(--chip-lg-pad); border-radius: var(--pill-radius); font-size: 14px; font-weight: 800; background: rgba(20,13,8,.55); color: #f1d9a6; border-color: rgba(232,200,135,.2); }
 
 /* ── shiny hover sweep ── */
@@ -124,7 +124,7 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
   background: linear-gradient(120deg, transparent, rgba(255,255,255,.35), transparent);
   transform: skewX(-20deg); transition: left .6s ease;
 }
-.sweep:hover::after { left: 120%; }
+@media (hover: hover) and (pointer: fine) { .sweep:hover::after { left: 120%; } }
 
 /* ── reduce motion ── */
 /* מכבד prefers-reduced-motion: מבטל אנימציות לולאתיות, מנטרל את
@@ -142,10 +142,13 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
     transition: none !important;
   }
   .tilt-glare { opacity: 0 !important; }
-  .breed-flip, .breed-flip:hover { transform: none !important; }
-  .breed-flip .flip-face > img, .breed-flip:hover .flip-face > img { transform: none !important; transition: none !important; }
+  .breed-flip { transform: none !important; }
+  @media (hover: hover) and (pointer: fine) { .breed-flip:hover { transform: none !important; } }
+  .breed-flip .flip-face > img { transform: none !important; transition: none !important; }
+  @media (hover: hover) and (pointer: fine) { .breed-flip:hover .flip-face > img { transform: none !important; transition: none !important; } }
   .breed-flip .flip-face:not(.flip-back)::after { display: none !important; }
-  button.chip3d, button.chip3d:hover { transform: none !important; }
+  button.chip3d { transform: none !important; }
+  @media (hover: hover) and (pointer: fine) { button.chip3d:hover { transform: none !important; } }
   .flip-inner { transition: none !important; }
   .flip.flipped .flip-inner { transform: none !important; }
   .sweep::after { transition: none !important; }
@@ -192,7 +195,7 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
   flex-shrink: 0; width: 26px; height: 26px; border: none; background: transparent;
   color: #6b5d4c; font-size: 14px; cursor: pointer; border-radius: 8px; line-height: 1;
 }
-.live-pop-x:hover { background: rgba(42,32,24,.06); color: #2a2018; }
+@media (hover: hover) and (pointer: fine) { .live-pop-x:hover { background: rgba(42,32,24,.06); color: #2a2018; } }
 
 /* ── פיצוץ כפות בלחיצה (ClickBurst) ── */
 .paw-burst {
@@ -245,7 +248,7 @@ button.chip3d:hover { border-color: rgba(216,176,106,.6); box-shadow: 0 0 14px r
   color: #2a2018; font-size: 26px; font-weight: 700; line-height: 1;
   cursor: pointer; transition: opacity .25s, transform .2s, background .2s;
 }
-.kv-carousel-arrow:hover { background: var(--brand); color: #fff; transform: translateY(-50%) scale(1.08); }
+@media (hover: hover) and (pointer: fine) { .kv-carousel-arrow:hover { background: var(--brand); color: #fff; transform: translateY(-50%) scale(1.08); } }
 .kv-carousel-arrow.start { inset-inline-start: -10px; }
 .kv-carousel-arrow.end { inset-inline-end: -10px; }
 .kv-carousel-arrow.hidden { opacity: 0; pointer-events: none; }

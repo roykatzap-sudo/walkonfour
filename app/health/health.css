@@ -102,7 +102,7 @@
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
-.triage-filter:hover { border-color: var(--brand); color: #241a12; }
+@media (hover: hover) and (pointer: fine) { .triage-filter:hover { border-color: var(--brand); color: #241a12; } }
 .triage-filter.on {
   background: var(--ink);
   border-color: var(--ink);
@@ -140,7 +140,7 @@
   overflow: hidden;
   transition: box-shadow 0.25s, border-color 0.25s;
 }
-.triage-item:hover { box-shadow: var(--hover-shadow-sm); }
+@media (hover: hover) and (pointer: fine) { .triage-item:hover { box-shadow: var(--hover-shadow-sm); } }
 .triage-item[open] { box-shadow: var(--hover-shadow-md); }
 .u-border-emergency { border-right: 5px solid var(--u-emergency); }
 .u-border-urgent { border-right: 5px solid var(--u-urgent); }
@@ -258,7 +258,7 @@
   padding: 18px 22px;
   transition: transform 0.25s, box-shadow 0.25s;
 }
-.vax-card:hover { transform: var(--hover-lift-sm); box-shadow: var(--hover-shadow-sm); }
+@media (hover: hover) and (pointer: fine) { .vax-card:hover { transform: var(--hover-lift-sm); box-shadow: var(--hover-shadow-sm); } }
 .vax-age {
   display: inline-block;
   font-size: 14px;
@@ -306,7 +306,7 @@
   cursor: pointer;
   transition: background 0.2s, color 0.2s;
 }
-.season-tab:hover { color: #241a12; }
+@media (hover: hover) and (pointer: fine) { .season-tab:hover { color: #241a12; } }
 .season-tab.on { background: var(--brand); color: #241a12; }
 
 .season-panel {
@@ -410,6 +410,6 @@
 
 /* ═════════════ נגישות: הפחתת תנועה ═════════════ */
 @media (prefers-reduced-motion: reduce) {
-  .triage-chevron,
-  .vax-card:hover { transition: none !important; transform: none !important; }
+  .triage-chevron { transition: none !important; transform: none !important; }
+  @media (hover: hover) and (pointer: fine) { .vax-card:hover { transition: none !important; transform: none !important; } }
 }

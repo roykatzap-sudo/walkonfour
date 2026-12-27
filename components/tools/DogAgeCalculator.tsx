@@ -220,9 +220,9 @@ export function DogAgeCalculator() {
           cursor: pointer;
           transition: border-color 0.18s, background 0.18s, color 0.18s;
         }
-        .da-month:hover {
+        @media (hover: hover) and (pointer: fine) { .da-month:hover {
           border-color: var(--brand);
-        }
+        } }
         .da-month.on {
           background: var(--brand-dark);
           border-color: var(--brand-dark);

@@ -22,8 +22,24 @@ export const metadata: Metadata = {
 
 const CASES = EMERGENCY_CASES
 
+/** חיפוש במפות של הטלפון. אנחנו לא מחזיקים רשימת מרפאות ולא ממליצים על אחת. */
+const CLINIC_SEARCH = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('מרפאת חירום וטרינרית')}`
+
+/** בלחץ קשה לסרוק 24 שורות. מצב שלא משויך לאף קבוצה מופיע בקבוצה הריקה. */
+const GROUPS: { name: string; slugs: string[] }[] = [
+  { name: 'אכל משהו', slugs: ['dog-ate-chocolate', 'dog-ate-grapes', 'rat-poison', 'xylitol', 'human-medicines', 'onion-garlic'] },
+  { name: 'מרגיש לא טוב', slugs: [] },
+  { name: 'נפגע, ננשך או נעקץ', slugs: ['dog-first-aid', 'dog-snake-bite-viper', 'rabies-israel-2026', 'summer-heat', 'bee-sting', 'processionary-caterpillar-dogs', 'dog-ticks-ehrlichiosis', 'dog-limping'] },
+  { name: 'אבד, נמצא או נבהל', slugs: ['lost-dog-first-24-hours', 'found-dog-what-to-do', 'dog-sirens-safe-room'] },
+]
+
 export default function EmergencyPage() {
   const items = CASES.map((c) => ({ ...c, guide: getGuide(c.slug) })).filter((c) => c.guide?.quickAnswer)
+  const placed = new Set(GROUPS.flatMap((g) => g.slugs))
+  const groups = GROUPS.map((g) => ({
+    name: g.name,
+    items: [...g.slugs.flatMap((s) => items.filter((c) => c.slug === s)), ...(g.slugs.length === 0 ? items.filter((c) => !placed.has(c.slug)) : [])],
+  })).filter((g) => g.items.length > 0)
 
   return (
     <main className="page page-narrow" style={{ maxWidth: 860 }}>
@@ -31,7 +47,7 @@ export default function EmergencyPage() {
       <span className="section-tag">מצבי חירום</span>
       <h1 className="page-title" style={{ fontSize: 'clamp(30px,4.6vw,44px)' }}>כלב במצב חירום: מה עושים עכשיו</h1>
       <p className="page-sub" style={{ maxWidth: 660 }}>
-        לכל מצב יש כאן תשובה של כמה שורות, וקישור למדריך המלא עם המקורות. כדאי לשמור את העמוד בטלפון.
+        לכל מצב יש כאן תשובה של כמה שורות, וקישור למדריך המלא עם המקורות. <a href="#offline" className="link kv-tap">אפשר לשמור את העמוד גם לשימוש בלי קליטה</a>
       </p>
 
       <div
@@ -43,10 +59,27 @@ export default function EmergencyPage() {
         </p>
       </div>
 
-      <OfflineSave />
+      <p style={{ margin: '0 0 26px' }}>
+        <a
+          href={CLINIC_SEARCH}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn"
+          style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: 52, padding: '0 26px', borderRadius: 999, background: '#b3261e', color: '#fff', fontWeight: 800, fontSize: 17.5, textDecoration: 'none' }}
+        >
+          מרפאת חירום קרובה, במפות
+        </a>
+        <span style={{ display: 'block', marginTop: 8, fontSize: 16, lineHeight: 1.6, color: '#5a4d3f' }}>
+          נפתח חיפוש בגוגל מפות. התוצאות הן של גוגל, ולא המלצה שלנו. מתקשרים לפני שנוסעים, כדי לוודא שפתוח.
+        </span>
+      </p>
 
-      <nav aria-label="קפיצה למצב" style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '0 0 30px' }}>
-        {items.map((c) => (
+      <nav aria-label="קפיצה למצב" style={{ margin: '0 0 34px' }}>
+        {groups.map((g) => (
+          <div key={g.name} style={{ marginBottom: 18 }}>
+            <h2 style={{ fontSize: 19, fontWeight: 900, color: '#2a2018', margin: '0 0 8px' }}>{g.name}</h2>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+        {g.items.map((c) => (
           <a
             key={c.slug}
             href={`#${c.slug}`}
@@ -54,6 +87,9 @@ export default function EmergencyPage() {
           >
             {c.q.split('.')[0]}
           </a>
+        ))}
+            </div>
+          </div>
         ))}
       </nav>
 
@@ -85,6 +121,9 @@ export default function EmergencyPage() {
         <Link href="/tools/lost-dog-poster" className="link kv-tap" style={{ fontWeight: 800, fontSize: 16.5 }}>להכנת מודעה</Link>
       </section>
 
+      <div id="offline" style={{ marginTop: 26, scrollMarginTop: 96 }}>
+        <OfflineSave />
+      </div>
     </main>
   )
 }

@@ -228,7 +228,7 @@ export function AccessibilityMenu() {
         .kv-a11y-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
         .kv-a11y-title { margin: 0; font-size: 15px; font-weight: 800; color: #241a12; }
         .kv-a11y-reset { background: none; border: none; color: #8a5a2b; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; min-height: 44px; padding: 4px 8px; border-radius: 8px; }
-        .kv-a11y-reset:hover { background: rgba(201, 154, 91, 0.14); }
+        @media (hover: hover) and (pointer: fine) { .kv-a11y-reset:hover { background: rgba(201, 154, 91, 0.14); } }
 
         .kv-a11y-sizerow {
           display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -251,7 +251,7 @@ export function AccessibilityMenu() {
           background: #fff; color: #241a12; font-size: 14.5px; font-weight: 600; text-align: start; cursor: pointer;
           transition: border-color 0.15s ease, background 0.15s ease;
         }
-        .kv-a11y-opt:hover { border-color: #c99a5b; }
+        @media (hover: hover) and (pointer: fine) { .kv-a11y-opt:hover { border-color: #c99a5b; } }
         .kv-a11y-opt:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .kv-a11y-opt[aria-checked='true'] { border-color: #c99a5b; background: #f7eed9; }
         .kv-a11y-opt-label { display: inline-flex; align-items: center; gap: 9px; }
@@ -259,7 +259,7 @@ export function AccessibilityMenu() {
         .kv-a11y-state { font-size: 14px; font-weight: 700; color: #6b5432; min-width: 34px; text-align: center; flex: none; }
         .kv-a11y-opt[aria-checked='true'] .kv-a11y-state { color: #6b4d24; }
         .kv-a11y-statement { display: block; text-align: center; font-size: 15px; font-weight: 800; color: #7a4d20; text-decoration: underline; padding: 11px 8px; }
-        .kv-a11y-statement:hover { text-decoration: underline; }
+        @media (hover: hover) and (pointer: fine) { .kv-a11y-statement:hover { text-decoration: underline; } }
 
         /* ════════ אפקטים גלובליים על <html> ════════ */
 
