@@ -94,7 +94,9 @@ export function GlobalSuggest() {
 
   function reset() {
     setOpen(false)
-    setTimeout(() => { setName(''); setDetails(''); setState('idle') }, 200)
+    // מנקים רק אחרי שנשלח. נגיעה בטעות מחוץ לחלון לא מוחקת את מה שנכתב.
+    if (state === 'done') setTimeout(() => { setName(''); setDetails(''); setState('idle') }, 200)
+    else if (state !== 'sending') setState('idle')
   }
 
   return (
@@ -127,7 +129,7 @@ export function GlobalSuggest() {
         <div
           role="dialog" aria-modal="true" aria-label="הצעה לתוספת"
           onClick={reset}
-          style={{ position: 'fixed', inset: 0, zIndex: 12000, display: 'grid', placeItems: 'center', padding: 16, background: 'rgba(42,32,24,.55)', WebkitBackdropFilter: 'blur(4px)', backdropFilter: 'blur(4px)' }}
+          style={{ position: 'fixed', inset: 0, zIndex: 12000, display: 'grid', placeItems: 'center', padding: 16, overflowY: 'auto', overscrollBehavior: 'contain', background: 'rgba(42,32,24,.55)', WebkitBackdropFilter: 'blur(4px)', backdropFilter: 'blur(4px)' }}
         >
           <div ref={boxRef} onClick={(e) => e.stopPropagation()} className="card" style={{ width: 'min(440px, 100%)', padding: '26px 22px', position: 'relative' }}>
             <button type="button" onClick={reset} aria-label="סגירה" className="gsug-x"><span aria-hidden="true">✕</span></button>

@@ -90,7 +90,7 @@ export default function NamesPage() {
         </section>
 
         <div className="nm-more">
-          <Link href="/start" className="btn btn-ghost">כלב חדש בבית? מתחילים כאן</Link>
+          <Link href="/guides/puppy-first-week" className="btn btn-ghost">גור חדש בבית? השבוע הראשון</Link>
           <Link href="/guides/recall" className="btn btn-ghost">ללמד את הכלב לבוא בקריאה</Link>
         </div>
 

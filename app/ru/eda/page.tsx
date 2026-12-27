@@ -32,7 +32,7 @@ export default function RuFoodPage() {
       faq={FAQ}
       src="ru-food"
       ask={{ title: 'Что ваша собака выпрашивает чаще всего?', text: 'Напишите в группе. А если вашего продукта нет в таблице, спросите: мы проверим и добавим.' }}
-      sources={[S.chocolate, S.xylitol, { label: 'PetMD: статьи о продуктах для собак (по-английски)', url: 'https://www.petmd.com/dog/nutrition' }, { label: 'AKC: человеческая еда, которую можно и нельзя собакам (по-английски)', url: 'https://www.akc.org/expert-advice/nutrition/human-foods-dogs-can-and-cant-eat/' }, { label: 'ASPCA: продукты, которые нельзя давать животным (по-английски)', url: 'https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets' }]}
+      sources={[S.chocolate, S.xylitol, { label: 'PetMD: какие фрукты можно и нельзя собакам (по-английски)', url: 'https://www.petmd.com/dog/nutrition/what-fruits-can-dogs-eat' }, { label: 'AKC: человеческая еда, которую можно и нельзя собакам (по-английски)', url: 'https://www.akc.org/expert-advice/nutrition/human-foods-dogs-can-and-cant-eat/' }, { label: 'ASPCA: продукты, которые нельзя давать животным (по-английски)', url: 'https://www.aspca.org/pet-care/aspca-poison-control/people-foods-avoid-feeding-your-pets' }]}
     >
       <section aria-labelledby="sela">
         <h2 id="sela">Уже съела что-то опасное?</h2>

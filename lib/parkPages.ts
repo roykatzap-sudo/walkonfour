@@ -44,8 +44,8 @@ const LAYERS: Record<string, { lamps?: Source; shade?: Source; trees?: Source; t
     lamps: { name: 'שכבת עמודי התאורה של עיריית מודיעין', url: 'https://webgis.modiin.muni.il/arcgis/rest/services/GeoAmudTeuraNew/FeatureServer/0', date: '2026-12-16' },
   },
   'באר שבע': {
-    lamps: { name: 'קובץ עמודי התאורה של עיריית באר שבע', url: 'https://data.gov.il/dataset/street-light-br7', date: '2026-12-13' },
-    trees: { name: 'קובץ העצים של עיריית באר שבע', url: 'https://data.gov.il/dataset/trees-br7', date: '2026-12-13' },
+    lamps: { name: 'קובץ עמודי התאורה של עיריית באר שבע', url: 'https://data.gov.il/he/datasets/beer-sheva/street-light-br7', date: '2026-12-13' },
+    trees: { name: 'קובץ העצים של עיריית באר שבע', url: 'https://data.gov.il/he/datasets/beer-sheva/trees-br7', date: '2026-12-13' },
   },
 }
 
