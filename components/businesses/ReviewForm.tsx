@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { LIMITS } from '@/lib/directory/types'
+import { timeLimit } from '@/lib/timeLimit'
 
 type FormStatus = 'idle' | 'sending' | 'done' | 'pending' | 'dup' | 'rate' | 'error'
 
@@ -29,6 +30,7 @@ export function ReviewForm({ businessSlug }: { businessSlug: string }) {
           author_name: authorName.trim(),
           text: text.trim() || undefined,
         }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) {

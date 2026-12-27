@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { timeLimit } from '@/lib/timeLimit'
 
 export function Unsubscribe() {
   const [email, setEmail] = useState('')
@@ -18,6 +19,7 @@ export function Unsubscribe() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ token }),
+        signal: timeLimit(),
       })
         .then((r) => r.json())
         .then((d) => {
@@ -42,6 +44,7 @@ export function Unsubscribe() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       setState(data.ok ? 'done' : 'error')
@@ -53,7 +56,7 @@ export function Unsubscribe() {
   if (state === 'tokenVerifying') {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '28px 22px' }}>
-        <div style={{ fontSize: 22, color: '#6f6250' }}>מסיר אותך מהדיוור...</div>
+        <div style={{ fontSize: 22, color: '#6f6250' }}>מסירים את המייל מהרשימה...</div>
       </div>
     )
   }
@@ -62,14 +65,14 @@ export function Unsubscribe() {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '28px 22px' }}>
         <div style={{ fontSize: 38 }}>✓</div>
-        <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)', margin: '6px 0' }}>הוסרת מרשימת הדיוור</h2>
+        <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)', margin: '6px 0' }}>המייל הוסר מרשימת הדיוור</h2>
         {email && (
-          <p style={{ fontSize: 13.5, color: '#6f6250', margin: '4px 0 8px' }}>
+          <p style={{ fontSize: 14.5, color: '#6f6250', margin: '4px 0 8px' }}>
             ({email})
           </p>
         )}
         <p style={{ fontSize: 15, color: 'var(--text-muted)', lineHeight: 1.6 }}>
-          לא נשלח אליך עוד דיוור שיווקי. אם תרצה לחזור, אפשר להירשם שוב בכל עת.
+          לא נשלח לכתובת הזו עוד דיוור שיווקי. אפשר להירשם שוב בכל עת.
         </p>
       </div>
     )

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { timeLimit } from '@/lib/timeLimit'
 
 /* טופס פנייה אחד לשלושה דברים: טעות במידע, זכויות יוצרים, פרטיות.
    נשמר באותה טבלה של ההצעות (/api/suggestions) ומופיע בפאנל הניהול, לשונית ההצעות.
@@ -55,6 +56,7 @@ export function ReportForm() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ page: link.trim(), type: 'other', name: KINDS.find((k) => k.key === kind)!.name, details }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       setState(data.ok ? 'done' : data.configured === false ? 'off' : 'error')

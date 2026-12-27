@@ -11,6 +11,7 @@ import { PollDuel } from './PollDuel'
 import { PollShare } from './PollShare'
 import { POLL_TONE, PollScene } from './PollScene'
 import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
+import { timeLimit } from '@/lib/timeLimit'
 
 /* שאלה אחת בעמוד. לחיצה אחת מצביעה, והתשובות עצמן הופכות במקום לעמודות של
    התוצאות. אחר כך: העיר מול כל הארץ, ותגובות. המספרים מתרעננים כל כמה שניות,
@@ -43,7 +44,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
 
   const load = useCallback(async () => {
     try {
-      const data = await (await fetch(`/api/polls/${poll.slug}`)).json()
+      const data = await (await fetch(`/api/polls/${poll.slug}`, { signal: timeLimit() })).json()
       if (!data.ok) throw new Error(data.error)
       accept(data.results)
       setOffline(false)
@@ -100,6 +101,7 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ opt, city, voter: me.voter }),
+        signal: timeLimit(),
       })
       const data = await res.json().catch(() => ({}))
       if (!data.ok) { setProblem(res.status === 429 ? 'rate' : 'vote'); return false }

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Icon } from '@/components/shared/Icon'
 import { useDialogFocus } from '@/components/a11y/useDialogFocus'
 import { SUGGEST_EVENT } from './SuggestButton'
+import { timeLimit } from '@/lib/timeLimit'
 
 // גוזר סוג ברירת-מחדל מהעמוד שממנו מציעים (האדמין יכול לראות גם את העמוד עצמו).
 function typeForPath(path: string): string {
@@ -82,6 +83,7 @@ export function GlobalSuggest() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ page: pathname, type: typeForPath(pathname), name, details }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) setState('done')

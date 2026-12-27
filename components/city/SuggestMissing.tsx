@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Icon } from '@/components/shared/Icon'
+import { timeLimit } from '@/lib/timeLimit'
 
 const TYPES: { key: string; label: string }[] = [
   { key: 'park', label: 'גינת כלבים' },
@@ -25,6 +26,7 @@ export function SuggestMissing({ city }: { city: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ page: typeof window !== 'undefined' ? window.location.pathname : null, city, type, name, details }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) setState('done')

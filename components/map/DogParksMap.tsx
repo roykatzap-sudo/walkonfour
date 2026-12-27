@@ -18,6 +18,7 @@ import { cityKey, countLabel, distKm, distLabel, parkTitle, searchParks } from '
 import { GroupLink, trackGroupClick } from '@/components/shared/GroupLink'
 import { FB_GROUP_URL, GROUP_INVITES_ON } from '@/lib/social'
 import type { MapPageControls } from '@/components/map/MapSection'
+import { timeLimit } from '@/lib/timeLimit'
 
 /** מקודד תווים מסוכנים כדי למנוע שבירת HTML / XSS בתוכן הפופאפ. */
 function escapeHtml(text: string | number | null | undefined): string {
@@ -523,6 +524,7 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: rName.trim(), note: rNote.trim() || null, lat: reportPoint.lat, lng: reportPoint.lng }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) setRState('done')

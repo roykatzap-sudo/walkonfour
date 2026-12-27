@@ -6,6 +6,7 @@ import { pollCityName as cityName } from '@/lib/pollCities'
 import { COMMENT_MAX, NICK_MAX, type Poll, type PollComment } from '@/lib/polls'
 import { Paw } from './PollScene'
 import type { MyVote } from './pollStore'
+import { timeLimit } from '@/lib/timeLimit'
 
 /* תגובות מתחת לשאלה. כותב רק מי שהצביע, והתשובה שלו מוצגת ליד התגובה.
    הטקסט מוצג כטקסט רגיל בלבד (React), בלי קישורים ובלי HTML. */
@@ -55,7 +56,7 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
   // תגובות חדשות לא קופצות באמצע הקריאה: מוצג כפתור. ספירות ומחיקות מתעדכנות במקום.
   const load = useCallback(async () => {
     try {
-      const data = await (await fetch(base)).json()
+      const data = await (await fetch(base, { signal: timeLimit() })).json()
       if (!data.ok) throw new Error(data.error)
       const list = data.comments as PollComment[]
       setFailed(false)
@@ -80,7 +81,7 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
   }, [load])
 
   async function call(url: string, method: string, data: object) {
-    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voter: me.voter, ...data }) })
+    const res = await fetch(url, { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voter: me.voter, ...data }), signal: timeLimit() })
     return (await res.json().catch(() => ({ ok: false }))) as { ok: boolean; error?: string; status?: string; comment?: PollComment; likes?: number; hidden?: boolean }
   }
 

@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { timeLimit } from '@/lib/timeLimit'
 
 /* "מה יש בגינה?" - רכיב אחד לכל עמוד עיר:
    1. טוען את המאפיינים שאושרו (צל, מים, גדר) ומוסיף אותם לכרטיסי הגינות.
@@ -76,6 +77,7 @@ export function CityParkFeatures({ citySlug }: { citySlug: string }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ parkId: park.id, parkName: park.name, city: citySlug, ...answers }),
+        signal: timeLimit(),
       })
       const d = await res.json()
       setState(d.ok ? 'done' : d.configured === false ? 'soon' : 'error')

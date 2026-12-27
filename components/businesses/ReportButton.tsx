@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { timeLimit } from '@/lib/timeLimit'
 
 type ReportStatus = 'idle' | 'sending' | 'done' | 'error'
 
@@ -15,6 +16,7 @@ export function ReportButton({ type, id }: { type: 'business' | 'review'; id: nu
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type, id }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) {

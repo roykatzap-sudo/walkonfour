@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Icon } from '@/components/shared/Icon'
 import { GroupLink } from '@/components/shared/GroupLink'
+import { timeLimit } from '@/lib/timeLimit'
 
 const CITIES = [
   'בכל הארץ (כללי)',
@@ -30,6 +31,7 @@ export function WaitlistForm({ initialCount }: { initialCount: number | null }) 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, city, consent }),
+        signal: timeLimit(),
       })
       const data = await res.json()
       if (data.ok) {
