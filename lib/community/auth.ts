@@ -15,8 +15,8 @@ export type CurrentUser = {
 }
 
 /** קריאת ה-session מה-cookie. null אם לא מחובר/לא תקף. */
-export function readCurrentSession(): Session | null {
-  const cookieStore = cookies()
+export async function readCurrentSession(): Promise<Session | null> {
+  const cookieStore = await cookies()
   const token = cookieStore.get(COMMUNITY_COOKIE)?.value
   const session = readSession(token)
   if (!session || session.userId === -1) return null
@@ -25,7 +25,7 @@ export function readCurrentSession(): Session | null {
 
 /** קריאת פרטי המשתמש המחובר מה-DB. null אם לא מחובר/לא קיים. */
 export async function getCurrentUser(): Promise<CurrentUser | null> {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return null
   const user = await withCommunityDb(async (client) => {
     const res = await client.query(

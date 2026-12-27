@@ -6,7 +6,6 @@
    ════════════════════════════════════════════════════════════ */
 
 import { createHmac, timingSafeEqual } from 'crypto'
-import { cookies } from 'next/headers'
 
 const SECRET = process.env.SESSION_SECRET || ''
 const COOKIE_NAME = 'kv_admin'
@@ -49,9 +48,22 @@ function verify(token: string | null | undefined): boolean {
   }
 }
 
-/** האם הבקשה הנוכחית נושאת עוגיית אדמין תקפה? */
-export function isAdminAuthed(): boolean {
-  return verify(cookies().get(COOKIE_NAME)?.value)
+/** ערך העוגייה מתוך כותרת הבקשה. הטוקן הוא base64url ונקודה, ולכן אין מה לפענח. */
+function cookieFromRequest(req: Request): string | null {
+  for (const part of (req.headers.get('cookie') || '').split(';')) {
+    const eq = part.indexOf('=')
+    if (eq > 0 && part.slice(0, eq).trim() === COOKIE_NAME) return part.slice(eq + 1).trim()
+  }
+  return null
+}
+
+/**
+ * האם הבקשה נושאת עוגיית אדמין תקפה?
+ * קוראים מהבקשה ולא מ-cookies() של Next, כדי שהבדיקה תישאר סינכרונית. cookies() מחזירה
+ * Promise, ו-Promise הוא תמיד "אמת": מספיק await אחד ששכחו כדי שכל גולש ייחשב לאדמין.
+ */
+export function isAdminAuthed(req: Request): boolean {
+  return verify(cookieFromRequest(req))
 }
 
 export const ADMIN_COOKIE = COOKIE_NAME

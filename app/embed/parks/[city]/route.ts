@@ -8,7 +8,8 @@ export function generateStaticParams() {
   return embedCities.map((c) => ({ city: c.slug }))
 }
 
-export function GET(_req: Request, { params }: { params: { city: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ city: string }> }) {
+  const params = await props.params;
   const c = embedCities.find((x) => x.slug === params.city)
   if (!c) return new Response('Not found', { status: 404 })
   return new Response(embedHtml(c, SITE_URL), {

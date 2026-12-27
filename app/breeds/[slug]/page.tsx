@@ -30,7 +30,8 @@ export function generateStaticParams() {
   return breeds.map((b) => ({ slug: b.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const b = getBreed(params.slug)
   if (!b) return { title: 'גזע לא נמצא · קהילה על ארבע' }
 
@@ -56,7 +57,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function BreedPage({ params }: { params: { slug: string } }) {
+export default async function BreedPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const b = getBreed(params.slug)
   if (!b) notFound()
 

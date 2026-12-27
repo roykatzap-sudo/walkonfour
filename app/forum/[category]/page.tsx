@@ -11,7 +11,8 @@ import { buildMetadata } from '@/lib/seo'
 
 export const dynamic = 'force-dynamic'
 
-export function generateMetadata({ params }: { params: { category: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const cat = demoCategories.find((c) => c.slug === params.category)
   if (!cat) return buildMetadata({ title: 'פורום הקהילה', path: '/forum' })
   return buildMetadata({
@@ -21,7 +22,8 @@ export function generateMetadata({ params }: { params: { category: string } }): 
   })
 }
 
-export default async function CategoryPage({ params }: { params: { category: string } }) {
+export default async function CategoryPage(props: { params: Promise<{ category: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const demoCat = demoCategories.find((c) => c.slug === params.category) ?? null
 

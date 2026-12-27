@@ -1,6 +1,6 @@
 # כלבניה 🐕
 
-קהילת בעלי הכלבים הגדולה בישראל - Next.js 14 (App Router) + Supabase + Tailwind, RTL מלא.
+אתר וקהילה לבעלי כלבים בישראל - Next.js 15 (App Router) + Supabase + Tailwind, RTL מלא.
 
 ## מה כבר בנוי
 

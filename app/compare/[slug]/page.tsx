@@ -12,7 +12,8 @@ export function generateStaticParams() {
   return comparisons.map((c) => ({ slug: c.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const c = getComparison(params.slug)
   if (!c) return buildMetadata({ title: 'השוואה לא נמצאה', path: `/compare/${params.slug}`, noindex: true })
   return buildMetadata({ title: c.title, description: c.excerpt, path: `/compare/${c.slug}`, image: ogImageUrl({ title: c.title, subtitle: 'השוואה צד בצד', tag: 'השוואת גזעים' }) })
@@ -21,7 +22,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 /** מועד העדכון האחרון של תוכן ההשוואות. מוצג בעמוד ומופיע גם בנתונים המובנים: לשנות בשני המקומות. */
 const COMPARE_UPDATED = '2026-12-16'
 
-export default function ComparePage({ params }: { params: { slug: string } }) {
+export default async function ComparePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const c = getComparison(params.slug)
   if (!c) notFound()
   const breedA = breeds.find((b) => b.slug === c.breedA)
@@ -276,5 +278,5 @@ export default function ComparePage({ params }: { params: { slug: string } }) {
         <Link href="/breeds" className="btn btn-ghost">לכל הגזעים</Link>
       </div>
     </main>
-  )
+  );
 }

@@ -5,6 +5,6 @@ export const dynamic = 'force-dynamic'
 
 // בדיקת מצב התחברות לאדמין - מאפשר ל-UI לדעת אם עדיין מחובר בטעינה מחדש,
 // בלי לחשוף שום סוד (העוגייה httpOnly, ה-UI רק מקבל true/false).
-export async function GET() {
-  return NextResponse.json({ ok: isAdminAuthed() })
+export async function GET(req: Request) {
+  return NextResponse.json({ ok: isAdminAuthed(req) })
 }

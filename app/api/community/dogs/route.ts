@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 /** GET - רשימת הכלבים של המשתמש המחובר */
 export async function GET() {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const dogs = await withCommunityDb((c) => listUserDogs(c, session.userId))
   return NextResponse.json({ ok: true, dogs: dogs ?? [] })
@@ -17,7 +17,7 @@ export async function GET() {
 /** POST - יצירת כלב חדש */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:dog-create`, 5, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })

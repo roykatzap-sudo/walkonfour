@@ -12,13 +12,15 @@ export function generateStaticParams() {
   return groupQuestions.map((q) => ({ slug: q.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const q = getGroupQuestion(params.slug)
   if (!q) return { title: 'השאלה לא נמצאה', robots: { index: false } }
   return { title: withSiteName(q.question), description: q.answer.slice(0, 155), alternates: { canonical: `/questions/${q.slug}` } }
 }
 
-export default function QuestionPage({ params }: { params: { slug: string } }) {
+export default async function QuestionPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const q = getGroupQuestion(params.slug)
   if (!q) notFound()
   const qa = {

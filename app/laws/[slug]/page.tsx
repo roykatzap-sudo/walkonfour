@@ -15,7 +15,8 @@ export function generateStaticParams() {
   return lawSpokes.map((s) => ({ slug: s.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const s = getLawSpoke(params.slug)
   if (!s) return buildMetadata({ title: 'דף לא נמצא', path: `/laws/${params.slug}`, noindex: true })
   return buildMetadata({
@@ -28,7 +29,8 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   })
 }
 
-export default function LawSpokePage({ params }: { params: { slug: string } }) {
+export default async function LawSpokePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const s = getLawSpoke(params.slug)
   if (!s) notFound()
 

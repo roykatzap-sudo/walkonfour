@@ -7,7 +7,8 @@ import { communities } from '@/lib/communities'
 
 export const revalidate = 1800
 
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const c = communities.find((x) => x.slug === params.slug)
   if (!c) return NextResponse.json({ ok: false, error: 'city' }, { status: 404 })
   const url =

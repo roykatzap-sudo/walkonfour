@@ -16,7 +16,8 @@ export const metadata = buildMetadata({
   noindex: true,
 })
 
-export default async function CommunityParkPage({ params }: { params: { id: string } }) {
+export default async function CommunityParkPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await getCurrentUser()
   if (!user) redirect('/community/login')
 

@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next'
 import { SITE_URL } from '@/lib/seo'
 
 /**
- * הנחיות סריקה לרובוטים (Next.js 14 native) - /robots.txt.
+ * הנחיות סריקה לרובוטים (Next.js native) - /robots.txt.
  *
  * מאפשר סריקה של כל התוכן הציבורי, חוסם אזורים פרטיים/פעולתיים
  * (התחברות, הרשמה, פרופיל, יצירת אירוע/פוסט), ומפנה למפת האתר.

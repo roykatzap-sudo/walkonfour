@@ -5,14 +5,16 @@ import { getPollCity } from '@/lib/pollCities'
 export const dynamic = 'force-dynamic'
 
 /** ציבורי: התוצאות של סקר אחד. */
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   if (!optionCount(params.slug)) return pollFail('poll', 404)
   const results = await pollResults(params.slug)
   return results ? pollOk({ results }, 'public, max-age=0, s-maxage=3, stale-while-revalidate=5') : pollFail('unavailable', 503)
 }
 
 /** ציבורי: הצבעה, או שינוי של הצבעה קיימת עם אותו מפתח. */
-export async function POST(req: Request, { params }: { params: { slug: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const slug = params.slug
   // הסף גבוה יחסית כי ברשת סלולרית הרבה אנשים חולקים כתובת אחת.
   const bad = guardWrite(req, slug, 500, [['poll', 30, 60_000], [`poll:${slug}`, 60, 3_600_000]])
@@ -30,7 +32,8 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
 }
 
 /** ניקוי אחרי בדיקה, בסקר הבדיקה בלבד. */
-export async function DELETE(req: Request, { params }: { params: { slug: string } }) {
+export async function DELETE(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   if (params.slug !== QA_POLL) return pollFail('poll', 404)
   const bad = guardWrite(req, params.slug, 500, [['poll-qa', 10, 60_000]])
   if (bad) return bad

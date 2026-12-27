@@ -12,9 +12,10 @@ export const maxDuration = 30
 
 /** POST /api/community/dogs/[id]/photo  multipart/form-data  field: "photo"
  *  מעלה תמונה לכלב. EXIF מוסר, resize ל-1024px, JPEG q=80. */
-export async function POST(req: Request, { params }: { params: { id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:dog-photo`, 8, 5 * 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
@@ -71,9 +72,10 @@ export async function POST(req: Request, { params }: { params: { id: string } })
 }
 
 /** DELETE - מסיר את התמונה (לא מוחק את הכלב) */
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const dogId = Number(params.id)
   if (!Number.isInteger(dogId) || dogId <= 0) return NextResponse.json({ ok: false, error: 'id' }, { status: 400 })

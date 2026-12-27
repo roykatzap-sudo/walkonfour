@@ -26,7 +26,8 @@ const split = (a: WalkArea) => {
 }
 const titleOf = (a: WalkArea) => `מסלולי טיול עם כלבים ${a.inName}`
 
-export function generateMetadata({ params }: { params: { area: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ area: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const a = getWalkArea(params.area)
   if (!a) return {}
   const { yes, no } = split(a)
@@ -39,7 +40,8 @@ export function generateMetadata({ params }: { params: { area: string } }): Meta
   })
 }
 
-export default function WalkAreaPage({ params }: { params: { area: string } }) {
+export default async function WalkAreaPage(props: { params: Promise<{ area: string }> }) {
+  const params = await props.params;
   const a = getWalkArea(params.area)
   if (!a) notFound()
   const { all, yes, no } = split(a)

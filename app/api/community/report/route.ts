@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
  *  body: { reported_user_id, context: 'message'|'plan'|'profile', context_ref?, reason } */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:report`, 5, 5 * 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })

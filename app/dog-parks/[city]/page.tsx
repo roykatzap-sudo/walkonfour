@@ -13,13 +13,15 @@ const isTown = (slug: string) => !hasCityPage(slug) && slug !== NO_CITY_SLUG
 
 export const generateStaticParams = () => parkCitySlugs().filter(isTown).map((city) => ({ city }))
 
-export function generateMetadata({ params }: { params: { city: string } }) {
+export async function generateMetadata(props: { params: Promise<{ city: string }> }) {
+  const params = await props.params;
   const name = parksInTown(params.city)[0]?.city
   const meta = buildMetadata({ title: name ? `גינות כלבים ב${name}` : 'גינות כלבים', path: `/dog-parks/${params.city}` })
   return { ...meta, robots: { index: false, follow: true } }
 }
 
-export default function TownParksPage({ params }: { params: { city: string } }) {
+export default async function TownParksPage(props: { params: Promise<{ city: string }> }) {
+  const params = await props.params;
   const parks = isTown(params.city) ? parksInTown(params.city) : []
   if (!parks.length) notFound()
   const name = parks[0].city

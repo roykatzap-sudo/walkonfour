@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 
 /**
- * Web App Manifest (Next.js 14 native) - /manifest.webmanifest.
+ * Web App Manifest (Next.js native) - /manifest.webmanifest.
  *
  * הופך את קהילה על ארבע ל-installable PWA. הצבעים נשמרים בפלטת
  * קרם-לברדור בלבד: רקע קרם (#fbf7ef), theme זהב ראשי (#c99a5b).

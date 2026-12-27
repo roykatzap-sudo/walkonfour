@@ -27,7 +27,7 @@ export function checkAdminToken(token: string | null | undefined): boolean {
  * ובתאימות לאחור גם כותרת x-admin-token (לסקריפטים/כלים חיצוניים).
  */
 export function isAdminRequest(req: Request): boolean {
-  if (isAdminAuthed()) return true
+  if (isAdminAuthed(req)) return true
   return checkAdminToken(req.headers.get('x-admin-token'))
 }
 

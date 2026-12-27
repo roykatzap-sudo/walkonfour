@@ -9,7 +9,8 @@ export function generateStaticParams() {
   return demoListings.map((l) => ({ id: l.id }))
 }
 
-export function generateMetadata({ params }: { params: { id: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const l = demoListings.find((x) => x.id === params.id)
   if (!l) return { title: 'מודעה לא נמצאה · קהילה על ארבע' }
   const title = `${l.title} - ${formatPrice(l.price)} · יד שנייה`
@@ -32,7 +33,8 @@ const SAFETY_TIPS = [
   'יצירת הקשר נעשית דרך קהילה על ארבע - אין צורך למסור טלפון מראש.',
 ]
 
-export default function ListingPage({ params }: { params: { id: string } }) {
+export default async function ListingPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const listing = demoListings.find((l) => l.id === params.id)
   if (!listing) notFound()
 

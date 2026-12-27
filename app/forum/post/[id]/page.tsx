@@ -50,7 +50,8 @@ async function loadPost(id: string): Promise<{ post: ForumPost | null; isDemo: b
   return { post, isDemo }
 }
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
+export async function generateMetadata(props: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const { post } = await loadPost(params.id)
   if (!post) return { title: 'פוסט לא נמצא · קהילה על ארבע' }
 
@@ -84,7 +85,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   }
 }
 
-export default async function PostPage({ params }: { params: { id: string } }) {
+export default async function PostPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { post, isDemo } = await loadPost(params.id)
 

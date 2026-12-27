@@ -7,9 +7,10 @@ import { clientIp } from '@/lib/rateLimit'
 export const dynamic = 'force-dynamic'
 
 /** DELETE - ביטול תיאום (soft cancel) */
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const planId = Number(params.id)
   if (!Number.isInteger(planId) || planId <= 0) {

@@ -18,7 +18,7 @@ export async function GET(req: Request) {
   }
   const parkKey = url.searchParams.get('park_key')?.slice(0, 120)
   if (!parkKey) return NextResponse.json({ ok: false, error: 'park_key' }, { status: 400 })
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   const data = await withCommunityDb(async (c) => ({
     summary: await getParkRatingSummary(c, parkKey),
     // הטקסט החופשי של הביקורות מיועד לחברי הקהילה. מי שלא מחובר מקבל רק ממוצע וכמות.
@@ -31,7 +31,7 @@ export async function GET(req: Request) {
 /** POST - יצירת/עדכון דירוג */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:rating`, 20, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })

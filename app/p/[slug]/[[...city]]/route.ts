@@ -11,7 +11,11 @@ const SHARE_SOURCE = new Map([['wa', 'wa_share'], ['fb', 'fb_share'], ['link', '
  * מפנה לסקר עם העיר מסומנת מראש ועם תיוג, כדי לדעת איזה פוסט הביא אנשים.
  * פייסבוק עוקב אחרי ההפניה וקורא את הכותרת והתמונה מעמוד הסקר עצמו.
  */
-export function GET(req: Request, { params }: { params: { slug: string; city?: string[] } }) {
+export async function GET(
+  req: Request,
+  props: { params: Promise<{ slug: string; city?: string[] }> }
+) {
+  const params = await props.params;
   const poll = getPoll(params.slug.toLowerCase())
   const to = new URL(poll ? `/polls/${poll.slug}` : '/polls', req.url)
   if (poll) {

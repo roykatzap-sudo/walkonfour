@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic'
 
 /** GET - רשימת מי שחסמתי */
 export async function GET() {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const blocks = await withCommunityDb(async (c) => {
     const r = await c.query(
@@ -26,7 +26,7 @@ export async function GET() {
 /** POST - חסימת משתמש. body: { blocked_user_id } */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:block`, 20, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
 /** DELETE ?id=... - הסרת חסימה */
 export async function DELETE(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const id = Number(new URL(req.url).searchParams.get('id'))
   if (!Number.isInteger(id) || id <= 0) return NextResponse.json({ ok: false, error: 'id' }, { status: 400 })

@@ -43,6 +43,8 @@ const embedHeaders = [
 
 const nextConfig = {
   poweredByHeader: false, // לא לחשוף X-Powered-By: Next.js
+  // בלי זה, Next 15 שולח את <title> ותגי השיתוף של עמודים דינמיים (סקרים) בתוך ה-body, אחרי התוכן.
+  htmlLimitedBots: /.*/,
   images: {
     // העדפת פורמטים מודרניים וקלים (AVIF→WebP) כשמשתמשים ב-next/image.
     formats: ['image/avif', 'image/webp'],

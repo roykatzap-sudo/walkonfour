@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic'
 /** GET ?park_key=... → תיאומים של אחרים בגינה (אנונימי עד 15 דק׳)
  *  GET ?mine=1 → התיאומים שלי */
 export async function GET(req: Request) {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const url = new URL(req.url)
   if (url.searchParams.get('mine') === '1') {
@@ -29,7 +29,7 @@ export async function GET(req: Request) {
 /** POST - יצירת תיאום חדש */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:plan-create`, 10, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })

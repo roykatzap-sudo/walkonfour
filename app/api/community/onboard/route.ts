@@ -18,7 +18,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
   }
   // ה-pending cookie מהאימות
-  const cookieStore = cookies()
+  const cookieStore = await cookies()
   const pendingToken = cookieStore.get(`${COMMUNITY_COOKIE}_pending`)?.value
   const pending = readSession(pendingToken)
   if (!pending || pending.userId !== -1 || !pending.email) {

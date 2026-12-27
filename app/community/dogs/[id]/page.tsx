@@ -16,7 +16,8 @@ export const metadata = buildMetadata({
   noindex: true,
 })
 
-export default async function EditDogPage({ params }: { params: { id: string } }) {
+export default async function EditDogPage(props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const user = await getCurrentUser()
   if (!user) redirect('/community/login')
   const dogId = Number(params.id)

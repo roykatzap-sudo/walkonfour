@@ -8,14 +8,16 @@ import { COMMENT_MAX, NICK_MAX } from '@/lib/polls'
 export const dynamic = 'force-dynamic'
 
 /** ציבורי: התגובות המוצגות, מהחדשה לישנה. */
-export async function GET(_req: Request, { params }: { params: { slug: string } }) {
+export async function GET(_req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   if (!optionCount(params.slug)) return pollFail('poll', 404)
   const comments = await listComments(params.slug)
   return comments ? pollOk({ comments }, 'public, max-age=0, s-maxage=5, stale-while-revalidate=10') : pollFail('unavailable', 503)
 }
 
 /** ציבורי: תגובה חדשה. עולה מיד אם עברה את הסינון, אחרת מחכה לבדיקה. */
-export async function POST(req: Request, { params }: { params: { slug: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const bad = guardWrite(req, params.slug, 4000, [['poll-comment', 3, 60_000], ['poll-comment-h', 15, 3_600_000]])
   if (bad) return bad
 
@@ -37,7 +39,8 @@ export async function POST(req: Request, { params }: { params: { slug: string } 
 }
 
 /** ציבורי: מחיקה של תגובה על ידי מי שכתב אותה. */
-export async function DELETE(req: Request, { params }: { params: { slug: string } }) {
+export async function DELETE(req: Request, props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const bad = guardWrite(req, params.slug, 500, [['poll-comment-del', 10, 60_000]])
   if (bad) return bad
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null

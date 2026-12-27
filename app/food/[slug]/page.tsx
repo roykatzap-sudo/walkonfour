@@ -16,7 +16,8 @@ export function generateStaticParams() {
 
 const titleOf = (p: { q: string; titleTail: string }) => `${p.q} ${p.titleTail}`
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const p = getFoodPage(params.slug)
   if (!p) return buildMetadata({ title: 'דף לא נמצא', path: `/food/${params.slug}`, noindex: true })
   return buildMetadata({
@@ -42,7 +43,8 @@ function allFaq(p: NonNullable<ReturnType<typeof getFoodPage>>) {
   ]
 }
 
-export default function FoodPage({ params }: { params: { slug: string } }) {
+export default async function FoodPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const p = getFoodPage(params.slug)
   if (!p) notFound()
   const { food } = p

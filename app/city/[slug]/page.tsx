@@ -42,7 +42,8 @@ function distKm(aLat: number, aLng: number, bLat: number, bLng: number): number 
   return Math.hypot((aLat - bLat) * 111, (aLng - bLng) * 94)
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const hub = getCityHub(params.slug)
   if (!hub) return buildMetadata({ title: 'עיר לא נמצאה', path: `/city/${params.slug}`, noindex: true })
   const { community, parks, inCityCount, walks, vets } = hub
@@ -118,7 +119,8 @@ function NoteText({ n }: { n: Note }) {
   )
 }
 
-export default function CityPage({ params }: { params: { slug: string } }) {
+export default async function CityPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const hub = getCityHub(params.slug)
   if (!hub) notFound()
   const { community, parks, inCityCount, walks, vets, municipalVets, petShops } = hub

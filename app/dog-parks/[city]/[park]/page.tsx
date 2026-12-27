@@ -15,14 +15,15 @@ import {
   parkPagesUpdated, resolvePark, type ParkPage, type Source,
 } from '@/lib/parkPages'
 
-type Props = { params: { city: string; park: string } }
+type Props = { params: Promise<{ city: string; park: string }> }
 
 /** כל הגינות נבנות מראש. כתובות אחרות (כתובת ישנה או שגויה) נפתרות בבקשה הראשונה. */
 export const generateStaticParams = () => parkPages.map((p) => ({ city: p.citySlug, park: p.slug }))
 
 const heDate = (iso: string) => iso.split('-').map(Number).reverse().join('.')
 
-export function generateMetadata({ params }: Props) {
+export async function generateMetadata(props: Props) {
+  const params = await props.params;
   const p = resolvePark(params.city, params.park)
   if (!p) return { robots: { index: false } }
   const meta = buildMetadata({
@@ -73,7 +74,8 @@ function schemaOf(p: ParkPage): Record<string, unknown> {
   }
 }
 
-export default function ParkPageView({ params }: Props) {
+export default async function ParkPageView(props: Props) {
+  const params = await props.params;
   const p = resolvePark(params.city, params.park)
   if (!p) notFound()
   const near = nearbyParks(p)

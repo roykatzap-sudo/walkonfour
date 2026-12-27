@@ -5,7 +5,7 @@ import { CityHub } from '@/components/community/CityHub'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { SITE_NAME, absoluteUrl, clampDescription, ogImageUrl } from '@/lib/seo'
 
-type Props = { params: { city: string } }
+type Props = { params: Promise<{ city: string }> }
 
 export function generateStaticParams() {
   return communities.map((c) => ({ city: c.slug }))
@@ -19,7 +19,8 @@ function cityDescription(name: string, district: string) {
   )
 }
 
-export function generateMetadata({ params }: Props): Metadata {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const c = getCommunity(params.city)
   if (!c) return { title: 'קהילה לא נמצאה · קהילה על ארבע' }
   const title = `כלבים ב${c.name} - קהילת בעלי הכלבים`
@@ -42,7 +43,8 @@ export function generateMetadata({ params }: Props): Metadata {
   }
 }
 
-export default function CommunityCityPage({ params }: Props) {
+export default async function CommunityCityPage(props: Props) {
+  const params = await props.params;
   const c = getCommunity(params.city)
   if (!c) notFound()
 

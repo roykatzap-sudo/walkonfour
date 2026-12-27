@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 
 /** GET ?park_key=...&since=42 → הודעות צ'אט בגינה (חייב להיות לך תיאום פעיל) */
 export async function GET(req: Request) {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const url = new URL(req.url)
   const parkKey = url.searchParams.get('park_key')?.slice(0, 120)
@@ -28,7 +28,7 @@ export async function GET(req: Request) {
 /** POST {park_key, body} → שליחת הודעה לצ'אט הגינה */
 export async function POST(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:msg-post`, 20, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })

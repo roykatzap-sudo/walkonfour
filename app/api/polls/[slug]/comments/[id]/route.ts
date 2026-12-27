@@ -6,7 +6,8 @@ import { guardWrite, pollFail, pollOk } from '@/lib/pollGuard'
 export const dynamic = 'force-dynamic'
 
 /** ציבורי: אהבתי, ביטול אהבתי, או דיווח על תגובה. */
-export async function POST(req: Request, { params }: { params: { slug: string; id: string } }) {
+export async function POST(req: Request, props: { params: Promise<{ slug: string; id: string }> }) {
+  const params = await props.params;
   const id = Number(params.id)
   if (!Number.isSafeInteger(id) || id <= 0 || id > 2_147_483_647) return pollFail('id', 400)
   const b = (await req.json().catch(() => null)) as Record<string, unknown> | null

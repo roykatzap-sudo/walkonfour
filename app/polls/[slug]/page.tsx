@@ -15,7 +15,11 @@ export const dynamic = 'force-dynamic'
 
 /** קישור עם עיר (?city=, כמו שמגיע מ-/p/<slug>/<עיר>) מקבל תמונת שיתוף של העיר מול כל הארץ,
     ישר ממסד הנתונים. בלי עיר: התמונה הקבועה של הסקר. */
-export function generateMetadata({ params, searchParams }: { params: { slug: string }; searchParams: { city?: string | string[] } }) {
+export async function generateMetadata(
+  props: { params: Promise<{ slug: string }>; searchParams: Promise<{ city?: string | string[] }> }
+) {
+  const searchParams = await props.searchParams;
+  const params = await props.params;
   const poll = getPoll(params.slug)
   if (!poll) return {}
   const city = getPollCity(searchParams.city)
@@ -31,7 +35,8 @@ export function generateMetadata({ params, searchParams }: { params: { slug: str
   return meta
 }
 
-export default function PollPage({ params }: { params: { slug: string } }) {
+export default async function PollPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const poll = getPoll(params.slug)
   if (!poll) notFound()
   const next = nextPoll(poll.slug)

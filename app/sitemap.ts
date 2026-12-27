@@ -18,7 +18,7 @@ import { RU_NAV, RU_UPDATED } from '@/lib/ruPages'
 import { getRabiesEvents, rabiesStats, RABIES_PUBLISHED } from '@/lib/rabies'
 
 /**
- * מפת אתר דינמית (Next.js 14 native).
+ * מפת אתר דינמית (Next.js native).
  *
  * רק עמודים שבאמת חיים ונגישים לציבור - לא עמודי קהילה סגורה (noindex),
  * לא עמודי "בקרוב" שמופנים ל-/soon ע"י ה-middleware, ולא עמודים פרטיים.

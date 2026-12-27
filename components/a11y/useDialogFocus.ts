@@ -12,9 +12,9 @@ const FOCUSABLE =
  */
 export function useDialogFocus(
   open: boolean,
-  ref: RefObject<HTMLElement>,
+  ref: RefObject<HTMLElement | null>,
   onClose: () => void,
-  { trap = true, initial }: { trap?: boolean; initial?: RefObject<HTMLElement> } = {},
+  { trap = true, initial }: { trap?: boolean; initial?: RefObject<HTMLElement | null> } = {},
 ) {
   const close = useRef(onClose)
   close.current = onClose

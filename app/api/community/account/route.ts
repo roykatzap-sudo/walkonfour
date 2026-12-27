@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic'
 
 /** GET - פרטי החשבון + העדפות דיוור (כולל מצב marketing_consent מ-waitlist) */
 export async function GET() {
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const data = await withCommunityDb(async (c) => {
     const u = await c.query(
@@ -31,7 +31,7 @@ export async function GET() {
 /** PATCH - עדכון העדפות דיוור (התראות תפעוליות / שיווקיות) */
 export async function PATCH(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   if (rateLimited(`${session.userId}:account-patch`, 10, 60_000)) {
     return NextResponse.json({ ok: false, error: 'rate' }, { status: 429 })
@@ -69,7 +69,7 @@ export async function PATCH(req: Request) {
  *  ה-cookie מוסר מיד. */
 export async function DELETE(req: Request) {
   const ip = clientIp(req)
-  const session = readCurrentSession()
+  const session = await readCurrentSession()
   if (!session) return NextResponse.json({ ok: false, error: 'unauthorized' }, { status: 401 })
   const result = await withCommunityDb(async (c) => {
     // אסוף את כל ה-photo_urls של הכלבים לפני המחיקה (לניקוי storage)

@@ -50,7 +50,7 @@ function renderBold(text: string) {
     const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/)
     if (link) return <Link key={i} href={link[2]!} className="link">{link[1]}</Link>
     return <Fragment key={i}>{keepRanges(part)}</Fragment>
-  })
+  });
 }
 
 /** אותו טקסט בלי סימוני markdown, לנתונים המובנים. */
@@ -94,7 +94,8 @@ function hebrewMonthYear(iso: string): string | null {
   return new Intl.DateTimeFormat('he-IL', { year: 'numeric', month: 'long' }).format(d)
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params;
   const g = getGuide(params.slug)
   if (!g) return buildMetadata({ title: 'מדריך לא נמצא', path: `/guides/${params.slug}`, noindex: true })
   return buildMetadata({
@@ -110,7 +111,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   })
 }
 
-export default function GuidePage({ params }: { params: { slug: string } }) {
+export default async function GuidePage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params;
   const guide = getGuide(params.slug)
   if (!guide) notFound()
 
