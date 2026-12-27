@@ -63,7 +63,7 @@ export default async function LawSpokePage(props: { params: Promise<{ slug: stri
       <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 28, padding: '6px 4px 18px', marginBottom: 8 }}>
         <FloatingShapes />
         <div style={{ position: 'relative', zIndex: 2 }}>
-          <Link href="/laws" style={{ fontSize: 15, color: 'var(--brand-dark)', textDecoration: 'none', fontWeight: 700 }}>
+          <Link href="/laws" className="kv-tap" style={{ fontSize: 15.5, color: 'var(--brand-dark)', textDecoration: 'none', fontWeight: 700 }}>
             → כל החוקים על כלבים בישראל
           </Link>
           <h1 className="page-title" style={{ fontSize: 36, marginTop: 10, lineHeight: 1.25 }}>{s.title}</h1>

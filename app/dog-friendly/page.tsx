@@ -81,7 +81,7 @@ const PAGE_CSS = `
     box-shadow: 0 6px 20px rgba(42,32,24,.06);
   }
   .df-qa-badge {
-    display: inline-block; font-size: 12.5px; font-weight: 900; letter-spacing: .4px;
+    display: inline-block; font-size: 14px; font-weight: 900; letter-spacing: .4px;
     color: var(--brand-dark); background: #fdf2de;
     padding: 5px 12px; border-radius: 999px; margin-bottom: 9px;
     border: 1px solid rgba(201,154,91,.3);

@@ -51,7 +51,7 @@
   flex-shrink: 0;
   background: var(--brand);
   color: #241a12;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 1px;
   padding: var(--chip-lg-pad);
@@ -123,7 +123,7 @@
 }
 .triage-legend-item { display: flex; align-items: center; gap: 8px; font-size: 14px; }
 .triage-legend-label { font-weight: 800; color: #241a12; }
-.triage-legend-timing { color: var(--text-soft); font-size: 13px; }
+.triage-legend-timing { color: var(--text-soft); font-size: 14px; }
 
 .u-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
 .u-dot-sm { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--brand); }
@@ -160,7 +160,7 @@
 .u-pill {
   flex-shrink: 0;
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.3px;
   padding: var(--chip-md-pad);
@@ -261,7 +261,7 @@
 .vax-card:hover { transform: var(--hover-lift-sm); box-shadow: var(--hover-shadow-sm); }
 .vax-age {
   display: inline-block;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.5px;
   color: var(--brand-dark);
@@ -275,7 +275,7 @@
 .vax-tag {
   display: inline-block;
   margin-top: 10px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   color: var(--brand-dark);
   border: 1px solid rgba(201, 154, 91, 0.4);
@@ -333,7 +333,7 @@
   border-radius: 50%;
   background: rgba(232, 200, 135, 0.25);
   color: var(--brand-dark);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   display: flex;
   align-items: center;
@@ -358,7 +358,7 @@
 .season-flag-label {
   background: var(--u-emergency);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.5px;
   padding: var(--chip-lg-pad);
@@ -389,7 +389,7 @@
   border-radius: 50%;
   background: rgba(232, 200, 135, 0.16);
   color: var(--brand-light);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   display: flex;
   align-items: center;

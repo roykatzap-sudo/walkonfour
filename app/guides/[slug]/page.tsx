@@ -19,6 +19,7 @@ import { getRelatedForGuide, getBreedsForGuide } from '@/lib/relatedContent'
 import { relatedByContent } from '@/lib/guideGraph'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'
 import { CostCalculatorBox as CostCalculator } from '@/components/tools/CostCalculatorBox'
+import { ScrollRegion } from '@/components/shared/ScrollRegion'
 import { PageArt, GUIDE_ART } from '@/components/shared/PageArt'
 
 /** טבלת המאכלים נטענת רק במדריך המזון, כדי לא להכביד על שאר המדריכים. */
@@ -61,7 +62,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
   return (
     <figure style={{ margin: '0 0 34px' }}>
       <figcaption style={{ fontSize: 20, fontWeight: 900, color: '#2a2018', marginBottom: 10 }}>{table.caption}</figcaption>
-      <div className="guide-table-wrap">
+      <ScrollRegion className="guide-table-wrap" label={table.caption}>
         {/* role-ים מפורשים: בטלפון השורות מוצגות ככרטיסים (display:block), וספארי מוחק אז את סמנטיקת הטבלה */}
         <table className={table.compact ? 'guide-table guide-table-c' : 'guide-table'} role="table">
           <thead role="rowgroup">
@@ -81,7 +82,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
             ))}
           </tbody>
         </table>
-      </div>
+      </ScrollRegion>
       {table.note && <p className="muted" style={{ fontSize: 14, lineHeight: 1.7, margin: '8px 0 0' }}>{keepRanges(table.note)}</p>}
     </figure>
   )

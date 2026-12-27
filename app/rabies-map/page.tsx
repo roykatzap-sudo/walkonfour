@@ -46,8 +46,8 @@ function EventRows({ events }: { events: RabiesEvent[] }) {
           <td className="rb-date">{e.date ? <time dateTime={e.date}>{shortDate(e.date)}</time> : 'לא צוין'}</td>
           <th scope="row">
             {e.link && !DEAD_LINKS.has(e.link) ? (
-              <a href={e.link} target="_blank" rel="noopener noreferrer" className="link">{e.place || 'מקום לא צוין'}<span className="kv-sr-only"> (הדוח הרשמי, נפתח בחלון חדש)</span></a>
-            ) : e.link ? (<>{e.place || 'מקום לא צוין'}<span style={{ display: 'block', fontSize: 13, fontWeight: 400 }}>הדוח לא נפתח באתר הממשלתי</span></>) : (e.place || 'מקום לא צוין')}
+              <a href={e.link} target="_blank" rel="noopener noreferrer" className="link kv-tap">{e.place || 'מקום לא צוין'}<span className="kv-sr-only"> (הדוח הרשמי, נפתח בחלון חדש)</span></a>
+            ) : e.link ? (<>{e.place || 'מקום לא צוין'}<span style={{ display: 'block', fontSize: 14, fontWeight: 400 }}>הדוח לא נפתח באתר הממשלתי</span></>) : (e.place || 'מקום לא צוין')}
           </th>
           <td>{e.animal || 'לא צוין'}</td>
         </tr>

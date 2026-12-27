@@ -61,7 +61,7 @@ export default function EmergencyPage() {
         <section key={c.slug} id={c.slug} style={{ marginBottom: 26, scrollMarginTop: 96 }}>
           <h2 style={{ fontSize: 24, fontWeight: 900, color: '#2a2018', margin: '0 0 8px' }}>{c.q}</h2>
           <p style={{ margin: '0 0 8px', fontSize: 17, lineHeight: 1.85, color: '#3a3128' }}>{c.guide!.quickAnswer!.replace(/\*\*/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')}</p>
-          <Link href={`/guides/${c.slug}`} className="link" style={{ fontWeight: 800, fontSize: 16 }}>
+          <Link href={`/guides/${c.slug}`} className="link kv-tap" style={{ fontWeight: 800, fontSize: 16 }}>
             למדריך המלא: {c.guide!.title}
           </Link>
           {(c.slug === 'lost-dog-first-24-hours' || c.slug === 'found-dog-what-to-do') && (
@@ -82,7 +82,7 @@ export default function EmergencyPage() {
         <p style={{ margin: '0 0 12px', fontSize: 16.5, lineHeight: 1.8, color: '#3a3128' }}>
           מחולל המודעות שלנו מכין מודעת &quot;כלב אבד&quot; להדפסה ותמונה לשיתוף בוואטסאפ ובקבוצות פייסבוק.
         </p>
-        <Link href="/tools/lost-dog-poster" className="link" style={{ fontWeight: 800, fontSize: 16.5 }}>להכנת מודעה</Link>
+        <Link href="/tools/lost-dog-poster" className="link kv-tap" style={{ fontWeight: 800, fontSize: 16.5 }}>להכנת מודעה</Link>
       </section>
 
     </main>

@@ -102,7 +102,7 @@
   position: absolute;
   top: 12px;
   inset-inline-end: 12px;
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 800;
   color: var(--ink);
   background: rgba(255, 255, 255, 0.92);
@@ -130,7 +130,7 @@
 .kv-card-en {
   margin-top: 3px;
   color: var(--kv-card-muted);
-  font-size: 13px;
+  font-size: 14px;
   direction: ltr;
   text-align: right;
 }
@@ -141,7 +141,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--kv-pill-fg);
   background: var(--kv-pill-bg);
@@ -157,7 +157,7 @@
   flex-wrap: wrap;
 }
 .kv-tag {
-  font-size: 12px;
+  font-size: 13.5px;
   font-weight: 700;
   color: var(--kv-pill-fg);
   background: var(--kv-pill-bg);
@@ -355,7 +355,7 @@
 }
 .fn-sign {
   margin: 10px 0 0;
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 700;
   color: var(--brand-light);
 }

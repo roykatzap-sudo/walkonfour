@@ -123,8 +123,8 @@ export default function FacebookCommunityPage() {
         </h2>
         <div style={{ display: 'grid', gap: 12 }}>
           {FAQ.map((f) => (
-            <details key={f.q} className="card" style={{ padding: '18px 22px' }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 800, fontSize: 18, color: 'var(--ink)', minHeight: 32 }}>{f.q}</summary>
+            <details key={f.q} className="card fb-faq" style={{ padding: '18px 22px' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 800, fontSize: 18, color: 'var(--ink)' }}>{f.q}</summary>
               <p style={{ margin: '12px 0 0', fontSize: 17, lineHeight: 1.75, color: '#5b4d3c' }}>{f.a}</p>
             </details>
           ))}

@@ -53,7 +53,7 @@ export function Unsubscribe() {
   if (state === 'tokenVerifying') {
     return (
       <div className="card" style={{ textAlign: 'center', padding: '28px 22px' }}>
-        <div style={{ fontSize: 22, color: '#8a7c66' }}>מסיר אותך מהדיוור...</div>
+        <div style={{ fontSize: 22, color: '#6f6250' }}>מסיר אותך מהדיוור...</div>
       </div>
     )
   }
@@ -64,7 +64,7 @@ export function Unsubscribe() {
         <div style={{ fontSize: 38 }}>✓</div>
         <h2 style={{ fontSize: 20, fontWeight: 900, color: 'var(--ink)', margin: '6px 0' }}>הוסרת מרשימת הדיוור</h2>
         {email && (
-          <p style={{ fontSize: 13.5, color: '#8a7c66', margin: '4px 0 8px' }}>
+          <p style={{ fontSize: 13.5, color: '#6f6250', margin: '4px 0 8px' }}>
             ({email})
           </p>
         )}

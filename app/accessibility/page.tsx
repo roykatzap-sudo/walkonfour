@@ -92,7 +92,7 @@ export default function AccessibilityPage() {
         </section>
       ))}
 
-      <p className="muted" style={{ fontSize: 13, borderTop: '1px solid #ece4d4', paddingTop: 18, marginTop: 8 }}>
+      <p className="muted" style={{ fontSize: 14.5, borderTop: '1px solid #ece4d4', paddingTop: 18, marginTop: 8 }}>
         ההצהרה עודכנה: יוני 2026 · <Link href="/contact" className="link">צרו קשר בנושא נגישות</Link>
       </p>
     </main>

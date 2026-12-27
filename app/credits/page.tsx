@@ -97,7 +97,7 @@ export default function CreditsPage() {
           התצלומים בדף הבית ובמדריכים הם מ-Unsplash, לפי <Out href="https://unsplash.com/license">הרישיון של האתר</Out>. הם להמחשה, ולא מראים כלבים של חברי הקהילה.
           הרישיון לא מחייב לציין את שם הצלם, אבל אנחנו רוצים לומר תודה.{' '}
           <details>
-            <summary>שמות הצלמים של התצלומים האלה</summary>
+            <summary style={{ minHeight: 44, alignContent: 'center' }}>שמות הצלמים של התצלומים האלה</summary>
             <p>{UNSPLASH_PHOTOS.map((p, i) => <span key={p.id}>{i > 0 && ', '}<Out href={p.url}><bdi>{p.author}</bdi></Out></span>)}.</p>
           </details>
         </li>

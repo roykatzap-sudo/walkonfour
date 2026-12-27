@@ -58,11 +58,11 @@ export function WaitlistForm({ initialCount }: { initialCount: number | null }) 
           נעדכן אתכם במייל ברגע שהקהילה נפתחת. בינתיים התוכן והכלים באתר פתוחים.
         </p>
         {count !== null ? (
-          <div style={{ marginTop: 10, fontSize: 14, fontWeight: 800, color: 'var(--brand)' }}>
+          <div style={{ marginTop: 10, fontSize: 14, fontWeight: 800, color: 'var(--brand-dark)' }}>
             אתם בין {count.toLocaleString('he-IL')} שכבר ברשימה
           </div>
         ) : (
-          <div style={{ marginTop: 10, fontSize: 14, fontWeight: 800, color: 'var(--brand)' }}>
+          <div style={{ marginTop: 10, fontSize: 14, fontWeight: 800, color: 'var(--brand-dark)' }}>
             תודה שנרשמתם
           </div>
         )}

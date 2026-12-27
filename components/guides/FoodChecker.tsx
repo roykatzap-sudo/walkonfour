@@ -124,7 +124,7 @@ const CSS = `
 .fc-table tbody tr { scroll-margin-top: 110px; }
 .fc-table tbody tr:target { background: #fff7e2; }
 .fc-src { font-size: 14px; white-space: nowrap; }
-.fc-name { display: inline-block; padding: 4px 0; font-weight: 800; }
+.fc-name { display: inline-block; padding: 7px 0; font-weight: 800; }
 .fc-badge { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 15px; white-space: nowrap; border-radius: 999px; padding: 4px 12px; border: 1.5px solid currentColor; }
 .fc-ok { color: #1f6b3a; background: #eef8f1; }
 .fc-care { color: #7a5200; background: #fff6df; }

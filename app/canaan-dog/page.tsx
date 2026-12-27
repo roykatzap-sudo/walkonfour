@@ -91,7 +91,7 @@ export default function CanaanDogPage() {
           alt={breedAlt(CANAAN)}
           style={{ width: '100%', maxWidth: 420, display: 'block', margin: '0 auto', borderRadius: 24, boxShadow: '0 18px 50px rgba(42,32,24,.18)' }}
         />
-        <figcaption style={{ textAlign: 'center', fontSize: 13.5, color: '#8a7c66', marginTop: 10 }}>
+        <figcaption style={{ textAlign: 'center', fontSize: 13.5, color: '#6f6250', marginTop: 10 }}>
           הכלב הכנעני - מבנה מרובע, ראש בצורת טריז, ומבט שתמיד בודק קודם.
           <BreedPhotoCredit slug="canaan" />
         </figcaption>
@@ -195,7 +195,7 @@ export default function CanaanDogPage() {
             ['התאמה לאקלים', 'מושלמת - נבנה למדבר'],
           ].map(([k, v]) => (
             <div key={k}>
-              <div style={{ fontSize: 13, fontWeight: 800, color: 'var(--brand)', marginBottom: 3 }}>{k}</div>
+              <div style={{ fontSize: 14.5, fontWeight: 800, color: 'var(--brand-dark)', marginBottom: 3 }}>{k}</div>
               <div style={{ fontSize: 15.5, color: 'var(--ink)', fontWeight: 600, lineHeight: 1.4 }}>{v}</div>
             </div>
           ))}
@@ -223,15 +223,15 @@ export default function CanaanDogPage() {
 
       {/* ── מקורות ── */}
       <section style={{ marginTop: 48, paddingTop: 22, borderTop: '1px solid rgba(42,32,24,.1)' }}>
-        <h2 style={{ fontSize: 16, fontWeight: 800, color: '#8a7c66', margin: '0 0 10px' }}>מקורות</h2>
+        <h2 style={{ fontSize: 16, fontWeight: 800, color: '#6f6250', margin: '0 0 10px' }}>מקורות</h2>
         <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 6 }}>
           {SOURCES.map((s) => (
             <li key={s.url} style={{ fontSize: 13.5 }}>
-              <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand)' }}>{s.label} ↗</a>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-dark)' }}>{s.label} ↗</a>
             </li>
           ))}
         </ul>
-        <p style={{ fontSize: 12.5, color: '#a89b85', marginTop: 14, lineHeight: 1.6 }}>
+        <p style={{ fontSize: 14, color: '#6f6250', marginTop: 14, lineHeight: 1.6 }}>
           העובדות ההיסטוריות בכתבה אומתו מול המקורות לעיל. האיור הוא יצירה מקורית בסגנון צבעי-מים.
         </p>
       </section>

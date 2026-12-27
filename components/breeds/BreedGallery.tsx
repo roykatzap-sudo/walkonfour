@@ -382,7 +382,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
                 zIndex: 2,
               }}
             >
-              <span aria-hidden>🇮🇱</span> הגזע הישראלי
+              הגזע הישראלי
             </span>
           )}
 
@@ -405,7 +405,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
             </h3>
             <p
               lang="en"
-              style={{ margin: '2px 0 0', color: 'rgba(255,255,255,.82)', fontSize: 13 }}
+              style={{ margin: '2px 0 0', color: 'rgba(255,255,255,.82)', fontSize: 14 }}
             >
               {breed.en}
             </p>
@@ -432,7 +432,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
               </h3>
               <p
                 lang="en"
-                style={{ margin: '2px 0 0', color: '#e8c887', fontSize: 13, fontWeight: 600 }}
+                style={{ margin: '2px 0 0', color: '#e8c887', fontSize: 14, fontWeight: 600 }}
               >
                 {breed.en}
               </p>
@@ -460,14 +460,14 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
             </button>
           </div>
 
-          <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: 'rgba(255,255,255,.82)', overflow: 'hidden' }}>
+          <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.6, color: 'rgba(255,255,255,.82)', overflow: 'hidden' }}>
             {breed.blurb.length > 150 ? breed.blurb.slice(0, 150).trim() + '…' : breed.blurb}
           </p>
 
           {/* טמפרמנט כצ'יפים */}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {breed.temperament.map((t) => (
-              <span key={t} className="chip3d-dark" style={{ fontSize: 13, padding: '4px 10px' }}>
+              <span key={t} className="chip3d-dark" style={{ fontSize: 14, padding: '4px 10px' }}>
                 {t}
               </span>
             ))}
@@ -475,7 +475,7 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
 
           {/* אנרגיה כנקודות + מספר גלוי */}
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-            <span style={{ fontSize: 13, color: 'rgba(255,255,255,.78)', fontWeight: 600 }}>
+            <span style={{ fontSize: 14, color: 'rgba(255,255,255,.78)', fontWeight: 600 }}>
               אנרגיה
             </span>
             <span style={{ display: 'flex', gap: 4 }} aria-hidden>
@@ -491,13 +491,13 @@ const BreedFlipCard = memo(function BreedFlipCard({ breed }: { breed: Breed }) {
                 />
               ))}
             </span>
-            <span style={{ fontSize: 13, color: '#e8c887', fontWeight: 700 }}>
+            <span style={{ fontSize: 14, color: '#e8c887', fontWeight: 700 }}>
               {breed.energy}/5
             </span>
           </div>
 
           {/* תוחלת חיים */}
-          <div style={{ fontSize: 13, color: 'rgba(255,255,255,.72)' }}>
+          <div style={{ fontSize: 14, color: 'rgba(255,255,255,.72)' }}>
             תוחלת חיים: <strong style={{ color: '#fff' }}>{breed.lifespan} שנים</strong>
           </div>
 

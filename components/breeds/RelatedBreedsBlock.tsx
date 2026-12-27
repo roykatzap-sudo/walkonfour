@@ -72,7 +72,7 @@ export function RelatedBreedsBlock({ currentSlug }: { currentSlug: string }) {
               </span>
               <span style={{ color: 'var(--brand-dark)', fontWeight: 800 }} aria-hidden="true">←</span>
             </div>
-            <div lang="en" style={{ fontSize: 13, color: '#8a7c66', marginBottom: 6 }}>{b.en}</div>
+            <div lang="en" style={{ fontSize: 14, color: '#6f6250', marginBottom: 6 }}>{b.en}</div>
             <div style={{ fontSize: 14, color: '#5b4d3c', lineHeight: 1.55 }}>{b.reason}</div>
           </Link>
         ))}

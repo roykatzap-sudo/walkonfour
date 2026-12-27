@@ -231,7 +231,7 @@ export function FoodCalculator() {
           background: var(--ink);
           color: #fff;
           font-weight: 900;
-          font-size: 13px;
+          font-size: 14px;
           min-width: 30px;
           text-align: center;
           padding: 3px 7px;
@@ -245,7 +245,7 @@ export function FoodCalculator() {
           display: flex;
           justify-content: space-between;
           margin-top: 8px;
-          font-size: 13px;
+          font-size: 14px;
           font-weight: 700;
           color: #6b5d4c;
         }
@@ -310,7 +310,7 @@ export function FoodCalculator() {
         }
         .fc-prize-tag {
           display: inline-block;
-          font-size: 13px;
+          font-size: 14px;
           font-weight: 800;
           letter-spacing: 0.5px;
           color: #e8c887;

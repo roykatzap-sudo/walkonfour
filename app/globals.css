@@ -310,7 +310,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
   box-shadow: 0 6px 24px rgba(42,32,24,.04);
 }
 .kv-logo { font-size: 19px; font-weight: 900; white-space: nowrap; color: #241a12; text-decoration: none; }
-.kv-logo em { color: #a97c46; font-style: normal; } /* brand-dark: ניגודיות 3.5:1 על הרקע הבהיר (טקסט גדול) */
+.kv-logo em { color: #8f6330; font-style: normal; } /* ניגודיות 4.9:1 על הרקע הבהיר */
 .kv-nav-r { display: flex; gap: 20px; align-items: center; }
 @media (max-width: 1180px) { .kv-nav-r { gap: 15px; } .kv-nav-r a { font-size: 13px; } }
 .kv-nav-r a { position: relative; color: #5e5346; text-decoration: none; font-size: 14px; font-weight: 600; transition: color .2s; min-height: 44px; display: inline-flex; align-items: center; }
@@ -504,7 +504,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 .hs { flex: 1; min-width: 150px; padding: 22px 20px 20px; text-align: center; border-radius: 20px; background: rgba(26,18,12,.62); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); border: 1px solid rgba(232,200,135,.22); box-shadow: 0 18px 44px rgba(0,0,0,.32); }
 .hs-val { font-size: clamp(30px, 3vw, 40px); font-weight: 900; letter-spacing: -1px; color: #fff; background: linear-gradient(180deg, #fff 35%, var(--brand-light)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .hs-val em { color: var(--brand-light); font-style: normal; }
-.hs-lbl { font-size: 12.5px; color: rgba(255,255,255,.75); margin-top: 4px; font-weight: 600; }
+.hs-lbl { font-size: 14px; color: rgba(255,255,255,.75); margin-top: 4px; font-weight: 600; }
 
 @media (max-width: 900px) {
   .hero { padding: 120px 18px 0; }
@@ -533,7 +533,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 /* במכשירי מגע אין hover אמין - עוצרים את הלולאה אוטומטית (WCAG 2.2.2 + סוללה) */
 @media (hover: none) { .mq-track { animation-play-state: paused; } }
 @keyframes mqs { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-.mq-item { font-size: 13px; font-weight: 800; color: #000; padding: 0 28px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.mq-item { font-size: 14px; font-weight: 800; color: #000; padding: 0 28px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
 
 /* ── SECTION HELPERS ── */
 .section-tag { font-size: 13.5px; letter-spacing: 1px; color: var(--brand-dark); font-weight: 800; margin-bottom: 14px; display: block; }
@@ -601,7 +601,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 }
 .reel-section::before { left: 0; background: linear-gradient(to right, #241a12, transparent); }
 .reel-section::after { right: 0; background: linear-gradient(to left, #241a12, transparent); }
-.reel-lbl { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.2); font-weight: 700; text-align: center; margin-bottom: 36px; }
+.reel-lbl { font-size: 15px; letter-spacing: .5px; color: rgba(255,255,255,.72); font-weight: 700; text-align: center; margin-bottom: 36px; }
 .reel-track { display: flex; gap: 10px; width: max-content; animation: reels 28s linear infinite; padding: 0 5px; }
 .reel-track:hover { animation-play-state: paused; }
 /* במכשירי מגע אין hover אמין - עוצרים את הלולאה אוטומטית (WCAG 2.2.2 + סוללה) */
@@ -611,7 +611,7 @@ body.kv-zoomed, body.kv-zoomed * { cursor: auto !important; }
 .rc:nth-child(even) { margin-top: 30px; }
 .rc img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
 .rc:hover img { transform: scale(1.09); }
-.rc-lbl { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px; }
+.rc-lbl { position: absolute; bottom: 12px; right: 12px; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); color: #fff; font-size: 13.5px; font-weight: 700; padding: 4px 12px; border-radius: 100px; }
 
 /* ── SPLIT FEATURES ── */
 .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 680px; }
@@ -1203,9 +1203,13 @@ html { scrollbar-color: #d3c5ab var(--cream); }
 .mq-wrap { contain-intrinsic-size: auto 60px; }
 
 /* שאלות נפתחות: כל גובה הכרטיס לחיץ (44px), בלי לשנות איך הוא נראה */
-:is(.guide-faq, .law-faq, .match-faq, .cmp-faq, .df-faq, .city-faq, .breed-faq) > summary { min-height: 44px; margin-block: -9px; align-content: center; }
+:is(.guide-faq, .law-faq, .match-faq, .cmp-faq, .df-faq, .city-faq, .breed-faq, .fb-faq) > summary { min-height: 44px; margin-block: -9px; align-content: center; }
 .kv-logo { min-height: 44px; align-items: center; white-space: pre; }
 .kv-footer-links a { min-width: 44px; }
+/* כפתורי הגדלה והקטנה במפות: 44px, נוח לאצבע */
+.leaflet-container .leaflet-bar.leaflet-control-zoom a { width: 44px; height: 44px; line-height: 44px; font-size: 24px; }
+/* קישור שעומד לבדו בשורה: גובה לחיצה של 44px בלי להזיז את הטקסט */
+.kv-tap { display: inline-block; padding-block: 11px; margin-block: -11px; }
 
 /* טלפון: הלוגו (עם הרווח בין המילים) וכפתור הקבוצה בשורה אחת, גם ב-320 */
 .kv-nav-btn { white-space: nowrap; }

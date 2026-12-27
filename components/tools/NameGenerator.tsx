@@ -554,9 +554,7 @@ const fieldsetStyle: React.CSSProperties = {
 }
 
 const legendStyle: React.CSSProperties = {
-  fontSize: 12,
-  letterSpacing: 2,
-  textTransform: 'uppercase',
+  fontSize: 15,
   color: 'var(--brand-dark)',
   fontWeight: 700,
   marginBottom: 10,

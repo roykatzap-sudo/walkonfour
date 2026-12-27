@@ -83,7 +83,7 @@ export default async function ComparePage(props: { params: Promise<{ slug: strin
             .cmp-table tbody tr { transition: background .15s ease; }
             .cmp-table tbody tr:hover { background: rgba(201,154,91,.09); }
             .cmp-scroll-hint {
-              display: none; font-size: 13px; color: #8a5f2e; font-weight: 700;
+              display: none; font-size: 14.5px; color: #8a5f2e; font-weight: 700;
               margin-top: 8px; text-align: center;
             }
             @media (max-width: 560px) { .cmp-scroll-hint { display: block; } }

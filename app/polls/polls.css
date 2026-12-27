@@ -138,7 +138,7 @@ textarea.plc-in { min-height: 104px; resize: vertical; }
 .plc-who .plc-chk { display: flex; align-items: center; gap: 10px; min-height: 48px; font-size: 16.5px; color: #2a1d13; cursor: pointer; }
 .plc-chk input { width: 24px; height: 24px; flex: none; accent-color: #8a5f2e; }
 .pl-priv { font-size: 14.5px; line-height: 1.5; color: #57483a; }
-.pl-priv a { display: inline-block; padding: 6px 2px; color: #6b4a1e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.pl-priv a { display: inline-block; padding: 11.5px 4px; margin-block: -6px; color: #6b4a1e; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .pl-card .pl-priv { padding: 4px 4px 2px; border-top: 1px solid rgba(122, 90, 46, .18); }
 .plc-who label { display: grid; gap: 4px; min-width: 0; font-size: 15px; font-weight: 700; color: #57483a; }
 .plc-trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -103,8 +103,8 @@ export default function GuidesPage() {
         </div>
         <CostCalculator />
         <div style={{ textAlign: 'center', marginTop: 18 }}>
-          <Link href="/prices" className="link">כל המחירים בעמוד אחד ←</Link>{' '}
-          <Link href="/calculator" className="link">לעמוד המחשבון המלא ←</Link>
+          <Link href="/prices" className="link kv-tap">כל המחירים בעמוד אחד ←</Link>{' '}
+          <Link href="/calculator" className="link kv-tap">לעמוד המחשבון המלא ←</Link>
         </div>
       </section>
 

@@ -81,7 +81,7 @@ export default async function WalkAreaPage(props: { params: Promise<{ area: stri
         ]}
       />
       <section className="wk-hero">
-        <Link href="/walks" className="section-tag" style={{ textDecoration: 'none' }}>
+        <Link href="/walks" className="section-tag" style={{ textDecoration: 'none', padding: '11px 0', margin: '-11px 0 3px' }}>
           לכל המקומות בארץ
         </Link>
         <h1 className="page-title" style={{ marginTop: 8 }}>

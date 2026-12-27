@@ -3,6 +3,7 @@ import { FoodCalculator } from '@/components/tools/FoodCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, breadcrumbSchema, faqSchema, softwareAppSchema } from '@/components/seo/JsonLd'
 import { PageArt } from '@/components/shared/PageArt'
+import { ScrollRegion } from '@/components/shared/ScrollRegion'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { FEED_MODES, KCAL_RANGE, calcFood } from '@/lib/foodCalc'
 import Link from 'next/link'
@@ -80,7 +81,7 @@ export default function FoodCalculatorPage() {
       <section aria-labelledby="by-weight" className="fcp">
         <h2 id="by-weight">כמה אוכל לתת לכלב לפי משקל?</h2>
         <p>גרם מזון יבש ליום שלם, לא לארוחה.</p>
-        <div className="fcp-scroll">
+        <ScrollRegion className="fcp-scroll" label="כמה אוכל לפי משקל">
           <table>
             <thead>
               <tr>
@@ -101,7 +102,7 @@ export default function FoodCalculatorPage() {
               ))}
             </tbody>
           </table>
-        </div>
+        </ScrollRegion>
         <p className="fcp-note">
           לפי מזון יבש עם {KCAL_RANGE.fallback} קק״ל ל-100 גרם, שהיא הנחה שלנו. מצאתם על השק מספר אחר? הקלידו אותו במחשבון למעלה.
           לגור: לפי המשקל שלו היום, ושוקלים שוב לעיתים קרובות. את הכמות לגור כדאי לקבוע עם הווטרינר.

@@ -52,7 +52,7 @@ export default async function WaitlistPage() {
       <section style={{ background: '#fff', border: '1px solid rgba(201,154,91,.2)', borderRadius: 22, padding: '24px 22px', marginBottom: 28, boxShadow: '0 14px 40px rgba(42,32,24,.08)' }}>
         {configured ? (
           <>
-            <div style={{ textAlign: 'center', marginBottom: 14, fontSize: 14.5, fontWeight: 800, color: 'var(--brand)' }}>
+            <div style={{ textAlign: 'center', marginBottom: 14, fontSize: 14.5, fontWeight: 800, color: 'var(--brand-dark)' }}>
               {count !== null
                 ? `${count.toLocaleString('he-IL')} בעלי כלבים כבר ברשימה`
                 : 'הרשימה פתוחה'}

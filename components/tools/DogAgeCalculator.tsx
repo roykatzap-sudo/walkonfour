@@ -197,7 +197,7 @@ export function DogAgeCalculator() {
           background: var(--ink);
           color: #fff;
           font-weight: 900;
-          font-size: 13px;
+          font-size: 14px;
           min-width: 28px;
           text-align: center;
           padding: 3px 7px;
@@ -288,7 +288,7 @@ export function DogAgeCalculator() {
           }
         }
         .da-prize-tag {
-          font-size: 13px;
+          font-size: 14px;
           letter-spacing: 2px;
           text-transform: uppercase;
           color: #e8c887;

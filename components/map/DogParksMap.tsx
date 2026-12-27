@@ -244,13 +244,13 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
     const navUrl = `https://www.google.com/maps/dir/?api=1&destination=${park.lat},${park.lng}`
     const websiteUrl = safeUrl(park.website)
     const websiteRow = websiteUrl
-      ? `<div class="pp-row"><a href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer" style="color:#e8c887;font-size:13px">🔗 אתר רשמי</a></div>`
+      ? `<div class="pp-row"><a href="${escapeHtml(websiteUrl)}" target="_blank" rel="noopener noreferrer" style="color:#e8c887;font-size:15px;display:inline-flex;align-items:center;min-height:44px">למידע נוסף (נפתח בחלון חדש)</a></div>`
       : ''
     const hoursRow = openingHours
-      ? `<div class="pp-row"><span>🕐</span><span>${openingHours}</span></div>`
+      ? `<div class="pp-row"><span>שעות:</span><span>${openingHours}</span></div>`
       : ''
     const surfaceRow = surface
-      ? `<div class="pp-row"><span>🌿</span><span>משטח: ${surface}</span></div>`
+      ? `<div class="pp-row"><span>משטח:</span><span>${surface}</span></div>`
       : ''
     const notice = PARK_NOTICES[String(park.id)]
     const noticeRow = notice ? `<p class="pp-notice" style="margin:8px 0;padding:8px 10px;background:#fdf0e6;color:#3a2e22;border-radius:8px;font-size:14px;line-height:1.5"><strong>שימו לב:</strong> ${escapeHtml(notice.text)}</p>` : ''
@@ -399,10 +399,10 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
           maxClusterRadius: 80,
           iconCreateFunction: (cluster: any) => {
             const n = cluster.getChildCount()
-            const size = n < 50 ? 46 : 56
+            const size = n < 50 ? 50 : 60
             return L.divIcon({
               className: '',
-              html: `<div style="width:${size}px;height:${size}px;background:radial-gradient(circle at 30% 30%,#f0d199,#c99a5b);border:3px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2018;font-weight:900;font-size:${n<10?15:n<100?14:13}px;box-shadow:0 6px 18px rgba(201,154,91,.55);cursor:pointer">${n}<span style="font-size:9px;font-weight:600;opacity:.75;line-height:1">גינות</span></div>`,
+              html: `<div style="width:${size}px;height:${size}px;background:radial-gradient(circle at 30% 30%,#f0d199,#c99a5b);border:3px solid #fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#2a2018;font-weight:900;font-size:${n<100?16:15}px;line-height:1.05;box-shadow:0 6px 18px rgba(201,154,91,.55);cursor:pointer">${n}<span style="font-size:11px;font-weight:600;opacity:.75;line-height:1">גינות</span></div>`,
               iconSize: [size, size],
               iconAnchor: [size / 2, size / 2],
             })
@@ -872,13 +872,15 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
           .map-bottom-bar {
             /* משאירים מתחת לסרגל מקום לקרדיט של OpenStreetMap */
             bottom: 32px;
-            left: 12px;
-            right: 60px;
+            left: 48px; /* מקום לכפתור הנגישות */
+            right: 62px; /* מקום לכפתורי ההגדלה */
             transform: none;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
           }
           /* יעדי מגע גדולים במובייל - נוח לבני 40+ */
+          .map-bottom-bar .map-count-chip { padding: 8px 10px; }
+          .map-bottom-bar .report-park-btn { padding-inline: 11px; }
           .map-bottom-bar .locate-me-btn,
           .map-bottom-bar .report-park-btn {
             min-height: 48px;
@@ -927,7 +929,7 @@ export function DogParksMap({ page }: { page?: MapPageControls } = {}) {
             ) : (
               <>
                 <div style={{ fontSize: 19, fontWeight: 900, color: '#241a12', marginBottom: 4 }}>דיווח על גינה חסרה</div>
-                <p style={{ fontSize: 13.5, color: '#8a7c66', marginBottom: 16 }}>
+                <p style={{ fontSize: 14.5, color: '#6f6250', marginBottom: 16 }}>
                   {reportCenter
                     ? `המיקום: מרכז המפה כרגע (${reportPoint.lat.toFixed(4)}, ${reportPoint.lng.toFixed(4)}). אפשר לסגור, להזיז את המפה ולפתוח שוב.`
                     : `סימנתם: ${reportPoint.lat.toFixed(4)}, ${reportPoint.lng.toFixed(4)}`}

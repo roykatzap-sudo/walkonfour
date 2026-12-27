@@ -59,7 +59,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
             }
             .article-toc-rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
             .article-toc-rail a {
-              display: block; padding: 7px 12px; border-radius: 9px;
+              display: block; padding: 9px 12px; border-radius: 9px;
               font-size: 14.5px; line-height: 1.45; font-weight: 600;
               color: #6e6052; text-decoration: none;
               border-inline-start: 2px solid transparent;
@@ -90,7 +90,7 @@ export function ArticleTOC({ items }: { items: TocItem[] }) {
             .article-toc-mobile .chips a {
               font-size: 14px; font-weight: 600; color: #5f574c;
               background: #f6efe5; border: 1px solid rgba(201,154,91,.25);
-              border-radius: 999px; padding: 7px 13px; text-decoration: none;
+              border-radius: 999px; padding: 11px 14px; text-decoration: none;
             }
             .article-toc-mobile .chips a:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
 

@@ -227,7 +227,7 @@ export function DogIdCard() {
         .dic-f { display: block; margin-bottom: 14px; }
         .dic-f span { display: block; font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
         .dic-f input[type='text'] { width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16.5px; border: 1.5px solid rgba(90,77,60,.4); border-radius: 12px; background: #fff; color: #2a2018; }
-        .dic-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; }
+        .dic-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; min-height: 44px; padding-block: 8px; }
         .dic-f input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .dic-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
         .dic-b { min-height: 50px; padding: 0 22px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 800; background: #fff; color: #7a5a2e; border: 1.5px solid rgba(201,154,91,.55); }
@@ -250,7 +250,7 @@ export function DogIdCard() {
         .dic-rows div { padding: 8px 0; border-top: 1px solid rgba(201,154,91,.3); }
         .dic-rows dt { font-size: 14px; font-weight: 800; color: #7a5a2e; }
         .dic-rows dd { overflow-wrap: anywhere; margin: 2px 0 0; font-size: 18px; font-weight: 800; color: #241a12; line-height: 1.4; }
-        .dic-credit { margin-top: 10px; text-align: center; font-size: 12.5px; color: #6b6156; font-weight: 600; }
+        .dic-credit { margin-top: 10px; text-align: center; font-size: 14px; color: #6b6156; font-weight: 600; }
 
         @media (max-width: 860px) { .dic { grid-template-columns: 1fr; } }
         @media print {

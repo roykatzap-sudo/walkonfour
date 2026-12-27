@@ -24,7 +24,7 @@ export default function CookiesPage() {
     <main className="page" style={{ maxWidth: 760 }}>
       <span className="section-tag">משפטי</span>
       <h1 className="page-title" style={{ fontSize: 40, marginBottom: 6 }}>מדיניות עוגיות</h1>
-      <p style={{ fontSize: 14, color: '#8a7c66', marginBottom: 8 }}>עודכן: {UPDATED}</p>
+      <p style={{ fontSize: 14, color: '#6f6250', marginBottom: 8 }}>עודכן: {UPDATED}</p>
       <p style={{ fontSize: 16.5, lineHeight: 1.8, color: '#473d30' }}>
         אנחנו ב<strong>קהילה על ארבע</strong> מאמינים בפרטיות. האתר בנוי להיות רזה מבחינת מעקב -
         איננו משתמשים בעוגיות פרסום או מעקב צד-שלישי. הדף הזה מסביר בדיוק במה כן אנחנו משתמשים.
@@ -96,8 +96,8 @@ export default function CookiesPage() {
       <Section title="עדכונים ויצירת קשר">
         <p>
           ייתכן שנעדכן את המדיניות הזו מעת לעת. תאריך העדכון מופיע למעלה. לשאלות בנושא פרטיות
-          ועוגיות אפשר לפנות דרך <Link href="/contact" style={{ color: 'var(--brand)', fontWeight: 700 }}>עמוד צרו קשר</Link>.
-          מדיניות זו משלימה את <Link href="/privacy" style={{ color: 'var(--brand)', fontWeight: 700 }}>מדיניות הפרטיות</Link> שלנו.
+          ועוגיות אפשר לפנות דרך <Link href="/contact" style={{ color: 'var(--brand-dark)', fontWeight: 700 }}>עמוד צרו קשר</Link>.
+          מדיניות זו משלימה את <Link href="/privacy" style={{ color: 'var(--brand-dark)', fontWeight: 700 }}>מדיניות הפרטיות</Link> שלנו.
         </p>
       </Section>
     </main>

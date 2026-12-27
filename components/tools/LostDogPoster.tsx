@@ -271,7 +271,7 @@ export function LostDogPoster() {
           width: 100%; min-height: 48px; padding: 10px 14px; font: inherit; font-size: 16.5px;
           border: 1.5px solid rgba(90,77,60,.35); border-radius: 12px; background: #fff; color: #2a2018;
         }
-        .ldp-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; }
+        .ldp-f input[type='file'] { font: inherit; font-size: 15.5px; width: 100%; min-height: 44px; padding-block: 8px; }
         .ldp-f input:focus-visible { outline: 3px solid #5c3d17; outline-offset: 2px; }
         .ldp-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
         .ldp-b {
@@ -298,7 +298,7 @@ export function LostDogPoster() {
         .ldp-name { overflow-wrap: anywhere; font-size: 34px; font-weight: 900; color: #1f1a14; margin: 6px 14px 4px; }
         .ldp-line { overflow-wrap: anywhere; font-size: 17.5px; font-weight: 600; color: #3a3128; margin: 3px 18px; line-height: 1.5; }
         .ldp-phone { overflow-wrap: anywhere; margin: 14px 18px 10px; background: #1f1a14; color: #fff; font-weight: 900; font-size: 26px; padding: 14px 10px; }
-        .ldp-credit { font-size: 12.5px; color: #6b6156; font-weight: 600; }
+        .ldp-credit { font-size: 14px; color: #6b6156; font-weight: 600; }
 
         @media (max-width: 860px) { .ldp { grid-template-columns: 1fr; } }
         @media print {

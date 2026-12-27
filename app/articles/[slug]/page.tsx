@@ -127,6 +127,7 @@ export default async function ArticlePage(props: { params: Promise<{ slug: strin
             .article-faq summary {
               list-style: none; display: flex; align-items: center;
               justify-content: space-between; gap: 12px;
+              min-height: 44px; margin-block: -3px;
             }
             .article-faq summary::-webkit-details-marker { display: none; }
             .article-faq summary::after {
