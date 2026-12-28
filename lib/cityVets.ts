@@ -256,6 +256,15 @@ export const verifiedVets: VerifiedVet[] = [
     sourceUrl: 'https://www.qiryat-gat.muni.il/%D7%95%D7%98%D7%A8%D7%99%D7%A0%D7%A8%D7%99%D7%94-%D7%A2%D7%99%D7%A8%D7%95%D7%A0%D7%99%D7%AA/', checkedAt: CHECKED,
   },
   {
+    id: 'v-afula-trumper', citySlug: 'afula', kind: 'clinic',
+    name: 'המרפאה של ד"ר פביאן טרומפר',
+    address: 'שרת 14', navQuery: 'שרת 14 עפולה',
+    phone: '04-6528424', phoneNote: 'בתיאום מראש',
+    website: 'https://petvet.org.il/',
+    emergency: 'לפי האתר, המרפאה מקבלת מקרי חירום אבל לא פתוחה 24/7. מתקשרים לפני שיוצאים.',
+    sourceUrl: 'https://petvet.org.il/', checkedAt: '2026-12-28',
+  },
+  {
     id: 'm-afula', citySlug: 'afula', kind: 'municipal',
     name: 'השירות הווטרינרי העירוני עפולה',
     address: 'הכתובת לא מופיעה בדף העירייה, שואלים בטלפון', navQuery: null,

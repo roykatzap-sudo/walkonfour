@@ -7,6 +7,7 @@
 export type ChangeEntry = { date: string; title: string; text: string; href?: string; cta?: string }
 
 export const changelog: ChangeEntry[] = [
+  { date: '2026-12-28', title: 'וטרינר עד הבית, לפי אזור', text: '13 וטרינרים ומרפאות שמגיעים הביתה, מחיפה ועד ערד, עם טלפון ומה שכתוב באתר שלהם. נוספה גם מרפאה בעפולה.', href: '/guides/home-visit-vet', cta: 'לרשימה' },
   { date: '2026-12-28', title: 'דף למי ששומר על הכלב', text: 'אוכל ושעות, תרופות, פחדים, טלפונים ומתי מתקשרים לווטרינר מיד. שולחים כתמונה, מדפיסים, או מדפיסים ריק וממלאים ביד.', href: '/tools/sitter-sheet', cta: 'לדף' },
   { date: '2026-12-28', title: 'סירוס כלב בוגר: מה משתנה בהתנהגות', text: 'טבלה קצרה: במה סירוס עוזר, במה לא, ומתי הוא יכול להחמיר. לפי מחקר על 57 כלבים בוגרים.', href: '/guides/neutering-adult-dog-behavior', cta: 'למדריך' },
   { date: '2026-12-28', title: 'הכלב רודף אחרי רצים ואופניים', text: 'איך מתרגלים ממרחק, ומה עושים אתם אם כלב רץ אליכם באמצע ריצה.', href: '/guides/dog-chases-runners', cta: 'למדריך' },

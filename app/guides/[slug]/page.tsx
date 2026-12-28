@@ -44,10 +44,12 @@ function keepRanges(text: string) {
   )
 }
 
-/** מרנדר הדגשות markdown (**טקסט**) וקישורים פנימיים ([טקסט](/נתיב)). התוכן שלנו, לא קלט משתמש. */
+/** מרנדר הדגשות markdown (**טקסט**), קישורים פנימיים ([טקסט](/נתיב)) וטלפונים ([03-1234567](tel:031234567)). התוכן שלנו, לא קלט משתמש. */
 function renderBold(text: string) {
-  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\(\/[^)]*\))/g).map((part, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\((?:\/|tel:)[^)]*\))/g).map((part, i) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) return <strong key={i}>{part.slice(2, -2)}</strong>
+    const tel = part.match(/^\[([^\]]+)\]\((tel:\d+)\)$/)
+    if (tel) return <a key={i} href={tel[2]} className="link" dir="ltr" style={{ display: 'inline-flex', alignItems: 'center', minHeight: 44, whiteSpace: 'nowrap' }}>{tel[1]}</a>
     const link = part.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/)
     if (link) return <Link key={i} href={link[2]!} className="link">{link[1]}</Link>
     return <Fragment key={i}>{keepRanges(part)}</Fragment>
@@ -75,7 +77,7 @@ function GuideTableView({ table }: { table: GuideTable }) {
                   k === 0 ? (
                     <th key={k} scope="row" role="rowheader">{keepRanges(c)}</th>
                   ) : (
-                    <td key={k} role="cell" data-label={table.head[k]}>{keepRanges(c)}</td>
+                    <td key={k} role="cell" data-label={table.head[k]}>{renderBold(c)}</td>
                   ),
                 )}
               </tr>
