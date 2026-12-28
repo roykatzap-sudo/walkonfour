@@ -1119,6 +1119,14 @@ export const guides: Guide[] = [
         ],
       },
       {
+        heading: 'כמה חלבון צריך גור, וכמה כלב בוגר?',
+        paragraphs: [
+          'המינימום המקובל בארצות הברית הוא **22.5% חלבון לגורים ו-18% לכלבים בוגרים**, בחישוב בלי המים שבאוכל. רוב המזונות לכלבים נמצאים הרבה מעל זה, וחלקם יותר מכפול. לכן באוכל שכתוב עליו "מזון מלא" ומתאים לגיל, כמעט אף פעם לא צריך לחפש עוד חלבון.',
+          'יותר חלבון לא אומר אוכל טוב יותר. וטרינרית לתזונה מאוניברסיטת טאפטס כותבת שלכלב בריא העודף לא מועיל, וגם לא סביר שיזיק. **במחלת כליות ובחלק ממחלות הכבד עודף חלבון יכול להזיק**, ואז בוחרים אוכל רק עם הווטרינר.',
+          'רוצים להשוות שק לשימורים? מחלקים את אחוז החלבון באחוז החומר היבש, כלומר 100 פחות אחוז הלחות, וכופלים ב-100. שק עם 26% חלבון ו-10% לחות יוצא 29%. קופסה עם 8% חלבון ו-78% לחות יוצאת 36%.',
+        ],
+      },
+      {
         heading: 'יבש, שימורים, מבושל או נא?',
         paragraphs: [
           '**יבש** נוח לאחסון ובדרך כלל זול יותר. **שימורים** מתאימים לכלב בררן או לכלב שלא שותה מספיק. אפשר לשלב, אם שומרים על הכמות הכוללת.',
@@ -1164,16 +1172,19 @@ export const guides: Guide[] = [
     faq: [
       { q: 'מה האוכל הכי טוב לכלבים?', a: 'אין אוכל אחד שהכי טוב לכולם. מחפשים מזון שכתוב עליו "מזון מלא", שמתאים לגיל ולגודל של הכלב, ומיצרן שמוכן להסביר מי בונה את המתכון ואיך בודקים איכות. אם הכלב בריא, במשקל טוב והצואה תקינה, האוכל מתאים לו.' },
       { q: 'האם אוכל יקר תמיד טוב יותר?', a: 'לא בהכרח. המחיר ומילים כמו "פרימיום" לא מוכיחים איכות. חשוב יותר שזה מזון מלא, שמתאים לכלב, ושהיצרן עונה על שאלות.' },
+      { q: 'כמה אחוז חלבון צריך להיות באוכל לגורים?', a: 'לפחות 22.5%, בחישוב בלי המים שבאוכל. לכלב בוגר המינימום הוא 18%. מזון מלא לגורים אמור לעמוד בזה, ואין יתרון מוכח באחוז גבוה יותר.' },
       { q: 'תוך כמה זמן עוברים לאוכל חדש?', a: 'לאורך 4-7 ימים לפחות, ועד שבועיים. כל יום מוסיפים קצת יותר מהאוכל החדש ומורידים מהישן.' },
     ],
     datePublished: '2026-06-29',
-    dateModified: '2026-12-15',
+    dateModified: '2026-12-28',
     sources: [
       { label: `תקנות הפיקוח על מזון לבעלי חיים (סימון מזון לבעלי חיים), התשע"ח-2018`, url: 'https://he.wikisource.org/wiki/תקנות_הפיקוח_על_מזון_לבעלי_חיים_(סימון_מזון_לבעלי_חיים)' },
       { label: 'איגוד הווטרינרים העולמי לחיות קטנות: איך בוחרים מזון לחיית מחמד', url: 'https://wsava.org/wp-content/uploads/2021/04/Selecting-a-pet-food-for-your-pet-updated-2021_WSAVA-Global-Nutrition-Toolkit.pdf' },
       { label: 'איגוד הווטרינרים העולמי לחיות קטנות: שאלות נפוצות ומיתוסים', url: 'https://wsava.org/wp-content/uploads/2020/01/Frequently-Asked-Questions-and-Myths.pdf' },
       { label: 'איגוד בתי החולים הווטרינריים האמריקאי: הנחיות תזונה, 2021', url: 'https://www.aaha.org/globalassets/02-guidelines/2021-nutrition-and-weight-management/resourcepdfs/new-2021-aaha-nutrition-and-weight-management-guidelines-with-ref.pdf' },
       { label: 'בית הספר לווטרינריה של אוניברסיטת טאפטס: למה לא לבחור לפי הרכיבים', url: 'https://sites.tufts.edu/petfoodology/2019/03/01/stop-reading-your-pet-food-ingredient-list/' },
+      { label: 'בית הספר לווטרינריה של אוניברסיטת טאפטס: כמה חלבון צריך', url: 'https://sites.tufts.edu/petfoodology/2019/12/30/how-much-protein-should-my-pet-get/' },
+      { label: 'Merck Veterinary Manual: דרישות תזונה, כולל אחוזי חלבון', url: 'https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/nutritional-requirements-of-small-animals' },
       { label: 'Merck Veterinary Manual: מזון לכלבים ולחתולים', url: 'https://www.merckvetmanual.com/management-and-nutrition/nutrition-small-animals/dog-and-cat-foods' },
       { label: 'VCA: תזונה לגזעים גדולים ולגזעי ענק', url: 'https://vcahospitals.com/know-your-pet/nutritional-considerations-for-large-and-giant-breed-dogs' },
       { label: 'PDSA, ארגון וטרינרי בריטי: התזונה של הכלב', url: 'https://www.pdsa.org.uk/pet-help-and-advice/looking-after-your-pet/puppies-dogs/your-dogs-diet' },

@@ -80,6 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...polls.map((p) => ({ path: `/polls/${p.slug}`, priority: 0.6, changeFrequency: 'weekly' as ChangeFrequency })),
     { path: '/checklists', priority: 0.7, changeFrequency: 'monthly' },
     { path: '/tools/dog-id-card', priority: 0.75, changeFrequency: 'monthly' },
+    { path: '/tools/sitter-sheet', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/welcome', priority: 0.5, changeFrequency: 'monthly' },
     { path: '/tools/vaccine-reminder', priority: 0.75, changeFrequency: 'monthly' },
     { path: '/whats-new', priority: 0.5, changeFrequency: 'weekly' },

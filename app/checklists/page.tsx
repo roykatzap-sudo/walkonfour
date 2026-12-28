@@ -105,7 +105,7 @@ export default function ChecklistsPage() {
         <Checklist id="emergency-bag" groups={EMERGENCY_BAG} />
       </section>
 
-      <section id="puppy-week" style={{ scrollMarginTop: 96 }}>
+      <section id="puppy-week" className="print-new-page" style={{ scrollMarginTop: 96 }}>
         <h2 style={{ fontSize: 28, fontWeight: 900, color: 'var(--ink)', margin: '0 0 6px' }}>שבוע ראשון עם גור</h2>
         <p style={{ margin: '0 0 14px', fontSize: 16.5, lineHeight: 1.75, color: '#3a3128' }}>
           הדברים הקטנים שעושים את השבוע הראשון רגוע יותר. ההסבר המלא במדריך{' '}

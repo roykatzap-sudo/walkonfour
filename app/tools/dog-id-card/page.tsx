@@ -57,6 +57,7 @@ export default function DogIdCardPage() {
         <p style={{ margin: '18px 0 0', fontSize: 16.5, lineHeight: 1.8 }}>
           הכלב כבר אבד? <Link href="/tools/lost-dog-poster" className="link" style={{ fontWeight: 800 }}>הכינו מודעת כלב אבד</Link>, וקראו{' '}
           <Link href="/guides/lost-dog-first-24-hours" className="link" style={{ fontWeight: 800 }}>מה עושים ב-24 השעות הראשונות</Link>.
+          נוסעים ומשאירים אותו אצל מישהו? <Link href="/tools/sitter-sheet" className="link" style={{ fontWeight: 800 }}>הכינו דף עם אוכל, תרופות וטלפונים</Link>.
         </p>
       </section>
 

@@ -71,6 +71,8 @@ export const RU_SRC = {
   bite: { label: 'Минздрав Израиля: консультация и прививка от бешенства после укуса (по-русски)', url: 'https://www.gov.il/ru/service/treatment_after_animal_bite' },
   import: { label: 'Министерство сельского хозяйства Израиля: ввоз собак и кошек (по-английски)', url: 'https://www.gov.il/en/service/import_pets_cats_dogs' },
   memo2022: { label: 'Памятка о послаблениях для Украины и России, март 2022, срок действия истёк (по-русски, PDF)', url: 'https://old.fsvps.gov.ru/fsvps-docs/ru/importExport/israel/files/Pet_Entry_Mitigation.pdf' },
+  euReturn: { label: 'Еврокомиссия: возвращение с домашним животным из страны вне ЕС (по-английски)', url: 'https://food.ec.europa.eu/animals/movement-pets/eu-legislation/non-commercial-movement-non-eu-countries_en' },
+  euList: { label: 'Еврокомиссия: страны, для которых анализ на антитела не нужен (по-английски)', url: 'https://food.ec.europa.eu/animals/movement-pets/eu-legislation/listing-territories-and-non-eu-countries_en' },
   importForms: { label: 'Министерство сельского хозяйства Израиля: бланки для ввоза (иврит)', url: 'https://www.gov.il/he/pages/moag-pro-061' },
   heat: { label: 'PDSA: тепловой удар у собак (по-английски)', url: 'https://www.pdsa.org.uk/pet-help-and-advice/pet-health-hub/conditions/heatstroke-in-dogs' },
   heatIl: { label: 'Bruchim и др., 2006: 54 собаки с тепловым ударом в Израиле (по-английски)', url: 'https://pubmed.ncbi.nlm.nih.gov/16496921/' },

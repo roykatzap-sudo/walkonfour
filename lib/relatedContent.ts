@@ -62,6 +62,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-insurance', label: 'כמה עולה ביטוח לכלב', reason: 'מה מכוסה ומה לא, 60-150 ש"ח לחודש' },
   ],
   'spay-neuter-cost': [
+    { href: '/guides/neutering-adult-dog-behavior', label: 'סירוס כלב בוגר: מה משתנה בהתנהגות', reason: 'במה זה עוזר, במה לא, ומתי זה מחמיר' },
     { href: '/guides/dog-license-fee', label: 'כמה עולה רישיון לכלב', reason: '44 ש"ח לכלב מעוקר, 404 לכלב שלא' },
     { href: '/guides/vaccinations-2026', label: 'כמה עולה חיסון לכלב', reason: 'נדרש לפני הניתוח, 140-200 ש"ח אצל וטרינר פרטי' },
     { href: '/guides/vet-visit-cost', label: 'כמה עולה ביקור אצל וטרינר', reason: 'בדיקה לפני ניתוח וביקורת אחריו, כ-200-300 ש"ח' },
