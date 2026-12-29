@@ -11,6 +11,7 @@ export function groupHref(href?: string | null): string {
 
 /**
  * "הכלב של השבוע": התוכנית השבועית בקבוצה. on=false מוריד את הכרטיס מכל האתר.
+ * כבוי מ-29.12.2026: התוכנית הופסקה, לא להדליק בלי החלטה של בעל האתר.
  * post: הפוסט שבו מעלים מועמדים. כשפותחים שבוע חדש בפוסט אחר, מחליפים כאן.
  */
-export const WEEKLY_DOG = { on: true, post: `${FB_GROUP_URL}/posts/2602233336938196/` }
+export const WEEKLY_DOG = { on: false, post: `${FB_GROUP_URL}/posts/2602233336938196/` }
