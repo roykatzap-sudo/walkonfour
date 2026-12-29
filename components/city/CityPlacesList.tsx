@@ -104,7 +104,7 @@ export function CityVets({ name, vets, municipal, nearCities }: { name: string; 
           <p style={P}>
             <strong>מתקשרים לפני שנוסעים.</strong>{' '}
             {osm === 0
-              ? 'הפרטים נלקחו מהאתר של כל מרפאה. הסדר הוא לפי א״ב. '
+              ? `הפרטים נלקחו מהאתר של כל מרפאה. ${outside > 0 && outside < vets.length ? 'קודם מרפאות בעיר ואחריהן מרפאות באזור, לפי א״ב. ' : 'הסדר הוא לפי א״ב. '}`
               : checked === 0
                 ? `הפרטים ממפת OpenStreetMap, מ-${osmDate}, ולא נבדקו מול כל מרפאה. הסדר הוא מהקרובה למרכז העיר. `
                 : `מרפאות עם תאריך בדיקה מופיעות ראשונות, לפי א״ב. השאר ממפת OpenStreetMap, מ-${osmDate}, לפי קרבה למרכז העיר. `}

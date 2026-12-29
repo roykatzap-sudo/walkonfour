@@ -44,7 +44,7 @@ export type CityHub = {
   /** כמה מהגינות רשומות בעיר עצמה. הן הראשונות ב-parks. */
   inCityCount: number
   walks: Walk[]
-  /** מרפאות וטרינריות פרטיות: קודם אלה שנבדקו מול האתר שלהן לפי א״ב, ואז OpenStreetMap לפי קרבה. */
+  /** מרפאות וטרינריות פרטיות: קודם אלה שנבדקו מול האתר שלהן (בעיר ואז מחוצה לה, לפי א״ב), ואז OpenStreetMap לפי קרבה. */
   vets: HubPlace[]
   /** שירות וטרינרי של הרשות המקומית. לא מרפאה פרטית. */
   municipalVets: HubPlace[]
@@ -129,8 +129,8 @@ function fromVerified(v: VerifiedVet, cityName: string): HubPlace {
   return {
     id: v.id,
     name: v.name,
-    where: `${v.address} · ${cityName}`,
-    outside: null,
+    where: `${v.address} · ${v.outside ?? cityName}`,
+    outside: v.outside ?? null,
     phone: v.phone,
     phoneNote: v.phoneNote,
     hours: null,
@@ -149,7 +149,7 @@ const host = (u: string | null) => (u ? u.replace(/^https?:\/\/(www\.)?/, '').sp
 function mergeVets(slug: string, cityName: string, kind: VetKind, osm: HubPlace[]): HubPlace[] {
   const own = verifiedVets
     .filter((v) => v.citySlug === slug && v.kind === kind)
-    .sort((a, b) => a.name.localeCompare(b.name, 'he'))
+    .sort((a, b) => Number(!!a.outside) - Number(!!b.outside) || a.name.localeCompare(b.name, 'he'))
     .map((v) => {
       const card = fromVerified(v, cityName)
       return { ...card, nav: card.nav ?? osm.find((p) => p.id === v.osmId)?.nav ?? null }

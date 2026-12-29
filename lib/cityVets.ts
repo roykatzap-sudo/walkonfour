@@ -29,6 +29,8 @@ export type VerifiedVet = {
   checkedAt: string
   /** אותו מקום ב-OpenStreetMap: לא מוצג פעמיים, והניווט הוא לנקודה שם. */
   osmId?: string
+  /** שם היישוב, רק כשהמרפאה לא בעיר עצמה אלא באזור שלה. */
+  outside?: string
 }
 
 const CHECKED = '2026-12-16'
@@ -263,6 +265,34 @@ export const verifiedVets: VerifiedVet[] = [
     website: 'https://petvet.org.il/',
     emergency: 'לפי האתר, המרפאה מקבלת מקרי חירום אבל לא פתוחה 24/7. מתקשרים לפני שיוצאים.',
     sourceUrl: 'https://petvet.org.il/', checkedAt: '2026-12-28',
+  },
+  // ── עמק יזרעאל: ליישובים האלה אין עמוד עיר, ולכן הם מופיעים בעמוד של עפולה ──
+  {
+    id: 'v-tivon-center', citySlug: 'afula', kind: 'clinic', outside: 'קריית טבעון',
+    name: 'מרכז וטרינרי טבעון, ד"ר יואב קורן',
+    address: 'כלניות 7', navQuery: 'כלניות 7 קריית טבעון',
+    phone: '04-6737844', phoneNote: null,
+    website: 'https://www.tivonvet.co.il/',
+    emergency: 'לפי האתר, המרפאה משמשת מרכז חירום 24 שעות ביממה גם לתושבי עפולה, ונמצאת כ-25 דקות נסיעה משם.',
+    sourceUrl: 'https://www.tivonvet.co.il/blank-7', checkedAt: '2026-12-29',
+  },
+  {
+    id: 'v-ramat-yishay-leon', citySlug: 'afula', kind: 'clinic', outside: 'רמת ישי',
+    name: 'המרפאה של ד"ר דוד לאון',
+    address: 'החרוב 2', navQuery: 'החרוב 2 רמת ישי',
+    phone: '050-8383129', phoneNote: null,
+    website: 'https://www.dr-davidleon.info/',
+    emergency: 'לפי האתר, יש מענה 24/7, כולל שבתות וחגים. ייעוץ בטלפון החל מ-20:30 עולה 150 ש"ח.',
+    sourceUrl: 'https://www.dr-davidleon.info/', checkedAt: '2026-12-29',
+  },
+  {
+    id: 'v-ramat-yishay-ezra', citySlug: 'afula', kind: 'clinic', outside: 'רמת ישי',
+    name: 'המרפאה של ד"ר אבירם עזרא',
+    address: 'מעלה הרדוף 32', navQuery: 'מעלה הרדוף 32 רמת ישי',
+    phone: '04-3850044', phoneNote: null,
+    website: 'https://aviram-vet.co.il/',
+    emergency: null,
+    sourceUrl: 'https://aviram-vet.co.il/', checkedAt: '2026-12-29',
   },
   {
     id: 'm-afula', citySlug: 'afula', kind: 'municipal',
