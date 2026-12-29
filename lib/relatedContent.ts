@@ -533,6 +533,7 @@ const guideToGuides: Record<string, RelatedItem[]> = {
     { href: '/guides/dog-not-eating', label: 'הכלב לא אוכל', reason: 'כמה שעות מחכים לפי גיל וסימנים' },
   ],
   'rabies-israel-2026': [
+    { href: '/guides/rabies-puppy-hod-hasharon', label: 'גור עם כלבת בהוד השרון', reason: 'מי צריך לפנות ללשכת הבריאות עכשיו' },
     { href: '/guides/found-dog-what-to-do', label: 'מצאתי כלב ברחוב', reason: 'למי מתקשרים ואיפה סורקים שבב' },
     { href: '/guides/puppy-biting', label: 'גור נושך', reason: 'מה עושים ברגע עצמו, ומתי זה עובר' },
     { href: '/rabies-map', label: 'מפת הכלבת לפי יישוב', reason: 'אילו אירועים נרשמו עד 20 ק"מ מהבית' },
