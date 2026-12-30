@@ -2,7 +2,7 @@
    אירועי כלבת בישראל, לפי המאגר הפתוח של משרד החקלאות וביטחון המזון:
    https://data.gov.il/he/datasets/ministry_of_agriculture/rabies-occurrence
 
-   הדף נבנה מחדש פעמיים ביום ומושך את המאגר דרך ה-API הציבורי. אם המשיכה
+   הדף נבנה מחדש פעם ביום ומושך את המאגר דרך ה-API הציבורי. אם המשיכה
    נכשלת או חוזרת עם פחות נתונים מהצילום השמור, משתמשים בצילום (rabiesSnapshot.json).
    כל המספרים בטקסט נגזרים מכאן, כדי שלא יהיו שתי גרסאות של אותו מספר.
    ════════════════════════════════════════════════════════════ */
@@ -78,7 +78,7 @@ const sortKey = (e: RabiesEvent) => `${e.date || `${e.year}-00-00`}-${String(e.n
 export async function getRabiesEvents(): Promise<RabiesEvent[]> {
   try {
     const url = `https://data.gov.il/api/3/action/datastore_search?resource_id=${RESOURCE_ID}&limit=5000&fields=${FIELDS}`
-    const res = await fetch(url, { next: { revalidate: 43200 }, signal: AbortSignal.timeout(9000) })
+    const res = await fetch(url, { next: { revalidate: 86400 }, signal: AbortSignal.timeout(9000) })
     if (!res.ok) return snapshotEvents
     const json = (await res.json()) as { success?: boolean; result?: { records?: Record<string, unknown>[] } }
     const events = (json.result?.records ?? []).map(parseRecord).filter((e): e is RabiesEvent => e !== null)

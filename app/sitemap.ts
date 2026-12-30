@@ -35,7 +35,7 @@ type StaticEntry = {
   changeFrequency: ChangeFrequency
 }
 
-export const revalidate = 43200
+export const revalidate = 86400
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const rabiesLast = rabiesStats(await getRabiesEvents()).lastDate

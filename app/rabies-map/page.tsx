@@ -12,8 +12,8 @@ import { allCityHubs } from '@/lib/cityHubs'
 /** דוחות שהחזירו 404 באתר הממשלתי בבדיקה מ-16.12.2026. */
 const DEAD_LINKS = new Set<string>(deadRabiesLinks)
 
-// המאגר הרשמי נבדק מחדש פעמיים ביום
-export const revalidate = 43200
+// המאגר הרשמי נבדק מחדש פעם ביום
+export const revalidate = 86400
 
 const MOH_URL = 'https://www.gov.il/he/service/treatment_after_animal_bite'
 
@@ -233,7 +233,7 @@ export default async function RabiesMapPage() {
           מקור: <a href={RABIES_DATASET_URL} target="_blank" rel="noopener noreferrer" className="link">אירועי מחלת הכלבת בישראל, משרד החקלאות וביטחון המזון</a>. האירוע האחרון במאגר: <time dateTime={s.lastDate}>{hebrewDate(s.lastDate)}</time>.{' '}
           <span data-rabies-source={isLiveRabiesData(events) ? 'live' : 'saved'}>
             {isLiveRabiesData(events)
-              ? 'העמוד בודק פעמיים ביום אם המאגר התעדכן.'
+              ? 'העמוד בודק פעם ביום אם המאגר התעדכן.'
               : 'המאגר הרשמי לא היה זמין בבדיקה האחרונה, ולכן מוצג עותק ששמרנו ב-14 בדצמבר 2026.'}
           </span>
         </p>

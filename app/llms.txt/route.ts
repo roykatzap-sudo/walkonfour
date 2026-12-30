@@ -17,7 +17,7 @@ import { getRabiesEvents, rabiesStats } from '@/lib/rabies'
  * שפה מקבלים מפה תמציתית ומהימנה של התוכן והקישורים החשובים.
  */
 export const dynamic = 'force-static'
-export const revalidate = 43200
+export const revalidate = 86400
 
 export async function GET() {
   const u = (p: string) => `${SITE_URL}${p}`
