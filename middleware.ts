@@ -85,6 +85,6 @@ export async function middleware(request: NextRequest) {
  */
 export const config = {
   matcher: [
-    '/((?!$|(?!.*(?:\\.\\.|%2[eE]|%5[cC]))(?:_next/static|art|breeds-wc|film|wof|api|og|p|go|data|embed|ru|accessibility|articles|breeds|businesses|calculator|canaan-dog|checklists|cities|city|compare|contact|cookies|credits|dog-age|dog-food-prices|dog-friendly|dog-parks|emergency|facebook|faq|food|food-calculator|for-sites|glossary|guides|health|how-we-check|laws|map|match|names|near-me|polls|post-kit|prices|privacy|questions|quiz|rabies-map|search|soon|terms|tools|unsubscribe|vet|waitlist|walks|welcome|whats-new)(?:/|$)|(?:_next/image|favicon\\.ico|icon\\.png|icon-96\\.png|badge\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|search-index\\.json|search-parks\\.json|hero-opener(?:-640|-780)?\\.(?:png|webp))$).*)',
+    '/((?!$|(?!.*(?:\\.\\.|%2[eE]|%5[cC]))(?:_next/static|art|cards|breeds-wc|film|wof|api|og|p|go|data|embed|ru|accessibility|articles|breeds|businesses|calculator|canaan-dog|checklists|cities|city|compare|contact|cookies|credits|dog-age|dog-food-prices|dog-friendly|dog-parks|emergency|facebook|faq|food|food-calculator|for-sites|glossary|guides|health|how-we-check|laws|map|match|names|near-me|polls|post-kit|prices|privacy|questions|quiz|rabies-map|search|soon|terms|tools|unsubscribe|vet|waitlist|walks|welcome|whats-new)(?:/|$)|(?:_next/image|favicon\\.ico|icon\\.png|icon-96\\.png|badge\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|search-index\\.json|search-parks\\.json|hero-opener(?:-640|-780)?\\.(?:png|webp))$).*)',
   ],
 }

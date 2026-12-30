@@ -1,3 +1,4 @@
+import shareCards from './shareCards.json'
 import type { Metadata } from 'next'
 
 /**
@@ -30,6 +31,26 @@ export const SITE_TAGLINE = 'מדריכי גזעים, כלים ומפת גינו
 export const SITE_LOCALE = 'he_IL'
 
 /**
+ * כרטיסי השיתוף מוכנים מראש כקבצים ב-public/cards (scripts/build-share-cards.mjs), כי ציור שלהם
+ * בכל בקשה שרף את המכסה של Vercel (30.12.2026). כרטיס עם טקסט חדש שעוד לא נבנה מצויר ב-/og כמו קודם,
+ * אז שום דבר לא נשבר אם שכחו להריץ את הסקריפט.
+ */
+const CARDS = new Set<string>(shareCards)
+
+/** מזהה קצר לפי הטקסט של הכרטיס. אותה פונקציה בדיוק נמצאת בסקריפט. */
+export function cardId(s: string): string {
+  let a = 0xdeadbeef, b = 0x41c6ce57
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i)
+    a = Math.imul(a ^ c, 2654435761)
+    b = Math.imul(b ^ c, 1597334677)
+  }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909)
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909)
+  return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36)
+}
+
+/**
  * בונה כתובת לתמונת OG דינמית (מחולל /og) עם כותרת/תת-כותרת/תגית.
  * מחזיר נתיב יחסי - Next יהפוך אותו למוחלט לפי metadataBase.
  */
@@ -41,7 +62,8 @@ export function ogImageUrl(opts: { title?: string; subtitle?: string; tag?: stri
   // v = גרסת העיצוב של הכרטיס. מעלים אותה כשהכרטיס משתנה, כדי שפייסבוק וואטסאפ
   // לא ימשיכו להציג את התמונה הישנה מהמטמון. (v=2: יישור לימין ושם המותג בסדר הנכון.)
   p.set('v', '2')
-  return `/og?${p.toString()}`
+  const id = cardId(p.toString())
+  return CARDS.has(id) ? `/cards/${id}.jpg` : `/og?${p.toString()}`
 }
 
 /** תמונת שיתוף ברירת מחדל: כרטיס טקסט של האתר (1200x630).
@@ -142,7 +164,7 @@ export function buildMetadata(input: PageMetaInput): Metadata {
   const ogImage = absoluteUrl(imageUrl ?? DEFAULT_OG_IMAGE)
   // מידות התמונה: בלעדיהן פייסבוק לא מציג תמונה בשיתוף הראשון של קישור חדש
   // (הוא מוריד אותה ברקע, והתצוגה המקדימה יוצאת בלי תמונה).
-  const ogDims = /\/og(\/duel)?(\?|$)/.test(ogImage) || isUnsplash
+  const ogDims = /\/(og(\/duel)?(\?|$)|cards\/)/.test(ogImage) || isUnsplash
     ? { width: 1200, height: 630 }
     : {}
 

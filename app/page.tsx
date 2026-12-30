@@ -95,8 +95,8 @@ const u = (id: string, w = 600) =>
 const srcSetFor = (id: string, widths: number[]) =>
   widths.map((w) => `${u(id, w)} ${w}w`).join(', ')
 
-// העמוד נבנה מחדש לכל היותר פעם בחצי שעה, כדי שהשאלה של היום תגיע כבר מוכנה מהשרת.
-export const revalidate = 1800
+// העמוד נבנה מחדש לכל היותר פעם בשעתיים (כל בנייה נספרת במכסה של Vercel), כדי שהשאלה של היום תגיע כבר מוכנה מהשרת.
+export const revalidate = 7200
 
 export default function Home() {
   return (

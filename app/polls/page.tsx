@@ -18,7 +18,7 @@ export const metadata = buildMetadata({
 })
 
 // השאלה מתחלפת בחצות, והעמוד נבנה מחדש לכל היותר עשר דקות אחר כך.
-export const revalidate = 600
+export const revalidate = 3600
 
 export default function PollsPage() {
   const today = pollOfTheDay()

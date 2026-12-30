@@ -12,7 +12,7 @@ export async function GET(req: Request) {
   const city = new URL(req.url).searchParams.get('city')
   if (!isCity(city)) return NextResponse.json({ ok: false, error: 'city' }, { status: 400 })
   const features = await approvedFeaturesForCity(city)
-  return NextResponse.json({ ok: true, features }, { headers: { 'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=600' } })
+  return NextResponse.json({ ok: true, features }, { headers: { 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=7200' } })
 }
 
 /** ציבורי: דיווח על מה שיש בגינה. נשמר כ-pending עד אישור. */
