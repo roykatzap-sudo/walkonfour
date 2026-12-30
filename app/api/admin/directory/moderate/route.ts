@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache'
 import { NextResponse } from 'next/server'
 import { adminTokenSet, isAdminRequest } from '@/lib/adminAuth'
 import { moderate } from '@/lib/directory/store'
@@ -31,6 +32,9 @@ export async function POST(req: Request) {
   if (result === 'err') {
     return NextResponse.json({ ok: false, error: 'server' }, { status: 500 })
   }
+
+  // דפי העסקים שמורים. כל שינוי בניהול מופיע בהם מיד.
+  revalidatePath('/businesses/[slug]', 'page')
 
   return NextResponse.json({ ok: true })
 }

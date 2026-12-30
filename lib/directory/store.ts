@@ -70,10 +70,16 @@ export async function listLiveBusinesses(
   })
 }
 
-export async function getBusinessBySlug(
-  slug: string,
-): Promise<{ business: PublicBusiness; reviews: PublicReview[] } | null> {
-  return withDirectoryDb(async (c) => {
+type BusinessWithReviews = { business: PublicBusiness; reviews: PublicReview[] }
+
+export async function getBusinessBySlug(slug: string): Promise<BusinessWithReviews | null> {
+  const result = await loadBusinessBySlug(slug)
+  return result === 'unavailable' ? null : result
+}
+
+/** כמו getBusinessBySlug, אבל מבדיל בין עסק שלא קיים (null) לבין מסד נתונים שלא ענה. */
+export async function loadBusinessBySlug(slug: string): Promise<BusinessWithReviews | null | 'unavailable'> {
+  const answer = await withDirectoryDb(async (c): Promise<{ found: BusinessWithReviews | null }> => {
     // עסק חי בלבד
     const bizSql = `
       SELECT
@@ -89,7 +95,7 @@ export async function getBusinessBySlug(
       GROUP BY b.id
     `
     const { rows: bizRows } = await c.query(bizSql, [slug])
-    if (bizRows.length === 0) return null
+    if (bizRows.length === 0) return { found: null }
 
     const business = rowToBusiness(bizRows[0])
 
@@ -103,8 +109,9 @@ export async function getBusinessBySlug(
     const { rows: revRows } = await c.query(revSql, [business.id])
     const reviews = revRows.map((r) => toPublic(rowToReview(r)))
 
-    return { business: toPublic(business), reviews }
+    return { found: { business: toPublic(business), reviews } }
   })
+  return answer ? answer.found : 'unavailable'
 }
 
 export async function addBusiness(

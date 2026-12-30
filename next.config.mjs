@@ -54,7 +54,20 @@ const nextConfig = {
       { source: '/', headers: securityHeaders },
       { source: '/:path((?!embed/).*)', headers: securityHeaders },
       { source: '/embed/:path*', headers: embedHeaders },
+      // תמונות וסרטון: הדפדפן שומר שבוע ולא שואל שוב בכל דף. מחליפים תמונה? שם חדש או ?v= חדש.
+      { source: '/:dir(wof|breeds-wc|film|cards)/:file*', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
+      { source: '/hero-opener:rest(.*)', headers: [{ key: 'Cache-Control', value: 'public, max-age=604800, stale-while-revalidate=86400' }] },
     ]
+  },
+  async rewrites() {
+    return {
+      // סקר עם עיר בקישור: אותו דף, עם תמונת השיתוף של העיר. כך אין צורך לבנות את דף הסקר בכל כניסה.
+      beforeFiles: [
+        { source: '/polls/:slug', has: [{ type: 'query', key: 'city', value: '(?<city>[a-z-]{2,30})' }], destination: '/polls/:slug/in/:city' },
+      ],
+      afterFiles: [],
+      fallback: [],
+    }
   },
   async redirects() {
     return [

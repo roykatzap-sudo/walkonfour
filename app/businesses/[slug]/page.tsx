@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { Icon } from '@/components/shared/Icon'
 import { notFound } from 'next/navigation'
 import { QuietLink as Link } from '@/components/shared/QuietLink'
@@ -5,13 +6,22 @@ import { buildMetadata, absoluteUrl } from '@/lib/seo'
 import { JsonLd, localBusinessSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { Stars } from '@/components/shared/Stars'
 import { BIZ_CATEGORY_ICON, type BizCategory } from '@/lib/businesses'
-import { getBusinessBySlug } from '@/lib/directory/store'
+import { loadBusinessBySlug } from '@/lib/directory/store'
 import { ReviewForm } from '@/components/businesses/ReviewForm'
 import { ReportButton } from '@/components/businesses/ReportButton'
 import { BusinessBadge } from '@/components/businesses/BusinessBadge'
 import type { PublicReview } from '@/lib/directory/types'
 
-export const dynamic = 'force-dynamic'
+// נבנה בכניסה הראשונה ונשמר. אישור, הסתרה או מחיקה בניהול מרעננים אותו מיד (app/api/admin/directory/moderate).
+export const revalidate = 86400
+export const generateStaticParams = () => []
+
+const loadBusiness = cache(async (slug: string) => {
+  const result = await loadBusinessBySlug(slug)
+  // תקלה זמנית במסד הנתונים לא נשמרת כ"העסק לא נמצא"
+  if (result === 'unavailable') throw new Error('directory unavailable')
+  return result
+})
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -26,7 +36,7 @@ function safeDecode(s: string): string {
 
 export async function generateMetadata({ params }: Props) {
   const slug = safeDecode((await params).slug)
-  const result = await getBusinessBySlug(slug)
+  const result = await loadBusiness(slug)
   if (!result) return buildMetadata({ title: 'העסק לא נמצא', path: `/businesses/${slug}`, noindex: true })
   const { business } = result
   const categoryLabel = business.category
@@ -90,7 +100,7 @@ function ReviewItem({ review }: { review: PublicReview }) {
 
 export default async function BusinessDetailPage({ params }: Props) {
   const slug = safeDecode((await params).slug)
-  const result = await getBusinessBySlug(slug)
+  const result = await loadBusiness(slug)
   if (!result) notFound()
 
   const { business, reviews } = result

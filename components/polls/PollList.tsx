@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { votesLabel } from '@/lib/polls'
+import { keepFresh } from './keepFresh'
 import { hasVoted } from './pollStore'
 
 /** רשימת סקרים עם מספר ההצבעות בזמן אמת. בלי חיבור פשוט לא מוצג מספר. */
@@ -12,13 +13,8 @@ export function PollList({ items }: { items: { slug: string; q: string }[] }) {
 
   useEffect(() => {
     setMine(items.filter((p) => hasVoted(p.slug)).map((p) => p.slug))
-    const load = () => {
-      if (document.visibilityState !== 'visible') return
-      fetch('/api/polls').then((r) => r.json()).then((d) => { if (d.ok) setTotals(d.totals) }).catch(() => {})
-    }
-    load()
-    const timer = window.setInterval(load, 15_000)
-    return () => window.clearInterval(timer)
+    const load = () => fetch('/api/polls').then((r) => r.json()).then((d) => { if (d.ok) setTotals(d.totals); return Boolean(d.ok) }).catch(() => false)
+    return keepFresh(load).stop
   }, [items])
 
   return (

@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
+import { keepFresh } from './keepFresh'
 import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { pollCityName as cityName } from '@/lib/pollCities'
 import { COMMENT_MAX, NICK_MAX, type Poll, type PollComment } from '@/lib/polls'
@@ -11,7 +12,6 @@ import { timeLimit } from '@/lib/timeLimit'
 /* תגובות מתחת לשאלה. כותב רק מי שהצביע, והתשובה שלו מוצגת ליד התגובה.
    הטקסט מוצג כטקסט רגיל בלבד (React), בלי קישורים ובלי HTML. */
 
-const REFRESH_MS = 15_000
 const PROBLEMS: Record<string, string> = {
   rate: 'כתבתם כמה תגובות ברצף. חכו דקה ונסו שוב.',
   limit: 'אפשר לכתוב עד שלוש תגובות בכל שאלה.',
@@ -61,7 +61,7 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
       const list = data.comments as PollComment[]
       setFailed(false)
       const cur = shownRef.current
-      if (!cur) { setShown(list); return }
+      if (!cur) { setShown(list); return true }
       const known = new Set(cur.map((c) => c.id))
       const newest = cur.reduce((m, c) => Math.max(m, c.id), 0)
       const byId = new Map(list.map((c) => [c.id, c]))
@@ -69,15 +69,15 @@ export function PollComments({ poll, me, remember, onVote }: { poll: Poll; me: M
       setWaiting(isNew ? list : null)
       // תגובה שנכתבה ממש עכשיו עדיין לא נמצאת בעותק השמור, ולכן לא מסירים אותה בדקה הראשונה.
       setShown(cur.filter((c) => byId.has(c.id) || Date.now() - c.at < 60_000).map((c) => byId.get(c.id) ?? c))
+      return true
     } catch {
       setFailed(true)
+      return false
     }
   }, [base])
 
   useEffect(() => {
-    load()
-    const timer = window.setInterval(() => { if (document.visibilityState === 'visible') load() }, REFRESH_MS)
-    return () => window.clearInterval(timer)
+    return keepFresh(load).stop
   }, [load])
 
   async function call(url: string, method: string, data: object) {

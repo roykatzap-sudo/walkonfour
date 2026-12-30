@@ -26,5 +26,5 @@ export async function GET(
     to.searchParams.set('utm_source', shared ?? 'fb_post')
     to.searchParams.set('utm_campaign', ['poll', poll.slug, city].filter(Boolean).join('-'))
   }
-  return NextResponse.redirect(to, { status: 302, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } })
+  return NextResponse.redirect(to, { status: 302, headers: { 'Cache-Control': 'public, max-age=0, s-maxage=86400', 'X-Robots-Tag': 'noindex, nofollow' } })
 }

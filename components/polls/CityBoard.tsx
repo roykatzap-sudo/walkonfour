@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { keepFresh } from './keepFresh'
 import { pollCities } from '@/lib/pollCities'
 import { CITY_BOARD_MIN, TOTAL_SHOW_MIN, votesLabel } from '@/lib/polls'
 import { lastCity } from './pollStore'
@@ -21,13 +22,9 @@ export function CityBoard() {
   useEffect(() => {
     setMine(lastCity())
     let alive = true
-    const load = () => {
-      if (document.visibilityState !== 'visible') return
-      fetch('/api/polls').then((r) => r.json()).then((d) => { if (alive && d.ok) setData({ totals: d.totals, cities: d.cities ?? {} }) }).catch(() => {})
-    }
-    load()
-    const timer = window.setInterval(load, 120_000)
-    return () => { alive = false; window.clearInterval(timer) }
+    const load = () => fetch('/api/polls').then((r) => r.json()).then((d) => { if (alive && d.ok) setData({ totals: d.totals, cities: d.cities ?? {} }); return Boolean(d.ok) }).catch(() => false)
+    const fresh = keepFresh(load)
+    return () => { alive = false; fresh.stop() }
   }, [])
 
   if (!data) return null

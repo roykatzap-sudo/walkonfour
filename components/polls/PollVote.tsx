@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { keepFresh } from './keepFresh'
 import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { pollCityName as cityName } from '@/lib/pollCities'
 import { PCT_MIN_VOTES, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
@@ -14,12 +15,8 @@ import { lastCity, loadVote, saveVote, type MyVote } from './pollStore'
 import { timeLimit } from '@/lib/timeLimit'
 
 /* שאלה אחת בעמוד. לחיצה אחת מצביעה, והתשובות עצמן הופכות במקום לעמודות של
-   התוצאות. אחר כך: העיר מול כל הארץ, ותגובות. המספרים מתרעננים כל כמה שניות,
-   רק כשהעמוד גלוי. העיר מגיעה מהקישור (?city=) או נבחרת אחרי ההצבעה. */
-
-const REFRESH_MS = 5000
-/** בעמוד הבית הסקר הוא חלק מהעמוד ולא כולו: מרעננים לאט יותר. */
-const REFRESH_COMPACT_MS = 15_000
+   התוצאות. אחר כך: העיר מול כל הארץ, ותגובות. המספרים מתרעננים פעם בדקה
+   (keepFresh), רק כשהסקר על המסך. העיר מגיעה מהקישור (?city=) או נבחרת אחרי ההצבעה. */
 
 type Phase = 'vote' | 'results'
 type Problem = null | 'vote' | 'rate'
@@ -48,8 +45,10 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
       if (!data.ok) throw new Error(data.error)
       accept(data.results)
       setOffline(false)
+      return true
     } catch {
       setOffline(true)
+      return false
     }
   }, [poll.slug, accept])
 
@@ -64,29 +63,18 @@ export function PollVote({ poll, heading: H = 'h1', compact = false }: { poll: P
   // המספרים מתרעננים רק כשהלשונית גלויה והסקר עצמו על המסך
   useEffect(() => {
     const el = rootRef.current
-    let timer: number | null = null
     let seen = false
-    const start = () => {
-      if (timer !== null) window.clearInterval(timer)
-      timer = null
-      if (document.visibilityState !== 'visible' || !seen) return
-      load()
-      timer = window.setInterval(load, compact ? REFRESH_COMPACT_MS : REFRESH_MS)
-    }
+    const numbers = keepFresh(load, () => seen)
     const io = new IntersectionObserver((entries) => {
-      const now = entries[entries.length - 1]!.isIntersecting
-      if (now === seen) return
-      seen = now
-      start()
+      seen = entries[entries.length - 1]!.isIntersecting
+      if (seen) numbers.check()
     })
     if (el) io.observe(el)
-    document.addEventListener('visibilitychange', start)
     return () => {
       io.disconnect()
-      if (timer !== null) window.clearInterval(timer)
-      document.removeEventListener('visibilitychange', start)
+      numbers.stop()
     }
-  }, [load, compact])
+  }, [load])
 
   const remember = useCallback((next: MyVote) => {
     setMe(next)
