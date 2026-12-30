@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { RU_FOR } from '@/lib/ruLinks'
 
 /** שורה קטנה ברוסית בעמוד בעברית, רק כשיש עמוד ברוסית על אותו נושא. */

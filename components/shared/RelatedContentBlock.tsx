@@ -10,7 +10,7 @@
    רכיב שרת טהור: בלי state, בלי אפקטים, בלי תלויות חיצוניות.
    ════════════════════════════════════════════════════════════ */
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { RelatedItem } from '@/lib/relatedContent'
 
 /* אייקון כף רגל בקו נקי, במקום אמוג'י (מדיניות האתר). */

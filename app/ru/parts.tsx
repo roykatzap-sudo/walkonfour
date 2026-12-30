@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { ReactNode } from 'react'
 import { buildMetadata, absoluteUrl } from '@/lib/seo'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'

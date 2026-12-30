@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { breedArticles, getArticle, hasArticle } from '@/lib/articles'

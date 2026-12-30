@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { timeAgo } from '@/lib/utils'
 import { Tilt3D } from '@/components/fx/Tilt3D'
 import type { ForumPost } from '@/types'

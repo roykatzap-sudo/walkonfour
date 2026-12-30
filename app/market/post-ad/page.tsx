@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { useToast } from '@/components/shared/Toast'
 import { MARKET_CATEGORIES, type ItemCondition } from '@/lib/market'

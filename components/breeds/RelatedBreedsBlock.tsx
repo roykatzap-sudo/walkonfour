@@ -4,7 +4,7 @@
    הם boost עצום ל-rankings (קישורים פנימיים = הצבעת אמון).
    ════════════════════════════════════════════════════════════ */
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { breeds } from '@/lib/breeds'
 import { getRelatedBreeds } from '@/lib/relatedBreeds'
 

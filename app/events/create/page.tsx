@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { EventForm } from '@/components/events/EventForm'
 
 export const metadata = { title: 'יצירת אירוע · קהילה על ארבע' }

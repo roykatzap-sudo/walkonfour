@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 import { usePathname, useRouter } from 'next/navigation'
 import { GroupLink } from '@/components/shared/GroupLink'

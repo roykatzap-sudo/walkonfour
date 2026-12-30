@@ -1,5 +1,5 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { guides } from '@/lib/guides'
 import { GuidesBrowser, type GuideCard } from '@/components/guides/GuidesBrowser'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'

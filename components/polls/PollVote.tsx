@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { pollCityName as cityName } from '@/lib/pollCities'
 import { PCT_MIN_VOTES, pct, votesLabel, type Poll, type PollResults } from '@/lib/polls'
 import { GroupLink } from '@/components/shared/GroupLink'

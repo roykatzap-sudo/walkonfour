@@ -6,7 +6,7 @@ import { PageArt } from '@/components/shared/PageArt'
 import { ScrollRegion } from '@/components/shared/ScrollRegion'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { FEED_MODES, KCAL_RANGE, calcFood } from '@/lib/foodCalc'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 
 /* הטבלה מחושבת מאותה נוסחה של המחשבון (lib/foodCalc.ts), ולכן שניהם תמיד מסכימים. */
 const WEIGHTS = [3, 5, 8, 10, 15, 20, 25, 30, 40, 50]

@@ -1,6 +1,6 @@
 import { EMERGENCY_CASES } from '@/lib/emergencyCases'
 import { Fragment } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'

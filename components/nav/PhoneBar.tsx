@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { usePathname } from 'next/navigation'
 import { Icon, type IconName } from '@/components/shared/Icon'
 

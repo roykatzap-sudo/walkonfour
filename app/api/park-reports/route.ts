@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export async function GET() {
   const approved = await approvedParkReports()
   // רק מה שהמפה מציגה. ההערה החופשית של המדווח נשארת בפאנל הניהול.
-  return NextResponse.json({ configured: reportsConfigured(), parks: approved.map(({ name, city, coord }) => ({ name, city, coord })) })
+  return NextResponse.json({ configured: reportsConfigured(), parks: approved.map(({ name, city, coord }) => ({ name, city, coord })) }, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600' } })
 }
 
 /** ציבורי: שליחת דיווח על גינה חסרה (נשמר כ-pending). */

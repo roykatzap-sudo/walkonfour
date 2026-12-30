@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { FaqAccordion } from '@/components/marketing/FaqAccordion'
 import { JsonLd, faqSchema } from '@/components/seo/JsonLd'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'

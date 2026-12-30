@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { Counter } from '@/components/shared/Counter'
 import { MapSection } from '@/components/map/MapSection'
 import { Reveal3D } from '@/components/fx/Reveal3D'

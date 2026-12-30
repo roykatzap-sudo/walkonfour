@@ -2,7 +2,7 @@
 
 import { Icon } from '@/components/shared/Icon'
 import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { BizCard } from '@/components/businesses/BizCard'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import {

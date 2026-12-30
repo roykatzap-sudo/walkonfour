@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { GroupLink } from '@/components/shared/GroupLink'
 
 /* בלי זה, עמודי 404 יורשים מה-layout את הכותרת ואת הכתובת הקנונית של דף הבית. */

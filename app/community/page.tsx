@@ -1,5 +1,5 @@
 import { buildMetadata } from '@/lib/seo'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { redirect } from 'next/navigation'
 import { getCurrentUser } from '@/lib/community/auth'
 import { withCommunityDb } from '@/lib/community/db'

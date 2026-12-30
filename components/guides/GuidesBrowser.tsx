@@ -8,7 +8,7 @@
    ════════════════════════════════════════════════════════════ */
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 
 export type GuideCard = { slug: string; title: string; excerpt: string; category: string; readMinutes: number; photo: string }
 

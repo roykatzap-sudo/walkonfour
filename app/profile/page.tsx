@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { createClient } from '@/lib/supabase/client'
 import { useToast } from '@/components/shared/Toast'
 import {

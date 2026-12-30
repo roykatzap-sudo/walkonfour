@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { spaySubsidyFor, SPAY_CHECKED } from '@/lib/spaySubsidies'
 
 /** שורה על עיקור מסובסד בעמוד עיר. מוצגת רק כשיש פרסום שקראנו על הרשות הזאת. */

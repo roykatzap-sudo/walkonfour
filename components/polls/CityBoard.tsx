@@ -26,7 +26,7 @@ export function CityBoard() {
       fetch('/api/polls').then((r) => r.json()).then((d) => { if (alive && d.ok) setData({ totals: d.totals, cities: d.cities ?? {} }) }).catch(() => {})
     }
     load()
-    const timer = window.setInterval(load, 30_000)
+    const timer = window.setInterval(load, 120_000)
     return () => { alive = false; window.clearInterval(timer) }
   }, [])
 

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { GroupLink } from '@/components/shared/GroupLink'
 
 /* כלב אבד או נמצא בעיר: מודעה בדקה (נוצרת בדפדפן, שום פרט לא נשלח לאתר), ופוסט חדש בקבוצה.

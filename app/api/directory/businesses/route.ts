@@ -16,7 +16,7 @@ export async function GET(req: Request) {
     ok: true,
     configured: directoryConfigured(),
     businesses: businesses ?? [],
-  })
+  }, businesses ? { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=300, stale-while-revalidate=600' } } : undefined)
 }
 
 /** POST /api/directory/businesses - הגשת עסק חדש */

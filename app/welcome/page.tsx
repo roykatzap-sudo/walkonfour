@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { ogImageUrl } from '@/lib/seo'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { allCityHubs } from '@/lib/cityHubs'

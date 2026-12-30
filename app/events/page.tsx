@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { createClient } from '@/lib/supabase/server'
 import { safeQuery } from '@/lib/safeQuery'
 import { demoEvents } from '@/lib/demo'

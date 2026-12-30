@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { buildMetadata } from '@/lib/seo'
 import { NO_CITY_SLUG } from '@/lib/parkPaths'

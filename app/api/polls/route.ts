@@ -10,5 +10,5 @@ export async function GET() {
   if (!all) return NextResponse.json({ ok: false, error: 'unavailable' }, { status: 503, headers: { 'Cache-Control': 'no-store' } })
   const totals = Object.fromEntries(polls.map((p) => [p.slug, all.totals[p.slug] ?? 0]))
   const cities = Object.fromEntries(Object.entries(all.cities).filter(([, n]) => n >= CITY_BOARD_MIN))
-  return NextResponse.json({ ok: true, totals, cities }, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=10, stale-while-revalidate=20' } })
+  return NextResponse.json({ ok: true, totals, cities }, { headers: { 'Cache-Control': 'public, max-age=0, s-maxage=60, stale-while-revalidate=120' } })
 }

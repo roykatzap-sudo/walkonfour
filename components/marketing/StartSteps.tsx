@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 
 export type StartStep = {
   /** מספר הצעד (1, 2, 3 …) - מוצג בעיגול הממוספר */

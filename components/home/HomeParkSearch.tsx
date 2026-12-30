@@ -2,7 +2,7 @@
 
 import { useMemo, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { cityKey, norm } from '@/components/map/parkSearch'
 
 export type HomePlace = { city: string; href: string; count: number }

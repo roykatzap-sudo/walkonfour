@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { PollNote } from '@/components/polls/PollNote'

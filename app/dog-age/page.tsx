@@ -1,5 +1,5 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { DogAgeCalculator } from '@/components/tools/DogAgeCalculator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { JsonLd, softwareAppSchema } from '@/components/seo/JsonLd'

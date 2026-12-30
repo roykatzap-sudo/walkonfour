@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 
 /**
  * כותרת סקשן מגזיני אחידה לדייג׳סט: תווית קטנה, כותרת גדולה, תיאור,

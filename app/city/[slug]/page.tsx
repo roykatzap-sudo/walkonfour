@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { buildMetadata, ogImageUrl, SITE_URL } from '@/lib/seo'
 import { HowWeCheckLink } from '@/components/trust/HowWeCheckLink'

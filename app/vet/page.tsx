@@ -1,5 +1,5 @@
 import { Icon } from '@/components/shared/Icon'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { FaqAccordion, type FaqGroup } from '@/components/marketing/FaqAccordion'
 import { JsonLd, faqSchema, type FaqItem } from '@/components/seo/JsonLd'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'

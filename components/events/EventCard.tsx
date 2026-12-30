@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { createClient } from '@/lib/supabase/client'

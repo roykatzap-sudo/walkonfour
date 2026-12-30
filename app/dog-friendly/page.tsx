@@ -1,5 +1,5 @@
 import { Icon, type IconName } from '@/components/shared/Icon'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'
 import { JsonLd, articleSchema, breadcrumbSchema, faqSchema } from '@/components/seo/JsonLd'

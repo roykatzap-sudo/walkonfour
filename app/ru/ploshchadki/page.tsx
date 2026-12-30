@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { RU_SRC as S } from '@/lib/ruPages'
 import { RU_CITIES, RU_PARKS, RU_TOP } from '@/lib/ruCities'
 import { List, P, RuPage, T, ruMetadata, type Faq } from '../parts'

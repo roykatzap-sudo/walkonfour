@@ -10,7 +10,7 @@
    ════════════════════════════════════════════════════════════ */
 
 import { useMemo } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { ListingCard } from '@/components/market/ListingCard'
 import { AdoptCard } from '@/components/adopt/AdoptCard'

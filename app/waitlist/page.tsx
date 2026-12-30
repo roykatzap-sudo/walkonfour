@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata } from '@/lib/seo'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { Icon, type IconName } from '@/components/shared/Icon'

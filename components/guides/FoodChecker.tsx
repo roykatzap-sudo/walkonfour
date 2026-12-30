@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { FOODS, VERDICTS, type Food, type Verdict } from '@/lib/foodSafety'
 import { FOOD_HREFS } from '@/lib/foodLinks'
 

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { absoluteUrl, buildMetadata, ogImageUrl } from '@/lib/seo'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
@@ -30,7 +30,8 @@ export async function generateMetadata(props: Props) {
     title: metaTitle(p),
     description: metaDescription(p, nearbyParks(p)),
     path: p.path,
-    image: ogImageUrl({ title: p.label, subtitle: [p.city, ...factWords(p)].filter(Boolean).join(' · ') || 'מיקום וניווט', tag: 'גינת כלבים' }),
+    // תמונה אחת לכל יישוב ולא לכל גינה: כל תמונה שונה עולה ציור בשרת, והיו כאן 741. שם הגינה מופיע בכותרת השיתוף.
+    image: ogImageUrl({ title: p.city ? `גינות כלבים ב${p.city}` : 'גינות כלבים בישראל', subtitle: 'מיקום, מתקנים וניווט', tag: 'גינת כלבים' }),
   })
   return p.gate === 'ok' ? meta : { ...meta, robots: { index: false, follow: true } }
 }

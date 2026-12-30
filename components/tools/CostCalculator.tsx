@@ -3,7 +3,7 @@
 import { BREED_LIFESPAN } from '@/lib/lifespan'
 import { Icon } from '@/components/shared/Icon'
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { useCountUp } from './useCountUp'
 import { ShareResult } from '@/components/shared/ShareResult'

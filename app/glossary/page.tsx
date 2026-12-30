@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl, SITE_URL } from '@/lib/seo'
 import { glossary, GLOSSARY_GROUPS } from '@/lib/glossary'

@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { WalkBoard } from '@/components/walks/WalkCard'
 import '@/components/walks/walks.css'

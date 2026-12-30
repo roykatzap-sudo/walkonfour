@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 
 export function CommunityHeader({ nickname }: { nickname: string }) {
   const router = useRouter()

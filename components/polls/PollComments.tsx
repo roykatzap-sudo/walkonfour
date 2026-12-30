@@ -1,7 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useId, useRef, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { pollCityName as cityName } from '@/lib/pollCities'
 import { COMMENT_MAX, NICK_MAX, type Poll, type PollComment } from '@/lib/polls'
 import { Paw } from './PollScene'

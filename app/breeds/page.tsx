@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { breeds } from '@/lib/breeds'
 import { JsonLd, breedListSchema } from '@/components/seo/JsonLd'
 import { ogImageUrl } from '@/lib/seo'

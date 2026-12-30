@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { groupQuestions } from '@/lib/groupQuestions'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { PageArt } from '@/components/shared/PageArt'

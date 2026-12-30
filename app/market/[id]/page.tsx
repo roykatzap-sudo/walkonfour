@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { demoListings, listingImg, formatPrice, CONDITION_STYLE } from '@/lib/market'
 import { ContactSeller } from '@/components/market/ContactSeller'

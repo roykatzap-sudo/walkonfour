@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { GroupLink } from '@/components/shared/GroupLink'
 import type { Community } from '@/lib/communities'
 import { img } from '@/lib/communities'

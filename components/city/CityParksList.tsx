@@ -1,5 +1,5 @@
 import { PARK_NOTICES } from '@/lib/parkNotes'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { DogPark } from '@/types'
 import { KeepPlace } from '@/components/parks/KeepPlace'
 import { mainParkPath } from '@/lib/parkPages'

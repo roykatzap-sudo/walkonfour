@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { eventsNear, getRabiesEvents, isInCity, yearAgo } from '@/lib/rabies'
 
 const KM = 20

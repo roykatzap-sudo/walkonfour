@@ -12,7 +12,7 @@ import { BreedSources } from '@/components/breeds/BreedSources'
 import { RelatedBreedsBlock } from '@/components/breeds/RelatedBreedsBlock'
 import { JoinCommunityCard } from '@/components/fx/JoinCommunityCard'
 import { comparisons } from '@/lib/comparisons'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { RuLink } from '@/components/shared/RuLink'
 import {
   JsonLd,

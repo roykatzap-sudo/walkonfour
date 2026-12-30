@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { MapExplorer } from '@/components/map/MapSection'
 import { DOG_PARK_COUNT } from '@/lib/siteStats'

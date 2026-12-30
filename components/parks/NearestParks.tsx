@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { useState } from 'react'
 import type { DogPark } from '@/types'
 import { ParkInvite } from '@/components/parks/ParkInvite'

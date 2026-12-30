@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { AdoptBoard } from '@/components/adopt/AdoptCard'
 import { DemoBanner } from '@/components/shared/DemoBanner'
 import { FloatingPaws } from '@/components/fx/FloatingPaws'

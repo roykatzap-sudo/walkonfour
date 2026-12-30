@@ -1,6 +1,6 @@
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { Icon, type IconName } from '@/components/shared/Icon'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { GroupLink } from '@/components/shared/GroupLink'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { Reveal3D } from '@/components/fx/Reveal3D'

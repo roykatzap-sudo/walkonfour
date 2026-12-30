@@ -2,7 +2,7 @@
 
 import { Icon } from '@/components/shared/Icon'
 import { useEffect, useMemo, useRef, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { breedAlt, breedFace } from '@/lib/breeds'
 import { QUESTIONS, topMatches, type Answers, type MatchResult } from '@/lib/matcher'
 import { Reveal3D } from '@/components/fx/Reveal3D'

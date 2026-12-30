@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { notFound } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import { safeQuery } from '@/lib/safeQuery'

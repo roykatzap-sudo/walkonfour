@@ -3,7 +3,7 @@
 import { breedAliases } from '@/lib/breedAliases'
 import { Icon } from '@/components/shared/Icon'
 import { memo, useMemo, useState } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { Reveal3D } from '@/components/fx/Reveal3D'
 import { FavButton } from '@/components/shared/FavButton'
 import { breedAlt, breedFace, BREED_SIZES, type Breed } from '@/lib/breeds'

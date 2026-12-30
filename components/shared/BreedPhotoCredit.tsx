@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { BREED_PHOTOS } from '@/lib/breedPhotos'
 
 /** שורת קרדיט קצרה מתחת לתצלום של גזע: מי צילם, מאיפה ובאיזה רישיון. הפרטים המלאים ב-/credits. */

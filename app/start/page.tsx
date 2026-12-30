@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { StartSteps, type StartStep } from '@/components/marketing/StartSteps'
 import { CtaBanner } from '@/components/marketing/CtaBanner'
 

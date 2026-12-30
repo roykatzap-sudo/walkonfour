@@ -1,7 +1,7 @@
 'use client'
 
 import { Icon } from '@/components/shared/Icon'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { Stars } from '@/components/shared/Stars'
 import { BIZ_CATEGORY_ICON, type BizCategory } from '@/lib/businesses'
 import type { PublicBusiness } from '@/lib/directory/types'

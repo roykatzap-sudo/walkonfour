@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import type { HubPlace } from '@/lib/cityHubs'
 import { OSM_DATA_DATE } from '@/lib/cityPlaces'
 

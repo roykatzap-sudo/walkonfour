@@ -1,6 +1,6 @@
 /* דף הבית: השאלות שבעלי כלבים מגיעים איתן, עם קישור ישר למדריך.
    רכיב שרת, בלי JavaScript בדפדפן. */
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { getGuide, guides } from '@/lib/guides'
 import { Icon, type IconName } from '@/components/shared/Icon'
 

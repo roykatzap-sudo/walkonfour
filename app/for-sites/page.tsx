@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { EmbedPicker } from '@/components/embed/EmbedPicker'
 import { JsonLd, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { embedCities } from '@/lib/embedParks'

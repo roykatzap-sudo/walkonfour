@@ -1,6 +1,6 @@
 import { Icon } from '@/components/shared/Icon'
 import { notFound } from 'next/navigation'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata, absoluteUrl } from '@/lib/seo'
 import { JsonLd, localBusinessSchema, breadcrumbSchema } from '@/components/seo/JsonLd'
 import { Stars } from '@/components/shared/Stars'

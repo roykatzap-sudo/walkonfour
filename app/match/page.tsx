@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { BreedMatcher } from '@/components/tools/BreedMatcher'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
 import { RelatedContentBlock } from '@/components/shared/RelatedContentBlock'

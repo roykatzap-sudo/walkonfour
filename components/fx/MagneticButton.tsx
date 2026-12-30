@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { useRef } from 'react'
 import { pageZoom } from '@/lib/pageZoom'
 

@@ -1,6 +1,6 @@
 'use client'
 
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { cityKey, norm as baseNorm } from '@/components/map/parkSearch'
 import type { SearchEntry } from '@/lib/searchIndex'

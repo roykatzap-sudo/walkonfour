@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import { QuietLink as Link } from '@/components/shared/QuietLink'
 import { buildMetadata, ogImageUrl } from '@/lib/seo'
 import { NameGenerator } from '@/components/tools/NameGenerator'
 import { FloatingShapes } from '@/components/fx/FloatingShapes'
