@@ -151,7 +151,7 @@ export async function GET(req: Request) {
   const city = resolvePollCity(sp.get('c'))
 
   let el: React.ReactElement = <Ask poll={poll} />
-  let cache = 'public, max-age=3600'
+  let cache = 'public, max-age=3600, s-maxage=86400'
   if (city) {
     const r = await pollResults(poll.slug)
     // מסד הנתונים לא זמין? עדיף תמונה בלי מספרים מאשר תצוגה מקדימה בלי תמונה. לזמן קצר בלבד.

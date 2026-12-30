@@ -74,12 +74,17 @@ export async function middleware(request: NextRequest) {
 }
 
 /**
- * השער מדלג רק על תיקיות וקבצים ידועים מתוך public, ולא על סיומת קובץ:
- * סיומת של תמונה בסוף כתובת של עמוד (/events/d1.png) עקפה את השער.
- * קובץ חדש ב-public שלא מופיע כאן יעבוד כרגיל, הוא רק יעבור דרך השער.
+ * כל הפעלה של הקוד הזה עולה זמן שרת ותעבורה ב-Vercel, והמכסה החינמית משותפת לשני האתרים
+ * (ב-30.12.2026 היא נגמרה ושניהם ירדו). לכן השער לא רץ על המדורים הפתוחים שרשומים כאן:
+ * העמודים שלהם מוכנים מראש, או שאין בהם מה לחסום.
+ * הרשימה היא של מה שמותר לדלג עליו. כל כתובת אחרת, גם מקודדת או לא מוכרת, עוברת בשער.
+ * לא להוסיף לכאן שם שמופיע ב-GATED_PREFIXES, ולא את community, auth או admin.
+ * סיומת של קובץ לא מספיקה כדי לדלג: /events/d1.png עקפה פעם את השער.
+ * כתובת עם שתי נקודות או לוכסן הפוך (/guides/../forum) תמיד עוברת בשער.
+ * Next דורש שהרשימה תהיה כתובה כאן כטקסט קבוע, ולא משתנה.
  */
 export const config = {
   matcher: [
-    '/((?!_next/static/|_next/image$|favicon\\.ico$|icon\\.png$|icon-96\\.png$|badge\\.svg$|hero-opener(?:-640|-780)?\\.(?:png|webp)$|art/|breeds-wc/|film/|wof/).*)',
+    '/((?!$|(?!.*(?:\\.\\.|%2[eE]|%5[cC]))(?:_next/static|art|breeds-wc|film|wof|api|og|p|go|data|embed|ru|accessibility|articles|breeds|businesses|calculator|canaan-dog|checklists|cities|city|compare|contact|cookies|credits|dog-age|dog-food-prices|dog-friendly|dog-parks|emergency|facebook|faq|food|food-calculator|for-sites|glossary|guides|health|how-we-check|laws|map|match|names|near-me|polls|post-kit|prices|privacy|questions|quiz|rabies-map|search|soon|terms|tools|unsubscribe|vet|waitlist|walks|welcome|whats-new)(?:/|$)|(?:_next/image|favicon\\.ico|icon\\.png|icon-96\\.png|badge\\.svg|robots\\.txt|sitemap\\.xml|llms\\.txt|search-index\\.json|search-parks\\.json|hero-opener(?:-640|-780)?\\.(?:png|webp))$).*)',
   ],
 }

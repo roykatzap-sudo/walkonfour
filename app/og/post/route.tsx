@@ -285,7 +285,7 @@ export async function GET(req: Request) {
   else if (k === 'check' && getCheckCard(s)) el = <Check id={s} />
   else if (k === 'answer' && answerCard(s)) el = <Answer slug={s} />
 
-  const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600', 'X-Robots-Tag': 'noindex' }
+  const headers: Record<string, string> = { 'Cache-Control': 'public, max-age=3600, s-maxage=86400', 'X-Robots-Tag': 'noindex' }
   const poll = k === 'poll' ? getPoll(s) : undefined
   if (poll) {
     const results = await pollResults(poll.slug)

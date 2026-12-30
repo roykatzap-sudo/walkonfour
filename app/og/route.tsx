@@ -244,6 +244,9 @@ export function GET(req: Request) {
         { name: 'Heebo', data: heeboBold, weight: 700, style: 'normal' },
         { name: 'Heebo', data: heeboBlack, weight: 900, style: 'normal' },
       ],
+      // בלי s-maxage הרשת של Vercel לא שומרת את התמונה, והשרת מצייר אותה מחדש בכל בקשה
+      // (יש יותר מ-1,000 כתובות כאלה). הכתובת כוללת את הטקסט ואת גרסת העיצוב, אז שנה זה בטוח.
+      headers: { 'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable' },
     },
   )
 }

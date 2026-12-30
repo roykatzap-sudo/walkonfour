@@ -82,7 +82,7 @@ export function GET(req: Request) {
         { name: 'Heebo', data: heeboBold, weight: 700, style: 'normal' },
         { name: 'Heebo', data: heeboBlack, weight: 900, style: 'normal' },
       ],
-      headers: { 'Cache-Control': 'public, max-age=86400' },
+      headers: { 'Cache-Control': 'public, max-age=86400, s-maxage=31536000' },
     },
   )
 }
